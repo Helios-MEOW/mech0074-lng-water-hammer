@@ -1,0 +1,39 @@
+# Python and notebooks
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.ipynb_checkpoints/
+
+# Local configuration and credentials
+.env
+.env.*
+!.env.example
+*.lic
+
+# Generated jobs and build artifacts
+/runs/
+/dist/
+/build/
+*.odb
+*.sim
+*.lck
+*.rec
+*.res
+*.stt
+*.prt
+*.mdl
+*.pac
+*.abq
+*.jnl
+*.rpy
+*.rpy.*
+*.cae
+*.db
+*.rst
+*.rth
+
+# OS files
+.DS_Store
+Thumbs.db

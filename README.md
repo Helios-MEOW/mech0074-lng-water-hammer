@@ -1,2 +1,32 @@
-# mech0074-lng-water-hammer
-MECH0074: LNG water hammer, expansion-loop dynamics, and verified computational models
+# MECH0074 — LNG water hammer and expansion-loop dynamics
+
+Reproducible coursework models for pressure waves, liquid-filled pipe vibration, cryogenic contraction and transient structural response.
+
+## Status
+
+Repository setup only. No hydraulic solver, Abaqus analysis or verified simulation results have been produced here yet. Presentation preparation is deferred until data are available.
+
+## Layout
+
+| Path | Purpose |
+| --- | --- |
+| `configs/` | Supplied parameters and explicitly unresolved inputs |
+| `src/hydraulics/` | One-dimensional pressure-wave solver |
+| `src/coupling/` | Hydraulic-station mapping and pressure-to-force transfer |
+| `src/postprocessing/` | Modal, convergence and design comparisons |
+| `models/abaqus/` | Model generation, job control and output extraction |
+| `notebooks/` | Optional Colab/Jupyter entry points |
+| `tests/` | Analytical benchmarks and numerical checks |
+| `docs/` | Setup, assumptions, verification and provenance |
+| `results/selected/` | Small, reviewed outputs with run metadata |
+| `runs/` | Local generated jobs and large results; ignored by Git |
+
+Start with [setup](docs/setup.md), [assumptions](docs/assumptions.md) and [verification](docs/verification.md).
+
+## Development
+
+Use task branches and review changes before merging into `main`. Record the model inputs, software versions and commit for each run. Do not commit credentials or licence files. Do not delete branches or rewrite shared history without explicit agreement.
+
+## Submission
+
+GitHub is the development record. The brief also requires a reproducible ZIP uploaded to Moodle; see [submission](docs/submission.md). No open-source licence has been assigned to this coursework repository.

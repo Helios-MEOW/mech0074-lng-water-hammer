@@ -1,0 +1,64 @@
+{
+  "schema_version": 1,
+  "status": "supplied inputs with unresolved modelling choices; not a runnable case",
+  "units": "SI: m, kg, s, K, Pa",
+  "source": "MECH0074 brief supplied as Pasted markdown.md",
+  "pipe": {
+    "outer_diameter_m": 0.813,
+    "inner_diameter_m": 0.79394,
+    "bend_radius_m": 1.4,
+    "bend_count": 4
+  },
+  "solid": {
+    "material": "304 stainless steel",
+    "density_kg_m3": 8000,
+    "youngs_modulus_at_111K_Pa": 213233000000,
+    "poisson_ratio": null,
+    "thermal_expansion_coefficient_per_K": null
+  },
+  "fluid": {
+    "density_kg_m3": 455,
+    "bulk_sound_speed_m_s": 1100,
+    "initial_velocity_m_s": 1.5,
+    "effective_wave_speed_m_s": null
+  },
+  "pressure": {
+    "initial_internal_absolute_Pa": 700000,
+    "external_absolute_Pa": 101325
+  },
+  "valve": {
+    "closure_time_s": 0.02,
+    "prescribed_law": "linear velocity closure"
+  },
+  "temperature": {
+    "initial_K": 293,
+    "final_K": 111
+  },
+  "verification": {
+    "hydraulic_length_m": 100,
+    "pressure_stations_m": [
+      10,
+      25,
+      50,
+      100
+    ],
+    "cantilever_lengths_m": [
+      4,
+      10,
+      20
+    ],
+    "bending_modes_per_plane": 6
+  },
+  "unresolved": {
+    "loop_dimensions": null,
+    "network_stationing": null,
+    "supports": null,
+    "structural_damping": null,
+    "hydraulic_friction_model": null
+  },
+  "notes": [
+    "Thermal expansivity exponent is corrupted in supplied extract; recover original before use.",
+    "Supplied Young's modulus is a cold-state value, not a defined temperature-dependent curve.",
+    "1100 m/s is bulk sound speed; wave-speed modelling choice remains unresolved."
+  ]
+}
