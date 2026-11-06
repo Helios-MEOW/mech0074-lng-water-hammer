@@ -25,3 +25,4 @@ These are proposed project targets, not requirements stated in the brief:
 
 Require consistent refinement trends; tighten tolerances if resonance sensitivity or design ranking demands it.
 Analytical agreement and mesh convergence are separate checks. No cases have yet been executed.
+

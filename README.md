@@ -2,31 +2,77 @@
 
 Reproducible coursework models for pressure waves, liquid-filled pipe vibration, cryogenic contraction and transient structural response.
 
+## Contents
+
+- [Status](#status)
+- [Assessor quick start](#assessor-quick-start)
+- [Repository map](#repository-map)
+- [Systems and dependencies](#systems-and-dependencies)
+- [Verification](#verification)
+- [Sources and authorship](#sources-and-authorship)
+- [Development and submission](#development-and-submission)
+
 ## Status
 
-Repository setup only. No hydraulic solver, Abaqus analysis or verified simulation results have been produced here yet. Presentation preparation is deferred until data are available.
+**Infrastructure and reference collection only.** No project hydraulic, structural or molecular simulation has been validated or run. Imported teaching examples are not project results. The first milestones are the cantilever verification suite and independent 100 m hydraulic benchmark. Presentation work follows verified data.
 
-## Layout
+## Assessor quick start
 
-| Path | Purpose |
+From a clean checkout, using Python 3.11 or newer and Bash:
+
+```bash
+python3 -m unittest discover -s tests -v
+python3 scripts/verify_references.py
+```
+
+These checks require no commercial solver or third-party Python package. They check reference integrity and launcher behaviour, not the scientific models. For numerical development:
+
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements/core.txt -r requirements/dev.txt
+python -m pytest
+ruff check scripts tests
+ruff format --check scripts tests
+```
+
+Read [setup](docs/setup.md), [environment profiles](docs/environments.md), [assumptions](docs/assumptions.md), then [verification](docs/verification.md). `configs/teaching_case.json` contains unresolved values and is deliberately not a runnable case.
+
+## Repository map
+
+| Path | Responsibility |
 | --- | --- |
-| `configs/` | Supplied parameters and explicitly unresolved inputs |
-| `src/hydraulics/` | One-dimensional pressure-wave solver |
-| `src/coupling/` | Hydraulic-station mapping and pressure-to-force transfer |
-| `src/postprocessing/` | Modal, convergence and design comparisons |
-| `models/abaqus/` | Model generation, job control and output extraction |
-| `notebooks/` | Optional Colab/Jupyter entry points |
-| `tests/` | Analytical benchmarks and numerical checks |
-| `docs/` | Setup, assumptions, verification and provenance |
-| `results/selected/` | Small, reviewed outputs with run metadata |
-| `runs/` | Local generated jobs and large results; ignored by Git |
+| `configs/` | SI inputs, provenance and unresolved decisions |
+| `src/hydraulics/` | Planned 1D pressure-wave solver |
+| `src/coupling/` | Planned station mapping and pressure-to-force transfer |
+| `src/postprocessing/` | Planned convergence, mode matching and comparisons |
+| `cpp/`, `matlab/` | Optional implementations, subject to verification and timing |
+| `models/abaqus/`, `models/ansys/` | Structural model generation and extraction |
+| `models/openfoam/` | Optional continuum CFD cases |
+| `models/lammps/`, `models/ovito/` | Optional molecular work and analysis; separate from pipe-scale models |
+| `scripts/` | Tested reference checker and LAMMPS/OVITO shell launchers |
+| `requirements/` | Separate core, development and optional Python profiles |
+| `tests/` | Infrastructure checks now; scientific verification with each implementation |
+| `notebooks/` | Jupyter/Colab entry points importing reusable code |
+| `references/CFD_Course-main/` | All 271 original files extracted unchanged |
+| `docs/` | Decisions, dependencies, source documentation and reproduction guidance |
+| `results/selected/` | Reviewed small results with provenance; none yet |
+| `runs/` | Ignored generated jobs and large outputs |
 
-Start with [setup](docs/setup.md), [assumptions](docs/assumptions.md) and [verification](docs/verification.md).
+## Systems and dependencies
 
-## Development
+Python is the common orchestration and data layer. Abaqus and ANSYS are alternative structural routes; neither is installed by pip. MATLAB and C++ remain options for 1D work: benchmark equivalent algorithms and accuracy before claiming a speed benefit. OpenFOAM, LAMMPS and OVITO are optional, separately configured systems. See [environment profiles](docs/environments.md) and [official documentation index](docs/tool-documentation.md).
 
-Use task branches and review changes before merging into `main`. Record the model inputs, software versions and commit for each run. Do not commit credentials or licence files. Do not delete branches or rewrite shared history without explicit agreement.
+## Verification
 
-## Submission
+Each new numerical implementation must include independent analytical or manufactured tests, invalid-input checks, convergence studies and documented tolerances. The [verification plan](docs/verification.md) distinguishes formulation, space, time and modal truncation. Passing tests reduces error risk; it cannot establish that all logical errors are absent. Commercial solver checks require that solver and must be reported separately from infrastructure checks.
 
-GitHub is the development record. The brief also requires a reproducible ZIP uploaded to Moodle; see [submission](docs/submission.md). No open-source licence has been assigned to this coursework repository.
+## Sources and authorship
+
+See [source inventory](references/README.md), [provenance](docs/provenance.md) and [agent instructions](AGENTS.md). Keep supplied examples unchanged and distinguish group contributions and AI assistance. The imported water-hammer notebook's baseline must not replace the LNG coursework inputs. The separate lecture/paper archive is not included in this import.
+
+## Development and submission
+
+Use task branches, focused commits and reviewed pull requests into `main`. Follow `AGENTS.md` plus the relevant segment instructions. Keep credentials, licence files, binaries and generated solver outputs outside Git. No open-source licence has been assigned to the group's coursework; retain all third-party notices.
+
+GitHub holds the development history. Submit the reproducible ZIP required by the brief; see [submission checklist](docs/submission.md). Provide the assessed commit/tag, exact environments, inputs, commands, selected results and known limitations. Ensure the assessor has repository access before relying on private links.

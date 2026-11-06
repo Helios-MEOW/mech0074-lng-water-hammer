@@ -18,3 +18,4 @@ git archive --format=zip --output=../mech0074-submission.zip submission-v1
 
 This exports tracked files only. Ignored runs, uncommitted changes, Git LFS content and external data require explicit packaging decisions; inspect the archive rather than assuming it is complete.
 Slides/recording and individual IPAC remain separate brief requirements.
+

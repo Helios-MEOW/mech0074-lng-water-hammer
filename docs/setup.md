@@ -25,3 +25,4 @@ Do not transfer CPS4R plane-stress tensile settings, damage laws, automatic stab
 Hydraulics must export time_s, station_m and a declared pressure quantity in Pa.
 Load mapping must preserve station travel times and declare axes, signs, force units and steady/transient separation.
 Structural results must declare node/section identifiers, coordinate frame, units and whether values include the steady baseline.
+
