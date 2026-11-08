@@ -14,27 +14,21 @@ Reproducible coursework models for pressure waves, liquid-filled pipe vibration,
 
 ## Status
 
-**Infrastructure and reference collection only.** No project hydraulic, structural or molecular simulation has been validated or run. Imported teaching examples are not project results. The first milestones are the cantilever verification suite and independent 100 m hydraulic benchmark. Presentation work follows verified data.
+The test suite covers the 100 m rapid-closure pressure reference and six analytical bending frequencies at each of the three cantilever lengths. The LAMMPS/OVITO integration case checks the particle trajectory through both real launchers. The transient hydraulic model and structural FE runs are pending.
 
 ## Assessor quick start
 
-From a clean checkout, using Python 3.11 or newer and Bash:
+From the repository root on x86-64 Linux with CPython 3.12 and Bash, install the tested wheels and run the default suite.
 
 ```bash
-python3 -m unittest discover -s tests -v
-python3 scripts/verify_references.py
-```
-
-These checks require no commercial solver or third-party Python package. They check reference integrity and launcher behaviour, not the scientific models. For numerical development:
-
-```bash
-python3 -m venv .venv
+python3.12 -m venv .venv
 source .venv/bin/activate
-python -m pip install -r requirements/core.txt -r requirements/dev.txt
+python -m pip install --require-hashes --only-binary=:all: -r requirements/locks/core-dev-cp312-linux-x86_64.txt
+python -m pip check
 python -m pytest
-ruff check scripts tests
-ruff format --check scripts tests
 ```
+
+For just the six infrastructure checks, run `python3 -m unittest discover -s tests -p test_infrastructure.py -v`. See the [test guide](tests/README.md) for other platforms and the real LAMMPS/OVITO run.
 
 Read [setup](docs/setup.md), [environment profiles](docs/environments.md), [assumptions](docs/assumptions.md), then [verification](docs/verification.md). `configs/teaching_case.json` contains unresolved values and is deliberately not a runnable case.
 
@@ -44,6 +38,7 @@ Read [setup](docs/setup.md), [environment profiles](docs/environments.md), [assu
 | --- | --- |
 | `configs/` | SI inputs, provenance and unresolved decisions |
 | `src/hydraulics/` | Planned 1D pressure-wave solver |
+| `src/verification/` | Analytical pressure and cantilever references for solver comparisons |
 | `src/coupling/` | Planned station mapping and pressure-to-force transfer |
 | `src/postprocessing/` | Planned convergence, mode matching and comparisons |
 | `cpp/`, `matlab/` | Optional implementations, subject to verification and timing |
@@ -52,7 +47,7 @@ Read [setup](docs/setup.md), [environment profiles](docs/environments.md), [assu
 | `models/lammps/`, `models/ovito/` | Optional molecular work and analysis; separate from pipe-scale models |
 | `scripts/` | Tested reference checker and LAMMPS/OVITO shell launchers |
 | `requirements/` | Separate core, development and optional Python profiles |
-| `tests/` | Infrastructure checks now; scientific verification with each implementation |
+| `tests/` | Infrastructure, analytical benchmarks and optional solver integration |
 | `notebooks/` | Jupyter/Colab entry points importing reusable code |
 | `references/CFD_Course-main/` | All 271 original files extracted unchanged |
 | `docs/` | Decisions, dependencies, source documentation and reproduction guidance |

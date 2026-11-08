@@ -24,5 +24,5 @@ These are proposed project targets, not requirements stated in the brief:
 - Nominal stress at fixed sections: less than 3% change.
 
 Require consistent refinement trends; tighten tolerances if resonance sensitivity or design ranking demands it.
-Analytical agreement and mesh convergence are separate checks. No cases have yet been executed.
+Analytical agreement and mesh convergence are separate checks. The executable analytical reference checks and their tolerances are documented in [the test guide](../tests/README.md). Solver discretisation and convergence studies remain pending.
 

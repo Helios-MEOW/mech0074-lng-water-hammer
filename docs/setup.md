@@ -4,7 +4,7 @@
 Use local Python or Colab for analytical calculations, hydraulics, load mapping and post-processing.
 Use an installed, licensed Abaqus environment for Abaqus model APIs, solver execution and ODB extraction.
 Colab is optional; save run outputs outside its temporary runtime. A GPU does not automatically accelerate ordinary Python or a commercial solver.
-Record installed Python, Abaqus/ANSYS and dependency versions before the first run. Dependency lock files will be introduced with executable code.
+Record installed Python, Abaqus/ANSYS and dependency versions before the first run. The core/development and serial molecular profiles have CPython 3.12 Linux wheel locks under requirements/locks/.
 
 ## First implementation milestone
 1. Script analytical frequencies for 4, 10 and 20 m liquid-filled cantilevers.

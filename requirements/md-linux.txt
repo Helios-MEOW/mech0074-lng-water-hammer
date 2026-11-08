@@ -1,0 +1,4 @@
+# Optional serial LAMMPS and headless OVITO integration profile.
+-r ovito.txt
+lammps
+mpich

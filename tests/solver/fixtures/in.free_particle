@@ -1,0 +1,15 @@
+# Noninteracting particle in reduced units: x(t) = 1 + 0.5 t.
+units lj
+atom_style atomic
+boundary p p p
+region domain block 0 4 0 4 0 4
+create_box 1 domain
+create_atoms 1 single 1 1 1 units box
+mass 1 1
+pair_style zero 1.0
+pair_coeff * *
+velocity all set 0.5 0 0 units box
+fix integrate all nve
+timestep 0.01
+dump trajectory all custom 10 trajectory.dump id type x y z
+run 10

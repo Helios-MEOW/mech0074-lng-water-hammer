@@ -1,6 +1,6 @@
 # Environment profiles
 
-The bootstrap files select packages but are not tested solver environment locks. Use a separate virtual environment for each optional integration, resolve compatible versions against the installed product release, then record `python -m pip freeze` with the run. Never upgrade the embedded Abaqus/Mechanical Python environment using the generic requirements files.
+The reference environment uses CPython 3.12 on Linux x86-64 (glibc). The files in `requirements/locks/` pin the package versions and wheel hashes for the core/development and serial molecular profiles. Use the commands in the root README and test guide. The other optional profiles still use bootstrap constraints. Use a separate virtual environment for each optional integration, resolve compatible versions against the installed product release, then record `python -m pip freeze` with the run. Never upgrade the embedded Abaqus/Mechanical Python environment using the generic requirements files.
 
 | Profile | Install / prerequisite | Evidence before use |
 | --- | --- | --- |
