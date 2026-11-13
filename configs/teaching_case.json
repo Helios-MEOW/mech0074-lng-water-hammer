@@ -2,7 +2,7 @@
   "schema_version": 1,
   "status": "supplied inputs with unresolved modelling choices; not a runnable case",
   "units": "SI: m, kg, s, K, Pa",
-  "source": "MECH0074 brief supplied as Pasted markdown.md",
+  "source": "MECH0074 CW1 2026/27 v5, p. 4",
   "pipe": {
     "outer_diameter_m": 0.813,
     "inner_diameter_m": 0.79394,
@@ -14,7 +14,7 @@
     "density_kg_m3": 8000,
     "youngs_modulus_at_111K_Pa": 213233000000,
     "poisson_ratio": null,
-    "thermal_expansion_coefficient_per_K": null
+    "thermal_expansion_coefficient_per_K": 0.000014
   },
   "fluid": {
     "density_kg_m3": 455,
@@ -57,7 +57,7 @@
     "hydraulic_friction_model": null
   },
   "notes": [
-    "Thermal expansivity exponent is corrupted in supplied extract; recover original before use.",
+    "Thermal expansivity is the constant teaching value from the typeset brief.",
     "Supplied Young's modulus is a cold-state value, not a defined temperature-dependent curve.",
     "1100 m/s is bulk sound speed; wave-speed modelling choice remains unresolved."
   ]
