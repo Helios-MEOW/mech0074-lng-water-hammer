@@ -37,3 +37,10 @@ venv/
 # OS files
 .DS_Store
 Thumbs.db
+
+
+# Development caches
+.ruff_cache/
+.coverage
+# Preserve complete imported snapshot, including supplied generated examples
+!references/CFD_Course-main/**

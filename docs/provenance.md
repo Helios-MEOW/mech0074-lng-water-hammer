@@ -16,3 +16,7 @@ No solver results are included. Future code must identify external sources, grou
 - Colab runtime guidance: https://research.google.com/colaboratory/faq.html
 
 Verify settings against the installed solver release. Record additional sources with the exact equations, parameters or implementation decisions they support.
+
+
+## CFD reference import
+The complete supplied CFD_Course-main.zip is now extracted under references/CFD_Course-main. See references/README.md and its checksum manifest. Infrastructure and tests were drafted with AI assistance; no scientific results were generated. Other original attachments remain outside the repository.

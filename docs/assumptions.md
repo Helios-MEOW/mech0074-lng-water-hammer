@@ -17,3 +17,4 @@ No unresolved item below is an approved numerical assumption.
 | A11 | Standards | Obtain applicable standard/edition and specific provisions before quantitative compliance discussion. |
 
 For each resolved item, record value, units, source, rationale, affected cases, author and date.
+
