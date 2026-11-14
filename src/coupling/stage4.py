@@ -115,6 +115,16 @@ def modal_coordinate(
     return projected, q
 
 
+def write_forces(output: Path, times: NDArray, ids: list[str], force: NDArray) -> None:
+    """Write the mapped bend force components on their original clock."""
+    output.parent.mkdir(parents=True, exist_ok=True)
+    with output.open("x", newline="") as handle:
+        writer = csv.writer(handle)
+        writer.writerow(["time_s", "bend_id", "fx_n", "fy_n", "fz_n"])
+        for t, loads in zip(times, force, strict=True):
+            writer.writerows((t, name, *vector) for name, vector in zip(ids, loads, strict=True))
+
+
 def main() -> None:
     """Write transient bend loads in the declared right-handed global frame."""
     parser = argparse.ArgumentParser(description=__doc__)
@@ -123,12 +133,7 @@ def main() -> None:
     parser.add_argument("output", type=Path)
     args = parser.parse_args()
     times, ids, _, force = map_pressures(args.bends, args.pressure)
-    args.output.parent.mkdir(parents=True, exist_ok=True)
-    with args.output.open("x", newline="") as handle:
-        writer = csv.writer(handle)
-        writer.writerow(["time_s", "bend_id", "fx_n", "fy_n", "fz_n"])
-        for t, loads in zip(times, force, strict=True):
-            writer.writerows((t, name, *vector) for name, vector in zip(ids, loads, strict=True))
+    write_forces(args.output, times, ids, force)
 
 
 if __name__ == "__main__":

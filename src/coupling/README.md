@@ -1,6 +1,52 @@
 # Stage 4 · Coupled response of the cold expansion loop
 
-**Question.** Does valve closure do appreciable work on a vibration mode of the cooled, liquid-filled loop? Which feasible change improves the response while preserving thermal flexibility? The assignment is in *MECH0074 CW1 2026/27 v5*, pp. 3–4. Three Python entry points below can be exercised with synthetic records. The teaching geometry, support response and preferred design still require B1 and B3 inputs.
+**Question.** Does valve closure do appreciable work on a vibration mode of the cooled, liquid-filled loop? Which feasible change improves the response while preserving thermal flexibility? The assignment is in *MECH0074 CW1 2026/27 v5*, pp. 3–4. The workflow below can be exercised with synthetic records. The teaching geometry, support response and preferred design still require B1 and B3 inputs.
+
+## Run the software pipeline
+
+Use a local Python environment with NumPy, SciPy, Matplotlib and pytest. Run the following from the repository root on the Stage 4 branch. Use a fresh output directory for each run.
+
+```bash
+python -m src.coupling.run_case examples/stage4 runs/stage4/rehearsal-01
+python -m pytest -q tests/test_stage4.py tests/test_stage4_pipeline.py
+```
+
+The directory supplied as the first argument decides which computations run. Start a clean input directory for each real case and copy in only the datasets for that case. Keep the bundled synthetic files together as a separate rehearsal. The runner archives the input snapshots, hashes, code hashes, runtime versions and generated file list in the output directory. The two figures show signed bend forces and the spectra of the projected loads alongside the modal frequencies. Use the standalone example plot below to inspect the synthetic time response. Output stress and support reactions come from the separately supplied structural histories.
+
+| Files available in the case directory | Output | Software |
+| --- | --- | --- |
+| `bends.csv` + `pressure.csv` | Signed global XYZ bend loads and plot | NumPy, Matplotlib |
+| Add `modes.csv` | Modal forces, modal coordinates, reconstructed bend motion, modal load spectra and frequency markers | SciPy, NumPy, Matplotlib |
+| Add `abaqus_nodes.csv` | `abaqus/amplitudes.inp`, `abaqus/bend_loads.inp`, and a table mapping each active component to a bend and node set | Python text export |
+| Then run B3's cold model using those load histories | Motion, support force and section response over time | Abaqus/Standard on a licensed machine, or ANSYS Mechanical using the same force histories if B3 selected ANSYS |
+| Add the FE export as `structural_histories.csv` and choose a fresh run directory | Comparable peaks with units, location, sign/components and time for each case and metric | Python |
+
+### First licensed run without B3
+
+A small [Abaqus input deck](../../examples/stage4/abaqus_load_check.inp) accepts the generated synthetic amplitude and load files directly. It has four independent 1000 kg point masses, each attached to ground by a 10 MN/m spring in x, with y and z restrained. It is a transfer benchmark. Its frequencies differ intentionally from the invented modes in `modes.csv`. On a licensed machine, after the Python rehearsal above, run from the repository root:
+
+```bash
+cp examples/stage4/abaqus_load_check.inp runs/stage4/rehearsal-01/
+cd runs/stage4/rehearsal-01
+abaqus job=stage4_load_check input=abaqus_load_check.inp interactive
+```
+
+In the output database inspect node 1 in `DEMO_BEND_1`. The x force has a triangular pulse from 12 to 20 ms with its peak at 16 ms. For an undamped oscillator let ω = √(k/m) = 100 rad/s, and define R(t) = t − sin(ωt)/ω for t > 0, and zero otherwise. Superposition of three ramp responses gives uₓ(t) = Fₚ/[0.004 k] × [R(t−0.012) − 2R(t−0.016) + R(t−0.020)], with t in seconds. The expected U1 is **+0.76093 mm at 20 ms**. At 16 ms the expected RF2 is **+49.507 kN** because the y DOF is fixed and the applied force is negative. The Python suite checks the oscillator against this analytical solution. Inspect the actual ODB and repeat at half the step size to verify the licensed FE calculation. This fixture can be run before any B1 or B3 data arrive.
+
+### Connect B3's FE model
+
+1. Ask for the model in its native solver, the analysis unit system, the agreed cold equilibrium and the four load locations. Use a named, **single-node assembly set** at each force application point. The example names and coordinates are fictitious. Confirm global axes with no nodal transformation at those sets, coordinates in metres in the mapping, and a seconds/newtons load convention. Verify the mapped nodes in the FE model. Scripts can check the CSV coordinates and names but cannot count nodes in a model they have not opened.
+2. In Abaqus include `amplitudes.inp` at model level before the first step, and `bend_loads.inp` inside the surge step after its procedure definition. In the input deck use `*INCLUDE, INPUT=...` with paths relative to the job working directory. The histories use step time, a positive reference magnitude in N, and signed, dimensionless amplitudes. Align the surge step origin with B1 closure and use a step duration supported by the pressure record. Inspect pre-existing concentrated loads on the same DOFs, static pressure thrust, terminal loads and reserved amplitude names (`S4_B…`) before combining the decks. If a point is offset, use a work-equivalent coupling or include its moment explicitly. The supplied exporter accepts coincident translational load points.
+3. Run a small licensed check first. Apply a static unit force on a known axis of a restrained, stable test model. Check the resultant support reaction is equal and opposite and its resultant moment balances about the same origin. In a separate dynamic test compare an oscillator with an analytical solution under a known load and damping. Record the solver version and repeat with a smaller timestep. At a one-DOF static test stiffness k, displacement should be F/k. With changing support contact or lift-off, use direct transient integration about the actual initial state. For linear models compare a small direct transient with the modal result. For solver-specific syntax and behaviour consult the [amplitude keyword](https://docs.software.vt.edu/abaqusv2026/English/SIMACAEKEYRefMap/simakey-r-amplitude.htm), [concentrated loads](https://docs.software.vt.edu/abaqusv2026/English/SIMACAEKEYRefMap/simakey-r-cload.htm) and [dynamic procedures](https://docs.software.vt.edu/abaqusv2026/English/SIMACAEANLRefMap/simaanl-c-dynamicproc.htm) for the release being used.
+4. Agree named displacement monitoring points, anchor/guide sets and nominal section fibres before running all cases. In the solver, inspect mode shapes and deformed shapes against the undeformed geometry, noting deformation scale. Export signed components on one timebase. Sum nodal reactions within each physical support before taking its resultant. Use the same local fibre and stress convention across designs. For force or stress output that includes the cold baseline, retain that total once. For perturbation output add the baseline at each time and location before selecting a peak. The comparison utility uses these prepared histories.
+
+### Independent checks using only the brief
+
+For the annulus, calculate inner area Aᵢ = πDᵢ²/4, steel area Aₛ = π(Dₒ² − Dᵢ²)/4, and second moment I = π(Dₒ⁴ − Dᵢ⁴)/64. At the supplied dimensions these give 0.49506845 m², 0.02405539 m², and 0.001941435 m⁴. The nominal straight, filled section has 192.44 kg/m of steel plus 225.26 kg/m of LNG, totalling **417.70 kg/m** before fittings, insulation or attached masses. This independent line-mass check catches a common source of frequency error.
+
+For a straight section in uniaxial bending under an agreed sign convention, check the longitudinal surface stress using σ = N/Aₛ ± M(Dₒ/2)/I. The section modulus is 0.00477598 m³. Under a pure 1 kN·m verification moment the expected stress magnitude at each extreme fibre is 0.20938 MPa. Recover actual section stresses in the agreed local axes using simultaneous section forces and moments. Include pressure-induced axial force once in accordance with the chosen pipe formulation. Curved elbow stresses need an appropriate recovery model.
+
+The demonstration has N = 41, Δt = 0.001 s, hence FFT spacing Δf = 1/(NΔt) = 24.39 Hz. It exercises signs and timing. Resolving the assumed 20 Hz mode needs a longer record. When B3 supplies frequencies, use the required peak separation to plan the record length, sample fast enough for the pressure rise and highest retained mode, then refine both to check the outputs of interest.
 
 ## 1. Calculate and check the bend load
 
