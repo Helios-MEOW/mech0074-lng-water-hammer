@@ -30,7 +30,7 @@ Read the canonical [AGENTS.md on main](https://github.com/Helios-MEOW/mech0074-l
 5. Review the owner's logs and figures; record actual results separately from expectations.
 6. Investigate a specific discrepancy or modelling limitation, then decide the next increment together.
 
-Current focus: B1 formulation. Start with [the B1 reading guide](https://github.com/Helios-MEOW/mech0074-lng-water-hammer/blob/Helios-MEOW/b1-pressure-waves/docs/part-b/stage-1/README.md). Solver implementation and local numerical verification remain future work.
+Current focus: B1 formulation and the constrained valve-velocity boundary module. Start with [the B1 reading guide](https://github.com/Helios-MEOW/mech0074-lng-water-hammer/blob/Helios-MEOW/b1-pressure-waves/docs/part-b/stage-1/README.md). Boundary-law source, a local preview and local tests are prepared but unexecuted by the assistant. The hydraulic PDE solver and response optimisation remain subsequent increments.
 
 ## Dependencies
 

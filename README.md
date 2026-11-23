@@ -4,7 +4,7 @@ Reproducible coursework models for pressure waves, liquid-filled pipe vibration,
 
 ## Status
 
-Part B is being developed stage by stage. Read the [branch map and local-execution agreement](docs/part-b/WORKFLOW.md) before working. The current B1 increment documents the model and analytical predictions; it does not supply newly executed simulation results. B2/B3 are prepared as work branches. Existing B4 prototype work is retained on its own branch and must be assessed on its recorded evidence.
+Part B is being developed stage by stage. Read the [branch map and local-execution agreement](docs/part-b/WORKFLOW.md) before working. The current B1 increment documents the acoustic model and adds prescribed valve-velocity profiles, exact constraint bounds, a local preview and local tests. These are prepared for owner execution; no newly executed simulation or test results are supplied. B2/B3 are prepared as work branches. Existing B4 prototype work is retained on its own branch and must be assessed on its recorded evidence.
 
 The owner runs all simulations, tests and document builds locally. Presentation preparation remains deferred until results exist.
 

@@ -1,0 +1,252 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,booktabs,tabularx}
+\usepackage[hidelinks]{hyperref}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.55em}
+\setlength{\emergencystretch}{2em}
+\newcommand{\dd}{\mathrm{d}}
+\newcommand{\unit}[1]{\,\mathrm{#1}}
+\title{MECH0074: Part B, Stage 1\\
+Constrained velocity-closure profiles}
+\author{Group working document}
+\date{}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+A family of prescribed fluid-velocity histories is formulated for a valve-closure study. Reference linear, cubic and half-cosine laws are compared with a two-stage linear parameterisation. Exact derivatives, feasibility bounds and closure throughput are derived before hydraulic computation. A convolution relation connects the boundary history to the ideal acoustic response and identifies why initial valve peak pressure is a degenerate optimisation objective for sufficiently rapid closure. A subsequent constrained design study is defined without assigning unsupported actuator limits or claiming simulated performance.
+\end{abstract}
+
+\section{Question, scope and evidence}
+The study asks whether the time dependence of closure can alter hydraulic excitation and, subsequently, structural response when the initial velocity and total closure duration are held fixed. Boundary-control optimisation has previously been investigated for water-hammer mitigation \cite{chen}; the present profile parameterisation and derivations are specified independently here.
+
+The required 100 m, linear-closure benchmark remains the verification case \cite{brief}. The current implementation evaluates boundary kinematics and the feasible parameter region. It does not solve the pressure equations, select an optimum, or demonstrate an improvement in pipe response. All numerical execution and document compilation are to be performed locally by the project owner.
+
+The acoustic assumptions are those of the companion \emph{Pressure-wave model formulation and analytical verification targets}: a straight, horizontal, rigid, constant-area pipe; linear single-phase acoustics; constant reference density and wave speed; a fixed-pressure reservoir; negligible friction and mean-flow advection. These assumptions define an ideal verification model. They do not establish the validity of a long-duration LNG transient.
+
+\section{Given values, design variables and unresolved inputs}
+\begin{table}[htbp]
+\centering
+\caption{Inputs relevant to the boundary study.}
+\begin{tabularx}{\linewidth}{@{}lXl@{}}
+\toprule
+Symbol & Meaning and provenance & Value \\
+\midrule
+\(u_0\) & Initial mean velocity, supplied & \(1.5\unit{m\,s^{-1}}\) \\
+\(t_c\) & Benchmark closure duration, supplied & \(0.020\unit{s}\) \\
+\(L\) & Benchmark length, supplied & \(100\unit{m}\) \\
+\(c\) & Bulk sound speed, supplied; used as rigid-pipe wave speed & \(1100\unit{m\,s^{-1}}\) \\
+\(\rho_0\) & Reference liquid density, supplied & \(455\unit{kg\,m^{-3}}\) \\
+\(D_i\) & Internal diameter, supplied & \(0.79394\unit{m}\) \\
+\(\alpha,\beta\) & Two-stage switch-time and velocity fractions, design variables & \(0<\alpha,\beta<1\) \\
+\(a_{\max}\) & Permitted mean-fluid deceleration, to be justified & Unspecified \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+The displayed two-stage example uses \(\alpha=0.4,\ \beta=0.3\). These are illustrative parameters, not supplied data, an optimised design or actuator measurements. No physical deceleration limit, phase-pressure limit, optimisation frequency band or uncertainty range is assigned. The configuration records these unresolved quantities explicitly.
+
+Here \emph{velocity profile} means the time history of cross-section-mean fluid velocity at the valve. It does not mean a radial velocity distribution or valve-opening history. A relationship between valve position, pressure difference and flow would be required to infer an actuator command.
+
+\section{Normalisation and admissibility}
+Let
+\[
+\xi=\frac{t}{t_c},\qquad u_v(t)=u_0g(\xi).
+\]
+Each profile is extended by \(g=1\) for \(\xi<0\) and \(g=0\) for \(\xi\geq1\). During closure,
+\begin{equation}
+g(0)=1,\quad g(1)=0,\quad 0\leq g\leq1,\quad g'(\xi)\leq0\ \text{almost everywhere}.
+\end{equation}
+The two-stage parameters are strictly interior to \((0,1)\), so the velocity starts decreasing at \(t=0\) and first reaches zero at \(t=t_c\). This excludes delayed starts and early completion from that family.
+
+The non-negative fluid deceleration is
+\begin{equation}
+a_v(t)=-\frac{\dd u_v}{\dd t}
+=-\frac{u_0}{t_c}g'(\xi).
+\end{equation}
+This is a fluid boundary-condition constraint, not a valve-stem acceleration limit. Define
+\[
+B=\frac{a_{\max}t_c}{u_0}.
+\]
+For a velocity law that is absolutely continuous on the closure interval, the total velocity reduction gives
+\begin{equation}
+u_0=\int_0^{t_c}a_v(t)\,\dd t
+\leq a_{\max}t_c.
+\end{equation}
+Thus \(B\geq1\) is necessary. At \(B=1\), equality requires \(a_v=u_0/t_c\) almost everywhere, giving linear closure. Non-linear profiles therefore require a larger permitted peak deceleration at the same \(u_0\) and \(t_c\).
+
+\section{Reference profiles and their derivatives}
+On the interior \(0<\xi<1\), linear closure is
+\[
+g_{\mathrm{lin}}=1-\xi,\qquad
+g'_{\mathrm{lin}}=-1.
+\]
+For a cubic \(g=A+B_1\xi+C\xi^2+D\xi^3\), imposing
+\(g(0)=1,\ g(1)=0,\ g'(0)=g'(1)=0\) gives
+\(A=1,\ B_1=0,\ C=-3,\ D=2\). Hence
+\[
+g_{\mathrm{cub}}=1-3\xi^2+2\xi^3,\qquad
+g'_{\mathrm{cub}}=-6\xi(1-\xi).
+\]
+The maximum of \(6\xi(1-\xi)\) occurs at \(\xi=1/2\) and equals \(3/2\).
+A half-cosine reference satisfying the same endpoint conditions is
+\[
+g_{\mathrm{cos}}=\frac{1+\cos(\pi\xi)}{2},\qquad
+g'_{\mathrm{cos}}=-\frac{\pi}{2}\sin(\pi\xi).
+\]
+Its maximum deceleration factor is \(\pi/2\).
+
+\begin{table}[htbp]
+\centering
+\caption{Analytical predictions at the supplied \(u_0,t_c\); these are not simulation measurements.}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Profile & Required \(B\) & Peak deceleration \\
+\midrule
+Linear & \(1\) & \(75\unit{m\,s^{-2}}\) \\
+Cubic & \(3/2\) & \(112.5\unit{m\,s^{-2}}\) \\
+Half-cosine & \(\pi/2\) & \(75\pi/2\unit{m\,s^{-2}}\) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The cubic and half-cosine laws join the constant pre- and post-closure states with continuous first derivative. Linear closure has slope jumps at the endpoints. Smooth endpoints do not imply a smaller maximum deceleration: the same velocity reduction is concentrated more strongly in the middle of the smooth closures. None of these statements establishes a pressure or structural-response ranking.
+
+\section{Two-stage family and its exact feasible region}
+A continuous piecewise-linear law through the points \((0,1)\), \((\alpha,\beta)\) and \((1,0)\) is
+\begin{equation}
+g(\xi;\alpha,\beta)=
+\begin{cases}
+1-\dfrac{1-\beta}{\alpha}\xi,&0\leq\xi<\alpha,\\[6pt]
+\dfrac{\beta}{1-\alpha}(1-\xi),&\alpha\leq\xi\leq1.
+\end{cases}
+\end{equation}
+Both expressions give \(g(\alpha)=\beta\). The deceleration factors in the two segments are
+\[
+D_1=\frac{1-\beta}{\alpha},\qquad D_2=\frac{\beta}{1-\alpha},
+\qquad D=\max(D_1,D_2).
+\]
+Thus
+\[
+a_{\mathrm{peak}}=\frac{u_0}{t_c}D.
+\]
+Requiring \(D_1\leq B\) and \(D_2\leq B\) gives
+\begin{equation}
+\boxed{
+\beta\in[\,\max(0,1-B\alpha),\ \min(1,B(1-\alpha))\,]\cap(0,1).
+}
+\end{equation}
+The interval is empty for \(B<1\). At \(B=1\), it reduces to
+\(\beta=1-\alpha\), and both segment slopes become \(-1\). The profile is then exactly linear, irrespective of switch location.
+
+The strict open bounds on \(\beta\) apply even when the displayed interval endpoint is zero or one. An implementation must retain these exclusions. The intermediate slope jump is allowed in this first parameterisation; finite jerk or a differentiable actuator command is not implied. Such a restriction would require a revised family.
+
+\section{Closure throughput and fair comparisons}
+Holding \(u_0\) and \(t_c\) fixed does not generally fix the fluid volume transported during closure. With constant area \(A_i=\pi D_i^2/4\),
+\begin{equation}
+V_c=A_i\int_0^{t_c}u_v(t)\,\dd t
+=A_i u_0t_c\int_0^1g(\xi)\,\dd\xi.
+\end{equation}
+The three symmetric reference profiles each integrate to \(1/2\). For the two-stage law, summing the two trapezoidal areas gives
+\begin{align}
+\int_0^1g\,\dd\xi
+&=\frac{\alpha(1+\beta)}{2}+\frac{(1-\alpha)\beta}{2}\\
+&=\frac{\alpha+\beta}{2}.
+\end{align}
+Consequently, imposing the linear-law throughput requires \(\alpha+\beta=1\), which collapses this family to linear closure. A nontrivial equal-throughput design study would require a richer parameterisation. The present comparison therefore reports \(V_c\) and does not claim equal closure throughput for all candidates.
+
+The dimension of \(\int u_v\,\dd t\) is length. It becomes a transported volume only after multiplication by the pipe area.
+
+\section{Connection to the ideal pressure response}
+Before a reservoir-reflected wave returns to the valve, the acoustic characteristic gives
+\begin{equation}
+p(L,t)-p_0=\rho_0c\,[u_0-u_v(t)],
+\qquad 0<t<2L/c.
+\end{equation}
+For any monotonic full closure with \(t_c<2L/c\), the initial valve-pressure rise reaches
+\[
+\Delta p_J=\rho_0cu_0=750750\unit{Pa}.
+\]
+Here
+\[
+\chi=\frac{t_c}{2L/c}=0.11.
+\]
+The first valve peak is therefore a degenerate design objective for the supplied rapid-closure idealisation. A claim of lower initial peak from profile smoothing alone would conflict with this model.
+
+A separate relation explains changes in the waveform. Define the non-negative closure-rate kernel
+\[
+k(t)=-\frac{1}{u_0}\frac{\dd u_v}{\dd t},\qquad
+\int_0^{t_c}k(t)\,\dd t=1.
+\]
+Let \(h_x(t)\) be the dimensionless pressure-increment response at station \(x\) to instantaneous full closure, with zero response for \(t<0\). Superposition for the linear, time-invariant acoustic problem gives
+\begin{equation}
+p'(x,t)=\Delta p_J\int_0^{t_c}h_x(t-s)k(s)\,\dd s.
+\end{equation}
+The dimensionless closure-rate transform is
+\begin{equation}
+K(\Omega)=\int_0^1[-g'(\xi)]e^{-i\Omega\xi}\,\dd\xi,
+\qquad \Omega=\omega t_c.
+\end{equation}
+It satisfies \(K(0)=1\) and \(|K|\leq1\) by the triangle inequality. This bound compares the closure kernel with an instantaneous step; it does not order different finite-time profiles.
+
+For linear closure,
+\[
+K_{\mathrm{lin}}(\Omega)
+=\frac{1-e^{-i\Omega}}{i\Omega}
+=e^{-i\Omega/2}\frac{\sin(\Omega/2)}{\Omega/2},
+\]
+with the continuous limit used at \(\Omega=0\).
+For the two-stage profile,
+\[
+K_{\mathrm{two}}(\Omega)=
+\frac{1-\beta}{\alpha}\frac{1-e^{-i\Omega\alpha}}{i\Omega}
++\frac{\beta}{1-\alpha}\frac{e^{-i\Omega\alpha}-e^{-i\Omega}}{i\Omega}.
+\]
+These expressions follow by integrating the constant segment decelerations.
+
+The ideal hydraulic frequencies are
+\(\omega_n=(2n-1)\pi c/(2L)\), so
+\(\Omega_n=(2n-1)\pi\chi\). The closure kernel changes harmonic excitation amplitudes and phases; it does not change these eigenfrequencies. Station dependence and reflected waves remain in \(h_x\). A finite-window FFT of the full transient is not numerically identical to \(K\), and a velocity FFT is not itself a pressure or force spectrum.
+
+\section{Constrained response study}
+The intended design variables are \(\theta=(\alpha,\beta)\) at a specified \(t_c\). The admissible set is defined by monotonicity, exact closure timing and the stated deceleration bound. Reference and candidate cases must share hydraulic parameters, station definitions, sampling conventions, record lengths and numerical verification criteria. Closure throughput is reported as an additional trade-off.
+
+A hydraulic objective requires an explicit station or spatial aggregate, time window or frequency band, normalisation and physical validity domain. These choices remain unspecified; the current code does not substitute an arbitrary objective. Minimum absolute pressure must be retained, and a credible LNG phase limit requires composition and thermodynamic information. An ideal single-phase trace below its physical validity limit is mathematical verification evidence, not a feasible operational design.
+
+For the later coupled problem, one possible objective is the peak magnitude of a specified incremental support-reaction vector,
+\[
+J(\theta;\eta)=
+\frac{1}{R_{\mathrm{ref}}}
+\max_{0\leq t\leq T}
+\left\|\delta\mathbf R_s(t;\theta,\eta)\right\|_2,
+\]
+where \(R_{\mathrm{ref}}>0\) is fixed across candidates, \(T\) is the common observation duration and \(\eta\) denotes model parameters. The selected support, reference scale, observation interval and competing constraints must be stated before optimisation. Local pressure histories must first be mapped to bend forces with travel times and force/moment balance preserved.
+
+A nominal candidate minimises \(J(\theta;\eta_0)\) over the selected family. Robustness is then assessed using justified parameter variations that were not used to select it. If robust optimisation is subsequently adopted, the distinct problem is
+\[
+\min_{\theta\in\mathcal A}\ \max_{\eta\in\mathcal U}J(\theta;\eta),
+\]
+where \(\mathcal A\) is the admissible design set and \(\mathcal U\) is an explicitly justified uncertainty set. An optimum over this family is not a proof of a global optimum over all closure histories. Any reported advantage must be compared with numerical uncertainty and the best reference case under equivalent constraints.
+
+\section{Implementation and verification scope}
+The MATLAB boundary function returns velocity, its right-hand derivative at slope discontinuities, and analytical peak-deceleration and throughput quantities. Exact extrema are used for constraint assessment because a coarse sampling can miss the interior peak of a smooth law. The feasible-region function requires a supplied deceleration limit. With an unresolved limit, the preview reports the constraint as unassessed.
+
+The local test suite checks endpoint values, monotonicity, derivative consistency away from corners, total velocity reduction by quadrature, continuity at the two-stage switch, dimensional scaling, feasibility boundaries and reduction to the linear profile. These are implementation checks, not hydraulic convergence or physical validation. The preview records configuration and source snapshots, software version and Git state. No test execution, pressure history, selected optimum or compiled-document result is asserted in this note.
+
+\begin{thebibliography}{9}
+\bibitem{brief}
+University College London.
+\emph{MECH0074 Engineering in Extreme Environments: Coursework Assessment Brief}.
+Academic year 2026/27, v5, pp.~3--4. User-supplied material.
+
+\bibitem{chen}
+Chen T, Xu C, Lin Q, Loxton R, Teo KL.
+Water hammer mitigation via PDE-constrained optimization.
+\emph{Control Engineering Practice}. 2015;45:54--63.
+\href{https://doi.org/10.1016/j.conengprac.2015.08.008}{doi:10.1016/j.conengprac.2015.08.008}.
+\end{thebibliography}
+\end{document}
