@@ -1,27 +1,30 @@
 # Setup and implementation sequence
 
 ## Computing
-Use local Python or Colab for analytical calculations, hydraulics, load mapping and post-processing.
-Use an installed, licensed Abaqus environment for Abaqus model APIs, solver execution and ODB extraction.
-Colab is optional; save run outputs outside its temporary runtime. A GPU does not automatically accelerate ordinary Python or a commercial solver.
-Record installed Python, Abaqus/ANSYS and dependency versions before the first run. Dependency lock files will be introduced with executable code.
 
-## First implementation milestone
-1. Script analytical frequencies for 4, 10 and 20 m liquid-filled cantilevers.
-2. Generate controlled Abaqus line-element cases and verify total mass and section properties.
-3. Compare candidate formulations and systematic mesh refinements.
-4. Independently implement the 100 m hydraulic benchmark.
-5. Build the cooled loop only after verification and geometry/support decisions.
-6. Verify pressure-to-force transfer before transient design comparisons.
+Read [the Part B working agreement](part-b/WORKFLOW.md) first. All simulations, tests, notebooks, post-processing and document builds are executed by the owner on their own computer. The assistant prepares and reviews files and commands. Do not use Colab, hosted notebooks, GitHub Actions or assistant/cloud runtimes for execution.
 
-## Element decision record
-Candidate line elements: B31/B32 or PIPE31/PIPE32; final selection remains subject to comparison.
-Ordinary curved pipe elements do not resolve elbow ovalisation. Assess ELBOW31/ELBOW32 or a shell reference where bend flexibility matters.
-Candidate shell reference: structured S4R with selected S4 formulation checks.
-For shell meshes, separate longitudinal and circumferential refinement and preserve geometry/support locations.
-Do not transfer CPS4R plane-stress tensile settings, damage laws, automatic stabilisation or tiny static increments without a new justification.
+The initial B1 implementation is planned in MATLAB. Python can support independent checking when deliberately introduced and run locally. Structural work will use the owner's available licensed ANSYS installation; older Abaqus material remains an unselected alternative, not a completed ANSYS model.
+
+Record the installed MATLAB, Python and structural-solver versions when each is first used. Add dependencies alongside the implementation that needs them. A documentation-only increment does not require numerical dependencies to be installed.
+
+## Current sequence
+
+1. Derive the B1 100 m acoustic benchmark, record assumptions and analytical expectations.
+2. Explain and implement the characteristic update in a separate increment.
+3. Have the owner execute B1 locally; review boundary, waveform, resolution and frequency checks.
+4. Derive and verify B2 liquid-filled cantilever behaviour and candidate structural elements.
+5. Define and verify B3 loop geometry, supports and modes.
+6. Verify B4 pressure-to-force transfer, then compare cold-loop transient cases.
+
+Stages can be prepared independently where their inputs permit, but each numerical conclusion must be supported by local execution evidence.
+
+## Structural formulation
+
+Fluid added mass, pipe bending and bend flexibility require explicit checks. Element selection, mesh refinement, time-step refinement and modal truncation are separate decisions. Historical Abaqus candidate notes do not select an ANSYS element or justify a mesh. Do not transfer settings from a different material or loading problem without a new justification.
 
 ## Interfaces
+
 Hydraulics must export time_s, station_m and a declared pressure quantity in Pa.
 Load mapping must preserve station travel times and declare axes, signs, force units and steady/transient separation.
 Structural results must declare node/section identifiers, coordinate frame, units and whether values include the steady baseline.
