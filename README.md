@@ -4,7 +4,9 @@ Reproducible coursework models for pressure waves, liquid-filled pipe vibration,
 
 ## Status
 
-Repository setup only. No hydraulic solver, Abaqus analysis or verified simulation results have been produced here yet. Presentation preparation is deferred until data are available.
+Part B is being developed stage by stage. Read the [branch map and local-execution agreement](docs/part-b/WORKFLOW.md) before working. The current B1 increment documents the model and analytical predictions; it does not supply newly executed simulation results. B2/B3 are prepared as work branches. Existing B4 prototype work is retained on its own branch and must be assessed on its recorded evidence.
+
+The owner runs all simulations, tests and document builds locally. Presentation preparation remains deferred until results exist.
 
 ## Layout
 
@@ -15,7 +17,7 @@ Repository setup only. No hydraulic solver, Abaqus analysis or verified simulati
 | `src/coupling/` | Hydraulic-station mapping and pressure-to-force transfer |
 | `src/postprocessing/` | Modal, convergence and design comparisons |
 | `models/abaqus/` | Model generation, job control and output extraction |
-| `notebooks/` | Optional Colab/Jupyter entry points |
+| `notebooks/` | Optional local Jupyter entry points |
 | `tests/` | Analytical benchmarks and numerical checks |
 | `docs/` | Setup, assumptions, verification and provenance |
 | `results/selected/` | Small, reviewed outputs with run metadata |
