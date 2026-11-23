@@ -14,7 +14,6 @@ Read the [Part B workflow](../WORKFLOW.md) and the canonical AGENTS.md on main f
 | --- | --- |
 | [model-derivation.tex](model-derivation.tex) | Scientific account of given values, assumptions, conservation laws, boundary conditions, wave propagation and analytical predictions |
 | [benchmark-specification.json](../../../configs/stage1/benchmark-specification.json) | Given values and explicit proposed assumptions; unresolved physical extensions remain null |
-| [improvement-register.md](improvement-register.md) | Findings from the supplied MATLAB package and a reason for each proposed improvement |
 | [local-run-record.md](local-run-record.md) | Blank record for future execution evidence; no fabricated pass/fail entries |
 
 ## Read in three passes
@@ -55,5 +54,5 @@ Baseline predictions are analytical expectations. In particular, 0.75075 MPa is 
 - User-supplied MECH0074 brief, pp. 3–4: requirements and prescribed values.
 - Supplied MECH0074_Stage1.zip: earlier MATLAB implementation and saved outputs, inspected for improvement opportunities. Its scripts/results have not been copied into this branch.
 - MECH0074_PartB_project.zip: reference-only archive; none of its geometry, solver files, output figures or conclusions is adopted.
-- This formulation and improvement register were drafted with AI assistance for discussion and local verification.
+- This formulation was drafted with AI assistance for discussion and local verification.
 - The two peer-reviewed references in the LaTeX note provide modelling context and the column-separation warning. Publication metadata and abstracts were checked through the authors' university repositories. Their full texts were not retrieved in this increment; no equation number or page-specific claim is attributed to them. The equations are derived explicitly in the note.
