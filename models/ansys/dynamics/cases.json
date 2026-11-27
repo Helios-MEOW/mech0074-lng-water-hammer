@@ -1,5 +1,5 @@
 {
-  "schema_version": 1,
+  "schema_version": 2,
   "status": "prepared_not_executed",
   "modes": 40,
   "mass_normalization": "MODOPT Nrmkey OFF; mass matrix normalization",
@@ -56,12 +56,13 @@
   "input_sha256": {
     "run_modal_handoff.mac": "53e0b61a06b515816424a6e98a14ac43ef9e66fad4a90355f8956e2d02b81acc",
     "b4_dynamic_cold.mac": "e3570fb69717ed303c3d6e72e0e33d0f707e6a598401e3bf9c06fdb4f722d167",
-    "b4_modal_export.mac": "1c87b32b60b904ffe4936bc924ef8d1bb22f0e760ea72306bda287d84e45acc8"
+    "b4_modal_export.mac": "e0331bae170ee36cdf3647d5c1cc136d242d231a5a5f36186eb0d5aed2c84095"
   },
   "limitations": [
     "not a prestressed modal basis",
     "modal reactions contain static contribution only; use native transient results for dynamic support forces",
     "no response or improvement claim before owner results",
     "secondary files deferred to final ZIP"
-  ]
+  ],
+  "export_revision": "scalar bend values; no change to solve inputs or other exports"
 }

@@ -1,0 +1,568 @@
+{
+  "status": "solver_completion_reviewed_bend_export_recovered_modal_mesh_review_pending",
+  "source_archive": "D32C0.zip",
+  "archive_sha256": "d02448970826a945feb0ffd7160db1ce7d26405e7492f8e0d5886874d49f3e90",
+  "source_commit": "22974bed1e6c3b65b5b8778de7cfdd2b393a613a",
+  "source_manifest_inputs_match": true,
+  "file_sha256": {
+    "B4modes01_0.err": "d9c79727e21bb4ac68e58c8efd941ba25867fcbe14a76e2129b8c7e2cea8da53",
+    "B4modes01_1.err": "e6e82db9ac7752984a3ca3adc78d98a00345aa0b686ab80e689ac0893f1f52a5",
+    "B4modes01_1.out": "7d5235064456df83374ab5dc0d48d84608cc2a12b8d1bf6fb1a431409edf8ccd",
+    "B4modes01_2.err": "e6e82db9ac7752984a3ca3adc78d98a00345aa0b686ab80e689ac0893f1f52a5",
+    "B4modes01_2.out": "83666c382676dfce25c9d65435317151a9472e398d8881150e217c07d42c1b29",
+    "B4modes01_3.err": "e6e82db9ac7752984a3ca3adc78d98a00345aa0b686ab80e689ac0893f1f52a5",
+    "B4modes01_3.out": "befa12c1c609e83e453c71b41f0fa62d14044373ea6c8c2caf586bfefd25bcbf",
+    "D32C0.err": "b260dbe20127a3dc2c7e58ca942c9415d9f5ba3f789b54be31a49094b9e68a1a",
+    "D32C1.err": "b260dbe20127a3dc2c7e58ca942c9415d9f5ba3f789b54be31a49094b9e68a1a",
+    "D32C2.err": "b260dbe20127a3dc2c7e58ca942c9415d9f5ba3f789b54be31a49094b9e68a1a",
+    "D32C3.err": "b260dbe20127a3dc2c7e58ca942c9415d9f5ba3f789b54be31a49094b9e68a1a",
+    "D32C_AnchorReactions.csv": "ec3686f4639ab84611917a590c7de5119e3d62d2a934665b065ef89e9218c8b3",
+    "D32C_ElementMass.csv": "036f5ae0d421fe3194e854c8df5921754989418901aceb49febf1a154686aebc",
+    "D32C_LoadBalance.csv": "90193dd664430c05a854a2700c7dcfac2cbb0a65b237c91bf53c5538a7e0181e",
+    "D32C_Metadata.csv": "42a0f11f5965c34009cb448b522356fda1ca17b30b4c6edeacbbc029dc5f1325",
+    "D32C_NodalRotations.csv": "b1715f1401e86c34064407f65740e9449a71d13d057d9409e75932d599c860b3",
+    "D32C_NodeDisplacements.csv": "3310e53edeef9bf46ab113a9dccf0189b16414eab41bba42baa4dca19be126d8",
+    "D32C_PipeEndResults.csv": "38a1f70b7083c021628682ddf97e0ba5b1d8dfddb62aab2d536fea86d5dadc87",
+    "D32C_PipeShearTorsion.csv": "c08491a5dd5a158a38ae6c00ce932db9af7455138bb29707399c9ee317ed3048",
+    "D32C_SectionStress.csv": "2adbd841b544b1d6a69c976d6af929df71f7b8c98d4fe7cf2fadb6aa184c94e5",
+    "D32C_TerminalForces.csv": "430a3c328f4a33c7dd0cf35ecd3679ff30802eaa5ff16673f4a579a87a14eb6f",
+    "D32C_solver.out": "6c7bd62f20bfdee6d44aa0c4ed5ac10ea73d2e43f8d6103a2fa8d340878a0e82",
+    "D32M0.err": "9135fe73f2ed0e8b1f862905fbec5f63eae98176d40658d16cc16f7a86f1ab17",
+    "D32M1.err": "9135fe73f2ed0e8b1f862905fbec5f63eae98176d40658d16cc16f7a86f1ab17",
+    "D32M2.err": "9135fe73f2ed0e8b1f862905fbec5f63eae98176d40658d16cc16f7a86f1ab17",
+    "D32M3.err": "9135fe73f2ed0e8b1f862905fbec5f63eae98176d40658d16cc16f7a86f1ab17",
+    "D32M_Bends.csv": "d0f780f23edf5e4897b7ff840b83aee488d7b4d1be38647f5a9d51706ff6cf02",
+    "D32M_Frequencies.csv": "a2c1363aaf52e47c72f077e17cc995945e597b4fd116811aeb836402abd55364",
+    "D32M_Metadata.csv": "da19e357531a83503215e1d57876159917b14e91c57e9d473d27b4c588da4699",
+    "D32M_ModeRotations.csv": "7eca0c16a5bc1faed3a9f15539fb8a3112d431fa05ae756b9598c7a028eb1e76",
+    "D32M_ModeTranslations.csv": "c6b1888d092d85dd99daa53f506189cc6a53af144b7e1b0e6aee0cbc858d6bc0",
+    "D32M_Nodes.csv": "63a86c342efe207ff1239e16e99085262fb4fd98116901a42f4f2a69f1fbc386",
+    "D32M_solver.out": "6a6340bafc7e920ea23893875e62304443b1f3940b1dfc68fe3974f409bfbed0",
+    "D64C0.err": "d053740cd3b133aabbf8d958a21fff75b6e684bc7f8615c2ab3f5c2f4b95568c",
+    "D64C1.err": "d053740cd3b133aabbf8d958a21fff75b6e684bc7f8615c2ab3f5c2f4b95568c",
+    "D64C2.err": "d053740cd3b133aabbf8d958a21fff75b6e684bc7f8615c2ab3f5c2f4b95568c",
+    "D64C3.err": "d053740cd3b133aabbf8d958a21fff75b6e684bc7f8615c2ab3f5c2f4b95568c",
+    "D64C_AnchorReactions.csv": "49e642aa9c2e90bce5bb4f33cc93a1457042da6d73035f8d71b3b9dbbfcfc17d",
+    "D64C_ElementMass.csv": "15921bf50e317631ec133e141666e190c31ca1619cfd811992b92c422a426246",
+    "D64C_LoadBalance.csv": "a9381ef15383f6786189e3913c6b651ec2b887a859e1f2b553e4aaf7018371af",
+    "D64C_Metadata.csv": "9500da314d9cbac746af8ff1717e4e627686d57a3002a88c49dabba0ea4c572e",
+    "D64C_NodalRotations.csv": "a9082e37fb9e6ed0ba6e39dc56c121c420d0de7da7507b138dd9585732e80e6a",
+    "D64C_NodeDisplacements.csv": "58131efd2e96d6481c457c9c152b0d2a72c781366979fd44d3263d701ab3323a",
+    "D64C_PipeEndResults.csv": "97b84f9bf21255c0c6e3d18a7a6dd539a9640cc7940e45680aaf343212096495",
+    "D64C_PipeShearTorsion.csv": "18bae30616926d89cba317f6c7bef202870d54216ab4561e5514198225052f45",
+    "D64C_SectionStress.csv": "1ba2c3db4063a83e74120624f67c60c7bf85e5fc85906fab69578662f1f6149d",
+    "D64C_TerminalForces.csv": "1f2b4fc799a6694da21bc21e11654e89d052c9f7a88ae5b95f5742fb46ab96c8",
+    "D64C_solver.out": "8f9382fb60475f56ec69b731f7338a53196feb90a6a5e563a502ad4669c5b218",
+    "D64M0.err": "883acab44ee06a4a7c39f5d1878718c0db058e53eef1ca148362eb9ced884441",
+    "D64M1.err": "883acab44ee06a4a7c39f5d1878718c0db058e53eef1ca148362eb9ced884441",
+    "D64M2.err": "883acab44ee06a4a7c39f5d1878718c0db058e53eef1ca148362eb9ced884441",
+    "D64M3.err": "883acab44ee06a4a7c39f5d1878718c0db058e53eef1ca148362eb9ced884441",
+    "D64M_Bends.csv": "faf63237fe70de46be102f82f4698869c1cca72656b3794d47543e0ebb2e8f39",
+    "D64M_Frequencies.csv": "4eef466b0808422a8f44e1bf553b7c92296d465058208295d32bd934d396dc8d",
+    "D64M_Metadata.csv": "afcdc31f66204dc241482a54919c3ab0f332130e499f2c0d8ccfba220d394d00",
+    "D64M_ModeRotations.csv": "08e959453e4c711697af5ebf7f85db27799216c694642be2423ff89ccf100595",
+    "D64M_ModeTranslations.csv": "13cb1649b5ff1d495f98d8c4bb12e459e751b98aed1d9b9ccff75393f0b618ae",
+    "D64M_Nodes.csv": "3974bb9a66be7a8c04977435efce4eaef16a9a3733639c9202461e5d9c54667b",
+    "D64M_solver.out": "c03d3cb9e90936556f01e271dbbc2e5bc8a10390d79d360008afffc983baa1bf",
+    "L832C0.err": "3c054191ada04d3ea2ba7dd19fcbb25cfae8dafc4d122987ca780f3818df939f",
+    "L832C1.err": "3c054191ada04d3ea2ba7dd19fcbb25cfae8dafc4d122987ca780f3818df939f",
+    "L832C2.err": "3c054191ada04d3ea2ba7dd19fcbb25cfae8dafc4d122987ca780f3818df939f",
+    "L832C3.err": "3c054191ada04d3ea2ba7dd19fcbb25cfae8dafc4d122987ca780f3818df939f",
+    "L832C_AnchorReactions.csv": "0564b80afa83f3581f284aeb033427722125efa3a260af1ea300ac9b4232cfa8",
+    "L832C_ElementMass.csv": "6ce330c03a8570b8232cb276301c8cf86c7380852a3c3dd8f4aff330734cbd77",
+    "L832C_LoadBalance.csv": "e5d1ea83462729d18a141201cf1c9eddd7494a4ac03f0028e8fd3f9332c5b9ab",
+    "L832C_Metadata.csv": "0182897b62c986234b45a2c0552a285f7eb92cdee947df93789dfbd5085a0468",
+    "L832C_NodalRotations.csv": "248eeb43c8c49abe059ab7ea221a8584ea2f840a0c06e96844a1e417b8bb9e5c",
+    "L832C_NodeDisplacements.csv": "813baf5e5fde9b59c8fbfd29a477ec4f06f14e15e2ce6d46d09d342ab42942cf",
+    "L832C_PipeEndResults.csv": "5168b18ff154f16a13a30f8c00470a1d59c61c80dbc3a08fc0ae7b214b0f7d8f",
+    "L832C_PipeShearTorsion.csv": "590d89df78e25a324c5207180fcac1be40437a2c851d123e0034c927c1f9d278",
+    "L832C_SectionStress.csv": "d7e86e33bce646007320876995f1cb55be13dd5dc1d0d8c90e539f196870891a",
+    "L832C_TerminalForces.csv": "dace3d60c10b6eb04f71c22d62773028788969a2134999cd6a38b86d17a84371",
+    "L832C_solver.out": "ca427664d6978e19356b1fd81aa147088e7d307552ec6e7f1b0958df9c550d1b",
+    "L832M0.err": "ae0b41446895aedd13b53603d5126e0e0e897484aee365b19c0b72be07bcb0b9",
+    "L832M1.err": "ae0b41446895aedd13b53603d5126e0e0e897484aee365b19c0b72be07bcb0b9",
+    "L832M2.err": "ae0b41446895aedd13b53603d5126e0e0e897484aee365b19c0b72be07bcb0b9",
+    "L832M3.err": "ae0b41446895aedd13b53603d5126e0e0e897484aee365b19c0b72be07bcb0b9",
+    "L832M_Bends.csv": "76b16da27d16363a4a8497eb6ae2b9add3360f747159da8246b312aae1ba246f",
+    "L832M_Frequencies.csv": "1f5b23ce090d405190339e368f3577ac06244d2b2c87a68754d25d594141282e",
+    "L832M_Metadata.csv": "96919e6f39b1e8425ed1b64e9e3927b20970f88bde36f805857747de892c0658",
+    "L832M_ModeRotations.csv": "c35e6e86cff1e33582be8739b80433a0527201752ae0c32191a490ec01677ba2",
+    "L832M_ModeTranslations.csv": "0ae3de140de107c8f6f60003b7a94439a8d1c65d4fb136ced95c7f477537d2b8",
+    "L832M_Nodes.csv": "7c7ab3ca97e26e885cd1e915ded1ff704205aa73df4574a532dfdde88ebe4051",
+    "L832M_solver.out": "c6032c17b8e7ad948feaae0d33dda9e5ed9df115bb470b36f832c5581c5d2342",
+    "b4_dynamic_cold.mac": "e3570fb69717ed303c3d6e72e0e33d0f707e6a598401e3bf9c06fdb4f722d167",
+    "b4_modal_export.mac": "1c87b32b60b904ffe4936bc924ef8d1bb22f0e760ea72306bda287d84e45acc8",
+    "cases.json": "57b029df8caad40cdafbe39191811c51033236e8916c0174b3654936d5d746f5",
+    "run-manifest.json": "291910f4179b030a1d52f1ba25bd811caffa024bafa8e905bc01945a487dbb83",
+    "run_modal_handoff.mac": "53e0b61a06b515816424a6e98a14ac43ef9e66fad4a90355f8956e2d02b81acc",
+    "source_commit.txt": "d2424010d4d5c31ebab8526820d69fb41e3bb78d3efe976d06cd4823ac7b0abb",
+    "source_sha256.txt": "6be96cadb06e8b4b783c0958f91ef7c4bfaac8efa067770f1d8691c8ca07e4ec"
+  },
+  "csv_structure": [
+    {
+      "file": "D32C_AnchorReactions.csv",
+      "rows": 2,
+      "key_fields": [
+        "Node"
+      ],
+      "unique_keys": true
+    },
+    {
+      "file": "D32C_ElementMass.csv",
+      "rows": 192,
+      "key_fields": [
+        "Element"
+      ],
+      "unique_keys": true
+    },
+    {
+      "file": "D32C_LoadBalance.csv",
+      "rows": 45,
+      "key_fields": [
+        "Metric"
+      ],
+      "unique_keys": true
+    },
+    {
+      "file": "D32C_Metadata.csv",
+      "rows": 57,
+      "key_fields": [
+        "Metric"
+      ],
+      "unique_keys": true
+    },
+    {
+      "file": "D32C_NodalRotations.csv",
+      "rows": 193,
+      "key_fields": [
+        "Node"
+      ],
+      "unique_keys": true
+    },
+    {
+      "file": "D32C_NodeDisplacements.csv",
+      "rows": 193,
+      "key_fields": [
+        "Node"
+      ],
+      "unique_keys": true
+    },
+    {
+      "file": "D32C_PipeEndResults.csv",
+      "rows": 384,
+      "key_fields": [
+        "Element",
+        "End"
+      ],
+      "unique_keys": true
+    },
+    {
+      "file": "D32C_PipeShearTorsion.csv",
+      "rows": 384,
+      "key_fields": [
+        "Element",
+        "End"
+      ],
+      "unique_keys": true
+    },
+    {
+      "file": "D32C_SectionStress.csv",
+      "rows": 768,
+      "key_fields": [
+        "Element",
+        "Component"
+      ],
+      "unique_keys": true
+    },
+    {
+      "file": "D32C_TerminalForces.csv",
+      "rows": 4,
+      "key_fields": [
+        "Node",
+        "Kind"
+      ],
+      "unique_keys": true
+    },
+    {
+      "file": "D32M_Bends.csv",
+      "rows": 10,
+      "key_fields": [
+        "Bend"
+      ],
+      "unique_keys": false
+    },
+    {
+      "file": "D32M_Frequencies.csv",
+      "rows": 40,
+      "key_fields": [
+        "Mode"
+      ],
+      "unique_keys": true
+    },
+    {
+      "file": "D32M_Metadata.csv",
+      "rows": 19,
+      "key_fields": [
+        "Metric"
+      ],
+      "unique_keys": true
+    },
+    {
+      "file": "D32M_ModeRotations.csv",
+      "rows": 7720,
+      "key_fields": [
+        "Mode",
+        "Node"
+      ],
+      "unique_keys": true
+    },
+    {
+      "file": "D32M_ModeTranslations.csv",
+      "rows": 7720,
+      "key_fields": [
+        "Mode",
+        "Node"
+      ],
+      "unique_keys": true
+    },
+    {
+      "file": "D32M_Nodes.csv",
+      "rows": 193,
+      "key_fields": [
+        "Node"
+      ],
+      "unique_keys": true
+    },
+    {
+      "file": "D64C_AnchorReactions.csv",
+      "rows": 2,
+      "key_fields": [
+        "Node"
+      ],
+      "unique_keys": true
+    },
+    {
+      "file": "D64C_ElementMass.csv",
+      "rows": 384,
+      "key_fields": [
+        "Element"
+      ],
+      "unique_keys": true
+    },
+    {
+      "file": "D64C_LoadBalance.csv",
+      "rows": 45,
+      "key_fields": [
+        "Metric"
+      ],
+      "unique_keys": true
+    },
+    {
+      "file": "D64C_Metadata.csv",
+      "rows": 57,
+      "key_fields": [
+        "Metric"
+      ],
+      "unique_keys": true
+    },
+    {
+      "file": "D64C_NodalRotations.csv",
+      "rows": 385,
+      "key_fields": [
+        "Node"
+      ],
+      "unique_keys": true
+    },
+    {
+      "file": "D64C_NodeDisplacements.csv",
+      "rows": 385,
+      "key_fields": [
+        "Node"
+      ],
+      "unique_keys": true
+    },
+    {
+      "file": "D64C_PipeEndResults.csv",
+      "rows": 768,
+      "key_fields": [
+        "Element",
+        "End"
+      ],
+      "unique_keys": true
+    },
+    {
+      "file": "D64C_PipeShearTorsion.csv",
+      "rows": 768,
+      "key_fields": [
+        "Element",
+        "End"
+      ],
+      "unique_keys": true
+    },
+    {
+      "file": "D64C_SectionStress.csv",
+      "rows": 1536,
+      "key_fields": [
+        "Element",
+        "Component"
+      ],
+      "unique_keys": true
+    },
+    {
+      "file": "D64C_TerminalForces.csv",
+      "rows": 4,
+      "key_fields": [
+        "Node",
+        "Kind"
+      ],
+      "unique_keys": true
+    },
+    {
+      "file": "D64M_Bends.csv",
+      "rows": 10,
+      "key_fields": [
+        "Bend"
+      ],
+      "unique_keys": false
+    },
+    {
+      "file": "D64M_Frequencies.csv",
+      "rows": 40,
+      "key_fields": [
+        "Mode"
+      ],
+      "unique_keys": true
+    },
+    {
+      "file": "D64M_Metadata.csv",
+      "rows": 19,
+      "key_fields": [
+        "Metric"
+      ],
+      "unique_keys": true
+    },
+    {
+      "file": "D64M_ModeRotations.csv",
+      "rows": 15400,
+      "key_fields": [
+        "Mode",
+        "Node"
+      ],
+      "unique_keys": true
+    },
+    {
+      "file": "D64M_ModeTranslations.csv",
+      "rows": 15400,
+      "key_fields": [
+        "Mode",
+        "Node"
+      ],
+      "unique_keys": true
+    },
+    {
+      "file": "D64M_Nodes.csv",
+      "rows": 385,
+      "key_fields": [
+        "Node"
+      ],
+      "unique_keys": true
+    },
+    {
+      "file": "L832C_AnchorReactions.csv",
+      "rows": 2,
+      "key_fields": [
+        "Node"
+      ],
+      "unique_keys": true
+    },
+    {
+      "file": "L832C_ElementMass.csv",
+      "rows": 208,
+      "key_fields": [
+        "Element"
+      ],
+      "unique_keys": true
+    },
+    {
+      "file": "L832C_LoadBalance.csv",
+      "rows": 45,
+      "key_fields": [
+        "Metric"
+      ],
+      "unique_keys": true
+    },
+    {
+      "file": "L832C_Metadata.csv",
+      "rows": 57,
+      "key_fields": [
+        "Metric"
+      ],
+      "unique_keys": true
+    },
+    {
+      "file": "L832C_NodalRotations.csv",
+      "rows": 209,
+      "key_fields": [
+        "Node"
+      ],
+      "unique_keys": true
+    },
+    {
+      "file": "L832C_NodeDisplacements.csv",
+      "rows": 209,
+      "key_fields": [
+        "Node"
+      ],
+      "unique_keys": true
+    },
+    {
+      "file": "L832C_PipeEndResults.csv",
+      "rows": 416,
+      "key_fields": [
+        "Element",
+        "End"
+      ],
+      "unique_keys": true
+    },
+    {
+      "file": "L832C_PipeShearTorsion.csv",
+      "rows": 416,
+      "key_fields": [
+        "Element",
+        "End"
+      ],
+      "unique_keys": true
+    },
+    {
+      "file": "L832C_SectionStress.csv",
+      "rows": 832,
+      "key_fields": [
+        "Element",
+        "Component"
+      ],
+      "unique_keys": true
+    },
+    {
+      "file": "L832C_TerminalForces.csv",
+      "rows": 4,
+      "key_fields": [
+        "Node",
+        "Kind"
+      ],
+      "unique_keys": true
+    },
+    {
+      "file": "L832M_Bends.csv",
+      "rows": 10,
+      "key_fields": [
+        "Bend"
+      ],
+      "unique_keys": false
+    },
+    {
+      "file": "L832M_Frequencies.csv",
+      "rows": 40,
+      "key_fields": [
+        "Mode"
+      ],
+      "unique_keys": true
+    },
+    {
+      "file": "L832M_Metadata.csv",
+      "rows": 19,
+      "key_fields": [
+        "Metric"
+      ],
+      "unique_keys": true
+    },
+    {
+      "file": "L832M_ModeRotations.csv",
+      "rows": 8360,
+      "key_fields": [
+        "Mode",
+        "Node"
+      ],
+      "unique_keys": true
+    },
+    {
+      "file": "L832M_ModeTranslations.csv",
+      "rows": 8360,
+      "key_fields": [
+        "Mode",
+        "Node"
+      ],
+      "unique_keys": true
+    },
+    {
+      "file": "L832M_Nodes.csv",
+      "rows": 209,
+      "key_fields": [
+        "Node"
+      ],
+      "unique_keys": true
+    }
+  ],
+  "bend_recoveries": [
+    {
+      "file": "D32M_Bends.csv",
+      "original_sha256": "d0f780f23edf5e4897b7ff840b83aee488d7b4d1be38647f5a9d51706ff6cf02",
+      "corrected_sha256": "440d57fef3ee069c360fab755f1202da89235019475f1768cb3944678a661529",
+      "retained_data_rows_1_based": [
+        1,
+        5,
+        8,
+        10
+      ],
+      "numeric_values_recomputed": false,
+      "original_modified": false
+    },
+    {
+      "file": "D64M_Bends.csv",
+      "original_sha256": "faf63237fe70de46be102f82f4698869c1cca72656b3794d47543e0ebb2e8f39",
+      "corrected_sha256": "612a28675d4fe76d97ff706480fa5af060dedc300ae693ad2854a90c5e5ff72e",
+      "retained_data_rows_1_based": [
+        1,
+        5,
+        8,
+        10
+      ],
+      "numeric_values_recomputed": false,
+      "original_modified": false
+    },
+    {
+      "file": "L832M_Bends.csv",
+      "original_sha256": "76b16da27d16363a4a8497eb6ae2b9add3360f747159da8246b312aae1ba246f",
+      "corrected_sha256": "867b5f73ead6996a07731389a55f4932f3763cc7979971dd6a29166c762a05cd",
+      "retained_data_rows_1_based": [
+        1,
+        5,
+        8,
+        10
+      ],
+      "numeric_values_recomputed": false,
+      "original_modified": false
+    }
+  ],
+  "solver_release": "ANSYS 2024 R1 / BUILD 24.1 / UP20231106",
+  "case_transcripts": {
+    "D32C": "solution and export completion present; no warning/error/fatal markers in case transcript or case error files",
+    "D32M": "solution and export completion present; no warning/error/fatal markers in case transcript or case error files",
+    "D64C": "solution and export completion present; no warning/error/fatal markers in case transcript or case error files",
+    "D64M": "solution and export completion present; no warning/error/fatal markers in case transcript or case error files",
+    "L832C": "solution and export completion present; no warning/error/fatal markers in case transcript or case error files",
+    "L832M": "solution and export completion present; no warning/error/fatal markers in case transcript or case error files"
+  },
+  "modal_eigenvalues_converged_per_model": {
+    "D32": 40,
+    "D64": 40,
+    "L832": 40
+  },
+  "original_launcher_warning": "22:29:36 missing run_modal_handoff.mac, before later successful case solves; retained without deletion",
+  "mass_normalization": "requested and acknowledged in modal transcripts; full mass matrix identity not independently recomputed",
+  "cold_balance_screens": "exported force/moment flags equal one in all three models; not independently reconstructed here",
+  "run_manifest_status": "prepared_not_executed is the staging snapshot; later solver logs establish owner execution",
+  "review_scope": "File structure, source identity, solver logs and literal exported values; no numerical checker, tests or solver executed by assistant",
+  "shape_MAC_and_modal_mesh_acceptance": false,
+  "transient_response_acceptance": false,
+  "raw_native_binary_files_received": false
+}

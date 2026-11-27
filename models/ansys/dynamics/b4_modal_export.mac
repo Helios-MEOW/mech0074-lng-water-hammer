@@ -103,7 +103,10 @@ BSTATION(4) = 2*LVERT+WTOP+7*BARC/2
 *VWRITE
 ('Bend,Node,Local_arc_s_m')
 *DO,IBEND,1,4
-  *VWRITE,IBEND,BNODE(IBEND),BSTATION(IBEND)
+  ! Scalar temporaries prevent *VWRITE from traversing the array tail.
+  BNOW = BNODE(IBEND)
+  SNOW = BSTATION(IBEND)
+  *VWRITE,IBEND,BNOW,SNOW
   (2(F8.0,','),E18.10)
 *ENDDO
 *CFCLOS

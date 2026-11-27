@@ -1,5 +1,16 @@
 # Next run: baseline, refined and modified modal models
 
+## Existing completed run: no repeat solve for the bend-table defect
+
+The owner supplied `D32C0.zip` from `b4modes01`. [The review](../../../results/selected/stage4/modal-01/README.md) records six completed solves, 40 converged modes per model and an isolated ten-row bend-export defect. Corrected four-row tables are retained alongside unchanged originals. The source exporter is fixed; this does not require another solve.
+
+Direct file review is the current handoff: supply CSVs and logs as ZIPs. Do not rerun ANSYS or the Python checker just to clear the original duplicate-ID message. Numerical mode matching and transient convergence are still separate outstanding work.
+
+For a later owner numerical review, the updated checker reads the original `b4modes01` contract and macros, recognises only the exact known array-tail pattern, and reports the recovery without changing the CSVs. Keep the original run's macros and `cases.json` unchanged; do not replace them with the revised sources.
+
+The instructions below apply when preparing a genuinely new run. The revised export macro and four added regression tests have been source-reviewed but not executed.
+
+
 The owner checker reports PH32, OL32 and OX32 numerical screens passing. [The cold checkpoint](../../../results/selected/stage4/cold-01/README.md) retains that summary and the supplied PH32 files. PH32's warning is the same zero-gravity/free-surface diagnostic already reviewed; its error-file headers identify 2024 R1. Raw OL32/OX32 outputs and the full checker JSON remain deferred. No repeat cold solve is requested because of missing evidence.
 
 This new batch rebuilds the baseline alongside a refined mesh and an 8 m-leg modification, so each model has a self-contained cold state and matching modal basis. These are short static/modal solves; the batch contains no transient solve. [The mathematical note](modal-handoff.tex) defines the normalization, mode classification and shape comparison.

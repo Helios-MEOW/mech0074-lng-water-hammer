@@ -1,6 +1,8 @@
 # Dynamic-model handoff
 
-This prepared batch builds three models, each with a combined linear cold solve followed by an unprestressed, consistent-mass PIPE288 modal solve. No dynamic results are yet accepted.
+This batch builds three models, each with a combined linear cold solve followed by an unprestressed, consistent-mass PIPE288 modal solve. The owner completed all six solves in 2024 R1. [The received-run review](../../../results/selected/stage4/modal-01/README.md) identifies and corrects an isolated bend-table export defect. No transient response or modal mesh acceptance is claimed.
+
+The current macro writes scalar bend values to prevent array-tail expansion. The original run contract is retained in `legacy/modal-handoff-v1.json`; the checker requires matching original inputs before applying its explicit legacy recovery. Preserve old run inputs and exports. No repeat solve is required for this formatting defect.
 
 | Model | Legs | Quarter-bend chords | Straight mesh | Purpose |
 | --- | ---: | ---: | ---: | --- |

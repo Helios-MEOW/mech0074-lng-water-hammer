@@ -13,7 +13,8 @@ from scripts.stage4.check_verification import indexed, read_rows, sha256, norm
 
 ROOT = Path(__file__).resolve().parents[2]
 SOURCES = ROOT/"models/ansys/dynamics"
-CONTRACT_SHA = "57b029df8caad40cdafbe39191811c51033236e8916c0174b3654936d5d746f5"
+CONTRACT_SHA = "10443e0bbf84eb417a31ca912156b7b4aa2a87ac72f8b39a7450aade689c87a0"
+LEGACY_CONTRACT_SHA = "57b029df8caad40cdafbe39191811c51033236e8916c0174b3654936d5d746f5"
 FIELDS = ("UX_eig", "UY_eig", "UZ_eig")
 
 
@@ -46,10 +47,37 @@ def weighted_mac(a, b, w):
     return min(1., max(0., dot*dot/(aa*bb)))
 
 
-def load_model(folder, cid, spec, nmodes, hashes):
+def recover_legacy_bends(rows):
+    """Recognize the exact 4+3+2+1 VWRITE array-tail defect; never deduplicate blindly."""
+    if len(rows) != 10:
+        raise ValueError("legacy bend export must contain the known ten-row pattern")
+    chosen = [rows[i] for i in (0, 4, 7, 9)]
+    offset = 0
+    for block in range(4):
+        for tail in range(block, 4):
+            row = rows[offset]
+            if (row["Bend"] != block+1 or
+                    row["Node"] != chosen[tail]["Node"] or
+                    row["Local_arc_s_m"] != chosen[tail]["Local_arc_s_m"]):
+                raise ValueError("legacy bend export differs from the known array-tail pattern")
+            offset += 1
+    return chosen
+
+
+def load_model(folder, cid, spec, nmodes, hashes, legacy=False, repairs=None):
     def table(suffix, header, keys, ids):
         p=folder/f"{cid}M_{suffix}.csv";hashes[str(p)]=sha256(p)
-        return indexed(read_rows(p,header),keys,ids)
+        try:
+            rows = read_rows(p,header)
+            if legacy and suffix == "Bends" and len(rows) == 10:
+                rows = recover_legacy_bends(rows)
+                if repairs is not None:
+                    repairs.append(dict(file=str(p),original_sha256=hashes[str(p)],
+                        action="read only known legacy array-tail pattern; source file unchanged",
+                        retained_data_rows_1_based=[1,5,8,10],output_rows=4))
+            return indexed(rows,keys,ids)
+        except (ValueError,KeyError,TypeError) as exc:
+            raise ValueError(f"{p.name}: {exc}") from exc
     n=spec["nodes"]; ids={(i,) for i in range(1,n+1)}
     nodes0=table("Nodes","Node,X_m,Y_m,Z_m,Local_arc_s_m,Local_chord_s_m",("Node",),ids)
     nodes={i[0]:row for i,row in nodes0.items()}
@@ -66,8 +94,14 @@ def load_model(folder, cid, spec, nmodes, hashes):
             raise ValueError(f"{cid}: nonzero fixed-anchor modal displacement")
     shape={m:{i:trans[(m,i)] for i in range(1,n+1)} for m in range(1,nmodes+1)}
     bends=table("Bends","Bend,Node,Local_arc_s_m",("Bend",),{(i,) for i in range(1,5)})
-    for row in bends.values():
+    narc = spec["narc"]; nleg = round(spec["leg_m"]/spec["maxel_m"])
+    ntop = round(4./spec["maxel_m"])
+    expected_bnodes = (1+narc//2, 1+narc+nleg+narc//2,
+        1+2*narc+nleg+ntop+narc//2, 1+3*narc+2*nleg+ntop+narc//2)
+    for key, row in bends.items():
         node=int(row["Node"])
+        if node != expected_bnodes[key[0]-1]:
+            raise ValueError(f"{cid}: bend node is not the specified mid-arc node")
         if row["Node"] != node or node not in nodes or abs(row["Local_arc_s_m"]-nodes[node]["Local_arc_s_m"])>1e-7:
             raise ValueError(f"{cid}: bend station/node mismatch")
     p=folder/f"{cid}M_Metadata.csv";hashes[str(p)]=sha256(p);meta=read_metrics(p)
@@ -125,17 +159,34 @@ def inspect_log(path, marker, hashes):
 
 def main():
     p=argparse.ArgumentParser(description=__doc__);p.add_argument("--run-dir",required=True,type=Path)
-    args=p.parse_args();hashes={};models={};reports={};logs={};errors=[];paired=[]
+    args=p.parse_args();hashes={};models={};reports={};logs={};errors=[];paired=[];repairs=[]
+    run_contract_sha=None;missing_run_sources=[]
     try:
         path=SOURCES/"cases.json";hashes[str(path)]=sha256(path)
         if hashes[str(path)]!=CONTRACT_SHA:raise ValueError("modal contract changed")
-        contract=json.loads(path.read_text())
-        for name,h in contract["input_sha256"].items():
+        current=json.loads(path.read_text())
+        for name,h in current["input_sha256"].items():
             if sha256(SOURCES/name)!=h:raise ValueError(f"prepared source changed: {name}")
+        run_contract=args.run_dir/"cases.json"
+        run_contract_sha=sha256(run_contract);hashes[str(run_contract)]=run_contract_sha
+        legacy=run_contract_sha==LEGACY_CONTRACT_SHA
+        if run_contract_sha not in (CONTRACT_SHA,LEGACY_CONTRACT_SHA):
+            raise ValueError("run contract is not a supported immutable revision")
+        contract=json.loads(run_contract.read_text())
+        if legacy:
+            archived=SOURCES/"legacy/modal-handoff-v1.json"
+            if sha256(archived)!=LEGACY_CONTRACT_SHA:
+                raise ValueError("retained legacy contract changed")
+        for name,h in contract["input_sha256"].items():
             supplied=args.run_dir/name
-            if supplied.is_file() and sha256(supplied)!=h:raise ValueError(f"run source changed: {name}")
+            if not supplied.is_file():
+                missing_run_sources.append(name)
+                if legacy:raise ValueError(f"legacy recovery requires original run source: {name}")
+                continue
+            hashes[str(supplied)]=sha256(supplied)
+            if hashes[str(supplied)]!=h:raise ValueError(f"run source changed: {name}")
         for cid,spec in contract["models"].items():
-            data=load_model(args.run_dir,cid,spec,contract["modes"],hashes);models[cid]=data
+            data=load_model(args.run_dir,cid,spec,contract["modes"],hashes,legacy,repairs);models[cid]=data
             balance_path=args.run_dir/f"{cid}C_LoadBalance.csv";hashes[str(balance_path)]=sha256(balance_path)
             balance=read_metrics(balance_path)
             if balance["force_balance_screen"]!=1 or balance["moment_balance_screen"]!=1:
@@ -154,7 +205,8 @@ def main():
     now=datetime.now(timezone.utc)
     report=dict(created_utc=now.isoformat(),status=status,numerical_screens_pass=numerical,models=reports,
         mesh_comparison=paired,solver_logs=logs,errors=errors,input_sha256=hashes,
-        reviewer_source_sha256=sha256(Path(__file__)),
+        reviewer_source_sha256=sha256(Path(__file__)),run_contract_sha256=run_contract_sha,
+        documented_export_recoveries=repairs,missing_run_sources=missing_run_sources,
         limitations=["Normalization is solver-requested, not independently audited from the full mass matrix.",
             "MAC is length-weighted nodal translation correlation; ambiguous/degenerate matches require review.",
             "Cold balance flags are read here, not independently reconstructed for these new geometries.",
@@ -167,6 +219,7 @@ def main():
     for cid,item in reports.items():
         print(cid+" first six in-plane: "+", ".join(f"mode {x['mode']}: {x['frequency_Hz']:.6g} Hz" for x in item["first_six_in_plane"]))
     for row in paired:print(f"D32 mode {row['coarse_mode']} -> D64 mode {row['fine_mode']}: MAC {row['MAC']:.6f}, frequency change {100*row['relative_frequency_change']:.6g}%: {'PASS' if row['passed'] else 'REVIEW'}")
+    for item in repairs:print("EXPORT RECOVERY "+Path(item["file"]).name+": known ten-row bend export read as four rows; original unchanged")
     for e in errors:print("ERROR "+e)
     for cid,item in logs.items():
         if item["errors"] or item["warnings"] or not item["completion"]:print(f"{cid}: log review required")

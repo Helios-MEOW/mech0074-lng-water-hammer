@@ -587,7 +587,7 @@
     "four_hour_plan": "docs/part-b/stage-4/four-hour-run-plan.md"
   },
   "dynamic_model_preparation": {
-    "status": "prepared_not_executed",
+    "status": "owner solves completed; exact bend-export defect recovered; numerical modal mesh review pending",
     "directory": "models/ansys/dynamics",
     "guide": "docs/part-b/stage-4/modal-handoff-run.md",
     "derivation": "docs/part-b/stage-4/modal-handoff.tex",
@@ -604,6 +604,13 @@
     "transient_method_planned": "native full linear transient; total reactions recovered from transient results",
     "assistant_execution": false,
     "tests_executed": false,
-    "owner_results_received": false
+    "owner_results_received": true,
+    "solver_release": "ANSYS 2024 R1",
+    "owner_execution_completed": true,
+    "source_commit": "22974bed1e6c3b65b5b8778de7cfdd2b393a613a",
+    "review_receipt": "results/selected/stage4/modal-01/review-receipt.json",
+    "bend_export_correction": "retain original rows 1,5,8,10 only for the verified legacy array-tail pattern",
+    "modal_mesh_accepted": false,
+    "repeat_ansys_solve_required_for_export_defect": false
   }
 }
