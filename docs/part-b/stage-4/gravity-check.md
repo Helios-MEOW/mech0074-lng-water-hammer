@@ -1,6 +1,6 @@
-# G32: horizontal-loop gravity check
+# G32/G64: horizontal-loop gravity check
 
-The owner selected a horizontal XY loop with gravity in negative Z on 27 November 2026. The first new run is a gravity-only diagnostic on the provisional C32 mesh. It audits steel plus contained-LNG weight before combining operating loads. The owner has now supplied all eight G32 CSVs. Both reported equilibrium screens pass, with a top-midpoint sag of 20.074 mm. Read [the result review](gravity-result-review.tex) and [retained exports](../../../results/selected/stage4/gravity-01/README.md). Current solver/error logs remain to be reviewed. The G64 mesh comparison below is the next new calculation.
+The owner selected a horizontal XY loop with gravity in negative Z on 27 November 2026. The first new run is a gravity-only diagnostic on the provisional C32 mesh. It audits steel plus contained-LNG weight before combining operating loads. The owner has supplied all eight CSVs for each of G32 and G64, both solver outputs and worker error files. Both logs confirm completed static steps and exports in ANSYS 2024 R1; no error or warning markers were found in the supplied logs. Both exported balance screens pass. The tracked sag changes from 20.07397 mm to 20.07620 mm (about 0.0111%). Read [the result review](gravity-result-review.tex), [G32 evidence](../../../results/selected/stage4/gravity-01/README.md) and [G64 evidence](../../../results/selected/stage4/gravity-02/README.md). The next step is the owner-local six-quantity Python comparison below; another ANSYS run is not requested.
 
 Read [the derivation](gravity-check.tex) before running [stage4_gravity.mac](../../../models/ansys/stage4_gravity.mac).
 
@@ -37,7 +37,7 @@ This marker means the export path was reached, not that the model or all checks 
 
 Keep all native `G32.db`, `G32.rst`, `G32_Model.cdb`, process logs and input files locally. Record the actual solver release and source commit with the run. Do not save a changed model over its completed database during inspection.
 
-## G32 output inventory (all eight CSVs received; logs outstanding)
+## G32 output inventory (received; G64 has the same file types)
 
 | File | Expected content |
 | --- | --- |
@@ -57,35 +57,30 @@ The first review checks: correct load direction; positive total vertical reactio
 
 The mathematical specification declares residual limits of 0.001 N plus 10⁻⁶ times weight, and 0.001 N m plus 10⁻⁶ times weight times the 9.6 m reference length. It distinguishes ideal arc mass from FE chord/section mass and explains the normal-stress limitations.
 
-## What follows
+## Owner-local comparison: next step
 
-G32 supports the intended weight and global moment balance. A G64 run is now prepared to check mesh sensitivity of the out-of-plane deformation and torsion. The thermal mesh evidence does not automatically verify these responses.
+The G64 mesh has 64 chords per bend and maximum straight length 0.125 m: 385 external nodes and 384 elements. All physical inputs and formulations are unchanged. Its source remains [stage4_gravity_refinement.mac](../../../models/ansys/stage4_gravity_refinement.mac), SHA-256 `de06e5e23277610ba98a8e6f6fdb7eb2d13af98eac7cba1006b3e57910852ff0`. Its completed exports came from the archive's `grav02/` subfolder; no absolute Citrix path is inferred.
 
-Use `stage4_gravity_refinement.mac` in a new, empty Citrix folder such as `b4gravity02`. It produces `G64_*` files and keeps all physical inputs and formulations unchanged. Only the number of chords per bend (64), maximum straight element length (0.125 m) and output job name change. Expected totals are 385 external nodes and 384 elements. Source SHA-256: `de06e5e23277610ba98a8e6f6fdb7eb2d13af98eac7cba1006b3e57910852ff0`.
-
-The file is [available in the repository](../../../models/ansys/stage4_gravity_refinement.mac). Retrieve it from the local clone if chat downloads fail:
+Update the existing B4 checkout on Arch, then run the new regression tests and checker. These commands require Python 3.11 or later and only its standard library. They launch no ANSYS process. The default input folders are the retained G32 and G64 evidence already in the repository.
 
 ~~~bash
-(
-    cd "$HOME/Projects/mech0074-lng-water-hammer" || exit
-    git fetch origin || exit
-    mkdir -p "$HOME/Downloads"
-    git show 'origin/Helios-MEOW/b4-coupled-response:models/ansys/stage4_gravity_refinement.mac' \
-      > "$HOME/Downloads/stage4_gravity_refinement.mac" || exit
-    sha256sum "$HOME/Downloads/stage4_gravity_refinement.mac"
-)
+cd "$HOME/Projects/mech0074-lng-water-hammer"
+git switch Helios-MEOW/b4-coupled-response
+git pull --ff-only origin Helios-MEOW/b4-coupled-response
+python3 -m unittest discover -s tests -p 'test_stage4_gravity_verification.py'
+python3 -m scripts.stage4.check_gravity
 ~~~
 
-Transfer that file into the new Citrix working folder and launch it in a fresh MAPDL session:
+If Git reports conflicting local changes, preserve them and resolve the update before running the new commands. The checker writes a new timestamped JSON under `runs/stage4/gravity-review/`; it does not overwrite the supplied exports. Optional `--g32-dir`, `--g64-dir` and `--output` arguments select other folders or a new report path.
 
-~~~text
-/INPUT,stage4_gravity_refinement,mac
-~~~
+[check_gravity.py](../../../scripts/stage4/check_gravity.py) reviews completed-step evidence and saved-set identity, finite tables and unique connectivity, nominal geometry, fixed-anchor motion, in-plane response, reflection symmetry, and nominal stress recovery. It reconstructs each chord and mass from the exported coordinates and section area, then checks force and moment balance including reaction lever arms. It compares six quantities at a declared 1% relative limit: midpoint UZ, maximum sampled nodal displacement magnitude, left-anchor MX/MY, maximum sampled absolute torque, and maximum sampled absolute nominal normal stress. The midpoint is node 97 in G32 and node 193 in G64. The equations, near-zero handling and tolerances are documented in [the review](gravity-result-review.tex).
 
-The export marker remains `B4_GRAVITY_EXPORTS_COMPLETE_REVIEW_CHECKS`. Return the same eight CSV types with the `G64_` prefix, plus the current G64 solver output/error files. Also include `G32_solver.out` and its current `.err` files from the original gravity folder; G32 does not need to be rerun to retrieve them.
+Return the printed summary and the generated JSON. `screens_pass_review_pending` means the implemented numerical screens passed; it is not physical validation or an unconditional acceptance of the full operating model. If a check fails, inspect that discrepancy before changing a tolerance or requesting another solve.
 
-The declared 1% paired screen covers top-midpoint UZ, maximum sampled nodal displacement magnitude, left-anchor MX/MY, maximum sampled absolute torque and maximum sampled absolute axial/bending normal stress. The same midpoint is node 97 in G32 and node 193 in G64. Review both cases' balance and metadata separately; the comparison is a mesh-sensitivity screen, not a continuum-error bound.
+The supplied error files cover workers 1–3; processor-zero error files are absent. The solver outputs show completed solves and exports, not an independently observed process exit. Native database/result identity and execution-time input byte identity remain outside this export check. Keep those original native files locally; no repeat macro upload or solve is requested for this omission.
 
-The steady-pressure representation is the next formulation decision. Only after that is specified can the component loads be combined into the cold operating baseline and its modal reference assessed. This increment does not add a pressure model, a physical transient, animations or a claim of code compliance.
+## What follows
 
-Software semantics were checked against Ansys 2024 R2 documentation because the 2024 R1 reference was not accessible. The owner's 2024 R1 execution remains the runtime check. No solver, numerical checker, regression test or document build was executed by the assistant.
+Once the gravity response comparison is reviewed, the steady-pressure representation is the next formulation decision. Only after that is specified can the component loads be combined into the cold operating baseline and its modal reference assessed. This increment does not add a pressure model, a physical transient, animations or a claim of code compliance.
+
+Software semantics were checked against Ansys 2024 R2 documentation because the 2024 R1 reference was not accessible. The supplied logs now demonstrate the owner's G32 and G64 static steps and exports in 2024 R1. The new Python source has been inspected and syntax-parsed only; its tests and numerical execution remain for the owner. No solver, numerical checker, regression test or document build was executed by the assistant.

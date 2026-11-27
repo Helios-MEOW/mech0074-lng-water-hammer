@@ -3,7 +3,7 @@
 \usepackage{amsmath,booktabs}
 \usepackage[hidelinks]{hyperref}
 \newcommand{\vect}[1]{\boldsymbol{#1}}
-\title{Stage 4: Review of the G32 gravity diagnostic}
+\title{Stage 4: Review of the G32/G64 gravity diagnostics}
 \author{}
 \date{}
 \begin{document}
@@ -22,9 +22,16 @@ with no imposed thermal strain or pressure.
 The metadata report one readable result set at load step 1, substep 1 and
 load-step coordinate 1. The saved-set identity flag is one, while the raw
 \texttt{CNVG} value is zero, as in the earlier static workflow. The raw flag
-alone is not treated as evidence of failure. Solver output, error files and
-native database/results were not included in this archive; successful termination,
-warning interpretation and native-file identity therefore remain open.
+alone is not treated as evidence of failure. Solver output and worker error
+files were absent from the first archive but were supplied subsequently with
+G64 in \texttt{OneDrive\_1\_27-11-2026(3).zip}. Both solver logs identify
+ANSYS 2024 R1, Windows x64, and show load step 1/substep 1 completed followed
+by the exact gravity-export completion marker. No error or warning markers
+were found in the supplied outputs and worker error files. The G32 worker
+files contain release headers only; the G64 worker files are empty.
+Processor-zero error files and native database/results were not supplied.
+The logs establish completed static steps and exports, not an independently
+observed process exit or native-file identity.
 
 The observations below are taken from the supplied exports. They are not
 results of a new solver run or an independently executed numerical checker.
@@ -99,12 +106,12 @@ added. Steady pressure remains to be specified for the operating baseline.
 \section{Next comparison and disposition}
 The G32 exports support the declared gravity balance, but do not establish
 mesh independence of its deformation and section response. A separate G64
-case is prepared with 64 chords per bend and maximum straight length
+case has been supplied with 64 chords per bend and maximum straight length
 $0.125\,\mathrm{m}$: 384 elements and 385 external nodes. Geometry dimensions,
 material, section, supports, temperature reference, gravity and linear
 formulation are unchanged.
 
-The proposed paired screen compares six quantities:
+The declared paired screen compares six quantities:
 top-midpoint $u_z$; maximum sampled nodal displacement magnitude;
 left-anchor $M_x$ and $M_y$; maximum sampled absolute torque; and maximum
 sampled absolute nominal axial/bending normal stress. The midpoint is node 97
@@ -120,8 +127,103 @@ of selected outputs; it provides neither an observed convergence order nor a
 continuum-error bound. End-slot sampling also does not guarantee the true
 interior stress extreme under distributed loading.
 
-G64 has not been executed in this record. Final gravity acceptance awaits
-its comparison and the current solver-log review. No pressure equilibrium,
+\section{Received G64 refinement}
+The second archive retains all eight G64 CSVs, both solver outputs and
+worker error files. The repository receipt records its SHA-256 and the
+byte-identical retained files, including the original empty error files.
+G64 metadata report 385 nodes and 384 elements and the intended saved set.
+
+\begin{center}
+\begin{tabular}{lrr}
+\toprule
+Exported quantity & G32 & G64\\
+\midrule
+Top-midpoint $u_z$ ($\mathrm{mm}$) & $-20.07396908$ & $-20.07619611$\\
+Predicted FE mass ($\mathrm{kg}$) & $10356.85902$ & $10357.13568$\\
+Weight ($\mathrm{N}$) & $101600.7870$ & $101603.5010$\\
+Force residual ($\mathrm{N}$) & $0.0001232448$ & $0.0005044850$\\
+Force limit ($\mathrm{N}$) & $0.1026008$ & $0.1026035$\\
+Moment residual ($\mathrm{N\,m}$) & $0.002040983$ & $0.008266839$\\
+Moment limit ($\mathrm{N\,m}$) & $0.9763676$ & $0.9763936$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Both exported balance residuals remain below their declared limits. The
+tracked displacement changes by approximately $0.00222703\,\mathrm{mm}$,
+or $0.0111\%$ using the G64 magnitude as denominator. This is a manual
+comparison of the reported tracked point, not a complete six-quantity result.
+The small mass change is expected because finer straight chords approach the
+same curved centreline; ideal arc dimensions and the mass definition are
+unchanged. Increasing refinement need not monotonically decrease a solver's
+roundoff-scale equilibrium residual.
+
+\section{Independent owner-local checker}
+The prepared Python checker reads the retained exports and supplied logs; it
+does not launch ANSYS. Its source and regression tests have been inspected
+and syntax-parsed, but not executed by the assistant. The owner must run
+the five regression tests and the checker before accepting its numerical
+findings. Its JSON report preserves input hashes, individual checks and
+the six comparisons.
+
+For each exported element, the checker reconstructs
+\begin{align}
+\ell_e&=\|\vect x_j-\vect x_i\|,&
+m_e&=(\rho_s A_{s,\mathrm{FE}}+\rho_f A_f)\ell_e,&
+\vect x_{c,e}&=\tfrac12(\vect x_i+\vect x_j).
+\end{align}
+It then recomputes the force and moment residuals from the nodal coordinates
+and anchor reactions using the equations in \texttt{gravity-check.tex},
+including $\vect x_a\times\vect R_a$. Thus it does not accept an exported
+pass flag as its only equilibrium evidence. Recovered normal stress is
+checked against the exported section resultants and analytical circular
+section properties, separately from the FE area used for weight.
+
+For reflection about $x=4.8\,\mathrm{m}$, translations transform as a polar
+vector and rotations as an axial vector. With
+$\vect S=\operatorname{diag}(-1,1,1)$, the symmetric solution satisfies
+\begin{equation}
+\vect u(\vect x')=\vect S\vect u(\vect x),\qquad
+\vect\theta(\vect x')=\det(\vect S)\vect S\vect\theta(\vect x).
+\end{equation}
+Consequently the translation parity is $(-,+,+)$ and the rotation parity
+is $(+,-,-)$. The checker compares all mirrored node pairs as well as the
+fixed anchors and the expected negligible in-plane components.
+
+The six-quantity relative limit remains $1\%$. If $|Q_{64}|$ is at most an
+absolute floor $\epsilon_Q$, the checker instead requires
+$|Q_{64}-Q_{32}|\leq\epsilon_Q$. The floors are $10^{-9}\,\mathrm{m}$ for
+displacements, $10^{-3}\,\mathrm{N\,m}$ for moments/torque and
+$1\,\mathrm{Pa}$ for normal stress. Both cases must pass their individual
+checks before a comparison can pass.
+
+Additional implementation tolerances account for printed export precision.
+Geometry and element lengths use $10^{-8}\,\mathrm{m}$; per-element mass
+uses $10^{-5}\,\mathrm{kg}$; summed mass and length use
+$10^{-4}\,\mathrm{kg}$ and $10^{-7}\,\mathrm{m}$.
+Anchor/in-plane displacement and rotation limits are $10^{-9}$ in their
+respective SI units. Reflection uses $10^{-9}$ plus $10^{-6}$ times the
+maximum displacement magnitude or rotation component magnitude.
+FE area and inertia must be positive and within $1\%$ of the analytical
+section; this is a section-representation screen, not mesh convergence.
+Normal-stress recovery uses $1\,\mathrm{Pa}+10^{-8}|\sigma|$.
+Agreement between reconstructed and printed audit residual norms uses
+$10^{-3}\,\mathrm{N}$ and $10^{-2}\,\mathrm{N\,m}$ because the anchor CSVs
+have fewer significant figures than the audit table. These consistency
+allowances do not replace the tighter declared equilibrium screens.
+
+A passing report means the implemented export and response screens pass.
+It does not establish an observed convergence order, a continuum-error
+bound, the full dynamic mass matrix, execution-time input byte identity,
+or native database/result identity. The retained source associations and
+expected macro hashes remain recorded; no repeat macro upload is required.
+
+\section{Disposition}
+The received evidence supports completed G32/G64 static steps and exports,
+passing reported weight/moment balance and a small tracked-sag change.
+Acceptance of all six response quantities awaits the owner-local report.
+No additional ANSYS solve is requested at this point. Steady-pressure
+representation is the next formulation decision; no pressure equilibrium,
 cold-state modes, physical transient or code assessment is claimed here.
 \end{document}
 

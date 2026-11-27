@@ -19,9 +19,11 @@ Metadata report the intended G32 mesh and a valid saved set. The two anchor disp
 
 The end exports show substantial torsion: the first element's I-end torque is −257778.4531 N m and the last element's J-end is +257778.4531 N m. These are sampled end values, not independently computed global maxima. The axial/bending stress columns exclude shear.
 
-Current `G32_solver.out`, `.err` files, native files and an executed-input snapshot were not present in the archive. The prepared source is already retained in the repository; no repeat macro upload is requested. Its expected SHA-256 is `e456e2b92f6b06dbc0ad99a1f61542a83ee0a799b37a279b90a06ea79e5022d9`. This records the supplied-source association and matching model settings, rather than an independent execution-time byte comparison. The actual release and termination/warnings remain to be confirmed from current logs.
+The subsequent `OneDrive_1_27-11-2026(3).zip` supplied `G32_solver.out` and worker error files 1–3. [The supplementary receipt](../gravity-02/archive-receipt.json) records their original hashes and paths. The output confirms a completed static step and completed exports in ANSYS 2024 R1. No error or warning markers were found in the supplied logs; the worker error files contain release headers only. Processor-zero error files and native database/result files were not supplied. A completed step/export path is distinguished from an independently observed process exit.
 
-G32 need not be rerun solely to obtain missing logs: retrieve them from its original folder. Keep native files locally. The next new calculation is the separate [G64 refinement](../../../../models/ansys/stage4_gravity_refinement.mac), using unchanged physics and twice the element count. Gravity response convergence is not inferred from the earlier thermal study.
+The prepared source remains retained, SHA-256 `e456e2b92f6b06dbc0ad99a1f61542a83ee0a799b37a279b90a06ea79e5022d9`. Its supplied-source association and matching exported settings are not an independent execution-time byte comparison. No repeat macro upload is requested.
+
+[G64 exports](../gravity-02/README.md) and logs are now also retained. The tracked sag changes by about 0.0111%; the complete six-quantity comparison awaits the [owner-local checker](../../../../docs/part-b/stage-4/gravity-check.md). No further ANSYS solve is requested at this stage. Gravity response convergence is not inferred from the earlier thermal study.
 
 No solver, numerical checker, regression test, plot or document build was executed by the assistant. The numerical residuals above were supplied by the owner's MAPDL export.
 

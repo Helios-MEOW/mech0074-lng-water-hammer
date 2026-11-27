@@ -94,11 +94,13 @@ The gravity-only case must satisfy, about a common origin,
 In MAPDL, \texttt{ACEL} specifies reference-frame acceleration, so its sign is
 opposite to physical gravity \cite{acel}. The adopted horizontal-loop gravity
 therefore uses positive $Z$ reference-frame acceleration. The separate
-\texttt{gravity-check.tex} derives the prepared G32 component, FE-consistent
-weight prediction and complete force/moment balance. The supplied G32 exports
-report both balance screens passing; current solver-log review and a prepared
-G64 comparison remain open. This isolated component does not yet provide a
-solved operating state.
+\texttt{gravity-check.tex} derives the G32/G64 components, FE-consistent
+weight prediction and complete force/moment balance. Both supplied cases report
+passing balance screens. Their 2024 R1 logs show completed static steps and
+exports, with no error or warning markers found in the supplied files.
+The tracked midpoint sag changes by approximately $0.0111\%$; the complete
+six-quantity comparison awaits the owner-local Python checker.
+This isolated component does not yet provide a solved operating state.
 
 \section{Pressure reference and representation}
 The teaching pressure difference is

@@ -1,5 +1,5 @@
 {
-  "status": "all eight G32 CSVs received; reported force and moment screens pass; raw-log review and gravity mesh comparison pending",
+  "status": "all eight G32 CSVs plus supplementary solver output and worker error files received; completed static step and exports; reported balance screens pass; full paired comparison pending",
   "received_date": "2026-11-27",
   "archive_name": "OneDrive_1_27-11-2026(2)(1).zip",
   "archive_sha256": "85cd91b4e1a9bd9480d2eb63af1d4a3fa47b69879b1f14e9fae8bec98f1571f6",
@@ -9,9 +9,9 @@
   "source_association": "prepared macro supplied in conversation; exported settings match; no independent execution-time input comparison",
   "executed_source_commit_recorded": null,
   "executed_input_snapshot_received": false,
-  "raw_solver_logs_received": false,
+  "raw_solver_logs_received": true,
   "native_files_received": false,
-  "actual_solver_release_confirmed_from_current_logs": null,
+  "actual_solver_release_confirmed_from_current_logs": "ANSYS 2024 R1",
   "reported_result_set_identity_verified": true,
   "reported_force_balance_screen": true,
   "reported_moment_balance_screen": true,
@@ -80,5 +80,15 @@
       "sha256": "11e5ae3c3d815d8322a29dd9871d544d61e4613371b018fbc274c88fc90a774f",
       "data_rows": 193
     }
-  ]
+  ],
+  "supplied_logs_reviewed": true,
+  "error_or_warning_markers_found": false,
+  "processor_zero_error_file_received": false,
+  "supplementary_archive": {
+    "name": "OneDrive_1_27-11-2026(3).zip",
+    "sha256": "b51b5b1da6cab2293fc5372a6f131c2bb5ef12f582be252f523cfc011383986a",
+    "file_receipt": "results/selected/stage4/gravity-02/archive-receipt.json"
+  },
+  "solver_step_and_exports_completed": true,
+  "process_exit_independently_observed": false
 }

@@ -162,12 +162,13 @@ distributed loading.
 Acceptance requires a completed solver step, readable matching result set,
 complete finite exports, expected geometry/restraints and the balance checks.
 A completion marker or two passing balance flags alone is insufficient.
-The G32 exports are now available and are reviewed in
-\texttt{gravity-result-review.tex}; both reported balance screens pass, while
-current solver-log review remains open. A G64 comparison is prepared with
-unchanged physics and twice the element count. Gravity mesh sensitivity,
-full operating equilibrium, cold-state modes and physical surge remain
-subsequent tasks.
+The G32 and G64 exports are available and reviewed in
+\texttt{gravity-result-review.tex}; both cases report passing balance screens.
+The supplied 2024 R1 logs confirm completed static steps and exports, with no
+error or warning markers found in those files. G64 uses unchanged physics and
+twice the element count. The complete paired numerical comparison awaits
+owner-local Python execution. Full operating equilibrium, cold-state modes
+and physical surge remain subsequent tasks.
 
 \begin{thebibliography}{9}
 \bibitem{brief} UCL. MECH0074 Coursework 1, 2026/27, version 5. Supplied brief.
@@ -182,5 +183,5 @@ subsequent tasks.
 \end{thebibliography}
 The vendor references specify command semantics. They do not provide experimental
 validation. The available reference is Release 2024 R2; execution in the owner's
-observed Release 2024 R1 remains to be checked locally.
+observed Release 2024 R1 is now evidenced by the supplied G32/G64 solve and export logs.
 \end{document}
