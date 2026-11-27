@@ -8,6 +8,8 @@ Part B is being developed stage by stage. Read the [branch map and local-executi
 
 The owner runs all simulations, tests and document builds locally. Presentation preparation remains deferred until results exist.
 
+Current B4 preparation: [reading guide](docs/part-b/stage-4/README.md), [LaTeX formulation](docs/part-b/stage-4/formulation.tex), and [input contract](docs/part-b/stage-4/input-contract.md). These define pressure-to-force transfer and the physical handoff following the supplied Stage 3 report. The preparation manifest is not runnable; no new numerical or compiled results accompany this increment.
+
 ## Layout
 
 | Path | Purpose |

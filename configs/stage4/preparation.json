@@ -1,0 +1,144 @@
+{
+  "schema_version": 1,
+  "status": "preparation only; not runnable and not consumed by existing coupling scripts",
+  "units": "SI: m, kg, s, K, Pa",
+  "teaching_inputs_file": "configs/teaching_case.json",
+  "source_documents": {
+    "brief": {
+      "filename": "MECH0074_CW1_2026_27_v5.pdf",
+      "sha256": "caed2203a6651208bc1fc657e28417129cc8fab1e3f25ad149ea2ae5e8729eb5",
+      "use": "requirements and given values; no overrides"
+    },
+    "stage3": {
+      "filename": "MECH0074_Part_B_Stage_3.pdf",
+      "sha256": "211e8c2b4b5e61d0a3ca565cffd8647e02db3f786a864dcaa1e7cb0fb4f6f685",
+      "use": "reported structural choices; model reproduction pending"
+    }
+  },
+  "reported_stage3": {
+    "nominal_vertical_length_m": 6,
+    "nominal_upper_length_m": 4,
+    "length_convention_confirmed": false,
+    "loop_plane": "XY",
+    "poisson_ratio_assumption": 0.3,
+    "element_description": "3D Euler-Bernoulli beam; 6 DOF per node; native formulation unconfirmed",
+    "initial_elements_per_quarter_bend": 16,
+    "initial_max_straight_element_length_m": 0.5,
+    "fluid_mass_per_length_used_in_solver_kg_m": null,
+    "thermal_prestress_in_reported_modes": false,
+    "supports": {
+      "A": {
+        "terminal_fixed_dofs": [
+          "UX",
+          "UY",
+          "UZ",
+          "RX",
+          "RY",
+          "RZ"
+        ],
+        "intermediate_guides": []
+      },
+      "B": {
+        "inherits": "A",
+        "intermediate_guides": [
+          {
+            "location": "midpoint of each vertical leg",
+            "fixed_dofs": [
+              "UX",
+              "UZ"
+            ],
+            "free_dofs": [
+              "UY",
+              "RX",
+              "RY",
+              "RZ"
+            ]
+          }
+        ]
+      },
+      "C": {
+        "inherits": "B",
+        "intermediate_guides": [
+          {
+            "location": "midpoint of upper section",
+            "fixed_dofs": [
+              "UY",
+              "UZ"
+            ],
+            "free_dofs": [
+              "UX",
+              "RX",
+              "RY",
+              "RZ"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "proposed_baseline": {
+    "support_configuration": "A",
+    "selection_confirmed": false,
+    "geometry_revision": null,
+    "native_model_path": null,
+    "structural_solver_and_version": null,
+    "pressure_loading_approximation": "one-way compact pressure contribution, conditional on scale and load-transfer checks",
+    "thermal_linearisation": null,
+    "gravity_included": null
+  },
+  "geometry_handoff": {
+    "coordinate_basis_confirmed": false,
+    "centreline_coordinates_file": null,
+    "connectivity_file": null,
+    "terminal_straight_lengths_m": null,
+    "load_application_and_transfer_file": null,
+    "coordinate_temperature_reference": null
+  },
+  "hydraulic_handoff": {
+    "network_length_m": null,
+    "bend_stations_m": null,
+    "wave_speed_used_m_s": null,
+    "wave_speed_basis": null,
+    "pressure_histories_file": null,
+    "velocity_histories_file": null,
+    "initial_pressure_profile_file": null,
+    "friction_model": null,
+    "timestep_s": null,
+    "duration_s": null,
+    "minimum_absolute_pressure_Pa": null,
+    "phase_threshold_absolute_Pa": null,
+    "phase_threshold_basis": null,
+    "physical_validity_interval_s": null
+  },
+  "structural_handoff": {
+    "cold_equilibrium_file": null,
+    "modal_export_file": null,
+    "mode_normalisation": null,
+    "generalised_masses_file": null,
+    "mode_count": null,
+    "damping_ratio": null,
+    "damping_basis": null,
+    "reaction_and_stress_recovery_file": null
+  },
+  "comparison_cases": [
+    {
+      "id": "baseline",
+      "change": "nominal cryogenic loop and brief linear closure"
+    },
+    {
+      "id": "closure_time",
+      "change": "closure duration only",
+      "closure_time_s": null
+    },
+    {
+      "id": "loop_size",
+      "change": "one documented straight dimension",
+      "dimension_name": null,
+      "dimension_value_m": null
+    }
+  ],
+  "execution": {
+    "owner_local_only": true,
+    "new_results_available": false
+  }
+}

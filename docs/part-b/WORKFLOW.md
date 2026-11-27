@@ -30,7 +30,9 @@ Read the canonical [AGENTS.md on main](https://github.com/Helios-MEOW/mech0074-l
 5. Review the owner's logs and figures; record actual results separately from expectations.
 6. Investigate a specific discrepancy or modelling limitation, then decide the next increment together.
 
-Current focus: B1 formulation. Start with [the B1 reading guide](https://github.com/Helios-MEOW/mech0074-lng-water-hammer/blob/Helios-MEOW/b1-pressure-waves/docs/part-b/stage-1/README.md). Solver implementation and local numerical verification remain future work.
+Current focus on this branch: B4 force derivation and physical input handoff following the supplied Stage 3 report. Start with [the B4 reading guide](stage-4/README.md). The report supplies structural choices but not the complete native model or numerical modal data. No new simulation, test or document build accompanies this preparation increment.
+
+The independent B1 closure-profile work remains on [the B1 branch](https://github.com/Helios-MEOW/mech0074-lng-water-hammer/tree/Helios-MEOW/b1-pressure-waves). A proposed profile is not a completed hydraulic or coupled-response result.
 
 ## Dependencies
 

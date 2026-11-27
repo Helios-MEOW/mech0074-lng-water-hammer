@@ -1,0 +1,308 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm]{geometry}
+\usepackage{amsmath,amssymb,booktabs}
+\usepackage[hidelinks]{hyperref}
+\newcommand{\vect}[1]{\boldsymbol{#1}}
+\title{Part B, Stage 4: Pressure loading of the expansion loop}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+
+\section{Scope and reference states}
+The objective is to determine how valve-induced pressure transients excite the
+cooled, liquid-filled expansion loop, and how feasible modifications change its
+motion, support reactions and nominal stress \cite{brief}.
+The proposed first model prescribes pressure independently of structural motion.
+This one-way approximation excludes feedback mechanisms demonstrated in coupled
+calculations and experiments on elbow motion and cavitation \cite{tijsseling1996}.
+
+Let $s$ be centreline distance increasing from reservoir to valve, distinct from
+a Cartesian coordinate. Both inlet and outlet unit tangents point downstream in
+one right-handed global frame. Define
+\begin{align}
+p_g(s,t)&=p_{\mathrm{abs}}(s,t)-p_e,\\
+p'(s,t)&=p_{\mathrm{abs}}(s,t)-p_{\mathrm{abs},0}(s).
+\end{align}
+The subscript $0$ denotes the pre-closure state and $p_e$ is constant external
+absolute pressure. Thus $p'=p_g-p_{g,0}$. Static pressure belongs in the operating
+equilibrium; $p'$ supplies incremental surge loading. External pressure is not
+subtracted again from $p'$. Absolute pressure is retained for phase assessment.
+
+\section{Given values and reported modelling choices}
+\begin{table}[htbp]
+\centering
+\caption{Teaching inputs from the coursework brief \cite{brief}.}
+\begin{tabular}{lll}
+\toprule
+Quantity & Symbol & Value\\
+\midrule
+Outer/inner diameters & $D_o,D_i$ & $0.813,\ 0.79394\ \mathrm{m}$\\
+Liquid/steel densities & $\rho_f,\rho_s$ & $455,\ 8000\ \mathrm{kg\,m^{-3}}$\\
+Bulk sound speed & $c_f$ & $1100\ \mathrm{m\,s^{-1}}$\\
+Initial velocity & $U_0$ & $1.5\ \mathrm{m\,s^{-1}}$\\
+Initial absolute pressure & $p_{\mathrm{abs},0}$ & $0.700000\ \mathrm{MPa}$\\
+External absolute pressure & $p_e$ & $0.101325\ \mathrm{MPa}$\\
+Linear velocity closure time & $t_c$ & $0.02\ \mathrm{s}$\\
+Cold Young's modulus & $E$ & $213.233\ \mathrm{GPa}$\\
+Thermal expansivity & $\alpha$ & $1.4\times10^{-5}\ \mathrm{K^{-1}}$\\
+Installation/operating temperatures & $T_0,T_c$ & $293,\ 111\ \mathrm{K}$\\
+Quarter-circle bend radius & $R$ & $1.4\ \mathrm{m}$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The Stage 3 report describes nominal 6 m vertical straight sections and a 4 m upper
+section \cite{stage3}. These are reported choices, not coursework givens. Their
+dimension convention, terminal straight lengths, coordinates and network position
+require the native model. The reported supports are: A, both terminal ends fixed
+in all six degrees of freedom; B, A plus mid-leg guides restraining $X,Z$
+translations; C, B plus an upper midpoint guide restraining $Y,Z$ translations.
+Intermediate guide rotations are free. Arrangement A is a proposed first reference;
+the actual baseline selection remains explicit.
+
+The reported Euler--Bernoulli idealisation neglects shear deformation and local
+elbow ovalisation. Formulation adequacy must be assessed separately from mesh
+refinement. Poisson's ratio 0.3 is a reported assumption. Numerical modes and their
+normalisation are not reconstructed from screenshots.
+
+Derived section properties are
+\begin{align}
+A_f&=\frac{\pi D_i^2}{4}\simeq0.49506845\ \mathrm{m^2},\\
+A_s&=\frac{\pi(D_o^2-D_i^2)}4\simeq0.02405539\ \mathrm{m^2},\\
+I&=\frac{\pi(D_o^4-D_i^4)}{64}\simeq0.001941435\ \mathrm{m^4},\\
+m'&=\rho_s A_s+\rho_f A_f\simeq417.70\ \mathrm{kg\,m^{-1}}.
+\end{align}
+The liquid contributes about $225.26\ \mathrm{kg\,m^{-1}}$. This section-mass
+identity does not prescribe every axial, transverse or rotary FE mass term.
+The model's liquid inertia must be stated without double counting.
+
+\section{Control-volume derivation}
+For a fixed bend control volume, let $\vect W$ be wall-on-fluid force,
+$\vect P_f=\int_V\rho_f\vect v\,dV$ fluid momentum, and $\vect G$ fluid weight.
+One-dimensional velocities at its cuts give
+\begin{equation}
+\vect W+A_i p_i\vect t_i-A_o p_o\vect t_o+\vect G
+=\frac{d\vect P_f}{dt}
++\rho_o A_oU_o^2\vect t_o-\rho_i A_iU_i^2\vect t_i.
+\end{equation}
+Here the face pressures are internal absolute pressures. Reverse $\vect W$ to
+obtain fluid-on-wall force. Subtracting the steady state, with constant density,
+common area and unchanged weight, gives
+\begin{align}
+\vect F_h'={}&A_f(p_i'\vect t_i-p_o'\vect t_o)\nonumber\\
+&+\rho_f A_f[(U_i^2-U_{i,0}^2)\vect t_i
+-(U_o^2-U_{o,0}^2)\vect t_o]
+-\frac{d\vect P_f}{dt}.
+\label{eq:full}
+\end{align}
+This fixed-geometry balance excludes moving-boundary terms. Constant exterior
+pressure contributes no increment.
+
+The first term is the pressure contribution. For a spatially compact elbow with
+$p_i'\simeq p_o'\simeq p_b'$ at one instant, the proposed first approximation is
+\begin{equation}
+\boxed{\vect F_{p,b}'(t)=A_f p_b'(t)(\vect t_{i,b}-\vect t_{o,b}).}
+\label{eq:compact}
+\end{equation}
+Momentum-flux and fluid-momentum-storage increments are omitted from this
+approximation; their omission requires a separate scale assessment.
+
+For a turn from $+X$ to $+Y$,
+\begin{equation}
+\vect t_i=(1,0,0),\quad \vect t_o=(0,1,0),\quad
+\vect F_p'=A_f p_b'(1,-1,0).
+\end{equation}
+A positive pressure increment pushes the bend towards $+X$ and $-Y$.
+For a turn angle $\theta$,
+\begin{equation}
+\|\vect F_p'\|=A_f|p_b'|\sqrt{2-2\cos\theta}
+=2A_f|p_b'|\sin(\theta/2).
+\end{equation}
+For $90^\circ$ this is $\sqrt2 A_f|p_b'|$. Using the bulk-speed benchmark,
+\begin{align}
+\Delta p_J&=\rho_f c_f U_0=750750\ \mathrm{Pa},\\
+|F_X'|=|F_Y'|&=A_f\Delta p_J\simeq371.67\ \mathrm{kN},\\
+\|\vect F_p'\|&\simeq525.62\ \mathrm{kN}.
+\end{align}
+These are analytical scales assuming this increment occurs locally. They are
+not predicted support reactions or simultaneous peak loads on all bends.
+
+For illustration only, tangent sequence $+X,+Y,+X,-Y,+X$ gives:
+\begin{center}
+\begin{tabular}{llll}
+\toprule
+Bend & Inlet & Outlet & $\vect F_p'/(A_f p_b')$\\
+\midrule
+1 & $+X$ & $+Y$ & $(1,-1,0)$\\
+2 & $+Y$ & $+X$ & $(-1,1,0)$\\
+3 & $+X$ & $-Y$ & $(1,1,0)$\\
+4 & $-Y$ & $+X$ & $(-1,-1,0)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+This sign-check geometry is not a Stage 3 coordinate export.
+
+\section{Moment transfer and uniform-pressure balance}
+Pressure face forces act along tangent lines meeting at virtual corner $\vect r_v$.
+Their pressure moment is
+\begin{equation}
+\vect M_{p,O}'=
+\vect r_i\times A_f p_i'\vect t_i-\vect r_o\times A_f p_o'\vect t_o
+=\vect r_v\times\vect F_p'.
+\end{equation}
+Moving a force along its own line does not change its moment. Transferring the
+resultant to an FE node at $\vect r_n$ requires
+\begin{equation}
+\vect F_n'=\vect F_p',\qquad
+\vect M_n'=(\vect r_v-\vect r_n)\times\vect F_p'.
+\end{equation}
+An arbitrary arc node without this moment generally changes equilibrium.
+For a uniform-pressure circular quarter bend, the resultant bisector also passes
+through the arc midpoint, giving zero offset moment at that particular point.
+This special case must be demonstrated and is not general for unequal face pressures.
+
+Static force/moment equivalence does not establish identical deformation, stress
+or modal work on a flexible elbow. The chosen compact or distributed transfer
+must be assessed against an arc-resolved representation.
+
+For uniform test pressure $p_\star$, the equivalent curvature load is
+$\vect f_p(s)=-A_f p_\star\,d\vect t/ds$. Integrating along a constant-area route,
+\begin{align}
+\vect F_{\rm bends}&=A_f p_\star(\vect t_0-\vect t_L),\\
+\vect M_{\rm bends,O}&=
+A_f p_\star(\vect r_0\times\vect t_0-\vect r_L\times\vect t_L).
+\end{align}
+The moment identity follows by integration by parts:
+$d\vect r/ds=\vect t$ and $\int\vect t\times\vect t\,ds=0$.
+Analytical end contributions
+\begin{equation}
+\vect F_0=-A_f p_\star\vect t_0,\qquad
+\vect F_L=+A_f p_\star\vect t_L
+\end{equation}
+close both balances. This is a verification free body, not an instruction to add
+end forces indiscriminately. Actual cut boundaries, closed ends and existing
+solver pressure-thrust conventions determine production loads. Pressure effects
+already included in the FE formulation must not be duplicated.
+
+A zero resultant force and moment can coexist with deformation. For opposing
+forces at two modal locations,
+\begin{equation}
+Q_r=(\vect\phi_{1r}-\vect\phi_{2r})^{\mathsf T}\vect F.
+\end{equation}
+Identical modal movements cancel the contribution, whereas different modal
+movements can give nonzero forcing. Global balance does not test every mode.
+Uniform-pressure cancellation is not expected for general transient pressures.
+
+\section{Timing and approximation limits}
+Use $p_b'(t)=p'(s_b,t)$ on a common clock. A first upstream wave from a valve at
+$s=L$ has diagnostic arrival time $(L-s_b)/a$ for constant wave speed $a$.
+Reflections require the local history; a single delayed valve trace is generally
+insufficient. Already local traces must not receive a second delay. The 100 m
+Stage 1 benchmark does not determine the Stage 4 network length.
+
+For each quarter-circle,
+\begin{equation}
+\ell_b=\pi R/2,\quad \tau_b=\ell_b/a,\quad
+\eta_b=\tau_b/t_{\rm rise},\quad \psi_b(f)=2\pi f\tau_b.
+\end{equation}
+Using $a=c_f$ only as a benchmark gives $\tau_b\simeq2.00$ ms and
+$\eta_b\simeq0.10$ for a 20 ms rise. This is not proof of compactness at every
+relevant frequency. The shortest significant front and highest materially
+excited modes set the required arc-resolution comparison.
+
+Relative to rapid-closure pressure, the momentum-flux scale is
+\begin{equation}
+\frac{\rho_f U_0^2}{\Delta p_J}=\frac{U_0}{c_f}
+\simeq1.36\times10^{-3}.
+\end{equation}
+Assuming a characteristic acceleration $U_0/t_c$, an upper scale based on arc
+length for momentum storage is
+\begin{equation}
+\frac{\rho_f A_f\ell_b U_0/t_c}{A_f\Delta p_J}
+=\frac{\ell_b}{c_f t_c}\simeq0.10.
+\end{equation}
+The small flux ratio does not establish negligible storage. Its vector value,
+relationship to pressure gradients and distinction from liquid inertia in the
+structural mass model require review with local velocities. Do not duplicate
+liquid acceleration already represented in that model.
+
+Minimum absolute pressure and a justified phase threshold at 111 K must accompany
+the hydraulic result. LNG composition and the applicable threshold remain open.
+A formal single-phase benchmark outside its physical range cannot support an
+unrestricted design conclusion. A validity interval or extended model is needed;
+coupled cavitation experiments and calculations illustrate the altered dynamics
+\cite{tijsseling1996}.
+
+\section{Cold equilibrium and modal response}
+The teaching thermal strain is
+\begin{equation}
+\epsilon_{\rm th}=\alpha(T_c-T_0)=-0.002548.
+\end{equation}
+An unrestrained 6 m straight contracts by 15.288 mm. Actual supported-loop
+displacement and reactions require a static calculation; summing free length
+changes does not give a point's displacement.
+
+With cold equilibrium displacement $\vect u_c$ and surge increment $\vect w$,
+\begin{equation}
+\vect M\ddot{\vect w}+\vect C\dot{\vect w}+\vect K_t\vect w=\vect f'(t),
+\qquad \vect u=\vect u_c+\vect w.
+\end{equation}
+The reference state declares thermal loading, static pressure, gravity and support
+state. Unprestressed stiffness requires an explicit small-displacement/prestress
+approximation; otherwise $\vect K_t$ is the loaded-state tangent stiffness.
+Changing contact or guide state can invalidate a fixed modal basis.
+
+Write $\vect w=\sum_r\vect\phi_r q_r$, where $q_r$ is a modal coordinate.
+Multiplying the incremental equation by $\vect\phi_r^{\mathsf T}$ and using
+mass and stiffness orthogonality, with classical damping, decouples the modes.
+For $\vect K_t\vect\phi_r=\omega_r^2\vect M\vect\phi_r$,
+\begin{align}
+m_r&=\vect\phi_r^{\mathsf T}\vect M\vect\phi_r,&
+Q_r(t)&=\vect\phi_r^{\mathsf T}\vect f'(t),\\
+m_r\ddot q_r+2\zeta_r\omega_r m_r\dot q_r+
+m_r\omega_r^2q_r&=Q_r(t),&
+\omega_r&=2\pi f_r.
+\end{align}
+Here $\zeta_r$ is the dimensionless modal damping ratio and $\omega_r$ is angular
+natural frequency in $\mathrm{rad\,s^{-1}}$. Under a convention with dimensionless
+translational shapes, $q_r$ has units of metres and $m_r$ of kilograms; rotational
+shape entries then have units of inverse metres. Zero incremental initial motion
+means $q_r(0)=\dot q_r(0)=0$ about a settled pre-closure equilibrium.
+Use signed shapes and masses with identical normalisation, including moment work
+where applicable. Frequencies alone cannot determine amplitude. The first six
+in-plane modes are a starting set; response convergence determines truncation.
+
+Thermal movement is relative to installation, surge movement relative to cold
+pre-closure equilibrium, and reactions/stresses are total cold-plus-surge
+histories. Combine signed baseline and incremental components at the same time
+and location before taking peaks. Stress and reaction recovery require the FE
+model or verified operators, not bend displacements alone.
+
+\section{Subsequent comparisons}
+The required study is a cryogenic baseline and at least two modifications
+\cite{brief}. Proposed modifications are closure time alone and one documented
+loop dimension. Numerical settings remain open. Geometry changes require updated
+hydraulic stations and structural properties. A fixed-duration velocity-profile
+study is a separate proposed extension with a defined response objective and
+actuation constraints.
+
+Assess structural formulation, mesh, hydraulic resolution, integration timestep,
+modal truncation, damping and record duration separately. This document contains
+analytical expectations and input requirements, not executed results or rankings.
+
+\begin{thebibliography}{9}
+\bibitem{brief}
+UCL, \emph{MECH0074 CW1 2026/27}, version 5, pp.~3--4.
+Coursework requirements and teaching inputs supplied with the project.
+\bibitem{stage3}
+\emph{Part B -- Technical Stage 3: Expansion Loop Modes}.
+Team report supplied 27 November 2026, sections 2--7.
+Reported modelling choices, not an independently verified model.
+\bibitem{tijsseling1996}
+A.~S. Tijsseling, A.~E. Vardy and D. Fan,
+\emph{Fluid-structure interaction and cavitation in a single-elbow pipe system},
+Journal of Fluids and Structures, 10(4), 395--420, 1996.
+\url{https://doi.org/10.1006/jfls.1996.0025}.
+\end{thebibliography}
+\end{document}

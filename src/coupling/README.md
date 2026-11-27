@@ -1,5 +1,7 @@
 # Stage 4 · Coupled response of the cold expansion loop
 
+For the current physical formulation, begin with the [Stage 4 reading guide](../../docs/part-b/stage-4/README.md), [LaTeX derivation](../../docs/part-b/stage-4/formulation.tex) and [input contract](../../docs/part-b/stage-4/input-contract.md). The commands below describe the existing prototype and synthetic fixtures. They are not an import of the supplied Stage 3 model. The new preparation manifest is documentation only and is not read by this runner.
+
 **Question.** Does valve closure do appreciable work on a vibration mode of the cooled, liquid-filled loop? Which feasible change improves the response while preserving thermal flexibility? The assignment is in *MECH0074 CW1 2026/27 v5*, pp. 3–4. The workflow below can be exercised with synthetic records. The teaching geometry, support response and preferred design still require B1 and B3 inputs.
 
 ## Run the software pipeline
