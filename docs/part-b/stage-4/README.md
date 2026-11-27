@@ -1,6 +1,6 @@
 # Stage 4: first formulation and input handoff
 
-Current next step: [the straight-pipe pressure controls](pressure-check.md), with [the independent analytical derivation](pressure-check.tex). A standalone macro prepares four controls for owner execution: free capped, axially fixed, cap-load-excluded and equal-pressure specimens. This is pressure-formulation verification before a full-loop operating model; no pressure result has been received. The accepted thermal/gravity screen scope remains unchanged.
+Current focus: [the straight-pipe pressure controls](pressure-check.md), with [the independent analytical derivation](pressure-check.tex). All eight owner CSVs are now received. [The response review](pressure-result-review.tex) finds the four controls consistent with their analytical predictions and declared screens; solver-log and executed-input identity review remain pending. This supports pressure-formulation preparation before a full-loop operating model. No repeat solve is requested solely from these exports. The accepted thermal/gravity screen scope remains unchanged.
 
 Start with [formulation.tex](formulation.tex). It contains the scientific derivation, givens, assumptions and analytical expectations. This guide contains the learning sequence and local workflow.
 

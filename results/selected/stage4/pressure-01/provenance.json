@@ -1,0 +1,69 @@
+{
+  "received_date": "2026-11-27",
+  "status": "CSV response review consistent; solver log and executed-input identity pending",
+  "review_method": "Read supplied exports and compare with the documented analytical predictions; no numerical checker executed by the assistant",
+  "actual_run_directory": null,
+  "actual_solver_release": null,
+  "executed_source_commit": null,
+  "executed_macro_sha256": null,
+  "prepared_source_commit": "042ba00555759cda688a326825877c60857a39dc",
+  "prepared_macro_sha256": "32d9d8c6c7b6786dfaf88286baf6bc48f2fdb1442ea465bfd0ce4ba9ab2af190",
+  "solver_log_received": false,
+  "error_files_received": false,
+  "executed_macro_received": false,
+  "owner_checker_report_received": false,
+  "assistant_solver_execution": false,
+  "assistant_numerical_checker_execution": false,
+  "assistant_tests_execution": false,
+  "assistant_document_build": false,
+  "files": [
+    {
+      "filename": "PCheck_meta.csv",
+      "bytes": 558,
+      "sha256": "1d404988ce8de90f04df50c383bf925122cc3e6de2b33855f24f82e00bd683cf",
+      "data_rows": 17
+    },
+    {
+      "filename": "PCheck_cases.csv",
+      "bytes": 381,
+      "sha256": "7882bf81ba96245ef50cd2c195bccf6dcf24f967b5a47b13ab099b03b8bd48e2",
+      "data_rows": 4
+    },
+    {
+      "filename": "PCheck_nodes.csv",
+      "bytes": 5594,
+      "sha256": "0c10b1bff4c5346f7cd73eac8921eacbaa2bd266000291503f560f64a2486b0a",
+      "data_rows": 52
+    },
+    {
+      "filename": "PCheck_rotations.csv",
+      "bytes": 4400,
+      "sha256": "948d017df354cab6a8f5a7ddaa8a11a2e0db252678b9b58ba22c27d19599f55c",
+      "data_rows": 52
+    },
+    {
+      "filename": "PCheck_reactions.csv",
+      "bytes": 1024,
+      "sha256": "60c0e464eaba8e29b972312c5b2e920406f59ce7456402e176f4eedd24f4424d",
+      "data_rows": 25
+    },
+    {
+      "filename": "PCheck_elements.csv",
+      "bytes": 41508,
+      "sha256": "d0e39dedf7551fef0e5395579541d18690713bc0bd62b4f156d1b2359ef18e0b",
+      "data_rows": 864
+    },
+    {
+      "filename": "PCheck_stress.csv",
+      "bytes": 12134,
+      "sha256": "82040918c982b86c936159478a13a40e6bdc1419eaa3c3f235f65345c49cec83",
+      "data_rows": 192
+    },
+    {
+      "filename": "PCheck_targets.csv",
+      "bytes": 1659,
+      "sha256": "dc19307a3e17abaf92520d65589b0654d726f9b90e7f0f376e316840e1409047",
+      "data_rows": 48
+    }
+  ]
+}

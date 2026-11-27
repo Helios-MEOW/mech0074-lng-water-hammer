@@ -1,8 +1,8 @@
 # Stage 4: straight-pipe pressure controls
 
-The next question is whether our pressure formulation gives the correct wall stress, axial strain and support reactions. The completed thermal and gravity checks do not establish this. Read [the derivation](pressure-check.tex), then run [stage4_pressure_checks.mac](../../../models/ansys/stage4_pressure_checks.mac) in a fresh owner-controlled MAPDL session.
+This diagnostic asks whether our pressure formulation gives the correct wall stress, axial strain and support reactions. The completed thermal and gravity checks do not establish this. [The derivation](pressure-check.tex) specifies the controls implemented in [stage4_pressure_checks.mac](../../../models/ansys/stage4_pressure_checks.mac).
 
-This is prepared source, with no pressure-run results yet. The reference notebook is not an input. The existing loop macros and their received results are unchanged. No solver, numerical checker, test or document build was executed by the assistant.
+All eight owner CSVs have now been received. [The exported-response review](pressure-result-review.tex) finds the inspected quantities consistent with the analytical controls and declared screens. [The retained evidence](../../../results/selected/stage4/pressure-01/README.md) records the remaining solver-log and executed-input review; no repeat solve is requested solely from these exports. The reference notebook is not an input. The existing loop macros and their received results are unchanged. No solver, numerical checker, test or document build was executed by the assistant.
 
 ## What the model does
 
@@ -24,7 +24,7 @@ PNoCap is an idealised diagnostic, not an unsealed flowing pipe. PFree is an inc
 3. **One static solution:** no time history or dynamics is implied by the load-step coordinate of 1. A readable saved result set is required before response export. The raw CNVG flag is recorded but is not the sole gate, following the observed owner linear-solver behaviour.
 4. **Separate exports and predictions:** nodal motion, reactions, element forces and stress recovery are exported. Analytical targets are calculated solely from input dimensions, material and pressure. An export marker is not a passing verification result.
 
-The model is a candidate pressure formulation. Moving the loop from BEAM188 to pipe/elbow elements would need its own reproduction and sensitivity checks. This straight control does not address bend ovalisation, pressure stiffening, modal mass or transient response. The documentation uses Ansys 2024 R2 references; compatibility and recovery on your observed 2024 R1 installation await this run.
+The model is a candidate pressure formulation. Moving the loop from BEAM188 to pipe/elbow elements would need its own reproduction and sensitivity checks. This straight control does not address bend ovalisation, pressure stiffening, modal mass or transient response. The documentation uses Ansys 2024 R2 references. Earlier owner runs used 2024 R1; the actual pressure-run release and full completion record await its solver transcript.
 
 ## Retrieve and preserve the input on Arch
 
