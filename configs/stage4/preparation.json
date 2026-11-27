@@ -310,7 +310,7 @@
     }
   },
   "cold_operating_preparation": {
-    "status": "scoped gravity, straight-pipe and full-loop static response screens accepted; secondary evidence deferred to final owner ZIP; production pressure and terminal traction unresolved",
+    "status": "three-case combined linear cold-state batch prepared; owner execution and acceptance pending; prior component screens accepted",
     "guide_path": "docs/part-b/stage-4/cold-operating-baseline.md",
     "mathematics_path": "docs/part-b/stage-4/cold-operating-baseline.tex",
     "accepted_mesh_case": null,
@@ -319,8 +319,8 @@
       0,
       -9.81
     ],
-    "steady_pressure_representation": null,
-    "uniform_teaching_pressure_adopted": null,
+    "steady_pressure_representation": "uniform 700000 Pa internal / 101325 Pa external absolute; explicit illustrative baseline approximation",
+    "uniform_teaching_pressure_adopted": true,
     "loop_pressure_diagnostic": {
       "status": "declared linear static response screens accepted from owner checker and completed transcripts; zero-gravity warnings reviewed within diagnostic scope",
       "directory": "models/ansys/loop-pressure",
@@ -538,6 +538,43 @@
       "regression_results_received": false,
       "executed_source_commit_recorded": null,
       "python_version_recorded": null
+    },
+    "linear_cold_baseline": {
+      "status": "prepared_not_executed",
+      "directory": "models/ansys/cold-baseline",
+      "driver": "models/ansys/cold-baseline/run_cold_baseline.mac",
+      "shared_macro": "models/ansys/cold-baseline/b4_cold_case.mac",
+      "case_contract": "models/ansys/cold-baseline/cases.json",
+      "guide": "docs/part-b/stage-4/cold-state-run.md",
+      "derivation": "docs/part-b/stage-4/cold-state-superposition.tex",
+      "prepare_script": "scripts/stage4/prepare_cold_baseline.py",
+      "checker": "scripts/stage4/check_cold_baseline.py",
+      "case_names": [
+        "PH32",
+        "OL32",
+        "OX32"
+      ],
+      "expected_csv_count": 30,
+      "reference_cases": [
+        "PT32",
+        "PG32",
+        "PP32"
+      ],
+      "assumed_uniform_pressure": true,
+      "unloaded_installation_reference": true,
+      "terminal_reference_convention": "native caps at fixed terminals; endpoint-cancelled sensitivity retained separately",
+      "actual_network_terminal_traction": null,
+      "owner_execution_completed": false,
+      "response_screen_accepted": false,
+      "assistant_execution": false,
+      "regression_tests_executed": false,
+      "optional_pymapdl_route_verified": false
     }
+  },
+  "illustrative_network_preparation": {
+    "status": "owner authorised illustrative assumption; not executed",
+    "configuration": "configs/stage4/illustrative-network.json",
+    "physical_team_network_confirmed": false,
+    "four_hour_plan": "docs/part-b/stage-4/four-hour-run-plan.md"
   }
 }

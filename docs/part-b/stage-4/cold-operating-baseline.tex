@@ -15,8 +15,10 @@ support reactions and stress. It is distinct from the isolated thermal diagnosti
 The installation geometry is assumed stress-free at $T_i=293\,\mathrm{K}$;
 uniform cooldown reaches $T_c=111\,\mathrm{K}$. The operating state additionally
 requires a declared gravity model, steady-pressure representation and support
-interpretation. This specification prepares that calculation; it reports no
-operating-state solution or accepted production mesh.
+interpretation. The three-case PH32/OL32/OX32 batch now prepares that calculation; it reports
+no operating-state solution or accepted production mesh. The companion
+\texttt{cold-state-superposition.tex} specifies the adopted uniform pressures,
+unloaded reference, terminal conventions and exact component comparisons.
 
 The nominal source has four quarter-circle bends of radius $1.4\,\mathrm{m}$,
 two $6\,\mathrm{m}$ straight legs and a $4\,\mathrm{m}$ upper straight, with
@@ -110,8 +112,10 @@ The teaching pressure difference is
 \begin{equation}
 p_{g,0}=p_{i,0}-p_e=0.598675\,\mathrm{MPa}.
 \end{equation}
-Adopting this as a uniform loop pressure would be a modelling assumption;
-the local pre-closure pressure profile of the complete network is not yet given.
+Uniform supplied internal/external pressures are now adopted explicitly for
+the illustrative baseline. This does not establish the actual pre-closure
+network profile. Common ambient is included separately from this pressure
+difference in the combined-state batch.
 The surge increment is defined independently as
 \begin{equation}
 p'(s,t)=p_i(s,t)-p_i(s,0).
@@ -144,9 +148,10 @@ relation is
 Thus a postprocessed hoop-stress estimate alone does not demonstrate that the
 pressure-induced axial strain was represented in equilibrium.
 
-Two candidate approaches are an explicitly limited equivalent-load beam model
-with a justified pressure-strain/stress treatment, or a separately verified
-pipe-element formulation. No element substitution is made by this specification.
+The earlier alternatives were an equivalent-load beam model with an explicit
+pressure-strain treatment and a separately checked pipe-element formulation.
+The PIPE288 component screens are now accepted for this linear static scope,
+and the prepared combined batch uses that same formulation.
 The chosen implementation must state what is included, what is approximated,
 how terminal pressure thrust is handled, and how duplicate loading is prevented.
 Neither route automatically resolves local elbow ovalisation or establishes

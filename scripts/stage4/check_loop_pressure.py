@@ -132,8 +132,25 @@ def load_case(folder, cid, hashes):
     return tables
 
 
-def inspect_case(cid, data):
-    number, temperature, g, pressure, cancel = CASES[cid]
+def pressure_predictions(internal, external=0.):
+    """Signed wall thrust and free axial strain for both pressure surfaces."""
+    if not all(map(math.isfinite, (internal, external))):
+        raise ValueError("nonfinite pressure input")
+    thrust = internal*FLUID_AREA-external*(math.pi*.813**2/4)
+    lame = thrust/AREA
+    strain = (1-2*NU)*lame/MODULUS
+    return thrust, lame, strain, strain/(ALPHA*(111.-293.))
+
+
+def inspect_case(cid, data, *, case_values=None, external_pressure=0.,
+                 pressure_reference="increment"):
+    """The default still checks the original, unchanged four-case contract."""
+    number, temperature, g, pressure, cancel = CASES[cid] if case_values is None else case_values
+    if pressure_reference not in ("increment", "absolute"):
+        raise ValueError("unknown pressure reference")
+    if pressure_reference == "absolute" and min(pressure, external_pressure) < 0:
+        raise ValueError("negative absolute pressure")
+    thrust, lame, strain, scale = pressure_predictions(pressure, external_pressure)
     meta, audit = data["Metadata"], data["LoadBalance"]
     nodes, rots = data["NodeDisplacements"], data["NodalRotations"]
     anchors, terminals = data["AnchorReactions"], data["TerminalForces"]
@@ -150,17 +167,20 @@ def inspect_case(cid, data):
                     keyopt4=2., keyopt6=0., large_deflection=0., pressure_load_stiffness=0.,
                     prestress_requested=0., internal_fluid_material=2.,
                     additional_line_mass_kg_m=0., poisson_ratio=NU,
-                    target_internal_pressure_increment_Pa=pressure,
-                    external_pressure_increment_Pa=0., numerical_free_surface_Z_m=1.,
+                    numerical_free_surface_Z_m=1.,
                     head_datum_correction_Pa=455.*g, SFE_face1_input_Pa=pressure-455.*g,
-                    analytic_cap_thrust_N=pressure*FLUID_AREA,
-                    Lame_A_Pa=pressure*FLUID_AREA/AREA,
-                    free_pressure_strain_prediction=(1-2*NU)*pressure*FLUID_AREA/(MODULUS*AREA),
+                    analytic_cap_thrust_N=thrust,
+                    Lame_A_Pa=lame,
+                    free_pressure_strain_prediction=strain,
                     thermal_reference_strain_prediction=ALPHA*(111.-293.),
-                    pressure_to_PT32_scale_prediction=KAPPA if pressure else 0.,
+                    pressure_to_PT32_scale_prediction=scale,
                     terminal_cap_cancellation=cancel, area_analytic_m2=AREA,
                     I_analytic_m4=INERTIA, result_sets=1., result_load_step=1.,
                     result_substep=1., result_time=1., result_set_verified=1.)
+    expected[f"target_internal_{pressure_reference}_pressure_Pa" if pressure_reference == "absolute"
+             else "target_internal_pressure_increment_Pa"] = pressure
+    expected[f"external_{pressure_reference}_pressure_Pa" if pressure_reference == "absolute"
+             else "external_pressure_increment_Pa"] = external_pressure
     for key, target in expected.items():
         one(f"metadata:{key}", meta[key], target, 1e-12, 1e-12)
     # Read the raw flag for completeness only; it is not an acceptance gate.
@@ -211,7 +231,6 @@ def inspect_case(cid, data):
         tangents[node] = tangent
         for v, x in zip("XYZ", tangent):
             one(f"terminal tangent:{node}:{v}", meta[f"{label}_chord_tangent_{v}"], x, 1e-8)
-    thrust = pressure*FLUID_AREA
     corrections = {}
     for node, native_sign in ((1, -1.), (193, 1.)):
         native = tuple(native_sign*thrust*x for x in tangents[node])
@@ -343,7 +362,7 @@ def compare_cases(cases, c32, g32):
     return checks
 
 
-def inspect_logs(folder, cid, meta, hashes):
+def inspect_logs(folder, cid, meta, hashes, *, marker_prefix="B4_LOOP_CASE"):
     path = folder/f"{cid}_solver.out"
     result = dict(completion_verified=False, errors=[], warnings=[], missing=[], error_files=[])
     errfiles = sorted(folder.glob(f"{cid}*.err"))
@@ -353,10 +372,10 @@ def inspect_logs(folder, cid, meta, hashes):
         hashes[str(path)] = sha256(path)
         content = path.read_text(errors="replace")
         try:
-            if FAILURE.search(content):
+            if FAILURE.search(content) or marker_prefix+"_RESULT_SET_INVALID" in content:
                 raise ValueError("solver error or invalid-result marker")
             require_completed_static_set(content, meta)
-            if "B4_LOOP_CASE_EXPORTS_COMPLETE_REVIEW_CHECKS" not in {line.strip() for line in content.splitlines()}:
+            if marker_prefix+"_EXPORTS_COMPLETE_REVIEW_CHECKS" not in {line.strip() for line in content.splitlines()}:
                 raise ValueError("case export completion marker absent")
             releases = sorted(set(re.findall(r"RELEASE\s+(20\d{2}\s+R\d+)", content)))
             result.update(completion_verified=True, solver_releases=releases)

@@ -1,0 +1,174 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm]{geometry}
+\usepackage{amsmath,amssymb,booktabs}
+\usepackage[hidelinks]{hyperref}
+\newcommand{\vect}[1]{\boldsymbol{#1}}
+\title{Stage 4: Combined linear cold-state verification}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+
+\section{Definition and assumptions}
+The reference calculation combines thermal contraction, self-weight and
+steady pressure in the previously checked 192-element cubic PIPE288 chord
+model. It is a linear static reference, not an accepted prestressed dynamic
+state. No combined-state numerical results are reported here.
+
+\begin{center}
+\begin{tabular}{lll}
+\toprule
+Quantity & Value & Basis\\
+\midrule
+$D_o,D_i$ & $0.813,\ 0.79394\,\mathrm m$ & Brief\\
+$E,\alpha$ & $213.233\,\mathrm{GPa},\ 1.4\times10^{-5}\,\mathrm{K^{-1}}$ & Brief\\
+$\rho_s,\rho_f$ & $8000,\ 455\,\mathrm{kg\,m^{-3}}$ & Brief\\
+$T_i,T_c$ & $293,\ 111\,\mathrm K$ & Brief\\
+$p_i,p_o$ & $700000,\ 101325\,\mathrm{Pa}$ absolute & Brief; uniform adopted\\
+$\nu$ & $0.30$ & Retained assumption\\
+Physical gravity & $(0,0,-9.81)\,\mathrm{m\,s^{-2}}$ & Adopted orientation\\
+Support conditions & Both terminal nodes fully fixed & Reference idealisation\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The nominal unloaded geometry is assumed stress-free at $293\,\mathrm K$.
+Constant teaching properties apply throughout the comparison. Full absolute
+pressure loads are measured from this unloaded reference; common ambient is
+not silently discarded or applied twice. The horizontal XY loop has two
+$6\,\mathrm m$ straight legs, one $4\,\mathrm m$ upper straight and four
+quarter-circle bends of radius $1.4\,\mathrm m$. Geometric nonlinearity,
+prestress stiffness and pressure-load stiffness are disabled for this
+superposition check. Contained-fluid mass is counted once. Steady-flow
+momentum loads and flow-induced gyroscopic effects are omitted from this
+illustrative reference.
+
+\section{Absolute pressure decomposition}
+The earlier PP32 control applied an internal pressure increment of
+$p_g=598675\,\mathrm{Pa}$ with zero external increment. Linearity gives
+\begin{equation}
+ (p_i,p_o)=(p_g,0)+(p_o,p_o).
+\end{equation}
+The second pair defines PH32. Equal pressures on the inner and outer surfaces
+do not imply a stress-free wall. With $a=D_i/2$, $b=D_o/2$,
+$A_i=\pi a^2$, $A_o=\pi b^2$ and $A_s=A_o-A_i$, define
+\begin{equation}
+ T_p=p_iA_i-p_oA_o,\qquad A_L=\frac{T_p}{A_s}.
+\end{equation}
+For the axisymmetric Lam\'e pressure state,
+$\sigma_\theta+\sigma_r=2A_L$. The isotropic axial relation is
+\begin{equation}
+ \epsilon_x=\frac{\sigma_x-\nu(\sigma_\theta+\sigma_r)}{E}
+ +\epsilon_{\mathrm{th}},\qquad
+ \epsilon_{\mathrm{th}}=\alpha(T_c-T_i).
+\end{equation}
+For the native closed-end reference, the free pressure strain is
+\begin{equation}
+ \epsilon_p=\frac{(1-2\nu)T_p}{EA_s}.
+\end{equation}
+Consequently, the ambient component has $T_H=-p_oA_s$ and
+$\epsilon_H=-(1-2\nu)p_o/E$, both nonzero. Under the same fixed stiffness,
+its displacement, rotation, bending, shear, torsion and reaction fields obey
+the previously derived thermal analogy with
+\begin{equation}
+ \kappa_H=\frac{\epsilon_H}{\alpha(111-293)},\qquad
+ \vect u_H=\kappa_H\vect u_T,\qquad
+ N_{w,H}=\kappa_H N_{w,T}+T_H.
+\end{equation}
+The additive wall-force term is essential.
+
+\section{Combined equilibrium and its independent prediction}
+With unchanged material stiffness, geometry and zero prescribed anchor
+motions, the free equations for each component are
+\begin{equation}
+ \vect K_{ff}\vect u_j=\vect f_{j,f},
+ \qquad j\in\{T,G,P_g,H\}.
+\end{equation}
+Adding these equations produces the independently checkable prediction
+\begin{equation}
+ \vect u_{OL}=\vect u_T+\vect u_G+\vect u_{P_g}+\vect u_H.
+\end{equation}
+The same signed-field relation applies to reactions, rotations and consistent
+section resultants at corresponding locations. The thermal initial-strain and
+pressure constitutive terms must be included in the same reference convention.
+
+Independent extrema cannot be added. For example, nominal axial/bending
+extrema at one element end are recovered after summing the resultants:
+\begin{equation}
+ \sigma_{\max,\min}=
+ \frac{N_{OL}}{A_s}\ \pm\ \frac{b}{I}
+ \sqrt{M_{y,OL}^{2}+M_{z,OL}^{2}},
+ \qquad I=\frac{\pi}{4}(b^4-a^4).
+\end{equation}
+The expression is a nominal normal-stress measure, not von Mises stress or
+an elbow/weld stress-concentration assessment. Native equivalent-stress
+extrema are evaluated from the combined solution, without summing component
+equivalent stresses or mixing independently selected section locations.
+
+\section{Terminal convention}
+OL32 retains native end-cap contributions. OX32 applies only the endpoint
+corrections
+\begin{equation}
+ \Delta\vect f_s=+T_p\vect t_s,\qquad
+ \Delta\vect f_e=-T_p\vect t_e,
+\end{equation}
+using the actual first and last mesh-chord directions. Since these forces
+act on fully prescribed degrees of freedom, they leave the free equilibrium
+unchanged in this fixed-stiffness model:
+\begin{equation}
+ \vect u_{OX}=\vect u_{OL},\qquad
+ \vect R_{OX}-\vect R_{OL}=-\Delta\vect f.
+\end{equation}
+Section resultants and stresses should also remain identical. This comparison
+exposes the dependence of reported anchor forces on cut-boundary convention;
+it does not identify the actual traction supplied by a surrounding network.
+
+\section{Load balance and declared tolerances}
+The reference-frame acceleration is opposite to physical gravity. Native
+contained-fluid loading uses the same numerical free-surface datum and
+initial head cancellation as PG32. The target pressure at initial $z=0$ is
+therefore $p_i$, not $p_i+\rho_f gH$.
+
+For the uniform native-pressure model, element pressure/cap loads balance
+globally. The independent residual includes gravity and only the separately
+applied OX32 endpoint corrections:
+\begin{align}
+ \vect r_F&=\sum_a\vect R_a+\sum_e m_e\vect g
+                  +\sum_a\Delta\vect f_a,\\
+ \vect r_M&=\sum_a(\vect x_a\times\vect R_a+\vect M_a)
+ +\sum_e\vect x_{c,e}\times m_e\vect g
+ +\sum_a\vect x_a\times\Delta\vect f_a.
+\end{align}
+The force and moment limits remain
+$1\,\mathrm N+10^{-6}(W+2|T_p|)$ and
+$1\,\mathrm{N\,m}+10^{-6}(W+2|T_p|)(9.6\,\mathrm m)$.
+Superposition uses $|y-y_*|\leq a+10^{-6}|y_*|$, with floors
+$a=10^{-8}\,\mathrm m$, $10^{-8}\,\mathrm{rad}$, $1\,\mathrm N$ and
+$1\,\mathrm{N\,m}$ as appropriate. Ambient/thermal and terminal-identity
+tolerances are specified before execution in the accompanying case contract.
+They are numerical acceptance screens, not estimates of physical uncertainty.
+
+\section{Illustrative hydraulic placement and remaining scope}
+An explicitly illustrative $100\,\mathrm m$ reservoir-to-valve line is
+adopted for subsequent coupling. Centre the loop by its ideal arc length:
+\begin{equation}
+ L_{\mathrm{loop}}=2L_v+W+2\pi R,\qquad
+ s_0=\frac{L_{\mathrm{network}}-L_{\mathrm{loop}}}{2}.
+\end{equation}
+The four local bend-midpoint stations are
+\begin{equation}
+ \left(\frac{\pi R}{4},\ L_v+\frac{3\pi R}{4},
+ L_v+W+\frac{5\pi R}{4},\ 2L_v+W+\frac{7\pi R}{4}\right).
+\end{equation}
+Add $s_0$ to obtain reservoir-referenced stations. Geometry modifications
+require these stations to be recomputed. A common hydraulic clock must be
+retained; independent shifting of each bend history would erase propagation
+delays. These assumptions do not convert the benchmark into a measured team
+network.
+
+The baseline is only the fixed-stiffness reference. Its use in a subsequent
+dynamic calculation requires an explicit treatment of preload effects,
+damping, hydraulic resolution, structural mesh and timestep. Neither this
+specification nor an eventual superposition pass establishes physical surge
+validity, code compliance, local bend ovalisation or material-yield adequacy.
+\end{document}

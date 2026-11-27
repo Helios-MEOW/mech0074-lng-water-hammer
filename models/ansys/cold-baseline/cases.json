@@ -1,0 +1,104 @@
+{
+  "schema_version": 1,
+  "status": "prepared; no owner cold-state result received",
+  "units": "SI: m, kg, s, K, Pa",
+  "pressure_reference": "absolute internal and external; unloaded 293 K installation geometry is the displacement reference",
+  "model": {
+    "element": "PIPE288",
+    "keyopt3": 3,
+    "keyopt4": 2,
+    "keyopt6": 0,
+    "elements": 192,
+    "explicit_nodes": 193,
+    "quarter_bend_chords": 32,
+    "max_straight_element_m": 0.25,
+    "nonlinear_geometry": false,
+    "pressure_load_stiffness": false,
+    "prestress": false,
+    "supports": "two fully fixed terminals; no intermediate guides",
+    "loop_plane": "horizontal XY",
+    "physical_gravity_m_s2": [
+      0,
+      0,
+      -9.81
+    ]
+  },
+  "cases": {
+    "PH32": {
+      "case_number": 5,
+      "temperature_K": 293,
+      "gravity_m_s2": 0,
+      "internal_absolute_Pa": 101325,
+      "external_absolute_Pa": 101325,
+      "cancel_terminal_caps": 0
+    },
+    "OL32": {
+      "case_number": 6,
+      "temperature_K": 111,
+      "gravity_m_s2": 9.81,
+      "internal_absolute_Pa": 700000,
+      "external_absolute_Pa": 101325,
+      "cancel_terminal_caps": 0
+    },
+    "OX32": {
+      "case_number": 7,
+      "temperature_K": 111,
+      "gravity_m_s2": 9.81,
+      "internal_absolute_Pa": 700000,
+      "external_absolute_Pa": 101325,
+      "cancel_terminal_caps": 1
+    }
+  },
+  "component_references": [
+    "PT32",
+    "PG32",
+    "PP32"
+  ],
+  "identity": "OL32 = PT32 + PG32 + PP32 + PH32 for signed linear displacement, rotation, reaction and section-resultant fields only",
+  "terminal_interpretation": "OL32 retains native pressure caps as an explicit reference boundary convention; OX32 cancels only the two endpoint resultants. Neither alone establishes actual network continuation or physical anchor design loads.",
+  "uniform_initial_pressure_assumption": true,
+  "reference_installation": "unloaded and stress-free at 293 K; full common ambient is added once through PH32",
+  "expected_csvs_per_case": 10,
+  "response_tolerances": {
+    "superposition": {
+      "relative": 1e-06,
+      "displacement_floor_m": 1e-08,
+      "rotation_floor_rad": 1e-08,
+      "force_floor_N": 1.0,
+      "moment_floor_Nm": 1.0
+    },
+    "terminal_identity": {
+      "relative": 1e-06,
+      "displacement_floor_m": 1e-10,
+      "rotation_floor_rad": 1e-10,
+      "force_floor_N": 0.1,
+      "moment_floor_Nm": 0.1,
+      "stress_floor_Pa": 10.0
+    },
+    "ambient_thermal_identity": {
+      "relative": 0.001,
+      "displacement_floor_m": 1e-08,
+      "rotation_floor_rad": 1e-08,
+      "force_floor_N": 1.0,
+      "moment_floor_Nm": 1.0
+    }
+  },
+  "no_superposition_of": [
+    "resultant magnitudes",
+    "minima/maxima at independently selected fibres",
+    "von Mises stress"
+  ],
+  "balance_tolerances": "F: 1 N + 1e-6*(W+2*abs(pi*Ai-po*Ao)); M: 1 N m + 1e-6*(W+2*abs(pi*Ai-po*Ao))*9.6 m",
+  "candidate_parent_macro": "models/ansys/loop-pressure/b4_loop_case.mac",
+  "candidate_parent_sha256": "d87c46c5d06875d43c7f8c4cec5d6ffe8ee43ff6ce018ab9b343e1e231dabfe8",
+  "input_sha256": {
+    "run_cold_baseline.mac": "e2795a2b3b99949e02055cb4749679e0bd2ab676a2901e40cd8a5e97b64a7965",
+    "b4_cold_case.mac": "de06093105baff1856d485d0a1704df430e0a101f32d5ceef3577f720d35f7ed"
+  },
+  "secondary_evidence": "retain complete folder; owner supplies secondary files in final ZIP archives",
+  "limitations": [
+    "fixed-stiffness baseline, not a validated prestressed dynamic reference",
+    "no physical network or terminal-traction validation",
+    "no bend ovalisation, local weld stress or code compliance"
+  ]
+}
