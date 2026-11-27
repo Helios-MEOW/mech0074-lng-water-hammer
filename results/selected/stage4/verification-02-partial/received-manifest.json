@@ -1,23 +1,22 @@
 {
-  "status": "partial owner exports; full verification pending",
+  "status": "all nine case CSV sets received; current logs, executed snapshots and full checker review pending",
   "received_date": "2026-11-27",
   "source_commit_expected_not_hash_confirmed": "e7916ebefe437d59a0dcdfb04ca4583711037fa2",
   "executed_input_snapshots_received": false,
   "current_run_solver_logs_received": false,
   "native_files_received": false,
   "received_cases": [
+    "BFree",
+    "BFixed",
     "Zero",
     "L16",
     "L32",
-    "L64"
-  ],
-  "missing_case_csvs": [
-    "BFree",
-    "BFixed",
+    "L64",
     "C16",
     "C32",
     "C64"
   ],
+  "missing_case_csvs": [],
   "files": [
     {
       "name": "Zero_NodeDisplacements.csv",
@@ -138,6 +137,156 @@
       "sha256": "a1962225ab2bdd4029cdb4bdb3d8c33e135f9861704c69bf8689445734f173e9",
       "data_rows": 29,
       "bytes": 1012
+    },
+    {
+      "name": "BFree_NodeDisplacements.csv",
+      "sha256": "0777369a107e0ee8558c3adde7b9cc9c193fdd437c9fe359560b443068f47c21",
+      "data_rows": 13,
+      "bytes": 1645
+    },
+    {
+      "name": "BFree_NodalRotations.csv",
+      "sha256": "e1188635c4f7c6cdaffe622062efe5dc41c5deb91a693473a61adac7e6e2bba2",
+      "data_rows": 13,
+      "bytes": 904
+    },
+    {
+      "name": "BFree_AnchorReactions.csv",
+      "sha256": "b307a6a3ebb58bbee8363eaaae487e1a9d78fb595d78a01289c1e64ba0ebb669",
+      "data_rows": 1,
+      "bytes": 163
+    },
+    {
+      "name": "BFree_BeamEndResults.csv",
+      "sha256": "c562e46c3d3eeea7f8e25888b902c5e9cc89902c8255adb617885918d3d44d1c",
+      "data_rows": 24,
+      "bytes": 3012
+    },
+    {
+      "name": "BFree_Metadata.csv",
+      "sha256": "76c72a2ea6b3f6907d2622cc1ee2693a41a4b60d405a03ec04b96031f19e54f5",
+      "data_rows": 29,
+      "bytes": 1012
+    },
+    {
+      "name": "BFixed_NodeDisplacements.csv",
+      "sha256": "8daee5dae31d700796978cdc7918c8dc88b54bb20d9fd9bcd75034715d24f51e",
+      "data_rows": 13,
+      "bytes": 1645
+    },
+    {
+      "name": "BFixed_NodalRotations.csv",
+      "sha256": "e1188635c4f7c6cdaffe622062efe5dc41c5deb91a693473a61adac7e6e2bba2",
+      "data_rows": 13,
+      "bytes": 904
+    },
+    {
+      "name": "BFixed_AnchorReactions.csv",
+      "sha256": "faa9f300c28e2b303c8153311c4597ab9a14e4532f468395a77a091127c4dcbe",
+      "data_rows": 2,
+      "bytes": 287
+    },
+    {
+      "name": "BFixed_BeamEndResults.csv",
+      "sha256": "70c2067df5b0c997e0d477deaff419182b8bdcb2e1744cfbbf240dd7a0ad4f4e",
+      "data_rows": 24,
+      "bytes": 3012
+    },
+    {
+      "name": "BFixed_Metadata.csv",
+      "sha256": "4727efd9269c9d3b01f2c24a3e6be52db958ab30a95c5b8e9a34f0e86cd629ef",
+      "data_rows": 29,
+      "bytes": 1012
+    },
+    {
+      "name": "C16_NodeDisplacements.csv",
+      "sha256": "13d373b2a6cbc3628b88dd88e5e0550cd6436a929dbde914d788d3d23e99779b",
+      "data_rows": 97,
+      "bytes": 12061
+    },
+    {
+      "name": "C16_NodalRotations.csv",
+      "sha256": "b5715b046e35b1c62b266cc954fd5a0990ce10731b6bfabb5331afb8119128cd",
+      "data_rows": 97,
+      "bytes": 6532
+    },
+    {
+      "name": "C16_AnchorReactions.csv",
+      "sha256": "cddaca270b2063bfb184ecffb28bf0f1a191d3ad87d089f6ad7203f1b614c168",
+      "data_rows": 2,
+      "bytes": 287
+    },
+    {
+      "name": "C16_BeamEndResults.csv",
+      "sha256": "c066bc1443777d7712c682c5512138b7bea7c12186b985343ed050e7ad17a0cd",
+      "data_rows": 192,
+      "bytes": 23676
+    },
+    {
+      "name": "C16_Metadata.csv",
+      "sha256": "0101fd152a47628e1f0a3de7cce526feba506481655a9f9c28929db92a5ffe44",
+      "data_rows": 29,
+      "bytes": 1012
+    },
+    {
+      "name": "C32_NodeDisplacements.csv",
+      "sha256": "fa67ce98cd2cea43e0e4500759d4e8328a4794e7d112baad9acc4429f4660b55",
+      "data_rows": 193,
+      "bytes": 23965
+    },
+    {
+      "name": "C32_NodalRotations.csv",
+      "sha256": "208ccdb5aab597322e0d424312d975698e03f78d02cd9448a911f7be87580379",
+      "data_rows": 193,
+      "bytes": 12964
+    },
+    {
+      "name": "C32_AnchorReactions.csv",
+      "sha256": "a4c8c66cfc63ac0ce58b853c7fc67bcaeab0632d90b371d3ae3085539d05588b",
+      "data_rows": 2,
+      "bytes": 287
+    },
+    {
+      "name": "C32_BeamEndResults.csv",
+      "sha256": "88338744c07993e7e2f12e3def724ca55b9ba5089e49d86aa0df773ef20f64bd",
+      "data_rows": 384,
+      "bytes": 47292
+    },
+    {
+      "name": "C32_Metadata.csv",
+      "sha256": "f34ec6f5731703f3ecc7d1b5f5b3f845c489162f9add69dcf3f952dfc9a69956",
+      "data_rows": 29,
+      "bytes": 1012
+    },
+    {
+      "name": "C64_NodeDisplacements.csv",
+      "sha256": "887254f09de84daf760e83105cdfaf220ff2268f25d4424e06ae8c760189fe74",
+      "data_rows": 385,
+      "bytes": 47773
+    },
+    {
+      "name": "C64_NodalRotations.csv",
+      "sha256": "a50904911c909892f1395259241504fe0d20a8ee4eb37dd8eb2092f34d90abf2",
+      "data_rows": 385,
+      "bytes": 25828
+    },
+    {
+      "name": "C64_AnchorReactions.csv",
+      "sha256": "874b864214e002f89be88ceb5cbaebe99c9759db77b610c2fd617bd9ba37f697",
+      "data_rows": 2,
+      "bytes": 287
+    },
+    {
+      "name": "C64_BeamEndResults.csv",
+      "sha256": "f5639c37a12fa49ccec6e9f9c0a31393dac1f89a2bf621dc8719771305ed9980",
+      "data_rows": 768,
+      "bytes": 94524
+    },
+    {
+      "name": "C64_Metadata.csv",
+      "sha256": "2bc54b017ae5e053ab2e22332af4f4277b1850444555ea8456874f678c0c1165",
+      "data_rows": 29,
+      "bytes": 1012
     }
   ],
   "L16_matches_initial_export_bytes": {
@@ -145,5 +294,8 @@
     "NodalRotations": true,
     "AnchorReactions": true,
     "BeamEndResults": true
-  }
+  },
+  "received_csv_count": 45,
+  "owner_checker_report_received": false,
+  "review_path": "docs/part-b/stage-4/thermal-verification-review.tex"
 }

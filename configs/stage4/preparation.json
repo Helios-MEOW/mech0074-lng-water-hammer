@@ -230,7 +230,7 @@
     "beam_result_location": "KEYOPT(3)=0: centroidal SMISC values repeated in end I/J output slots"
   },
   "thermal_verification": {
-    "status": "partial owner CSVs received for Zero and L16/L32/L64; sampled linear responses stable; full suite/log review pending",
+    "status": "all 45 owner CSVs received; analytical bar responses and tracked loop trends consistent; current logs, input hashes and full checker review pending",
     "guide_path": "docs/part-b/stage-4/verification.md",
     "mathematics_path": "docs/part-b/stage-4/verification.tex",
     "native_driver_path": "models/ansys/verification/run_verification.mac",
@@ -263,19 +263,20 @@
     "owner_partial_run_evidence_received": true,
     "full_suite_evidence_complete": false,
     "received_case_csvs": [
+      "BFree",
+      "BFixed",
       "Zero",
       "L16",
       "L32",
-      "L64"
-    ],
-    "pending_case_csvs": [
-      "BFree",
-      "BFixed",
+      "L64",
       "C16",
       "C32",
       "C64"
     ],
+    "pending_case_csvs": [],
     "partial_export_record": "results/selected/stage4/verification-02-partial/README.md",
-    "linear_mesh_review": "docs/part-b/stage-4/linear-mesh-review.tex"
+    "linear_mesh_review": "docs/part-b/stage-4/linear-mesh-review.tex",
+    "owner_csv_exports_complete": true,
+    "comparative_review": "docs/part-b/stage-4/thermal-verification-review.tex"
   }
 }
