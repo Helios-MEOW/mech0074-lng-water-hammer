@@ -29,7 +29,7 @@ Copy the **whole** `b4trans01` folder to `N:\Desktop\b4trans01` in the Windows s
 /INPUT,run_transient_study,mac
 ```
 
-The macros clear the current model between cases. The generated force tables are checked after reading, before solving. A 0.1 s zero-surge control runs first; the main batch proceeds only if its incremental displacement, force and nominal-stress drift satisfy the stated limits.
+The macros clear the current model between cases. The generated force tables are checked after reading, before solving. Stored time and force columns are copied to ordinary ARRAY parameters for row-based checks; TABLE expressions are evaluated only at physical time coordinates. A 0.1 s zero-surge control runs first; the main batch proceeds only if its incremental displacement, force and nominal-stress drift satisfy the stated limits.
 
 | Case | Purpose | Change from baseline |
 | --- | --- | --- |
@@ -49,7 +49,7 @@ The two zero-gravity thermal controls may repeat the previously reviewed free-su
 
 ## 3. Send one compact ZIP
 
-After the batch finishes, in Windows PowerShell run:
+After the batch finishes or stops, **exit MAPDL normally** to release worker error/output files. Wait for its worker processes to close. `pack_exports.ps1` is a script file; it creates a ZIP beside the run directory, not a subfolder. In Windows PowerShell run:
 
 ```powershell
 & 'N:\Desktop\b4trans01\pack_exports.ps1'
@@ -63,7 +63,13 @@ Get-ChildItem -LiteralPath 'N:\Desktop\b4trans01' -File |
   Compress-Archive -DestinationPath 'N:\Desktop\b4trans01_exports.zip'
 ```
 
-Upload `b4trans01_exports.zip`. No separate Python export-check command is required before sending it. Preserve the entire original directory, including `.rst` and database files; those are excluded from the compact ZIP. The archive includes pressure histories, signed modal forces, response histories, anchor reactions, bend motions, scalar summaries, model snapshots, preparation records and error/output logs.
+Upload the ZIP named in the script's `Prepared` message. It normally uses `b4trans01_exports.zip`; if an archive already exists, it chooses a unique new name and preserves the old file. The script checks exclusive readability first and stops with the locked filename if MAPDL still holds a file. It never silently excludes logs and publishes the final archive only after compression succeeds. No separate Python export-check command is required before sending it. Preserve the entire original directory, including `.rst` and database files; those are excluded from the compact ZIP. The archive includes pressure histories, signed modal forces, response histories, anchor reactions, bend motions, scalar summaries, model snapshots, preparation records and error/output logs.
+
+### Recovery from the first transient preparation
+
+The owner's `b4trans02` attempt completed the Z0 cold static solve but stopped before transient integration at `B4_TRANSIENT_FORCE_TABLE_INVALID`. The original guard mistakenly used a TABLE expression as an integer-row lookup. For a time table, that expression returns an interpolated load, so a zero-force table was incorrectly compared against a nonzero time. The corrected preparer retains the guard and checks ARRAY copies of the stored columns. [The received startup record](../../../results/selected/stage4/transient-02-startup/README.md) records the scope and evidence.
+
+Pull the updated branch, retain `b4trans02`, and prepare a fresh folder such as `b4trans03` using the existing extracted modal input folder. Copy the complete new folder to Citrix and run its driver there. No modal solve is repeated. The corrected native checks still require owner execution; a source fix is not a transient pass.
 
 ## Interpretation and next decision
 

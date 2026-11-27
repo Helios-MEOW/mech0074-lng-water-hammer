@@ -86,19 +86,26 @@ def write_case(folder,case,spec,model,damping_model,network,hydraulic):
     f=damping_model['first_six_in_plane']
     alpha,beta=rayleigh(case['zeta'],f[0]['frequency_Hz'],f[5]['frequency_Hz'])
     times=hydraulic['time_s'];p=hydraulic['pressure_increment_Pa'];factor=0. if case['zero'] else 1.
-    table_lines=['! Time-indexed incremental forces; no pressure-SFE increment.', '*DIM,BNODE,ARRAY,4','TABLE_OK = 1']
+    table_lines=['! Time-indexed incremental forces; no pressure-SFE increment.',
+        '! TABLE expressions interpolate by physical coordinate; raw checks use ARRAY copies.',
+        '*DIM,BNODE,ARRAY,4','*DIM,TCHK,ARRAY,NHYD','*DIM,FCHK,ARRAY,NHYD','TABLE_OK = 1']
     for b in bends:
         ib=b['bend'];node=b['node'];table_lines.append(f'BNODE({ib}) = {node}')
         for axis,index in [('X',0),('Y',1)]:
             tab=f'F{ib}{axis}';filename=f'{runid}_B{ib}{axis}'
             force=[factor*AREA*row[ib-1]*b['direction'][index] for row in p]
             write_csv(folder/(filename+'.csv'),['Solver_time_s','Force_N'],zip((t+TINIT for t in times),force))
-            table_lines.extend([f'*DIM,{tab},TABLE,NHYD,1,1,TIME',f'*TREAD,{tab},{filename},csv,,1'])
-            # Check zero-index time column, endpoint and an interior value before solving.
+            table_lines.extend([f'*DIM,{tab},TABLE,NHYD,1,1,TIME',f'*TREAD,{tab},{filename},csv,,1',
+                '*VLEN,NHYD',f'*VFUN,TCHK(1),COPY,{tab}(1,0)',
+                '*VLEN,NHYD',f'*VFUN,FCHK(1),COPY,{tab}(1,1)'])
+            # VFUN reads stored vector entries; scalar TABLE expressions instead interpolate.
+            # Check raw time/force columns and evaluate the table at a physical time.
             for j in sorted({0,len(times)//3,len(times)-1}):
-                table_lines.extend([f'*IF,ABS({tab}({j+1},0)-{times[j]+TINIT:.14e}),GT,1E-10,THEN',
+                table_lines.extend([f'*IF,ABS(TCHK({j+1})-{times[j]+TINIT:.14e}),GT,1E-10,THEN',
                     '  TABLE_OK = 0','*ENDIF',
-                    f'*IF,ABS({tab}({j+1},1)-({force[j]:.14e})),GT,1E-5,THEN','  TABLE_OK = 0','*ENDIF'])
+                    f'*IF,ABS(FCHK({j+1})-({force[j]:.14e})),GT,1E-5,THEN','  TABLE_OK = 0','*ENDIF',
+                    f'TQ = {times[j]+TINIT:.14e}',f'FQ = {tab}(TQ)',
+                    f'*IF,ABS(FQ-({force[j]:.14e})),GT,1E-5,THEN','  TABLE_OK = 0','*ENDIF'])
             table_lines.append(f'F,{node},F{axis},%{tab}%')
     (folder/f'{runid}_tables.mac').write_text('\n'.join(table_lines)+'\n')
     steps=round(case['duration_s']/case['dt_s'])
