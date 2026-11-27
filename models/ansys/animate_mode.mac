@@ -1,0 +1,12 @@
+! Run only in the interactive session holding the solved Stage 3 model/results.
+! Mode 2 is the first in-plane mode in the supplied 27 November run.
+! Choose another mode by changing VIEWMODE; the mode order can change with design.
+! Geometry scale and playback speed are illustrative, not a surge prediction.
+VIEWMODE = 2
+/POST1
+SET,1,VIEWMODE
+RSYS,0
+/ESHAPE,1
+/DSCALE,1,AUTO
+PLDISP,2
+ANMODE,30,0.05,5,1

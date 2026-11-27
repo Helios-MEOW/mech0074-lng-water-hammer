@@ -6,6 +6,8 @@ Develop the coursework in stages with the owner. Explain the engineering questio
 
 The assistant prepares and reviews repository content. The owner executes all computations on their own computer. Do not run simulations, numerical scripts, tests, notebooks, parameter sweeps, solver jobs or document builds in assistant/cloud environments. Do not introduce GitHub Actions, Colab, Codespaces or remote execution as a substitute. GitHub is for source control and review. Repository reads, documentation edits and commits do not constitute simulation evidence.
 
+On 27 November the owner explicitly chose the UCL Windows session accessed through Citrix for ANSYS execution. Owner-launched jobs in that session are authorised; they execute on UCL infrastructure rather than the Arch display client. This choice does not authorise assistant-hosted computations.
+
 Older run records describe historical work only; they do not authorize new execution. The current local-only agreement supersedes older computing advice.
 
 ## Branches
@@ -30,7 +32,7 @@ Read the canonical [AGENTS.md on main](https://github.com/Helios-MEOW/mech0074-l
 5. Review the owner's logs and figures; record actual results separately from expectations.
 6. Investigate a specific discrepancy or modelling limitation, then decide the next increment together.
 
-Current focus on this branch: B4 force derivation and native-model handoff following the supplied Stage 3 report and APDL macro. Start with [the B4 reading guide](stage-4/README.md). The macro establishes the source geometry, element settings and restraints; the next step is owner-local reproduction of its unprestressed modal analysis using the prepared handoff copy. Executed modal data and hydraulic network placement are still needed. No simulation, test or document build has been executed by the assistant for this preparation increment.
+Current focus on this branch: thermal-only static preparation and modal animation after receipt of owner-generated Stage 3 modal CSVs. Start with [the B4 reading guide](stage-4/README.md), then [the thermal diagnostic](stage-4/cooldown.md). Uploaded modal records passed the documented completeness checks; full solver evidence and hydraulic network placement remain outstanding. The prepared PyMAPDL runner launches the same standalone thermal macro on the owner-selected ANSYS host. No simulation, test, animation render or document build has been executed by the assistant for this increment.
 
 The independent B1 closure-profile work remains on [the B1 branch](https://github.com/Helios-MEOW/mech0074-lng-water-hammer/tree/Helios-MEOW/b1-pressure-waves). A proposed profile is not a completed hydraulic or coupled-response result.
 

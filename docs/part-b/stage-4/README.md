@@ -2,7 +2,9 @@
 
 Start with [formulation.tex](formulation.tex). It contains the scientific derivation, givens, assumptions and analytical expectations. This guide contains the learning sequence and local workflow.
 
-This increment prepares the physical specification. No simulation, numerical script, test or LaTeX build was executed for it. The supplied Stage 3 macro now provides a reproducible model definition. Its source has been inspected but no modal output has been reproduced locally. The existing synthetic examples remain examples.
+The owner supplied modal exports on 27 November 2026 from ANSYS 2024 R1. The inspected files contain 30 modes, 97 node coordinates and 2,910 records in each eigenvector export; the supplied error file contains one LTOP naming warning and no errors. The full solver output, native databases and conventions file were not included, so complete-run verification remains open. The existing synthetic examples remain examples.
+
+Continue with [the animation and thermal-diagnostic guide](cooldown.md) and [its LaTeX derivation](cooldown.tex). The next calculation isolates thermal contraction before the full operating equilibrium. A self-contained MAPDL macro and optional PyMAPDL runner are prepared, not runtime-validated. No solver job, numerical script, test, animation render or document build was executed by the assistant for this increment.
 
 ## Work through the first calculation
 
@@ -30,8 +32,8 @@ Do not copy a frequency from the report into the synthetic modes file and treat 
 | --- | --- | --- |
 | Force signs, moment transfer and analytical balance derivation | Yes | Exact geometry to apply the derivation |
 | Source and interface specification | Yes | Model and hydraulic exports |
-| Reproduce the Stage 3 model locally | Source and handoff macro ready | Local Mechanical APDL installation/licence and owner execution |
-| Establish cold equilibrium | Formulation now | Actual model, load conventions and support state |
+| Review the Stage 3 reproduction | Modal CSV checks completed | Full solver output and retained native files for complete verification |
+| Establish cold equilibrium | Thermal-only diagnostic prepared | Owner-run diagnostic; steady-load conventions and support-state review |
 | Map local pressure histories | Interface ready | Bend stations in the agreed network and simultaneous pressure histories |
 | Calculate displacement, reactions and stress | Wait for numerical handoff | Cold model, loads, damping and output definitions |
 | Compare feasible modifications | Define cases now | Valid baseline and verified modified cases |
@@ -60,8 +62,8 @@ These are owner-executed commands; compilation has not been checked here. The bi
 
 ## Native model received
 
-Continue with [the native-model run guide](../../../../models/ansys/README.md) and [native-geometry.tex](native-geometry.tex). The macro confirms the straight-length convention, endpoint anchors and mid-arc node mapping. The first executable step is an unprestressed modal reproduction on the owner's computer. The source and a derived handoff copy are retained separately.
+Continue with [the native-model run guide](../../../../models/ansys/README.md) and [native-geometry.tex](native-geometry.tex). The macro confirms the straight-length convention, endpoint anchors and mid-arc node mapping. The owner has supplied unprestressed modal exports from the derived handoff copy. The source and that reproduction macro are retained unchanged.
 
 For the supplied mesh, the bend midpoint nodes are 9, 37, 61 and 89. Their local arc stations are approximately 1.09956, 9.29867, 15.49779 and 23.69690 m. The reservoir offset and full hydraulic network remain unknown. No physical bend-pressure CSV is generated from these local coordinates alone.
 
-The native handoff guide specifies expected output counts and source-derived checks. No ANSYS run, test, geometry preview or LaTeX build has been performed for this increment.
+The native handoff guide specifies expected output counts and source-derived checks. The owner-generated modal exports were inspected; the thermal calculation remains unexecuted. No assistant solver run, test, animation rendering or LaTeX build has been performed for this increment.

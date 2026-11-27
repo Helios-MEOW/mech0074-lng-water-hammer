@@ -19,7 +19,7 @@
       "archive_sha256": "b8b02cd601d11bed3b7d6ff29a6db96e27010013a224eacc4a0b581224cdc19a",
       "source_macro_path": "models/ansys/source/ExpansionLoop_Modal_Displacements.mac",
       "source_macro_sha256": "f61526900bd18d91fe1d86dd14d18ef69abe9d9f12421d63153d5f2a58bb9c08",
-      "inspection_status": "source inspected; not executed"
+      "inspection_status": "source inspected; owner modal CSVs received; full solver evidence incomplete"
     }
   },
   "reported_stage3": {
@@ -149,7 +149,8 @@
   ],
   "execution": {
     "owner_local_only": true,
-    "new_results_available": false
+    "new_results_available": true,
+    "owner_selected_solver_host": "UCL Windows session accessed through Citrix; owner execution only"
   },
   "native_model": {
     "handoff_macro_path": "models/ansys/stage3_handoff.mac",
@@ -191,6 +192,32 @@
     "added_liquid_mass_expression": "RHO_LNG * PI * DIN**2 / 4 via beam SECCONTROL ADDMAS",
     "requested_modal_normalisation": "mass matrix",
     "cold_equilibrium_solved": false,
-    "owner_reproduction_completed": false
+    "owner_reproduction_completed": false,
+    "owner_reproduction_evidence": "30 modal records and 97-node eigenvector coverage inspected; completion and normalisation verification incomplete",
+    "received_output_archive": {
+      "filename": "OneDrive_1_27-11-2026.zip",
+      "sha256": "11dd5d759c6318bea1efe2700544a64c21a88fafb7ccf7af141eab477d357f13",
+      "release_from_error_header": "ANSYS 2024 R1",
+      "supplied_error_log": "one LTOP naming warning; no errors",
+      "full_solver_output_received": false,
+      "native_database_received": false,
+      "conventions_received": false
+    }
+  },
+  "thermal_diagnostic": {
+    "macro_path": "models/ansys/stage4_cooldown.mac",
+    "runner_path": "scripts/stage4/run_cooldown.py",
+    "status": "prepared; not runtime-validated",
+    "full_operating_baseline": false,
+    "stress_free_reference_temperature_K": 293,
+    "reference_temperature_basis": "explicit diagnostic assumption applied to source coordinates",
+    "uniform_temperature_K": 111,
+    "constant_E_Pa": 213233000000,
+    "constant_alpha_per_K": 1.4e-05,
+    "support_configuration": "two end anchors; six DOFs fixed; no intermediate guides",
+    "geometric_nonlinearity": false,
+    "steady_pressure_included": false,
+    "gravity_included": false,
+    "owner_run_completed": false
   }
 }

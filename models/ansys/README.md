@@ -1,6 +1,6 @@
 # Native Stage 3 model handoff
 
-The supplied Stage_3_ansys.zip contains a Mechanical APDL macro and usage notes. It does not contain an executed result database or the exported modal CSV files.
+The original Stage_3_ansys.zip contains a Mechanical APDL macro and usage notes. The owner subsequently supplied modal CSV exports on 27 November 2026; see the received-output record below. Native result files were not included in that upload.
 
 ## Source and reproduction
 
@@ -88,3 +88,19 @@ Mid-arc node numbers depend on the mesh. The export recalculates them for even N
 Local stations must be shifted by the reservoir-to-first-bend distance before matching physical pressure histories. Neither that offset nor the complete hydraulic network length is present in the macro.
 
 An analytical line-mass calculation and an analytical arc-length total are not a verification of the assembled FE mass matrix. The straight beam chords approximate the curved route, and formulation/mass/mesh checks remain separate from this handoff.
+
+## Received owner outputs — 27 November 2026
+
+Archive: `OneDrive_1_27-11-2026.zip`.
+SHA-256: `11dd5d759c6318bea1efe2700544a64c21a88fafb7ccf7af141eab477d357f13`.
+The supplied `B3Handoff0.err` identifies ANSYS 2024 R1. It contains one LTOP naming warning and no errors. File inspection found 30 frequencies and matching summary frequencies, 97 unique coordinate nodes, four expected bend nodes, and 2,910 unique finite records in each translation/rotation file. All six modal components at nodes 1 and 97 are zero. These are supplied-data checks, not an assistant solver run or independent FE validation.
+
+The first six modes classified by the exported translation weighting as in-plane are 2, 5, 6, 7, 10 and 11, at 7.390489008, 28.63258308, 33.91262343, 36.63216751, 57.32398377 and 79.21904244 Hz. The lowest overall mode is out of plane at 3.958178485 Hz. Classification is not effective modal mass or a proof that a mode is excited by the actual bend loads.
+
+`B3Handoff_Conventions.txt`, complete solver output, the executed macro snapshot, `ExpansionLoop.CDB` and native database/result files were not supplied. Their omission from the ZIP does not establish a run failure. Preserve the full owner run folder; do not rerun solely because these files were omitted from the upload. Complete solver-termination and mass-normalisation verification remain pending.
+
+## Thermal diagnostic and animation
+
+[animate_mode.mac](animate_mode.mac) animates an existing modal result in an interactive graphics session. [stage4_cooldown.mac](stage4_cooldown.mac) builds a separate thermal-only diagnostic from the same source geometry. Its source modulus is explicitly replaced by the coursework value, and its LTOP parameter is renamed WTOP. The original modal source and reproduced handoff copy remain unchanged.
+
+Use [the thermal and animation guide](../../docs/part-b/stage-4/cooldown.md) for the derivation, fresh-directory launch instructions, optional Python runner and expected checks. The new calculation excludes steady pressure and gravity and is not yet the full cold operating baseline. Its solver execution and runtime verification are pending owner action.
