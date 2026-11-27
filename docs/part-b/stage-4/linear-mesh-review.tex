@@ -100,9 +100,11 @@ The BFree and BFixed analytical benchmark exports and the C16, C32 and C64
 cubic-series exports are now available; their comparison is documented in
 \texttt{thermal-verification-review.tex}. The owner checker report now passes
 all 308 case checks and 42 response comparisons, including the global exported
-stress extrema and maximum sampled nodal displacement. Its only recorded blocker
-is the missing original shared macro. The case contract was restored after the
-run for postprocessing. Raw solver logs and native database/result identity remain
+stress extrema and maximum sampled nodal displacement. The report predates the owner's confirmation that the shared macro supplied in
+the conversation was used. Its retained source matches the expected hash; only
+the transferred run-folder copy was absent. This owner-confirmed source identity
+allows baseline preparation to proceed without another thermal solve. The case
+contract was restored after the run for postprocessing. Raw solver logs and native database/result identity remain
 to be reviewed. The earlier BFree logs describe a separate stopped attempt and
 cannot supply termination evidence for these new exports.
 

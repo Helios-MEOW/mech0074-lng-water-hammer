@@ -16,9 +16,10 @@ and the expected data-row counts. The byte-preserved exports and provenance
 manifest are retained in
 \texttt{results/selected/stage4/verification-02-partial/}.
 The owner checker report dated 27 November 2026, 17:43:48 UTC, is also retained
-byte-for-byte. Its hashes match all 45 previously received CSVs. The directory
-remains labelled partial because the original shared macro and raw current-run
-solver evidence have not yet been reviewed together with that report.
+byte-for-byte. Its hashes match all 45 previously received CSVs. The owner subsequently confirmed use of the macro supplied in the conversation;
+the retained source matches the contract's expected hash. The directory retains
+its historical name. Raw current-run solver and native-file identity review
+remain open.
 
 This review combines inspection of supplied tables with the owner's numerical
 checker output. It does not report an assistant-executed calculation or claim
@@ -184,7 +185,13 @@ input provenance. The only recorded provenance failure concerns
 this file is missing from the transferred folder. The driver hash matches the
 contract. The case contract was restored from the repository after the run for
 postprocessing and is not represented as an original retained run input.
-The original source commit is explicitly unrecorded.
+The original source commit is explicitly unrecorded. The owner subsequently
+confirmed that the macro used was the one downloaded from this conversation.
+The retained repository source has the expected SHA-256 recorded in the manifest.
+We therefore record source identity as owner-confirmed and the absent transferred
+copy as a recoverable packaging omission. This does not claim an independently
+retained execution-time snapshot or alter the earlier report. No repeat thermal
+solve or additional recovery of this macro is required for baseline preparation.
 
 The owner separately reported seven checker regression tests passing locally.
 That terminal result tests checker behaviour and is distinct from the physical
@@ -194,11 +201,13 @@ C32, with 192 cubic elements, 32 chords per quarter bend and maximum straight
 element length $0.25\,\mathrm{m}$, is a provisional candidate for the next
 operating-baseline preparation. All six C32-to-C64 differences are below
 $0.01\%$; the finer mesh has twice as many elements. This selection remains
-provisional pending provenance and raw-log review, and does not establish dynamic
+provisional pending raw-log and native-file identity review, and does not establish dynamic
 convergence or a continuum-error bound.
 
-Recover the original shared macro and review the current solver output/error
-files. The directory listing also shows a later C64 database save; preserve its
+The supplied macro can be restored to the local run folder with a note recording
+its owner-confirmed source and the later restoration. Any regenerated checker
+report must be kept separately from the original. Review the current solver
+output/error files as the remaining evidence task. The directory listing also shows a later C64 database save; preserve its
 \texttt{.dbb} backup and later command log for identity review. The checker tests
 native file presence, not database-to-result consistency. The earlier stopped
 BFree logs cannot supply completion evidence for this run. No final production

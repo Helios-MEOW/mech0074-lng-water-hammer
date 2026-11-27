@@ -1,5 +1,5 @@
 {
-  "status": "all 45 CSVs and owner checker report received; all case and comparison checks pass; original shared macro missing and raw solver/native identity review pending",
+  "status": "all 45 CSVs and owner checker report received; all case and comparison checks pass; supplied macro identity owner-confirmed; raw solver/native identity review pending",
   "received_date": "2026-11-27",
   "source_commit_expected_not_hash_confirmed": "e7916ebefe437d59a0dcdfb04ca4583711037fa2",
   "executed_input_snapshots_received": false,
@@ -322,5 +322,19 @@
     "sha256": "d1e0925e063de6d4189c8eacf8f115fd64386daed7018f91dc1196d2d8bf41e9",
     "bytes": 16439,
     "source": "owner terminal listing and driver/shared-macro hash command output"
+  },
+  "shared_macro_source_confirmation": {
+    "status": "owner_confirmed_supplied_macro_used",
+    "confirmation_date": "2026-11-27",
+    "basis": "Owner confirms the executed macro was the file downloaded from this conversation.",
+    "source_path": "models/ansys/verification/b4_verify_case.mac",
+    "retained_source_at_commit": "3a3f5a8851816d82912dc1ddb6ed623bca013f08",
+    "sha256": "b7477209d4664cdfcd5447f3b95506b10df4c6a8e3f7393f54e64cd859af924e",
+    "retained_source_matches_expected_hash": true,
+    "execution_time_snapshot_independently_received": false,
+    "run_folder_copy_at_report_time": "absent",
+    "local_copy_restoration_confirmed": false,
+    "blocks_operating_baseline_preparation": false,
+    "repeat_thermal_solve_required_for_this_omission": false
   }
 }
