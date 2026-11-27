@@ -1,12 +1,46 @@
 """Owner-run parser/checker regression tests; no ANSYS installation required."""
 import tempfile
+import shutil
 import unittest
 from pathlib import Path
+from unittest.mock import patch
 
-from scripts.stage4.check_verification import compare_cases, equilibrium, indexed, read_rows, scaled_change, require_completed_static_set
+from scripts.stage4.check_verification import collect, compare_cases, equilibrium, indexed, read_rows, scaled_change, require_completed_static_set
 
 
 class VerificationCheckerTests(unittest.TestCase):
+    def test_unknown_commit_keeps_snapshot_hash_gate(self):
+        # Isolate provenance from numerical checks. These mocked responses do not
+        # stand in for an ANSYS run or test numerical acceptance of a real model.
+        source = Path(__file__).resolve().parents[1]/"models/ansys/verification"
+        comparisons = [dict(kind="mesh",case_a="L16",case_b="L32",pass_screen=True),
+                       dict(kind="interpolation",case_a="L64",case_b="C64",pass_screen=True)]
+        for fault in (None,"modified_macro","missing_macro","changed_contract"):
+            with self.subTest(fault=fault), tempfile.TemporaryDirectory() as td:
+                folder = Path(td)
+                for name in ("run_verification.mac","b4_verify_case.mac","cases.json"):
+                    shutil.copyfile(source/name,folder/name)
+                macro = folder/"b4_verify_case.mac"
+                if fault == "modified_macro":
+                    macro.write_bytes(macro.read_bytes()+b"\n! changed input\n")
+                elif fault == "missing_macro":
+                    macro.unlink()
+                elif fault == "changed_contract":
+                    (folder/"cases.json").write_text("{}")
+                with patch("scripts.stage4.check_verification.inspect_case",return_value={"screens_pass":True}), \
+                     patch("scripts.stage4.check_verification.compare_cases",return_value=comparisons):
+                    if fault == "changed_contract":
+                        with self.assertRaises(ValueError):
+                            collect(folder,None,"test fixture")
+                        continue
+                    report = collect(folder,None,"test fixture")
+                self.assertIsNone(report["source_commit"])
+                self.assertEqual(report["source_commit_basis"],"not_recorded")
+                self.assertEqual(report["input_snapshot_hashes_match"],fault is None)
+                self.assertEqual(report["numerical_screens_pass"],fault is None)
+                if fault is not None:
+                    self.assertTrue(report["provenance_errors"])
+
     def test_completed_saved_set_does_not_require_pre_post1_cnvg_flag(self):
         meta = {"solver_cnvg_raw":0.,"result_sets":1.,"result_load_step":1.,
                 "result_substep":1.,"result_time":1.,"result_set_verified":1.}

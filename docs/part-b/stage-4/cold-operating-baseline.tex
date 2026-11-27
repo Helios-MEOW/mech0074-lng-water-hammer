@@ -1,0 +1,224 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm]{geometry}
+\usepackage{amsmath,amssymb,booktabs}
+\usepackage[hidelinks]{hyperref}
+\newcommand{\vect}[1]{\boldsymbol{#1}}
+\title{Stage 4: Formulation of the cold operating baseline}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+
+\section{Reference states and scope}
+The pre-closure equilibrium provides the reference for incremental surge motion,
+support reactions and stress. It is distinct from the isolated thermal diagnostic.
+The installation geometry is assumed stress-free at $T_i=293\,\mathrm{K}$;
+uniform cooldown reaches $T_c=111\,\mathrm{K}$. The operating state additionally
+requires a declared gravity model, steady-pressure representation and support
+interpretation. This specification prepares that calculation; it reports no
+operating-state solution or accepted production mesh.
+
+The nominal source has four quarter-circle bends of radius $1.4\,\mathrm{m}$,
+two $6\,\mathrm{m}$ straight legs and a $4\,\mathrm{m}$ upper straight, with
+terminal anchors and no intermediate guides in the proposed reference.
+The source calls the XY geometry a plan view. Consequently, an in-plane leg
+label does not establish physical elevation or the direction of gravity.
+These geometry/support choices originate from the supplied model, while
+the pipe dimensions, temperatures and properties below originate from the
+coursework brief \cite{brief,source}.
+
+\begin{center}
+\begin{tabular}{lll}
+\toprule
+Quantity & Symbol & Teaching value\\
+\midrule
+Outer/inner diameter & $D_o,D_i$ & $0.813,\ 0.79394\,\mathrm{m}$\\
+Steel/LNG density & $\rho_s,\rho_f$ & $8000,\ 455\,\mathrm{kg\,m^{-3}}$\\
+Young's modulus & $E$ & $213.233\,\mathrm{GPa}$\\
+Thermal expansivity & $\alpha$ & $1.4\times10^{-5}\,\mathrm{K^{-1}}$\\
+Initial internal pressure & $p_{i,0}$ & $0.700000\,\mathrm{MPa}$ absolute\\
+External pressure & $p_e$ & $0.101325\,\mathrm{MPa}$ absolute\\
+\bottomrule
+\end{tabular}
+\end{center}
+Constant properties are retained for the proposed component comparison.
+The source Poisson ratio $\nu=0.30$ is an assumption. The original modal
+reproduction used $213.33\,\mathrm{GPa}$; comparisons intended to isolate
+prestress must instead use a common modulus, mass, mesh and support convention.
+
+\section{Thermal and gravity contributions}
+For constant thermal expansivity, the free strain is
+\begin{equation}
+\epsilon_{\mathrm{th}}=\alpha(T_c-T_i)=-0.002548.
+\end{equation}
+Under the existing uniaxial beam idealisation,
+$\sigma_x=E(\epsilon_x-\epsilon_{\mathrm{th}})$.
+Writing the small-strain element relation as
+$\vect\epsilon=\vect B\vect u$ gives the thermal equivalent load and
+material stiffness
+\begin{equation}
+\vect f_T=\sum_e\int_{V_e}\vect B^{\mathsf T}\vect D\vect\epsilon_T\,dV,
+\qquad
+\vect K=\sum_e\int_{V_e}\vect B^{\mathsf T}\vect D\vect B\,dV.
+\end{equation}
+These follow by substituting
+$\vect\sigma=\vect D(\vect B\vect u-\vect\epsilon_T)$ into virtual work.
+The bar controls test this sign and reference convention, not the assembled
+mass or the pressure model.
+
+For a contained-liquid added-mass approximation, the ideal line mass is
+\begin{equation}
+A_s=\frac{\pi}{4}(D_o^2-D_i^2),\quad
+A_f=\frac{\pi D_i^2}{4},\quad
+m'=\rho_s A_s+\rho_f A_f.
+\end{equation}
+With physical gravity vector $\vect g$, the consistent gravity load is
+\begin{equation}
+\vect f_G=\sum_e\int_{\ell_e}\vect N_u^{\mathsf T}m'\vect g\,ds.
+\end{equation}
+Here $\vect N_u$ interpolates translational displacement. For the actual FE
+check, use the reported section area and chord lengths consistent with its mass
+implementation; compare those separately with the ideal area and arc length.
+The source assigns steel density and adds LNG line mass through
+\texttt{SECCONTROL}; neither material should be counted a second time.
+BEAM188 supports this added line mass \cite{beam}.
+
+The gravity-only case must satisfy, about a common origin,
+\begin{align}
+\sum_a\vect R_a+\int_{\ell}m'\vect g\,ds&=\vect0,\\
+\sum_a(\vect x_a\times\vect R_a+\vect M_a)
++\int_{\ell}\vect x(s)\times m'\vect g\,ds&=\vect0.
+\end{align}
+In MAPDL, \texttt{ACEL} specifies reference-frame acceleration, so its sign is
+opposite to physical gravity \cite{acel}. No numerical gravity vector is selected
+until physical orientation and inclusion are established. A downward reaction
+check based solely on a drawing-axis label would be unjustified.
+
+\section{Pressure reference and representation}
+The teaching pressure difference is
+\begin{equation}
+p_{g,0}=p_{i,0}-p_e=0.598675\,\mathrm{MPa}.
+\end{equation}
+Adopting this as a uniform loop pressure would be a modelling assumption;
+the local pre-closure pressure profile of the complete network is not yet given.
+The surge increment is defined independently as
+\begin{equation}
+p'(s,t)=p_i(s,t)-p_i(s,0).
+\end{equation}
+External pressure must not be subtracted from this increment a second time.
+
+The force direction, cut-face balance and offset-moment derivations are given
+in the companion \texttt{formulation.tex}. For its compact pressure-only
+incremental approximation,
+\begin{equation}
+\vect F_b'=A_f p_b'
+(\vect t_{\mathrm{in},b}-\vect t_{\mathrm{out},b}).
+\end{equation}
+This relation alone does not define the complete steady pipe-wall pressure
+state. End contributions depend on the model's actual cut boundaries and
+pressure-thrust convention; hypothetical end caps must not be added simply
+because structural nodes are anchored.
+
+The current CTUBE beam model requires a declared pressure representation.
+In the documented BEAM188 surface-load interface, lateral pressure entries have
+units of force per length and end entries have units of force \cite{beam}.
+A pressure value in pascals cannot be inserted directly as either quantity.
+Equivalent bend forces also do not, by themselves, recover hoop/radial stress
+or its constitutive influence. For isotropic elasticity, the local axial strain
+relation is
+\begin{equation}
+\epsilon_x=\frac{\sigma_x-\nu(\sigma_\theta+\sigma_r)}{E}
++\epsilon_{\mathrm{th}}.
+\end{equation}
+Thus a postprocessed hoop-stress estimate alone does not demonstrate that the
+pressure-induced axial strain was represented in equilibrium.
+
+Two candidate approaches are an explicitly limited equivalent-load beam model
+with a justified pressure-strain/stress treatment, or a separately verified
+pipe-element formulation. No element substitution is made by this specification.
+The chosen implementation must state what is included, what is approximated,
+how terminal pressure thrust is handled, and how duplicate loading is prevented.
+Neither route automatically resolves local elbow ovalisation or establishes
+code compliance.
+
+\section{Component cases and combined equilibrium}
+For unchanged linear stiffness, fixed supports, constant properties and
+configuration-independent equivalent load vectors, the component systems are
+\begin{equation}
+\vect K_{ff}\vect u_j=\vect f_{j,f},\qquad j\in\{T,G,P\}.
+\end{equation}
+Their combined operating solution must satisfy
+\begin{equation}
+\vect u_{O,L}=\vect u_T+\vect u_G+\vect u_P.
+\end{equation}
+The analogous signed reaction and consistent stress-component sums follow from
+linearity. Compare complete fields at corresponding locations, rather than
+adding separately reported maxima. Nonzero imposed motions would need their
+own consistent partition; the proposed anchors have zero imposed motion.
+
+For each state, check the global sum of support reactions, applied forces,
+applied couples and their moments. Internal thermal loading can create nonzero
+individual reactions without a net external force. If gravity is explicitly
+omitted, remove its contribution from both the model and the balance.
+The component-superposition check is invalid after changing geometry, contacts,
+stiffness or a load's dependence on deformation between cases.
+
+\section{Cold-state stiffness and dynamic reference}
+Write a general static residual as
+\begin{equation}
+\vect r(\vect u_0)=\vect f_{\mathrm{int}}(\vect u_0,T_c)
+-\vect f_{\mathrm{ext}}(\vect u_0,p_0,\vect g)=\vect0.
+\end{equation}
+Its tangent at equilibrium is
+\begin{equation}
+\vect K_t=\left.\frac{\partial\vect r}{\partial\vect u}\right|_{\vect u_0}.
+\end{equation}
+This definition includes the effect of deformation-dependent external loads
+when present. Small thermal strain alone does not establish that prestress or
+geometric effects are negligible for vibration.
+
+A candidate linearised surge calculation is
+\begin{equation}
+\vect M_0\ddot{\vect q}+\vect C_0\dot{\vect q}
++\vect K_t\vect q=\vect f'(t),\qquad
+\vect u(t)=\vect u_0+\vect q(t).
+\end{equation}
+The associated conservative modal reference satisfies
+$(\vect K_t-\omega_r^2\vect M_0)\vect\phi_r=\vect0$.
+Use a compatible solver formulation if the chosen loads produce a nonsymmetric
+tangent. Match corresponding mode shapes and normalisation before interpreting
+frequency changes. Damping, modal truncation and timestep remain separate checks.
+
+Ansys distinguishes prestressed modes from a linear base state and linear
+perturbation following a large-deflection state \cite{prestress}. The required
+restart/result files must be retained. The references below describe releases
+2024 R2 and 2025 R1; the owner's observed solver is 2024 R1. These references
+support the formulation and intended workflow, not a claim of local execution
+or release-specific command verification.
+
+\section{Required evidence and disposition}
+The operating reference requires accepted thermal checks, explicit gravity and
+pressure choices, verified mass/load balance, component-case consistency and a
+justified treatment of the cold-state stiffness. Geometry and interpolation
+must remain traceable across these comparisons. Preserve input snapshots,
+solver logs, native result/restart files and signed output fields.
+
+For surge reporting, combine operating and incremental reactions and stress
+components at the same time and location before taking resultants or extrema.
+The present specification supplies no physical transient, mesh selection,
+material-yield assessment or code-compliance conclusion.
+
+\begin{thebibliography}{9}
+\bibitem{brief} UCL. MECH0074 Coursework 1, 2026/27, version 5. Supplied brief.
+\bibitem{source} Supplied Stage 3 model,
+\texttt{ExpansionLoop\_Modal\_Displacements.mac}.
+Original source and provenance retained in the repository.
+\bibitem{beam} Ansys. BEAM188, Element Reference, Release 2024 R2.
+\url{https://ansyshelp.ansys.com/public/Views/Secured/corp/v242/en/ans_elem/Hlp_E_BEAM188.html}
+\bibitem{acel} Ansys. ACEL, Command Reference, Release 2024 R2.
+\url{https://ansyshelp.ansys.com/public/Views/Secured/corp/v242/en/ans_cmd/Hlp_C_ACEL.html}
+\bibitem{prestress} Ansys. Applying Prestress Effects in a Modal Analysis,
+Structural Analysis Guide, Release 2025 R1.
+\url{https://ansyshelp.ansys.com/public/Views/Secured/corp/v251/en/ans_str/Hlp_G_STR3_OtherModal.html}
+\end{thebibliography}
+\end{document}

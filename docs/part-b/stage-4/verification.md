@@ -4,6 +4,12 @@ Animations are deferred. The next deliverable is an owner-generated verification
 
 Read [verification.tex](verification.tex) for the givens, assumptions, analytical derivations, error definitions and criteria. The [initial thermal result](../../../results/selected/stage4/cooldown-01/README.md) remains unchanged. The first owner attempt completed the BFree solve but hit an unsuitable post-solve flag check before export. [The attempt record](../../../results/selected/stage4/verification-01/README.md) preserves the evidence. All [45 CSVs covering the nine cases](../../../results/selected/stage4/verification-02-partial/README.md) have now been supplied. [The combined LaTeX review](thermal-verification-review.tex) covers the analytical bars and selected linear/cubic loop responses. **Full verification remains pending:** current logs, executed input snapshots and the complete checker report are still required; no additional case CSVs are missing. The checker regression tests remain unexecuted by the assistant. The PyMAPDL launch route remains unverified.
 
+## Continue with the completed run
+
+The owner has identified the completed folder as `b4verify02` on Desktop. Follow [the existing-run review guide](review-existing-run.md) to transfer it if necessary and run the checker on Linux. Another solve is not required merely to generate the report. The commands later in this document remain instructions for new runs.
+
+The [cold operating baseline guide](cold-operating-baseline.md) and [derivation](cold-operating-baseline.tex) prepare the next physical step while the complete verification evidence is reviewed.
+
 ## What the nine cases do
 
 | Case | Calculation | Purpose |
@@ -68,13 +74,14 @@ This message is a sequence marker, not a pass. Check each case log for `B4_VERIF
 
 Transfer the **whole run folder** from the UCL session into an ignored directory, for example `runs/stage4/verification-01`, in your checkout. Keep native `.db`, `.rst`, `_Model.cdb`, `.out`, `.err` and `.log` files with the CSVs. Do not upload proprietary binaries or licence files to Git. Native result files can remain local.
 
-The checker expects the same source version that produced the folder. Replace `FULL_SOURCE_COMMIT_SHA` below with the recorded 40-character SHA, and give the release actually used:
+The checker expects saved input snapshots matching the case contract in the checkout. Give the solver release actually used:
 
 ```bash
 python scripts/stage4/check_verification.py runs/stage4/verification-01 \
-  --source-commit FULL_SOURCE_COMMIT_SHA \
   --solver-version "ANSYS 2024 R1"
 ```
+
+If the executed source commit was recorded, add `--source-commit FULL_SOURCE_COMMIT_SHA` with its 40-character SHA. Otherwise omit the option: the report records an unknown commit explicitly and still enforces the macro hashes and exact case contract. A supplied SHA is owner-reported metadata, not an independently verified Git ancestry check.
 
 It writes `verification_report.json` and `verification_comparisons.csv` into the run directory. Exit code 1 means missing evidence, a failed consistency/analytical screen, or more refinement/investigation is required. The report preserves individual failures. `screens_pass_review_pending` means the declared numerical screens passed; solver warnings and the modelling interpretation still require review.
 
@@ -110,4 +117,6 @@ The small [checker regression suite](../../../tests/test_stage4_verification.py)
 python -m unittest discover -s tests -p 'test_stage4_verification.py'
 ```
 
-These tests have been prepared but not run by the assistant. Python syntax parsing and static source review are the only assistant checks for this increment. Optional LaTeX compilation is likewise owner-run, following the existing document-build workflow.
+The provenance regression also covers an unknown source commit while retaining rejection of modified/missing macros and a changed case contract. It isolates that gate with mocked numerical responses; it does not simulate physical results.
+
+These tests have been prepared but not run by the assistant. Python syntax parsing and static source review are the only assistant code checks for this increment. Optional LaTeX compilation is likewise owner-run, following the existing document-build workflow.

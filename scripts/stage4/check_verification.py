@@ -291,7 +291,7 @@ def compare_cases(results: dict, contract: dict) -> list[dict]:
     return comparisons
 
 
-def collect(folder: Path, source_commit: str, solver_version: str) -> dict:
+def collect(folder: Path, source_commit: str | None, solver_version: str) -> dict:
     contract = json.loads((folder/"cases.json").read_text())
     trusted_path = Path(__file__).resolve().parents[2]/"models/ansys/verification/cases.json"
     if contract != json.loads(trusted_path.read_text()):
@@ -309,6 +309,8 @@ def collect(folder: Path, source_commit: str, solver_version: str) -> dict:
     numerical_pass = (not provenance_errors and all(r["screens_pass"] for r in results.values())
                       and all(c["pass_screen"] for c in mesh+finest_order))
     return {"created_utc":datetime.now(timezone.utc).isoformat(),"source_commit":source_commit,
+            "source_commit_basis":"owner_reported_not_git_verified" if source_commit else "not_recorded",
+            "input_snapshot_hashes_match":not provenance_errors,
             "solver_version_owner_reported":solver_version,"provenance_errors":provenance_errors,
             "status":"screens_pass_review_pending" if numerical_pass else "incomplete_or_refinement_required",
             "numerical_screens_pass":numerical_pass,"cases":results,"comparisons":comparisons,
@@ -316,6 +318,7 @@ def collect(folder: Path, source_commit: str, solver_version: str) -> dict:
                 if p.is_file() and p.suffix.lower() in {".mac",".csv",".out",".err",".log",".json"}
                 and p.name not in {"verification_report.json","verification_comparisons.csv"}},
             "limitations":["No physical validation or code-compliance claim",
+                "Source identity is checked against saved macros and cases.json; a reported Git commit is not independently verified",
                 "Manual solver-warning review remains required",
                 "Nodal displacement and end-slot/centroid stress extrema are sampled quantities",
                 "Mesh refinement changes both chord geometry and displacement discretisation",
@@ -335,10 +338,10 @@ def write_report(folder: Path, report: dict) -> None:
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("run_dir",type=Path)
-    parser.add_argument("--source-commit",required=True,help="full Git SHA of the copied source")
+    parser.add_argument("--source-commit",help="full Git SHA recorded for the copied source, if known; otherwise omit")
     parser.add_argument("--solver-version",required=True,help="actual version from the solver log")
     args = parser.parse_args()
-    if not re.fullmatch(r"[0-9a-fA-F]{40}",args.source_commit):
+    if args.source_commit is not None and not re.fullmatch(r"[0-9a-fA-F]{40}",args.source_commit):
         parser.error("--source-commit must be a full 40-character Git SHA")
     folder = args.run_dir.resolve()
     try:

@@ -277,6 +277,27 @@
     "partial_export_record": "results/selected/stage4/verification-02-partial/README.md",
     "linear_mesh_review": "docs/part-b/stage-4/linear-mesh-review.tex",
     "owner_csv_exports_complete": true,
-    "comparative_review": "docs/part-b/stage-4/thermal-verification-review.tex"
+    "comparative_review": "docs/part-b/stage-4/thermal-verification-review.tex",
+    "existing_run_review_guide": "docs/part-b/stage-4/review-existing-run.md",
+    "owner_reported_run_folder": "b4verify02 on Desktop; Citrix/Linux location not explicitly confirmed"
+  },
+  "cold_operating_preparation": {
+    "status": "formulation prepared; operating inputs and thermal acceptance pending; no new solver implementation or result",
+    "guide_path": "docs/part-b/stage-4/cold-operating-baseline.md",
+    "mathematics_path": "docs/part-b/stage-4/cold-operating-baseline.tex",
+    "accepted_mesh_case": null,
+    "gravity_vector_m_s2": null,
+    "steady_pressure_representation": null,
+    "uniform_teaching_pressure_adopted": null,
+    "cold_modal_formulation": null,
+    "operating_solution_file": null,
+    "proposed_component_cases": [
+      "T",
+      "G_if_included",
+      "P",
+      "O-L",
+      "O-N"
+    ],
+    "assistant_solver_or_test_execution": false
   }
 }
