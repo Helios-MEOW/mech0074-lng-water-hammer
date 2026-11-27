@@ -2,7 +2,7 @@
 
 Start with [formulation.tex](formulation.tex). It contains the scientific derivation, givens, assumptions and analytical expectations. This guide contains the learning sequence and local workflow.
 
-This increment prepares the physical specification. No simulation, numerical script, test or LaTeX build was executed for it. The Stage 3 PDF provides reported choices, not a complete numerical model. The existing synthetic examples remain examples.
+This increment prepares the physical specification. No simulation, numerical script, test or LaTeX build was executed for it. The supplied Stage 3 macro now provides a reproducible model definition. Its source has been inspected but no modal output has been reproduced locally. The existing synthetic examples remain examples.
 
 ## Work through the first calculation
 
@@ -20,7 +20,7 @@ These equations also clarify the existing code. In [stage4.py](../../../../src/c
 
 [The input contract](input-contract.md) defines geometry, pressure, structural model and output handoffs. [The preparation manifest](../../../../configs/stage4/preparation.json) records reported choices and leaves unknowns as null. It is documentation, not a runnable configuration and not a new schema consumed by the existing Python runner.
 
-The proposed first reference is the nominal loop with anchored ends and no intermediate guides, corresponding to Stage 3 arrangement A. Its selection and exact geometry remain to be confirmed from the model. Other support arrangements remain available for comparison.
+The proposed first reference is the nominal loop with anchored ends and no intermediate guides, corresponding to Stage 3 arrangement A. The native source confirms its exact geometry and default GUIDECASE = 0; the cold operating baseline is still to be established. Other support arrangements remain available for comparison.
 
 Do not copy a frequency from the report into the synthetic modes file and treat the example as the physical model. A native structural model or numerical modes with consistent masses and recovery data are needed.
 
@@ -30,7 +30,7 @@ Do not copy a frequency from the report into the synthetic modes file and treat 
 | --- | --- | --- |
 | Force signs, moment transfer and analytical balance derivation | Yes | Exact geometry to apply the derivation |
 | Source and interface specification | Yes | Model and hydraulic exports |
-| Reproduce the Stage 3 model locally | Prepare now | Native model or complete geometry/material/element/support specification |
+| Reproduce the Stage 3 model locally | Source and handoff macro ready | Local Mechanical APDL installation/licence and owner execution |
 | Establish cold equilibrium | Formulation now | Actual model, load conventions and support state |
 | Map local pressure histories | Interface ready | Bend stations in the agreed network and simultaneous pressure histories |
 | Calculate displacement, reactions and stress | Wait for numerical handoff | Cold model, loads, damping and output definitions |
@@ -58,4 +58,10 @@ pdflatex -interaction=nonstopmode -halt-on-error -output-directory=runs/stage4/f
 
 These are owner-executed commands; compilation has not been checked here. The bibliography is included in the source, so no separate bibliography processor is needed.
 
-The next useful handoff is the native ANSYS model or model-generation input, with its associated files and exact geometry. With that we can inspect the chosen element, mass representation and load locations before preparing the first local physical calculation.
+## Native model received
+
+Continue with [the native-model run guide](../../../../models/ansys/README.md) and [native-geometry.tex](native-geometry.tex). The macro confirms the straight-length convention, endpoint anchors and mid-arc node mapping. The first executable step is an unprestressed modal reproduction on the owner's computer. The source and a derived handoff copy are retained separately.
+
+For the supplied mesh, the bend midpoint nodes are 9, 37, 61 and 89. Their local arc stations are approximately 1.09956, 9.29867, 15.49779 and 23.69690 m. The reservoir offset and full hydraulic network remain unknown. No physical bend-pressure CSV is generated from these local coordinates alone.
+
+The native handoff guide specifies expected output counts and source-derived checks. No ANSYS run, test, geometry preview or LaTeX build has been performed for this increment.

@@ -13,15 +13,22 @@
       "filename": "MECH0074_Part_B_Stage_3.pdf",
       "sha256": "211e8c2b4b5e61d0a3ca565cffd8647e02db3f786a864dcaa1e7cb0fb4f6f685",
       "use": "reported structural choices; model reproduction pending"
+    },
+    "stage3_native": {
+      "archive_filename": "Stage_3_ansys.zip",
+      "archive_sha256": "b8b02cd601d11bed3b7d6ff29a6db96e27010013a224eacc4a0b581224cdc19a",
+      "source_macro_path": "models/ansys/source/ExpansionLoop_Modal_Displacements.mac",
+      "source_macro_sha256": "f61526900bd18d91fe1d86dd14d18ef69abe9d9f12421d63153d5f2a58bb9c08",
+      "inspection_status": "source inspected; not executed"
     }
   },
   "reported_stage3": {
     "nominal_vertical_length_m": 6,
     "nominal_upper_length_m": 4,
-    "length_convention_confirmed": false,
+    "length_convention_confirmed": true,
     "loop_plane": "XY",
     "poisson_ratio_assumption": 0.3,
-    "element_description": "3D Euler-Bernoulli beam; 6 DOF per node; native formulation unconfirmed",
+    "element_description": "The report describes Euler-Bernoulli; authoritative source selects BEAM188 (see native_model).",
     "initial_elements_per_quarter_bend": 16,
     "initial_max_straight_element_length_m": 0.5,
     "fluid_mass_per_length_used_in_solver_kg_m": null,
@@ -79,20 +86,23 @@
   "proposed_baseline": {
     "support_configuration": "A",
     "selection_confirmed": false,
-    "geometry_revision": null,
-    "native_model_path": null,
+    "geometry_revision": "native source sha256 f61526900bd18d91fe1d86dd14d18ef69abe9d9f12421d63153d5f2a58bb9c08",
+    "native_model_path": "models/ansys/stage3_handoff.mac",
     "structural_solver_and_version": null,
     "pressure_loading_approximation": "one-way compact pressure contribution, conditional on scale and load-transfer checks",
     "thermal_linearisation": null,
     "gravity_included": null
   },
   "geometry_handoff": {
-    "coordinate_basis_confirmed": false,
+    "coordinate_basis_confirmed": true,
     "centreline_coordinates_file": null,
     "connectivity_file": null,
-    "terminal_straight_lengths_m": null,
+    "terminal_straight_lengths_m": [
+      0,
+      0
+    ],
     "load_application_and_transfer_file": null,
-    "coordinate_temperature_reference": null
+    "coordinate_temperature_reference": "unprestressed source coordinates; thermal reference to be established"
   },
   "hydraulic_handoff": {
     "network_length_m": null,
@@ -140,5 +150,47 @@
   "execution": {
     "owner_local_only": true,
     "new_results_available": false
+  },
+  "native_model": {
+    "handoff_macro_path": "models/ansys/stage3_handoff.mac",
+    "element": "BEAM188",
+    "interpolation_keyopt_3": 0,
+    "beam_theory": "Timoshenko",
+    "length_convention": "tangent-to-tangent straights, confirmed from node-generation loops",
+    "structural_terminal_straight_lengths_m": [
+      0,
+      0
+    ],
+    "structural_anchor_coordinates_m": [
+      [
+        0,
+        0,
+        0
+      ],
+      [
+        9.6,
+        0,
+        0
+      ]
+    ],
+    "default_node_count_expected": 97,
+    "default_element_count_expected": 96,
+    "default_bend_midpoint_nodes_expected": [
+      9,
+      37,
+      61,
+      89
+    ],
+    "default_guide_nodes_expected": {
+      "left_leg": 23,
+      "top": 49,
+      "right_leg": 75
+    },
+    "source_modulus_Pa": 213330000000,
+    "stage4_teaching_modulus_Pa": 213233000000,
+    "added_liquid_mass_expression": "RHO_LNG * PI * DIN**2 / 4 via beam SECCONTROL ADDMAS",
+    "requested_modal_normalisation": "mass matrix",
+    "cold_equilibrium_solved": false,
+    "owner_reproduction_completed": false
   }
 }

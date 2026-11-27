@@ -1,0 +1,485 @@
+! Derived handoff copy; source preserved separately. Run in a fresh local session.
+! Unprestressed modal reproduction, not the Stage 4 surge calculation.
+/CLEAR,START
+/FILNAME,B3Handoff,1
+/TITLE,LNG Loop - Unprestressed Stage 3 Handoff
+
+! --------------------------- USER INPUTS -----------------------------
+! Source parameters retained for reproduction; see README.md
+DOUT      = 0.813          ! Pipe outer diameter (m)
+DIN       = 0.79394        ! Pipe inner diameter (m)
+RHO_ST    = 8000           ! 304 stainless steel density (kg/m^3)
+RHO_LNG   = 455             ! LNG density (kg/m^3)
+EXX       = 213.33E9        ! Young's modulus (Pa)
+POISSON   = 0.30            ! Assumed Poisson's ratio (-)
+
+! Expansion loop geometry - assumptions where brief gives no dimensions
+RBEND    = 1.4             ! Bend centreline radius (m), specified in brief
+LVERT    = 6.0             ! Length of each long leg (m), assumed
+LTOP     = 4.0             ! Upper horizontal straight length (m), assumed
+
+! Mesh controls
+MAXEL    = 0.50            ! Target maximum straight element length (m)
+NARC     = 16              ! Number of beam elements per 90-degree bend
+
+! Guide arrangement selector:
+! 0 = no intermediate guides
+! 1 = sliding guides at midpoints of both long legs
+! 2 = both long-leg guides plus a sliding guide at top-section midpoint
+GUIDECASE = 0
+
+! Number of modes to extract. Use 30 or more to find six in-plane modes.
+NMODES   = 30
+
+! Minimum percentage used to call a mode predominantly in-plane/out-of-plane.
+DOMTHRESH = 80
+
+! Mode number to display in the graphics window after solving (1 to NMODES)
+MODEPLOT = 1
+! ---------------------------------------------------------------------
+
+! ------------------------ DERIVED PARAMETERS -------------------------
+PI       = 3.141592653589793
+RIN      = DIN/2
+ROUT     = DOUT/2
+AF       = PI*DIN**2/4
+AS       = PI*(DOUT**2-DIN**2)/4
+MFLUID   = RHO_LNG*AF       ! LNG added mass per unit length (kg/m)
+MSTEEL   = RHO_ST*AS        ! Steel mass per unit length (kg/m)
+MTOTAL   = MFLUID+MSTEEL
+
+NLEG     = NINT(LVERT/MAXEL)
+NTOP     = NINT(LTOP/MAXEL)
+*IF,NLEG,LT,1,THEN
+  NLEG = 1
+*ENDIF
+*IF,NTOP,LT,1,THEN
+  NTOP = 1
+*ENDIF
+
+! Exact centreline length for this four-quarter-bend geometry
+WALLT  = (DOUT-DIN)/2
+MIDLEG = NINT(NLEG/2)
+MIDTOP = NINT(NTOP/2)
+LTOTAL = 2*LVERT + LTOP + 2*PI*RBEND
+MLOOP  = LTOTAL*MTOTAL
+
+! ---------------------- ELEMENT AND MATERIAL -------------------------
+/PREP7
+*AFUN,DEG
+
+ET,1,BEAM188
+KEYOPT,1,3,0             ! Linear interpolation; mesh refinement resolves arcs
+
+MP,EX,1,EXX
+MP,PRXY,1,POISSON
+MP,DENS,1,RHO_ST
+
+SECTYPE,1,BEAM,CTUBE
+SECDATA,RIN,ROUT,16       ! Inner radius, outer radius, circumferential cells
+SECCONTROL,,,,MFLUID      ! LNG added mass per unit length (kg/m); retain default shear stiffness
+
+TYPE,1
+MAT,1
+SECNUM,1
+
+! --------------------------- GEOMETRY --------------------------------
+! Plan-view centreline path; inlet and outlet tangents are parallel (+X).
+! Start: (0,0,0)
+! Arc 1: +X to +Y, centre (0,RBEND)
+! Leg 1: +Y
+! Arc 2: +Y to +X
+! Top straight: +X
+! Arc 3: +X to -Y
+! Leg 2: -Y
+! Arc 4: -Y to +X
+! End: (4*RBEND+LTOP, 0, 0)
+
+NID = 1
+N,NID,0,0,0
+NSTART = NID
+
+! Arc 1: angle -90 to 0 degrees, centre (0,RBEND)
+*DO,II,1,NARC
+  THETA = -90 + 90*II/NARC
+  XX = RBEND*COS(THETA)
+  YY = RBEND + RBEND*SIN(THETA)
+  NID = NID+1
+  N,NID,XX,YY,0
+  E,NID-1,NID
+*ENDDO
+
+! First long leg: vertical in the loop plan
+G1 = 0
+*DO,II,1,NLEG
+  XX = RBEND
+  YY = RBEND + LVERT*II/NLEG
+  NID = NID+1
+  N,NID,XX,YY,0
+  E,NID-1,NID
+  *IF,II,EQ,MIDLEG,THEN
+    G1 = NID
+  *ENDIF
+*ENDDO
+
+! Arc 2: angle 180 to 90 degrees, clockwise; +Y to +X
+*DO,II,1,NARC
+  THETA = 180 - 90*II/NARC
+  XX = 2*RBEND + RBEND*COS(THETA)
+  YY = RBEND + LVERT + RBEND*SIN(THETA)
+  NID = NID+1
+  N,NID,XX,YY,0
+  E,NID-1,NID
+*ENDDO
+
+! Upper horizontal straight
+GTOP = 0
+*DO,II,1,NTOP
+  XX = 2*RBEND + LTOP*II/NTOP
+  YY = LVERT + 2*RBEND
+  NID = NID+1
+  N,NID,XX,YY,0
+  E,NID-1,NID
+  *IF,II,EQ,MIDTOP,THEN
+    GTOP = NID
+  *ENDIF
+*ENDDO
+
+! Arc 3: angle 90 to 0 degrees, clockwise; +X to -Y
+*DO,II,1,NARC
+  THETA = 90 - 90*II/NARC
+  XX = 2*RBEND + LTOP + RBEND*COS(THETA)
+  YY = RBEND + LVERT + RBEND*SIN(THETA)
+  NID = NID+1
+  N,NID,XX,YY,0
+  E,NID-1,NID
+*ENDDO
+
+! Second long leg: vertical in the loop plan, travelling -Y
+G2 = 0
+*DO,II,1,NLEG
+  XX = 3*RBEND + LTOP
+  YY = RBEND + LVERT - LVERT*II/NLEG
+  NID = NID+1
+  N,NID,XX,YY,0
+  E,NID-1,NID
+  *IF,II,EQ,MIDLEG,THEN
+    G2 = NID
+  *ENDIF
+*ENDDO
+
+! Arc 4: angle 180 to 270 degrees, counter-clockwise; -Y to +X
+*DO,II,1,NARC
+  THETA = 180 + 90*II/NARC
+  XX = 4*RBEND + LTOP + RBEND*COS(THETA)
+  YY = RBEND + RBEND*SIN(THETA)
+  NID = NID+1
+  N,NID,XX,YY,0
+  E,NID-1,NID
+*ENDDO
+
+NEND = NID
+ALLSEL,ALL
+
+! ----------------------- BOUNDARY CONDITIONS -------------------------
+! Fixed terminal anchors (all translations and rotations)
+D,NSTART,ALL,0
+D,NEND,ALL,0
+
+! Sliding guides: translations normal to the local pipe axis restrained.
+! Rotations and translation along the pipe axis remain free.
+*IF,GUIDECASE,GE,1,THEN
+  ! Guides on both long legs: allow global Y movement; restrain X and Z.
+  D,G1,UX,0
+  D,G1,UZ,0
+  D,G2,UX,0
+  D,G2,UZ,0
+*ENDIF
+
+*IF,GUIDECASE,GE,2,THEN
+  ! Guide on upper straight: allow global X movement; restrain Y and Z.
+  D,GTOP,UY,0
+  D,GTOP,UZ,0
+*ENDIF
+
+! --------------------------- MODEL CHECK -----------------------------
+! Write a compact model summary for the run folder.
+*CFOPEN,ExpansionLoop_ModelSummary,txt
+*VWRITE,DOUT,DIN,WALLT
+(3E16.8)
+*VWRITE,AS,AF,MSTEEL,MFLUID,MTOTAL
+(5E16.8)
+*VWRITE,RBEND,LVERT,LTOP,LTOTAL,MLOOP
+(5E16.8)
+*VWRITE,GUIDECASE,NARC,NLEG,NTOP
+(4F10.0)
+*CFCLOSE
+
+! Plot undeformed line model and save database before solution.
+/ESHAPE,1
+/VIEW,1,1,1,1
+EPLOT
+SAVE
+CDWRITE,DB,ExpansionLoop,CDB  ! Blocked CDB export for possible Workbench import
+FINISH
+
+! ------------------------- MODAL SOLUTION ----------------------------
+/SOLU
+ANTYPE,MODAL
+MODOPT,LANB,NMODES,,,,OFF  ! Explicit mass-matrix normalization
+MXPAND,NMODES,,,YES
+LUMPM,OFF
+SOLVE
+FINISH
+
+! ----------------- FREQUENCY AND DISPLACEMENT EXPORT -----------------
+! IMPORTANT: explicitly enter POST1 before SET, *GET and *VGET result access.
+/POST1
+RSYS,0
+! The loop lies in global XY, so UX and UY are in-plane and UZ is
+! out-of-plane. MODOPT explicitly requests mass normalization.
+! Eigenvector components are not physical displacement amplitudes.
+! The percentage is based on length-weighted nodal displacement squares,
+! so the more finely segmented elbow arcs are not over-counted.
+!
+! Primary modal CSV files are written to the ANSYS working directory:
+! 1) ExpansionLoop_Frequencies.csv       mode number and frequency
+! 2) ExpansionLoop_ModeSummary.csv       RMS components and XY/Z percentages
+! 3) ExpansionLoop_NodalDisplacements.csv UX, UY, UZ for every node/mode
+!
+! The nodes generated by this macro are numbered consecutively from 1 to NID.
+NNODES = NID
+
+! Build tributary-length weights for each centreline node. For each node,
+! the weight is half the length to the previous node plus half the length
+! to the next node (end nodes have only one adjacent segment).
+*DIM,NWT,ARRAY,NNODES
+WEIGHTSUM = 0
+*DO,INODE,1,NNODES
+  NODEWT = 0
+  *IF,INODE,GT,1,THEN
+    PREVNODE = INODE-1
+    *GET,XPRE,NODE,PREVNODE,LOC,X
+    *GET,YPRE,NODE,PREVNODE,LOC,Y
+    *GET,ZPRE,NODE,PREVNODE,LOC,Z
+    *GET,XCUR,NODE,INODE,LOC,X
+    *GET,YCUR,NODE,INODE,LOC,Y
+    *GET,ZCUR,NODE,INODE,LOC,Z
+    DISTPREV = SQRT((XCUR-XPRE)**2+(YCUR-YPRE)**2+(ZCUR-ZPRE)**2)
+    NODEWT = NODEWT + 0.5*DISTPREV
+  *ENDIF
+  *IF,INODE,LT,NNODES,THEN
+    NEXTNODE = INODE+1
+    *GET,XCUR,NODE,INODE,LOC,X
+    *GET,YCUR,NODE,INODE,LOC,Y
+    *GET,ZCUR,NODE,INODE,LOC,Z
+    *GET,XNEXT,NODE,NEXTNODE,LOC,X
+    *GET,YNEXT,NODE,NEXTNODE,LOC,Y
+    *GET,ZNEXT,NODE,NEXTNODE,LOC,Z
+    DISTNEXT = SQRT((XNEXT-XCUR)**2+(YNEXT-YCUR)**2+(ZNEXT-ZCUR)**2)
+    NODEWT = NODEWT + 0.5*DISTNEXT
+  *ENDIF
+  NWT(INODE) = NODEWT
+  WEIGHTSUM = WEIGHTSUM + NODEWT
+*ENDDO
+
+! Original compact frequency listing, now with column headings.
+*CFOPEN,ExpansionLoop_Frequencies,csv
+*VWRITE
+('Mode,Frequency_Hz')
+*DO,IMODE,1,NMODES
+  *GET,FREQMODE,MODE,IMODE,FREQ
+  *VWRITE,IMODE,FREQMODE
+  (F8.0,',',E18.10)
+*ENDDO
+*CFCLOS
+
+! Per-mode summary. Percentages use length-weighted squared translations:
+! XY percentage = 100*(sum(w*UX^2)+sum(w*UY^2))/sum(w*(UX^2+UY^2+UZ^2))
+! Z percentage  = 100*sum(w*UZ^2)/sum(w*(UX^2+UY^2+UZ^2))
+! Dominance code: 1 = predominantly XY; 2 = predominantly Z; 3 = mixed.
+! Change DOMTHRESH near the top of the macro to alter the classification threshold.
+*CFOPEN,ExpansionLoop_ModeSummary,csv
+*VWRITE
+('Mode,Freq_Hz,RMS_UX_eig,RMS_UY_eig,RMS_UZ_eig,XY_pct,Z_pct,Code')
+*DO,IMODE,1,NMODES
+  SET,1,IMODE
+  *GET,FREQMODE,MODE,IMODE,FREQ
+  SUMX = 0
+  SUMY = 0
+  SUMZ = 0
+  *DO,INODE,1,NNODES
+    *GET,UXVAL,NODE,INODE,U,X
+    *GET,UYVAL,NODE,INODE,U,Y
+    *GET,UZVAL,NODE,INODE,U,Z
+    SUMX = SUMX + NWT(INODE)*UXVAL*UXVAL
+    SUMY = SUMY + NWT(INODE)*UYVAL*UYVAL
+    SUMZ = SUMZ + NWT(INODE)*UZVAL*UZVAL
+  *ENDDO
+  RMSUX = SQRT(SUMX/WEIGHTSUM)
+  RMSUY = SQRT(SUMY/WEIGHTSUM)
+  RMSUZ = SQRT(SUMZ/WEIGHTSUM)
+  SUMALL = SUMX + SUMY + SUMZ
+  INPLPCT = 0
+  OUTPCT = 0
+  DOMCODE = 3
+  *IF,SUMALL,GT,0,THEN
+    INPLPCT = 100*(SUMX+SUMY)/SUMALL
+    OUTPCT = 100*SUMZ/SUMALL
+    *IF,INPLPCT,GE,DOMTHRESH,THEN
+      DOMCODE = 1
+    *ELSE
+      *IF,OUTPCT,GE,DOMTHRESH,THEN
+        DOMCODE = 2
+      *ENDIF
+    *ENDIF
+  *ENDIF
+  *VWRITE,IMODE,FREQMODE,RMSUX,RMSUY,RMSUZ,INPLPCT,OUTPCT,DOMCODE
+  (F8.0,4(',',E18.10),2(',',F8.3),',',F4.0)
+*ENDDO
+*CFCLOS
+
+! Detailed nodal displacements for every extracted mode.
+! Each row is one node in one mode. Values are global mass-normalized
+! eigenvector components, not physical displacements in metres.
+*CFOPEN,ExpansionLoop_NodalDisplacements,csv
+*VWRITE
+('Mode,Node,UX_eig,UY_eig,UZ_eig')
+*DO,IMODE,1,NMODES
+  SET,1,IMODE
+  *DO,INODE,1,NNODES
+    *GET,UXVAL,NODE,INODE,U,X
+    *GET,UYVAL,NODE,INODE,U,Y
+    *GET,UZVAL,NODE,INODE,U,Z
+    *VWRITE,IMODE,INODE,UXVAL,UYVAL,UZVAL
+    (2(F8.0,','),E18.10,',',E18.10,',',E18.10)
+  *ENDDO
+*ENDDO
+*CFCLOS
+
+
+! ---------------------- STAGE 4 GEOMETRY HANDOFF ----------------------
+! Analytical arc stations and FE chord stations are separate quantities.
+! Both are local to NSTART; the reservoir station offset is still unknown.
+BARC = PI*RBEND/2
+IP1 = NARC
+IP2 = IP1+NLEG
+IP3 = IP2+NARC
+IP4 = IP3+NTOP
+IP5 = IP4+NARC
+IP6 = IP5+NLEG
+SCHORD = 0
+*CFOPEN,B3Handoff_NodeCoordinates,csv
+*VWRITE
+('Node,X_m,Y_m,Z_m,Local_arc_s_m,Local_chord_s_m')
+*DO,INODE,1,NNODES
+  *GET,XCUR,NODE,INODE,LOC,X
+  *GET,YCUR,NODE,INODE,LOC,Y
+  *GET,ZCUR,NODE,INODE,LOC,Z
+  JJ = INODE-1
+  *IF,JJ,LE,IP1,THEN
+    SARC = JJ*BARC/NARC
+  *ELSEIF,JJ,LE,IP2,THEN
+    SARC = BARC+(JJ-IP1)*LVERT/NLEG
+  *ELSEIF,JJ,LE,IP3,THEN
+    SARC = BARC+LVERT+(JJ-IP2)*BARC/NARC
+  *ELSEIF,JJ,LE,IP4,THEN
+    SARC = 2*BARC+LVERT+(JJ-IP3)*LTOP/NTOP
+  *ELSEIF,JJ,LE,IP5,THEN
+    SARC = 2*BARC+LVERT+LTOP+(JJ-IP4)*BARC/NARC
+  *ELSEIF,JJ,LE,IP6,THEN
+    SARC = 3*BARC+LVERT+LTOP+(JJ-IP5)*LVERT/NLEG
+  *ELSE
+    SARC = 3*BARC+2*LVERT+LTOP+(JJ-IP6)*BARC/NARC
+  *ENDIF
+  *IF,INODE,GT,1,THEN
+    DS = SQRT((XCUR-XOLD)**2+(YCUR-YOLD)**2+(ZCUR-ZOLD)**2)
+    SCHORD = SCHORD+DS
+  *ENDIF
+  *VWRITE,INODE,XCUR,YCUR,ZCUR,SARC,SCHORD
+  (F8.0,5(',',E18.10))
+  XOLD = XCUR
+  YOLD = YCUR
+  ZOLD = ZCUR
+*ENDDO
+*CFCLOS
+
+! Mid-arc nodes exist only when NARC is even.
+HALFARC = NINT(NARC/2)
+TWICEHALF = 2*HALFARC
+*CFOPEN,B3Handoff_BendNodes,csv
+*VWRITE
+('Bend,Node,Local_arc_s_m')
+*IF,TWICEHALF,EQ,NARC,THEN
+  BN1 = 1+HALFARC
+  BN2 = 1+IP2+HALFARC
+  BN3 = 1+IP4+HALFARC
+  BN4 = 1+IP6+HALFARC
+  BS1 = BARC/2
+  BS2 = LVERT+3*BARC/2
+  BS3 = LVERT+LTOP+5*BARC/2
+  BS4 = 2*LVERT+LTOP+7*BARC/2
+  *VWRITE,1,BN1,BS1
+  (2(F8.0,','),E18.10)
+  *VWRITE,2,BN2,BS2
+  (2(F8.0,','),E18.10)
+  *VWRITE,3,BN3,BS3
+  (2(F8.0,','),E18.10)
+  *VWRITE,4,BN4,BS4
+  (2(F8.0,','),E18.10)
+*ELSE
+  /COM,Odd NARC: no exact mid-arc nodes. Bend-node export has no data rows.
+*ENDIF
+*CFCLOS
+
+! Separate rotations keep formatted rows below the output line-length limit.
+*CFOPEN,ExpansionLoop_NodalRotations,csv
+*VWRITE
+('Mode,Node,ROTX_eig,ROTY_eig,ROTZ_eig')
+*DO,IMODE,1,NMODES
+  SET,1,IMODE
+  *DO,INODE,1,NNODES
+    *GET,RXVAL,NODE,INODE,ROT,X
+    *GET,RYVAL,NODE,INODE,ROT,Y
+    *GET,RZVAL,NODE,INODE,ROT,Z
+    *VWRITE,IMODE,INODE,RXVAL,RYVAL,RZVAL
+    (2(F8.0,','),E18.10,',',E18.10,',',E18.10)
+  *ENDDO
+*ENDDO
+*CFCLOS
+
+*CFOPEN,B3Handoff_Conventions,txt
+*VWRITE
+('Unprestressed modal reproduction; not a cooled equilibrium calculation.')
+*VWRITE
+('Mode normalization requested: mass matrix; MODOPT Nrmkey OFF.')
+*VWRITE
+('Eigenvector amplitudes are not physical displacements.')
+*VWRITE
+('Coordinates: global XYZ. Stations: local to first bend inlet.')
+*VWRITE
+('No hydraulic network length or reservoir-to-loop offset is assigned.')
+*VWRITE
+('Node and mode IDs use real format with zero fractional digits.')
+*VWRITE
+('EXX_Pa,GUIDECASE,NARC,NLEG,NTOP,NNODES')
+*VWRITE,EXX,GUIDECASE,NARC,NLEG,NTOP,NNODES
+(E18.10,5(',',F8.0))
+*VWRITE
+('NSTART,NEND,G1,G2,GTOP')
+*VWRITE,NSTART,NEND,G1,G2,GTOP
+(F8.0,4(',',F8.0))
+*CFCLOS
+
+! Display the selected mode shape. Change MODEPLOT at the top to view
+! another mode; all NMODES expanded modes are stored in the results file.
+SET,1,MODEPLOT
+/ESHAPE,1
+PLDISP,2
+FINISH
+
+/COM,---------------------------------------------------------------
+/COM, Expansion loop modal solve complete.
+/COM, Check the CSV exports and conventions file against the handoff README.
+/COM, Change GUIDECASE, LVERT, LTOP and/or mesh controls for variants.
+/COM,---------------------------------------------------------------

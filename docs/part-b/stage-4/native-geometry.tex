@@ -1,0 +1,156 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm]{geometry}
+\usepackage{amsmath,amssymb,booktabs}
+\usepackage[hidelinks]{hyperref}
+\title{Stage 4: Geometry and modal conventions from the native model}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+\section{Source and status}
+The supplied Mechanical APDL macro \cite{source} specifies a planar loop with
+four circular quarter bends. Its source has been inspected; no solver execution
+or frequency reproduction is asserted here. Let $h$ be each vertical straight
+length, $w$ the top straight length and $R$ the bend centreline radius.
+The source assigns $h=6$ m, $w=4$ m and $R=1.4$ m.
+Its loops establish that $h$ and $w$ exclude the curved portions.
+
+The source selects BEAM188 with linear interpolation. This is a shear-deformable
+Timoshenko element \cite{beam}; changing interpolation order does not turn it into
+an Euler--Bernoulli element. Circular arcs are represented by straight beam chords.
+Steel density is specified as a material property and the liquid enters as added
+section mass per unit length through SECCONTROL \cite{section}. This specifies a
+structural inertia approximation, not a two-way fluid model.
+
+Both end nodes are fixed in all six degrees of freedom. No terminal straight
+segments occur in this structural model. This does not imply that the reservoir
+or valve is located at either structural anchor. Geometry is unprestressed in the
+supplied analysis; a physical temperature reference for those dimensions and a
+cold equilibrium must be established for Stage 4.
+
+\section{Coordinates and tangent continuity}
+The first bend inlet is the origin, with downstream tangent $+X$.
+All $z$ coordinates are zero. The consecutive arc/straight junctions are:
+\begin{center}
+\begin{tabular}{lll}
+\toprule
+Point & $(x,y)$ & Meaning\\
+\midrule
+$P_0$ & $(0,0)$ & First bend inlet; anchor\\
+$P_1$ & $(R,R)$ & First bend outlet\\
+$P_2$ & $(R,R+h)$ & Second bend inlet\\
+$P_3$ & $(2R,h+2R)$ & Second bend outlet\\
+$P_4$ & $(2R+w,h+2R)$ & Third bend inlet\\
+$P_5$ & $(3R+w,h+R)$ & Third bend outlet\\
+$P_6$ & $(3R+w,R)$ & Fourth bend inlet\\
+$P_7$ & $(4R+w,0)$ & Fourth bend outlet; anchor\\
+\bottomrule
+\end{tabular}
+\end{center}
+The arc centres are $(0,R)$, $(2R,h+R)$, $(2R+w,h+R)$ and
+$(4R+w,R)$. Each arc follows
+\begin{equation}
+\mathbf r(\theta)=\mathbf c+R(\cos\theta,\sin\theta,0).
+\end{equation}
+Its angle intervals are respectively $[-\pi/2,0]$, $[\pi,\pi/2]$,
+$[\pi/2,0]$, and $[\pi,3\pi/2]$. For turn sign $\sigma=\pm1$,
+the downstream unit tangent is
+$\mathbf t=\sigma(-\sin\theta,\cos\theta,0)$.
+Evaluating it at each endpoint recovers the adjoining straight tangent.
+
+Consequently, the envelope and exact ideal route length are
+\begin{align}
+W_{\rm loop}&=w+4R=9.60\ {\rm m},\\
+H_{\rm loop}&=h+2R=8.80\ {\rm m},\\
+L_{\rm loop}&=2h+w+2\pi R\simeq24.79646\ {\rm m}.
+\end{align}
+For $n_a$ straight beam elements per quarter bend, the FE chord-route length is
+\begin{equation}
+L_{\rm chord}=2h+w+8n_aR\sin\!\left(\frac{\pi}{4n_a}\right).
+\end{equation}
+The formula follows from the chord length $2R\sin(\Delta\theta/2)$ with
+$\Delta\theta=\pi/(2n_a)$. Analytical arc stationing and FE chord stationing are
+therefore exported separately.
+
+\section{Local and network stationing}
+Let $\lambda=\pi R/2$ and let $\bar s$ be ideal centreline distance from $P_0$.
+Bend-midpoint stations follow by adding preceding straight and arc lengths:
+\begin{align}
+\bar s_1&=\lambda/2,\\
+\bar s_2&=h+3\lambda/2,\\
+\bar s_3&=h+w+5\lambda/2,\\
+\bar s_4&=2h+w+7\lambda/2.
+\end{align}
+If $s_c$ is the distance from the reservoir to $P_0$, actual hydraulic stations are
+\begin{equation}
+s_b=s_c+\bar s_b.
+\end{equation}
+The source does not specify $s_c$ or total reservoir--valve length $L$.
+In particular, $s_c=0$ and $L=100$ m are not implied.
+
+For the supplied mesh, $n_a=16$, $n_\ell=12$ and $n_t=8$.
+Sequential numbering from node 1 gives bend-midpoint nodes
+\begin{align}
+N_{b1}&=1+n_a/2=9,\\
+N_{b2}&=1+n_a+n_\ell+n_a/2=37,\\
+N_{b3}&=1+2n_a+n_\ell+n_t+n_a/2=61,\\
+N_{b4}&=1+3n_a+2n_\ell+n_t+n_a/2=89.
+\end{align}
+This requires even $n_a$. The source's optional guide locations are nodes 23, 49
+and 75 for this mesh. Their identities must be recomputed after mesh changes.
+
+\begin{center}
+\begin{tabular}{llll}
+\toprule
+Bend & Midpoint node & $\bar s_b$ (m) & $\mathbf F_b'/(A_fp_b')$\\
+\midrule
+1 & 9 & 1.09956 & $(1,-1,0)$\\
+2 & 37 & 9.29867 & $(-1,1,0)$\\
+3 & 61 & 15.49779 & $(1,1,0)$\\
+4 & 89 & 23.69690 & $(-1,-1,0)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+These are source-derived geometric expectations, not measured or simulated outputs.
+Under the uniform-pressure compact-bend approximation, each resultant passes
+through its arc midpoint. That permits zero offset moment at these particular
+points, but does not prove identical modal work to distributed arc loading.
+
+\section{Modal normalisation}
+The handoff copy explicitly requests mass-matrix normalisation on MODOPT
+\cite{modopt}. For eigenvector $\boldsymbol\psi_r$ this corresponds to
+\begin{equation}
+\boldsymbol\psi_r^{\mathsf T}\mathbf M\boldsymbol\psi_r=1.
+\end{equation}
+Raw eigenvector components must not be interpreted as actual displacements.
+For a dimensionless translational convention, choose a nonzero translational
+scale $a_r$, such as the maximum nodal translational norm, and define
+\begin{equation}
+\boldsymbol\phi_r=\boldsymbol\psi_r/a_r,\qquad
+m_r=\boldsymbol\phi_r^{\mathsf T}\mathbf M\boldsymbol\phi_r=1/a_r^2.
+\end{equation}
+All translations and rotations must use the same scale. A mode with zero
+translational scale requires a different declared convention. In the native FE
+route, the solver can handle normalisation internally. In an external modal route,
+the scaling, units and actual solver output must be verified before load projection.
+
+The source modulus $213.33$ GPa is retained for reproduction. The Stage 4 teaching
+baseline requires the brief's $213.233$ GPa in a separately identified case.
+No static temperature or pressure loading is applied in the supplied modal macro.
+
+\begin{thebibliography}{9}
+\bibitem{source}
+Supplied team source,
+\texttt{ExpansionLoop\_Modal\_Displacements.mac}, in
+\texttt{Stage\_3\_ansys.zip}, received 27 November 2026.
+\bibitem{beam}
+Ansys, \emph{BEAM188 Element Reference}, release 2025 R2.
+\url{https://ansyshelp.ansys.com/public/Views/Secured/corp/v252/en/ans_elem/Hlp_E_BEAM188.html}.
+\bibitem{section}
+Ansys, \emph{SECCONTROL Command Reference}, release 2025 R2.
+\url{https://ansyshelp.ansys.com/public/Views/Secured/corp/v252/en/ans_cmd/Hlp_C_SECCONTROL.html}.
+\bibitem{modopt}
+Ansys, \emph{MODOPT Command Reference}, release 2025 R2.
+\url{https://ansyshelp.ansys.com/public/Views/Secured/corp/v252/en/ans_cmd/Hlp_C_MODOPT.html}.
+\end{thebibliography}
+\end{document}

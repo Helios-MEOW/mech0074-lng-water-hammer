@@ -53,18 +53,19 @@ Quarter-circle bend radius & $R$ & $1.4\ \mathrm{m}$\\
 \end{table}
 
 The Stage 3 report describes nominal 6 m vertical straight sections and a 4 m upper
-section \cite{stage3}. These are reported choices, not coursework givens. Their
-dimension convention, terminal straight lengths, coordinates and network position
-require the native model. The reported supports are: A, both terminal ends fixed
+section \cite{stage3}. These are reported choices, not coursework givens. The supplied native macro now confirms the tangent-to-tangent dimension convention,
+coordinates and anchors directly at the outer bend endpoints. Network position remains
+unspecified. The companion geometry derivation records the source-defined route. The reported supports are: A, both terminal ends fixed
 in all six degrees of freedom; B, A plus mid-leg guides restraining $X,Z$
 translations; C, B plus an upper midpoint guide restraining $Y,Z$ translations.
 Intermediate guide rotations are free. Arrangement A is a proposed first reference;
 the actual baseline selection remains explicit.
 
-The reported Euler--Bernoulli idealisation neglects shear deformation and local
-elbow ovalisation. Formulation adequacy must be assessed separately from mesh
-refinement. Poisson's ratio 0.3 is a reported assumption. Numerical modes and their
-normalisation are not reconstructed from screenshots.
+The supplied native macro selects BEAM188, which includes Timoshenko shear
+deformation \cite{beam188}. Its straight beam chords do not resolve local elbow
+ovalisation. Formulation adequacy must be assessed separately from mesh refinement.
+Poisson's ratio 0.3 is a source assumption. Numerical modal outputs still require
+local execution of the supplied model; they are not reconstructed from screenshots.
 
 Derived section properties are
 \begin{align}
@@ -141,7 +142,8 @@ Bend & Inlet & Outlet & $\vect F_p'/(A_f p_b')$\\
 \bottomrule
 \end{tabular}
 \end{center}
-This sign-check geometry is not a Stage 3 coordinate export.
+This tangent sequence agrees with the supplied native macro. Exact coordinates
+and source-derived node identities are given in the companion geometry derivation.
 
 \section{Moment transfer and uniform-pressure balance}
 Pressure face forces act along tangent lines meeting at virtual corner $\vect r_v$.
@@ -304,5 +306,8 @@ A.~S. Tijsseling, A.~E. Vardy and D. Fan,
 \emph{Fluid-structure interaction and cavitation in a single-elbow pipe system},
 Journal of Fluids and Structures, 10(4), 395--420, 1996.
 \url{https://doi.org/10.1006/jfls.1996.0025}.
+\bibitem{beam188}
+Ansys, \emph{BEAM188 Element Reference}, release 2025 R2.
+\url{https://ansyshelp.ansys.com/public/Views/Secured/corp/v252/en/ans_elem/Hlp_E_BEAM188.html}.
 \end{thebibliography}
 \end{document}
