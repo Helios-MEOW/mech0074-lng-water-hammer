@@ -2,6 +2,12 @@
 
 The owner has supplied all 45 CSVs. Continue with the existing `b4verify02` folder; this step does not require another ANSYS solve. It produces the full checker report needed to review mesh selection. The scientific observations already made are in [thermal-verification-review.tex](thermal-verification-review.tex).
 
+## Current reviewed status
+
+The run folder is now confirmed at `/home/helios/Desktop/b4verify02` on Arch. The owner ran the seven checker regression tests successfully and supplied [the numerical report](../../../results/selected/stage4/verification-02-partial/verification_report_20261127T174348.json). All 308 case checks and 42 comparisons pass. The only reported blocker is the missing original `b4_verify_case.mac`. `cases.json` was restored from the repository for postprocessing, with a recovery note requested; it is not an original retained input.
+
+Recover the original shared macro from the Citrix run/working folders if available, then rerun only the Python checker and retain the new report separately. Do not copy a fresh macro into the folder and describe it as proof of the executed version. Raw current-run solver logs and the later C64 save history remain to be reviewed. The instructions below remain useful for moving or rechecking the folder; no additional thermal solve is indicated by the current numerical screens.
+
 ## 1. Make the complete folder available on Linux
 
 If `b4verify02` is on the Citrix desktop, its location is expected to be `N:\Desktop\b4verify02`, following the earlier desktop path. Close the completed MAPDL session to flush its files, then copy the **whole folder** through the available Citrix file-transfer or university-drive route to your Linux Desktop. A drive inside Citrix is not automatically a Linux path.

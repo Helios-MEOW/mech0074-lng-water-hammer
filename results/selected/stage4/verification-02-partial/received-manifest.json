@@ -1,5 +1,5 @@
 {
-  "status": "all nine case CSV sets received; current logs, executed snapshots and full checker review pending",
+  "status": "all 45 CSVs and owner checker report received; all case and comparison checks pass; original shared macro missing and raw solver/native identity review pending",
   "received_date": "2026-11-27",
   "source_commit_expected_not_hash_confirmed": "e7916ebefe437d59a0dcdfb04ca4583711037fa2",
   "executed_input_snapshots_received": false,
@@ -296,6 +296,31 @@
     "BeamEndResults": true
   },
   "received_csv_count": 45,
-  "owner_checker_report_received": false,
-  "review_path": "docs/part-b/stage-4/thermal-verification-review.tex"
+  "owner_checker_report_received": true,
+  "review_path": "docs/part-b/stage-4/thermal-verification-review.tex",
+  "checker_report": {
+    "name": "verification_report_20261127T174348.json",
+    "sha256": "c65babb3c42816199e48e29593a3b553e218b9ef539c90a8ca0e63849d3988b0",
+    "bytes": 79436,
+    "created_utc": "2026-11-27T17:43:48.830770+00:00",
+    "reported_status": "incomplete_or_refinement_required",
+    "case_check_count": 308,
+    "comparison_count": 42,
+    "all_case_checks_pass_reported": true,
+    "all_comparison_screens_pass_reported": true,
+    "csv_hashes_match_all_45_retained_files": true,
+    "provenance_errors": [
+      "Input snapshot hash mismatch: b4_verify_case.mac"
+    ],
+    "cases_json_origin": "restored from repository after run for postprocessing; original retained copy not supplied",
+    "source_commit": null,
+    "raw_solver_logs_reviewed_by_assistant": false,
+    "native_database_result_identity_reviewed": false
+  },
+  "owner_directory_listing": {
+    "name": "input_inventory_20261127T174159.txt",
+    "sha256": "d1e0925e063de6d4189c8eacf8f115fd64386daed7018f91dc1196d2d8bf41e9",
+    "bytes": 16439,
+    "source": "owner terminal listing and driver/shared-macro hash command output"
+  }
 }

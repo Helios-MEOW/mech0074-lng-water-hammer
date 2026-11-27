@@ -230,7 +230,7 @@
     "beam_result_location": "KEYOPT(3)=0: centroidal SMISC values repeated in end I/J output slots"
   },
   "thermal_verification": {
-    "status": "all 45 owner CSVs received; analytical bar responses and tracked loop trends consistent; current logs, input hashes and full checker review pending",
+    "status": "owner report: all 308 case checks and 42 comparisons pass; original shared macro missing; raw solver/native identity review pending",
     "guide_path": "docs/part-b/stage-4/verification.md",
     "mathematics_path": "docs/part-b/stage-4/verification.tex",
     "native_driver_path": "models/ansys/verification/run_verification.mac",
@@ -256,7 +256,7 @@
       ]
     },
     "owner_run_completed": null,
-    "tests_executed": false,
+    "tests_executed": true,
     "animations_deferred": true,
     "first_attempt_record": "results/selected/stage4/verification-01/README.md",
     "case_contract_version": 2,
@@ -279,7 +279,21 @@
     "owner_csv_exports_complete": true,
     "comparative_review": "docs/part-b/stage-4/thermal-verification-review.tex",
     "existing_run_review_guide": "docs/part-b/stage-4/review-existing-run.md",
-    "owner_reported_run_folder": "b4verify02 on Desktop; Citrix/Linux location not explicitly confirmed"
+    "owner_reported_run_folder": "/home/helios/Desktop/b4verify02 on Arch; confirmed by owner terminal listing",
+    "checker_regression_execution": {
+      "actor": "owner",
+      "test_count": 7,
+      "result": "OK",
+      "evidence": "terminal output supplied in conversation on 2026-11-27",
+      "source_commit_recorded": null
+    },
+    "owner_checker_report_received": true,
+    "owner_checker_report_path": "results/selected/stage4/verification-02-partial/verification_report_20261127T174348.json",
+    "owner_checker_report_status": "incomplete_or_refinement_required",
+    "owner_case_checks_pass_reported": true,
+    "owner_mesh_interpolation_screens_pass_reported": true,
+    "pending_input_snapshot": "b4_verify_case.mac",
+    "assistant_tests_executed": false
   },
   "cold_operating_preparation": {
     "status": "formulation prepared; operating inputs and thermal acceptance pending; no new solver implementation or result",
@@ -298,6 +312,8 @@
       "O-L",
       "O-N"
     ],
-    "assistant_solver_or_test_execution": false
+    "assistant_solver_or_test_execution": false,
+    "provisional_mesh_candidate": "C32",
+    "mesh_candidate_basis": "192 cubic elements; all six C32-to-C64 thermal response changes below 0.01%; provenance/raw-log review still pending"
   }
 }

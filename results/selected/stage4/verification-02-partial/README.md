@@ -1,6 +1,6 @@
 # Thermal verification exports: all nine cases
 
-All 45 CSV files supplied by the owner on 27 November 2026 are retained byte-for-byte. [received-manifest.json](received-manifest.json) records filenames, SHA-256 hashes, sizes, row counts and the remaining evidence gaps. CSV coverage is complete. The directory retains its `partial` name because current-run logs, executed input snapshots and the full checker report remain outstanding; no full-suite pass is recorded.
+All 45 CSV files supplied by the owner on 27 November 2026 are retained byte-for-byte. [received-manifest.json](received-manifest.json) records filenames, SHA-256 hashes, sizes, row counts and the remaining evidence gaps. CSV coverage is complete. The owner checker report is now received. The directory retains its `partial` name because original-input provenance and raw solver/native identity review remain open; the overall report is not relabelled as passed.
 
 Read [thermal-verification-review.tex](../../../../docs/part-b/stage-4/thermal-verification-review.tex) for the analytical bar comparisons and linear/cubic loop observations. The earlier [linear-mesh-review.tex](../../../../docs/part-b/stage-4/linear-mesh-review.tex) records the initial four-case review. [verification.md](../../../../docs/part-b/stage-4/verification.md) provides the owner-run workflow and criteria.
 
@@ -16,16 +16,22 @@ Read [thermal-verification-review.tex](../../../../docs/part-b/stage-4/thermal-v
 | C32 | 193 | 193 | 2 | 384 | 29 |
 | C64 | 385 | 385 | 2 | 768 | 29 |
 
-All files have the expected data-row counts. The bar responses agree with their analytical limits at the documented precision; the restrained-bar comparison accounts for the difference between the ideal annulus area used in nominal CSV stresses and the discretised FE section area. Zero has zero printed response fields. Both anchors have zero motions in every loop case, with zero out-of-plane displacement/rotation components. The metadata identify the requested mesh/temperature values and corrected saved-result fields. This review does not substitute for the complete checker, solver logs or native-file checks.
+All files have the expected data-row counts. The bar responses agree with their analytical limits at the documented precision; the restrained-bar comparison accounts for the difference between the ideal annulus area used in nominal CSV stresses and the discretised FE section area. Zero has zero printed response fields. Both anchors have zero motions in every loop case, with zero out-of-plane displacement/rotation components. The metadata identify the requested mesh/temperature values and corrected saved-result fields. The owner report now supplies the complete numerical screens; raw logs and native database/result identity still require review.
 
-The scientific notes report top-midpoint displacement and anchor reactions from their corresponding rows and first-element nominal stresses. The tracked displacement and anchor force/moment satisfy the declared mesh-change screen in both interpolation families and in the finest linear/cubic comparison. These observations do not label the selected element's stresses as a verified global maximum/minimum or assert an uninspected maximum nodal displacement. The full checker must evaluate those quantities together with whole-field symmetry and force/moment residuals.
+The [owner checker report](verification_report_20261127T174348.json), created at 17:43:48 UTC on 27 November 2026, is preserved without modification. Its hashes match all 45 retained CSVs. It records **308 passing case checks and 42 passing comparisons**, with no case-level errors or warnings reported. These include sampled global displacement/stress extrema, whole-field symmetry and global force/moment balance. The raw current-run logs have not been independently read here.
 
-The four L16 response CSVs exactly match the earlier selected B4Cool response bytes; the manifest records this comparison. Matching values do not independently establish that a fresh run was performed. The anticipated source revision is `e7916ebefe437d59a0dcdfb04ca4583711037fa2`, but the executed input snapshots were not supplied and their hashes have not been verified.
+The only reported failure is `Input snapshot hash mismatch: b4_verify_case.mac`. The [owner's directory listing](input_inventory_20261127T174159.txt) shows that macro is missing from the transferred folder; the message does not demonstrate that an existing macro was modified. The reported driver hash matches the expected contract. `cases.json` was restored from the repository after the run for postprocessing and must not be described as an original retained input. The source commit remains explicitly unknown. Preserve the `cases_recovery.txt` note in the local run directory.
 
-Still required for the complete review:
+All 30 required comparisons and 12 coarser interpolation diagnostics pass the 1% screen. The largest change across the comparisons is about 0.08837%. C32 is a provisional candidate for the next operating-baseline preparation: 192 cubic elements, 32 chords per bend and maximum straight length 0.25 m. All six C32-to-C64 changes are below 0.01%. Final selection remains conditional on provenance and raw-log review; thermal convergence does not settle the dynamic mesh.
 
-- The current run's `*_solver.out` and `.err` files.
-- Executed `run_verification.mac`, `b4_verify_case.mac` and `cases.json`.
-- `verification_report.json` and `verification_comparisons.csv`, if the owner has run the checker.
+The owner also reported seven checker regression tests passing on Arch (`Ran 7 tests ... OK`). That terminal evidence is distinct from this numerical report; the exact test checkout SHA was not supplied. The four L16 response CSVs still match the earlier selected B4Cool response bytes, which alone does not establish fresh-run provenance.
+
+Still required for complete review:
+
+- Recover the original executed `b4_verify_case.mac`; retain the existing driver and restored contract with their provenance.
+- Supply the current run's `*_solver.out` and `.err` files for raw-log review.
+- Preserve `C64.dbb` and supply `C64_0.log`: the directory listing shows a later save of `C64.db`. The checker only confirms native file presence, not database/result consistency.
+
+No more result CSVs or a separate comparison CSV are needed to interpret this report: its JSON contains all 42 comparisons. A future regenerated report should be retained separately from this incomplete-provenance snapshot.
 
 Keep the native files in the owner's full run directory. The older BFree logs in verification-01 belong to the earlier stopped attempt and are not reused as current completion evidence. No assistant solver run, numerical checker, regression test, plot/render or document build was executed for this record.

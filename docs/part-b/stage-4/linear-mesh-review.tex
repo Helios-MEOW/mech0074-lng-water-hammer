@@ -98,10 +98,13 @@ the corresponding cubic series. No continuum-solution error bound is inferred.
 \section{Outstanding verification}
 The BFree and BFixed analytical benchmark exports and the C16, C32 and C64
 cubic-series exports are now available; their comparison is documented in
-\texttt{thermal-verification-review.tex}. Current-run solver output/error files,
-executed macro snapshots, the case contract and the owner checker report remain
-outstanding. The earlier BFree logs describe a separate stopped attempt and cannot
-supply termination evidence for these new exports.
+\texttt{thermal-verification-review.tex}. The owner checker report now passes
+all 308 case checks and 42 response comparisons, including the global exported
+stress extrema and maximum sampled nodal displacement. Its only recorded blocker
+is the missing original shared macro. The case contract was restored after the
+run for postprocessing. Raw solver logs and native database/result identity remain
+to be reviewed. The earlier BFree logs describe a separate stopped attempt and
+cannot supply termination evidence for these new exports.
 
 Consequently, the zero-load response is consistent with expectation and the
 reported linear-mesh quantities satisfy their change screen, while acceptance

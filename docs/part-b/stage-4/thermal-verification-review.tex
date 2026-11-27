@@ -2,6 +2,7 @@
 \usepackage[margin=25mm]{geometry}
 \usepackage{amsmath,booktabs}
 \usepackage[hidelinks]{hyperref}
+\newcommand{\vect}[1]{\boldsymbol{#1}}
 \title{Stage 4: Thermal benchmark and interpolation comparison}
 \author{}
 \date{}
@@ -14,12 +15,14 @@ cases: BFree, BFixed, Zero, L16/L32/L64 and C16/C32/C64. Each case has five tabl
 and the expected data-row counts. The byte-preserved exports and provenance
 manifest are retained in
 \texttt{results/selected/stage4/verification-02-partial/}.
-The directory remains labelled partial because current-run solver logs, executed
-input snapshots and the complete owner checker report are still outstanding.
+The owner checker report dated 27 November 2026, 17:43:48 UTC, is also retained
+byte-for-byte. Its hashes match all 45 previously received CSVs. The directory
+remains labelled partial because the original shared macro and raw current-run
+solver evidence have not yet been reviewed together with that report.
 
-This review assesses the analytical bar limits and selected loop responses from
-supplied tables. It does not report a new solver calculation or claim completion
-of the automated verification suite. The earlier linear-mesh note remains the
+This review combines inspection of supplied tables with the owner's numerical
+checker output. It does not report an assistant-executed calculation or claim
+complete provenance acceptance. The earlier linear-mesh note remains the
 record of the initial four-case review. The equations, assumptions and declared
 screening tolerances are specified in \texttt{verification.tex}.
 
@@ -95,9 +98,12 @@ The previously supplied Zero case has zero printed translations, rotations,
 reactions, beam resultants and nominal stresses. Both anchors have zero
 translations and rotations in every supplied loop case. All loop exports have
 zero $u_z$, $\theta_x$ and $\theta_y$. These are consistent with the declared
-planar thermal diagnostic. Small nonzero transverse anchor-force residuals in the
-refined cubic cases must be assessed through the scaled global equilibrium checks,
-including the moment contribution of force lever arms.
+planar thermal diagnostic. The owner report passes the scaled global equilibrium
+checks, including the moment contribution of force lever arms. For C64, the force
+residual is $0.0055236\,\mathrm{N}$ against a limit of $0.0842203\,\mathrm{N}$;
+the moment residual is $0.0399530\,\mathrm{N\,m}$ against
+$0.426238\,\mathrm{N\,m}$. Small nonzero cubic-case residuals therefore do not
+fail the declared balance criteria.
 
 \section{Loop mesh and interpolation comparison}
 The top point is fixed in physical space at $(4.8,8.8,0)\,\mathrm{m}$ and is
@@ -125,8 +131,12 @@ C64 & 384 & $-25.201385$ & $41.610153$ & $212.618934$\\
 At the left anchor, $R_x$ is negative and $M_z$ positive; their magnitudes are
 shown. The first element's I output slot gives nominal maximum section stress
 $46.24826176\,\mathrm{MPa}$ for L64 and $46.24804084\,\mathrm{MPa}$ for C64.
-These are selected anchor-adjacent samples, not an assertion that the complete
-exported stress field has passed the global-extrema check.
+The owner checker now identifies element 1, I slot, as the first location of
+both exported nominal stress extrema in each cooled loop case. C64 has sampled
+global extrema $-42.78877321$ and $46.24804084\,\mathrm{MPa}$ and a maximum
+sampled nodal displacement norm of approximately $25.20138542\,\mathrm{mm}$.
+These are extrema of the exported samples, not exact within-element or local
+three-dimensional stress maxima.
 For linear BEAM188, the I/J slots repeat the centroidal section quantity; the
 sampling convention differs from the cubic case \cite{beam}.
 
@@ -141,30 +151,58 @@ the selected response changes, rounded from the unrounded export values, are
 Quantity & C16 to C32 (\%) & C32 to C64 (\%) & L64 versus C64 (\%)\\
 \midrule
 Top $u_y$ & $0.00540$ & $0.00135$ & $0.00045$\\
+Sampled $\|\vect u\|_{\max}$ & $0.00540$ & $0.00135$ & $0.00045$\\
 Left $R_x$ & $0.03341$ & $0.00835$ & $0.00445$\\
 Left $M_z$ & $0.03489$ & $0.00872$ & $0.00445$\\
+Sampled $\sigma_{\min}$ & $0.03860$ & $0.00965$ & $0.00016$\\
+Sampled $\sigma_{\max}$ & $0.03146$ & $0.00786$ & $0.00048$\\
 \bottomrule
 \end{tabular}
 \end{center}
-These values satisfy the declared 1\% screen for the tracked quantities, as do
-the corresponding linear refinements reported in \texttt{linear-mesh-review.tex}.
+These values satisfy the declared 1\% screen for all six reported quantities,
+as do both corresponding linear refinements. The values include the owner's
+reported full-table extrema and comparison results.
 Agreement across interpolation families strengthens the evidence for these
 particular responses within the stated beam model. It does not address elbow
 ovalisation, the cold operating-load model or physical transient convergence.
 
-\section{Verification disposition}
-CSV coverage is complete. The bar responses are consistent with their analytical
-limits and the selected loop displacement/reaction quantities show small changes
-under both mesh refinement and interpolation change. These observations support
-continuing to the final verification review.
+\section{Owner checker report and verification disposition}
+The report contains 308 passing case checks across nine cases and 42 passing
+response comparisons, with no case-level errors or warning markers reported.
+Thirty comparisons implement the required four successive mesh comparisons and
+finest linear/cubic comparison for six quantities; twelve additional comparisons
+cover the two coarser linear/cubic pairs. The largest change is approximately
+$0.08837\%$, for the left moment from L16 to L32. The largest C32-to-C64 change
+is $0.0096504\%$, for the sampled compressive nominal stress extreme.
+No additional thermal refinement is indicated by these declared screens.
 
-Acceptance of the complete suite still requires the owner's checker output,
-including maximum sampled nodal displacement, global nominal stress extrema,
-whole-field symmetry and global force/moment residuals; current-run solver
-output/error files; and executed macro/contract snapshots. The original stopped
-BFree logs are separate evidence and cannot establish successful termination of
-this later run. No production mesh is formally selected until those checks are
-reviewed. Native result/database files remain in the owner's run directory.
+The report's overall status remains
+\texttt{incomplete\_or\_refinement\_required} and its aggregate
+\texttt{numerical\_screens\_pass} flag is false because that flag also requires
+input provenance. The only recorded provenance failure concerns
+\texttt{b4\_verify\_case.mac}; the supplied directory listing establishes that
+this file is missing from the transferred folder. The driver hash matches the
+contract. The case contract was restored from the repository after the run for
+postprocessing and is not represented as an original retained run input.
+The original source commit is explicitly unrecorded.
+
+The owner separately reported seven checker regression tests passing locally.
+That terminal result tests checker behaviour and is distinct from the physical
+case checks. No numerical checker or regression test was run by the assistant.
+
+C32, with 192 cubic elements, 32 chords per quarter bend and maximum straight
+element length $0.25\,\mathrm{m}$, is a provisional candidate for the next
+operating-baseline preparation. All six C32-to-C64 differences are below
+$0.01\%$; the finer mesh has twice as many elements. This selection remains
+provisional pending provenance and raw-log review, and does not establish dynamic
+convergence or a continuum-error bound.
+
+Recover the original shared macro and review the current solver output/error
+files. The directory listing also shows a later C64 database save; preserve its
+\texttt{.dbb} backup and later command log for identity review. The checker tests
+native file presence, not database-to-result consistency. The earlier stopped
+BFree logs cannot supply completion evidence for this run. No final production
+mesh or full cold operating state is accepted by this record.
 
 \begin{thebibliography}{9}
 \bibitem{beam} Ansys. BEAM188, Element Reference, Release 2024 R2.
