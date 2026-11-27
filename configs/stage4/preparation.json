@@ -207,7 +207,7 @@
   "thermal_diagnostic": {
     "macro_path": "models/ansys/stage4_cooldown.mac",
     "runner_path": "scripts/stage4/run_cooldown.py",
-    "status": "prepared; not runtime-validated",
+    "status": "owner native run reported complete; selected exports inspected; full logs and convergence pending",
     "full_operating_baseline": false,
     "stress_free_reference_temperature_K": 293,
     "reference_temperature_basis": "explicit diagnostic assumption applied to source coordinates",
@@ -218,6 +218,15 @@
     "geometric_nonlinearity": false,
     "steady_pressure_included": false,
     "gravity_included": false,
-    "owner_run_completed": false
+    "owner_run_completed": true,
+    "selected_results_path": "results/selected/stage4/cooldown-01",
+    "native_archive_sha256": "d5eaa3a88c82682060d1f47d71c2491d895c9496092ba144041a165c2dbf9c94",
+    "text_export_archive_sha256": "8479317c6e15e6e2d45c22277302596b13aa6413429958d64216e8b1fbd3301d",
+    "executed_macro_sha256": "c6b7a489ac68109575d47d664916eedebbd179dd192aaada0b33f07b17b751f8",
+    "executed_source_commit": "2ab53984361e4593bc16eec871255ca28506612c",
+    "python_runner_verified": false,
+    "full_solver_log_received": false,
+    "convergence_established": false,
+    "beam_result_location": "KEYOPT(3)=0: centroidal SMISC values repeated in end I/J output slots"
   }
 }

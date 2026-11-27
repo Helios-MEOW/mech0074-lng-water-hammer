@@ -1,0 +1,15 @@
+! Owner-run display helper; requires the solved B4Cool model in this session.
+! The working directory must contain the matching B4Cool.rst.
+! This scales a static solution for inspection, not a physical cooling history.
+! No solve, clear or result-file modification is requested.
+/POST1
+FILE,B4Cool,rst
+SET,LAST
+RSYS,0
+/TITLE,Thermal-only deformation - illustrative ramp - displacement scale 20
+/VIEW,1,0,0,1
+/VUP,1,Y
+/ESHAPE,1
+/DSCALE,1,20
+PLDISP,2
+ANDSCL,30,0.05,5

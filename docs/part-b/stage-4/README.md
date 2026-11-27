@@ -4,7 +4,7 @@ Start with [formulation.tex](formulation.tex). It contains the scientific deriva
 
 The owner supplied modal exports on 27 November 2026 from ANSYS 2024 R1. The inspected files contain 30 modes, 97 node coordinates and 2,910 records in each eigenvector export; the supplied error file contains one LTOP naming warning and no errors. The full solver output, native databases and conventions file were not included, so complete-run verification remains open. The existing synthetic examples remain examples.
 
-Continue with [the animation and thermal-diagnostic guide](cooldown.md) and [its LaTeX derivation](cooldown.tex). The next calculation isolates thermal contraction before the full operating equilibrium. A self-contained MAPDL macro and optional PyMAPDL runner are prepared, not runtime-validated. No solver job, numerical script, test, animation render or document build was executed by the assistant for this increment.
+Continue with [the animation and thermal-diagnostic guide](cooldown.md) and [its LaTeX derivation](cooldown.tex). The diagnostic isolates thermal contraction before the full operating equilibrium. The owner has now supplied a native thermal-only run; [its selected exports and review](../../../results/selected/stage4/cooldown-01/README.md) record the evidence. Full solver logs, convergence and the Python launch route remain unverified. No solver job, numerical script, test, animation render or document build was executed by the assistant for this increment.
 
 ## Work through the first calculation
 
@@ -16,11 +16,11 @@ Continue with [the animation and thermal-diagnostic guide](cooldown.md) and [its
 6. Check a uniform-pressure free body, including the declared end contributions. Then explain why zero net force does not imply zero modal force.
 7. Read the compactness and inertia estimates before adopting the pressure-only approximation for a production run.
 
-These equations also clarify the existing code. In [stage4.py](../../../../src/coupling/stage4.py), the map_pressures function forms the bore area and multiplies each local increment by tin - tout. It preserves the supplied clock and does not interpolate hydraulic stations. It returns forces only. It does not implement arc-resolved loading, a general offset-moment adapter, thermal equilibrium, or stress/reaction recovery.
+These equations also clarify the existing code. In [stage4.py](../../../src/coupling/stage4.py), the map_pressures function forms the bore area and multiplies each local increment by tin - tout. It preserves the supplied clock and does not interpolate hydraulic stations. It returns forces only. It does not implement arc-resolved loading, a general offset-moment adapter, thermal equilibrium, or stress/reaction recovery.
 
 ## Inputs that can be specified now
 
-[The input contract](input-contract.md) defines geometry, pressure, structural model and output handoffs. [The preparation manifest](../../../../configs/stage4/preparation.json) records reported choices and leaves unknowns as null. It is documentation, not a runnable configuration and not a new schema consumed by the existing Python runner.
+[The input contract](input-contract.md) defines geometry, pressure, structural model and output handoffs. [The preparation manifest](../../../configs/stage4/preparation.json) records reported choices and leaves unknowns as null. It is documentation, not a runnable configuration and not a new schema consumed by the existing Python runner.
 
 The proposed first reference is the nominal loop with anchored ends and no intermediate guides, corresponding to Stage 3 arrangement A. The native source confirms its exact geometry and default GUIDECASE = 0; the cold operating baseline is still to be established. Other support arrangements remain available for comparison.
 
@@ -33,7 +33,7 @@ Do not copy a frequency from the report into the synthetic modes file and treat 
 | Force signs, moment transfer and analytical balance derivation | Yes | Exact geometry to apply the derivation |
 | Source and interface specification | Yes | Model and hydraulic exports |
 | Review the Stage 3 reproduction | Modal CSV checks completed | Full solver output and retained native files for complete verification |
-| Establish cold equilibrium | Thermal-only diagnostic prepared | Owner-run diagnostic; steady-load conventions and support-state review |
+| Establish cold equilibrium | Initial thermal-only exports inspected | Thermal verification; steady-load conventions and support-state review |
 | Map local pressure histories | Interface ready | Bend stations in the agreed network and simultaneous pressure histories |
 | Calculate displacement, reactions and stress | Wait for numerical handoff | Cold model, loads, damping and output definitions |
 | Compare feasible modifications | Define cases now | Valid baseline and verified modified cases |
@@ -62,8 +62,8 @@ These are owner-executed commands; compilation has not been checked here. The bi
 
 ## Native model received
 
-Continue with [the native-model run guide](../../../../models/ansys/README.md) and [native-geometry.tex](native-geometry.tex). The macro confirms the straight-length convention, endpoint anchors and mid-arc node mapping. The owner has supplied unprestressed modal exports from the derived handoff copy. The source and that reproduction macro are retained unchanged.
+Continue with [the native-model run guide](../../../models/ansys/README.md) and [native-geometry.tex](native-geometry.tex). The macro confirms the straight-length convention, endpoint anchors and mid-arc node mapping. The owner has supplied unprestressed modal exports from the derived handoff copy. The source and that reproduction macro are retained unchanged.
 
 For the supplied mesh, the bend midpoint nodes are 9, 37, 61 and 89. Their local arc stations are approximately 1.09956, 9.29867, 15.49779 and 23.69690 m. The reservoir offset and full hydraulic network remain unknown. No physical bend-pressure CSV is generated from these local coordinates alone.
 
-The native handoff guide specifies expected output counts and source-derived checks. The owner-generated modal exports were inspected; the thermal calculation remains unexecuted. No assistant solver run, test, animation rendering or LaTeX build has been performed for this increment.
+The native handoff guide specifies expected output counts and source-derived checks. The owner-generated modal and initial thermal exports were inspected; full operating equilibrium and transient response remain outstanding. No assistant solver run, test, animation rendering or LaTeX build has been performed for this increment.

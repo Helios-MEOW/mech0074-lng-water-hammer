@@ -115,7 +115,10 @@ it does not represent a one-second cooling event.
 Nodal translations and rotations are exported in metres and radians. Anchor
 reactions use the unrotated global nodal axes. Beam section resultants use local
 element axes: SMISC items 1/14, 2/15 and 3/16 give axial force $N$, bending moment
-$M_y$ and bending moment $M_z$ at the two element ends \cite{beam}.
+$M_y$ and bending moment $M_z$ in the two end output slots \cite{beam}.
+For the present linear interpolation, KEYOPT(3)=0, there is one axial integration
+point: both slots report the same centroidal value. The endpoint identifiers in
+the export therefore do not denote independent endpoint stress evaluations.
 For an ideal circular annulus,
 \begin{equation}
 A_s=\frac{\pi}{4}(D_o^2-D_i^2),\qquad
@@ -133,6 +136,26 @@ Writing $y=R_o\cos\theta$ and $z=R_o\sin\theta$ gives the extrema
 The exported nominal values use the analytical annulus properties. They exclude
 hoop stress, local elbow stress concentration, ovalisation and shear-stress
 contributions to an equivalent stress. They are not a code-compliance assessment.
+
+\section{Initial thermal diagnostic result}
+The owner-generated initial-mesh exports contain 97 nodal displacement records,
+97 rotation records, two anchor records and 192 element/end-slot records.
+The temperature and material conventions match the diagnostic defined above.
+At the upper midpoint, node 49, the in-plane displacement is
+$u_y=-25.20492163\,\mathrm{mm}$. The extrema of $u_x$ are
+$+7.388546878\,\mathrm{mm}$ at node 34 and
+$-7.388546878\,\mathrm{mm}$ at node 64. All exported $u_z$ values and all six
+components of motion at the anchors are zero.
+
+The support-on-model reactions at nodes 1 and 97 respectively are
+$R_x=-41.65724110,\,+41.65724110\,\mathrm{kN}$ and
+$M_z=+212.8634978,\,-212.8634978\,\mathrm{kN\,m}$.
+The nominal axial--bending stress extrema in elements 1 and 96 near the anchors
+are $-42.81057651$ and $+46.26984771\,\mathrm{MPa}$.
+These values describe the thermal-only initial mesh. Their detailed provenance,
+file hashes and limitations are recorded alongside the selected exports in
+\texttt{results/selected/stage4/cooldown-01/}.
+No mesh-independent, geometrically nonlinear or code-compliant result is asserted.
 
 \section{Verification and interpretation}
 For this thermal-only free body, the support reactions must satisfy
