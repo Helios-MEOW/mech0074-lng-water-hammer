@@ -310,7 +310,7 @@
     }
   },
   "cold_operating_preparation": {
-    "status": "horizontal XY orientation adopted; G32 diagnostic prepared for owner execution; steady-pressure representation and full operating solution pending",
+    "status": "G32 CSVs received and reported gravity balance screens pass; raw-log review, G64 response comparison and steady-pressure representation pending",
     "guide_path": "docs/part-b/stage-4/cold-operating-baseline.md",
     "mathematics_path": "docs/part-b/stage-4/cold-operating-baseline.tex",
     "accepted_mesh_case": null,
@@ -340,7 +340,7 @@
       "macro_path": "models/ansys/stage4_gravity.mac",
       "guide_path": "docs/part-b/stage-4/gravity-check.md",
       "mathematics_path": "docs/part-b/stage-4/gravity-check.tex",
-      "owner_execution_completed": false,
+      "owner_execution_completed": null,
       "runtime_verified": false,
       "assistant_execution": false,
       "temperature_equals_reference_K": 293,
@@ -355,7 +355,36 @@
       "moment_tolerance": "0.001 N m + 1e-6 * predicted FE weight * 9.6 m",
       "software_reference_release": "2024 R2",
       "target_owner_release": "2024 R1",
-      "macro_sha256": "e456e2b92f6b06dbc0ad99a1f61542a83ee0a799b37a279b90a06ea79e5022d9"
+      "macro_sha256": "e456e2b92f6b06dbc0ad99a1f61542a83ee0a799b37a279b90a06ea79e5022d9",
+      "owner_exports_received": true,
+      "reported_saved_result_set_verified": true,
+      "reported_force_balance_screen": true,
+      "reported_moment_balance_screen": true,
+      "selected_results_path": "results/selected/stage4/gravity-01",
+      "result_review_path": "docs/part-b/stage-4/gravity-result-review.tex",
+      "raw_solver_logs_received": false,
+      "gravity_mesh_convergence_established": false
+    },
+    "gravity_refinement": {
+      "case_id": "G64",
+      "macro_path": "models/ansys/stage4_gravity_refinement.mac",
+      "macro_sha256": "de06e5e23277610ba98a8e6f6fdb7eb2d13af98eac7cba1006b3e57910852ff0",
+      "status": "prepared; owner execution pending",
+      "expected_nodes": 385,
+      "expected_elements": 384,
+      "chords_per_bend": 64,
+      "max_straight_length_m": 0.125,
+      "paired_comparison_relative_limit": 0.01,
+      "comparison_quantities": [
+        "top_midpoint_UZ",
+        "max_sampled_nodal_displacement_norm",
+        "left_anchor_MX",
+        "left_anchor_MY",
+        "max_sampled_absolute_torque",
+        "max_sampled_absolute_nominal_normal_stress"
+      ],
+      "owner_execution_completed": false,
+      "assistant_execution": false
     }
   }
 }

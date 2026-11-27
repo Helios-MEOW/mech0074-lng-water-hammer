@@ -1,6 +1,6 @@
 # G32: horizontal-loop gravity check
 
-The owner selected a horizontal XY loop with gravity in negative Z on 27 November 2026. The first new run is a gravity-only diagnostic on the provisional C32 mesh. It audits steel plus contained-LNG weight before combining operating loads. The macro is prepared and has not been executed or runtime-verified.
+The owner selected a horizontal XY loop with gravity in negative Z on 27 November 2026. The first new run is a gravity-only diagnostic on the provisional C32 mesh. It audits steel plus contained-LNG weight before combining operating loads. The owner has now supplied all eight G32 CSVs. Both reported equilibrium screens pass, with a top-midpoint sag of 20.074 mm. Read [the result review](gravity-result-review.tex) and [retained exports](../../../results/selected/stage4/gravity-01/README.md). Current solver/error logs remain to be reviewed. The G64 mesh comparison below is the next new calculation.
 
 Read [the derivation](gravity-check.tex) before running [stage4_gravity.mac](../../../models/ansys/stage4_gravity.mac).
 
@@ -17,7 +17,7 @@ The gravity magnitude 9.81 m/s² is an explicit rounded modelling assumption. Te
 
 This standalone source copies the existing geometry and output conventions so the earlier thermal input hashes remain unchanged. It has no macro dependency and does not read or modify b4verify02. The extra element-mass table supports an independent review of weight and centroid.
 
-## Run one new case in Citrix
+## Original G32 launch instructions (reference; no repeat requested)
 
 1. Save `stage4_gravity.mac` in a **new, empty** Citrix-accessible folder, for example `b4gravity01` on the Windows desktop. Retain the macro beside its outputs. Expected source SHA-256: `e456e2b92f6b06dbc0ad99a1f61542a83ee0a799b37a279b90a06ea79e5022d9`.
 2. Start a fresh Mechanical APDL session with that folder as its working directory and a distinct initial job name, such as `b4gravity01`. The macro clears the active model and then uses job name `G32`. Do not load it into an unsaved working model or reuse the thermal folder.
@@ -37,7 +37,7 @@ This marker means the export path was reached, not that the model or all checks 
 
 Keep all native `G32.db`, `G32.rst`, `G32_Model.cdb`, process logs and input files locally. Record the actual solver release and source commit with the run. Do not save a changed model over its completed database during inspection.
 
-## Return these small files
+## G32 output inventory (all eight CSVs received; logs outstanding)
 
 | File | Expected content |
 | --- | --- |
@@ -59,7 +59,32 @@ The mathematical specification declares residual limits of 0.001 N plus 10⁻⁶
 
 ## What follows
 
-Use the completed G32 result to decide whether the gravity implementation is correct and whether another mesh comparison is needed for its response quantities. The thermal mesh evidence does not automatically verify gravity or dynamics.
+G32 supports the intended weight and global moment balance. A G64 run is now prepared to check mesh sensitivity of the out-of-plane deformation and torsion. The thermal mesh evidence does not automatically verify these responses.
+
+Use `stage4_gravity_refinement.mac` in a new, empty Citrix folder such as `b4gravity02`. It produces `G64_*` files and keeps all physical inputs and formulations unchanged. Only the number of chords per bend (64), maximum straight element length (0.125 m) and output job name change. Expected totals are 385 external nodes and 384 elements. Source SHA-256: `de06e5e23277610ba98a8e6f6fdb7eb2d13af98eac7cba1006b3e57910852ff0`.
+
+The file is [available in the repository](../../../models/ansys/stage4_gravity_refinement.mac). Retrieve it from the local clone if chat downloads fail:
+
+~~~bash
+(
+    cd "$HOME/Projects/mech0074-lng-water-hammer" || exit
+    git fetch origin || exit
+    mkdir -p "$HOME/Downloads"
+    git show 'origin/Helios-MEOW/b4-coupled-response:models/ansys/stage4_gravity_refinement.mac' \
+      > "$HOME/Downloads/stage4_gravity_refinement.mac" || exit
+    sha256sum "$HOME/Downloads/stage4_gravity_refinement.mac"
+)
+~~~
+
+Transfer that file into the new Citrix working folder and launch it in a fresh MAPDL session:
+
+~~~text
+/INPUT,stage4_gravity_refinement,mac
+~~~
+
+The export marker remains `B4_GRAVITY_EXPORTS_COMPLETE_REVIEW_CHECKS`. Return the same eight CSV types with the `G64_` prefix, plus the current G64 solver output/error files. Also include `G32_solver.out` and its current `.err` files from the original gravity folder; G32 does not need to be rerun to retrieve them.
+
+The declared 1% paired screen covers top-midpoint UZ, maximum sampled nodal displacement magnitude, left-anchor MX/MY, maximum sampled absolute torque and maximum sampled absolute axial/bending normal stress. The same midpoint is node 97 in G32 and node 193 in G64. Review both cases' balance and metadata separately; the comparison is a mesh-sensitivity screen, not a continuum-error bound.
 
 The steady-pressure representation is the next formulation decision. Only after that is specified can the component loads be combined into the cold operating baseline and its modal reference assessed. This increment does not add a pressure model, a physical transient, animations or a claim of code compliance.
 

@@ -1,0 +1,127 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm]{geometry}
+\usepackage{amsmath,booktabs}
+\usepackage[hidelinks]{hyperref}
+\newcommand{\vect}[1]{\boldsymbol{#1}}
+\title{Stage 4: Review of the G32 gravity diagnostic}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+
+\section{Evidence and scope}
+Eight G32 CSV exports are available from the supplied archive dated
+27 November 2026. They are retained byte-for-byte in
+\texttt{results/selected/stage4/gravity-01/}, with file hashes and row counts.
+The metadata report 193 nodes, 192 cubic beam elements, 32 chords per bend,
+a maximum straight length of $0.25\,\mathrm{m}$ and two terminal anchors.
+Temperature and reference temperature both equal $293\,\mathrm{K}$; the constant
+modulus is $213.233\,\mathrm{GPa}$. Thus this is the isolated gravity component,
+with no imposed thermal strain or pressure.
+
+The metadata report one readable result set at load step 1, substep 1 and
+load-step coordinate 1. The saved-set identity flag is one, while the raw
+\texttt{CNVG} value is zero, as in the earlier static workflow. The raw flag
+alone is not treated as evidence of failure. Solver output, error files and
+native database/results were not included in this archive; successful termination,
+warning interpretation and native-file identity therefore remain open.
+
+The observations below are taken from the supplied exports. They are not
+results of a new solver run or an independently executed numerical checker.
+
+\section{Weight and global equilibrium}
+The gravity audit reports the following quantities:
+\begin{center}
+\begin{tabular}{lr}
+\toprule
+Quantity & Exported value\\
+\midrule
+Steel line mass from FE area & $192.43364536118\,\mathrm{kg\,m^{-1}}$\\
+LNG line mass & $225.25614321668\,\mathrm{kg\,m^{-1}}$\\
+Total line mass & $417.68978857786\,\mathrm{kg\,m^{-1}}$\\
+Summed FE chord length & $24.795576302612\,\mathrm{m}$\\
+Predicted FE mass & $10356.859023504\,\mathrm{kg}$\\
+Predicted weight & $101600.78702057\,\mathrm{N}$\\
+Sum of vertical support reactions & $101600.78714382\,\mathrm{N}$\\
+Force residual norm & $1.2324478302619\times10^{-4}\,\mathrm{N}$\\
+Declared force limit & $0.10260078702057\,\mathrm{N}$\\
+Moment residual norm & $2.0409831348467\times10^{-3}\,\mathrm{N\,m}$\\
+Declared moment limit & $0.97636755539751\,\mathrm{N\,m}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Both reported balance flags equal one, and both exported residuals lie below
+their declared limits. The separately exported chord-sum and closed-form chord
+length agree at the printed precision. This supports the intended steel-plus-LNG
+weight implementation within the adopted beam model. It does not by itself
+establish the complete dynamic mass matrix or modal normalisation.
+
+The two anchor rows report upward forces of $50.80039355$ and
+$50.80039360\,\mathrm{kN}$. The nominally symmetric load sharing is consistent
+with the adopted geometry and restraints. The exported mass centroid is
+$(4.8,\ 5.109804030574,\ 0)\,\mathrm{m}$.
+Gravity therefore produces
+\begin{equation}
+\vect M_{G,O}=(-519160.11102723,\ 487683.77769876,\ 0)\,\mathrm{N\,m}
+\end{equation}
+about the global origin. The reaction audit includes both anchor couples and
+$\vect x_a\times\vect R_a$ and reports the opposing moment.
+Because both anchors lie at $y=0$, their vertical reactions alone cannot balance
+the moment about $X$. The anchor couples about $X$ are approximately
+$+259.580\,\mathrm{kN\,m}$ each. This large couple follows from the long
+transverse offset of the unsupported loop weight.
+
+\section{Displacement and torsion}
+At the top-straight midpoint, node 97 at $(4.8,8.8,0)\,\mathrm{m}$, the
+gravity table reports
+\begin{equation}
+u_z=-0.020073969076204\,\mathrm{m}=-20.073969076204\,\mathrm{mm}.
+\end{equation}
+This is a tracked-point displacement; this review does not label it a
+separately verified global maximum. Both anchor rows have zero translations
+and rotations. The inspected interior samples have zero printed $u_x,u_y$
+and $\theta_z$, consistent with out-of-plane gravity loading of the linear
+horizontal frame. A complete whole-field check is distinct from these samples.
+
+The first beam's I-end row reports local torsional moment
+$-257778.4531\,\mathrm{N\,m}$, while the final beam's J-end reports
+$+257778.4531\,\mathrm{N\,m}$. These are observed end values, not a newly
+computed global torque maximum. Torsion is consequently material to interpreting
+this load case. The normal-stress columns account for axial force and bending
+only; they exclude torsional and transverse shear and must not be interpreted
+as von Mises stress or a code-compliance result.
+
+The isolated thermal displacement and this gravity displacement belong to
+different load components. Their signed vectors may be combined only under
+a consistent linear model; independently reported scalar maxima must not be
+added. Steady pressure remains to be specified for the operating baseline.
+
+\section{Next comparison and disposition}
+The G32 exports support the declared gravity balance, but do not establish
+mesh independence of its deformation and section response. A separate G64
+case is prepared with 64 chords per bend and maximum straight length
+$0.125\,\mathrm{m}$: 384 elements and 385 external nodes. Geometry dimensions,
+material, section, supports, temperature reference, gravity and linear
+formulation are unchanged.
+
+The proposed paired screen compares six quantities:
+top-midpoint $u_z$; maximum sampled nodal displacement magnitude;
+left-anchor $M_x$ and $M_y$; maximum sampled absolute torque; and maximum
+sampled absolute nominal axial/bending normal stress. The midpoint is node 97
+in G32 and node 193 in G64, at the same physical coordinates.
+For a non-negligible quantity $Q$,
+\begin{equation}
+\eta_Q=\frac{|Q_{64}-Q_{32}|}{|Q_{64}|}\leq0.01.
+\end{equation}
+Near-zero quantities require an absolute comparison rather than division by
+a negligible reference. Both cases must separately satisfy geometry, restraints,
+result-set identity and gravity balance. This two-mesh screen assesses sensitivity
+of selected outputs; it provides neither an observed convergence order nor a
+continuum-error bound. End-slot sampling also does not guarantee the true
+interior stress extreme under distributed loading.
+
+G64 has not been executed in this record. Final gravity acceptance awaits
+its comparison and the current solver-log review. No pressure equilibrium,
+cold-state modes, physical transient or code assessment is claimed here.
+\end{document}
+

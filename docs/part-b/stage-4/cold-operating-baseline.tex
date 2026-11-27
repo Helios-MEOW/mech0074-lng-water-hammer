@@ -95,8 +95,10 @@ In MAPDL, \texttt{ACEL} specifies reference-frame acceleration, so its sign is
 opposite to physical gravity \cite{acel}. The adopted horizontal-loop gravity
 therefore uses positive $Z$ reference-frame acceleration. The separate
 \texttt{gravity-check.tex} derives the prepared G32 component, FE-consistent
-weight prediction and complete force/moment balance. This component is prepared
-for execution and does not yet provide a solved operating state.
+weight prediction and complete force/moment balance. The supplied G32 exports
+report both balance screens passing; current solver-log review and a prepared
+G64 comparison remain open. This isolated component does not yet provide a
+solved operating state.
 
 \section{Pressure reference and representation}
 The teaching pressure difference is

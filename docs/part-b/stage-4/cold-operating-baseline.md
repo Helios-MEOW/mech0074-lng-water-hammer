@@ -1,6 +1,6 @@
 # Stage 4: define the state before valve closure
 
-Start with [the mathematical specification](cold-operating-baseline.tex). The operating baseline remains a preparation step. A separate [G32 gravity diagnostic](gravity-check.md) is now supplied for owner execution; no new solver result is claimed. The thermal numerical screens have passed and the supplied macro source is owner-confirmed; raw thermal logs/native identity remain under review.
+Start with [the mathematical specification](cold-operating-baseline.tex). The operating baseline remains a preparation step. The owner has supplied [G32 gravity exports](../../../results/selected/stage4/gravity-01/README.md); both reported balance screens pass. [The G64 refinement](gravity-check.md) is prepared for owner execution, while current G32 solver-log review remains open. The thermal numerical screens have passed and the supplied macro source is owner-confirmed; raw thermal logs/native identity remain under review.
 
 ## Learning sequence
 
@@ -21,7 +21,7 @@ The pressure-loading and modal software references are cited in the LaTeX specif
 | Installation reference | Stress-free geometry at 293 K adopted for the thermal diagnostic | Carry this assumption explicitly into the candidate baseline |
 | Supports | Thermal diagnostic uses arrangement A: terminal anchors, no intermediate guides | Retain A as the proposed reference; document the operating support interpretation |
 | Mesh/interpolation | All 308 thermal case checks and 42 comparisons pass | Use C32 provisionally for G32; gravity/dynamic response convergence remains separate |
-| Gravity | Horizontal XY loop adopted; physical gravity (0, 0, −9.81) m/s² | Run the isolated G32 diagnostic and review weight and moment balance |
+| Gravity | Horizontal XY loop adopted; physical gravity (0, 0, −9.81) m/s²; G32 balance screens reported pass | Review current logs and the prepared G64 response comparison |
 | Added mass | Source uses steel density plus LNG mass per length | Audit assembled mass and gravity reactions; thermal static checks did not test mass |
 | Steady pressure | Brief gives 0.7 MPa internal absolute and 0.101325 MPa external | Decide whether uniform teaching pressure is an adopted baseline approximation; actual network profile is not supplied |
 | Pressure implementation | Existing thermal model is BEAM188 with a CTUBE section | Specify equivalent loads and included pressure strains/stresses, or verify an appropriate pipe-element route before adoption |
@@ -30,12 +30,12 @@ The pressure-loading and modal software references are cited in the LaTeX specif
 
 ## Proposed calculation sequence
 
-The combined cases remain proposed. G32 is the prepared gravity-only macro; its source is not yet runtime-verified. Preserve the thermal suite as a separate record.
+The combined cases remain proposed. G32 exports are received, with reported weight and moment balance passing; full runtime/log review is not closed. G64 is prepared but not yet executed. Preserve the thermal suite as a separate record.
 
 | Case | Loads and formulation | Purpose |
 | --- | --- | --- |
 | T | Thermal, same accepted mesh and constant material convention | Re-establish the reference on the selected representation |
-| G32 | Gravity only on the provisional C32 representation; macro prepared | Verify translational weight, direction, reactions and load integration |
+| G32 / G64 | G32 exports received; G64 mesh-only refinement prepared | Verify weight, reactions, load integration and gravity response sensitivity |
 | P | Declared steady-pressure representation only | Verify pressure force/moment balance and stress/strain conventions |
 | O-L | T + G + P, fixed linear stiffness and supports | Establish the candidate linear operating state and check component superposition |
 | O-N | Same declared loads, with geometric effects | Assess the consequence of geometric/prestress effects before choosing a dynamic linearisation |
