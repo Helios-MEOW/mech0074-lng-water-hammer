@@ -612,5 +612,36 @@
     "bend_export_correction": "retain original rows 1,5,8,10 only for the verified legacy array-tail pattern",
     "modal_mesh_accepted": false,
     "repeat_ansys_solve_required_for_export_defect": false
+  },
+  "full_transient_study": {
+    "status": "prepared_not_executed",
+    "owner_local_only": true,
+    "preparer": "scripts/stage4/prepare_transient_study.py",
+    "native_macro": "models/ansys/transient/b4_full_transient.mac",
+    "run_guide": "docs/part-b/stage-4/transient-study-run.md",
+    "mathematical_specification": "docs/part-b/stage-4/transient-study.tex",
+    "zero_surge_gate": true,
+    "transient_cases": [
+      "Z0",
+      "B32",
+      "M64",
+      "H800",
+      "T250",
+      "D005",
+      "D020",
+      "S200",
+      "L8"
+    ],
+    "thermal_only_cases": [
+      "TH6",
+      "TH8"
+    ],
+    "modal_preflight": "owner-local classification and shape matching integrated in preparation; pending execution",
+    "hydraulic_scope": "authorised illustrative lossless single-phase 100 m network; nonpositive pressure flagged, no phase-validity claim",
+    "dynamic_scope": "linear unprestressed full direct integration; steady native pressure plus incremental compact bend forces",
+    "stress_scope": "nominal longitudinal axial+bending only",
+    "assistant_numerical_execution": false,
+    "tests_executed": false,
+    "preferred_design": null
   }
 }
