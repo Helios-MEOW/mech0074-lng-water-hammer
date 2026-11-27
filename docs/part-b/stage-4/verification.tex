@@ -1,0 +1,246 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm]{geometry}
+\usepackage{amsmath,amssymb,booktabs}
+\usepackage[hidelinks]{hyperref}
+\newcommand{\vect}[1]{\boldsymbol{#1}}
+\title{Stage 4: Thermal verification and structural mesh refinement}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+
+\section{Question, scope and evidence}
+The question is whether the reported thermal displacement, anchor loads and
+nominal stress are stable under discretisation changes, and whether the thermal
+implementation reproduces independent analytical limits. The existing owner run
+is evidence for one mesh, not a converged reference solution. This document defines
+new owner-run studies; no new numerical result is asserted. Animation is deferred.
+The full thermal weak form and original result provenance are in
+\texttt{cooldown.tex} and the selected cooldown result directory.
+
+The model remains a small-displacement, linear-elastic BEAM188 representation
+of the source expansion loop. It assumes stress-free source coordinates at
+$T_0=293\,\mathrm{K}$ and uniform final temperature $T_c=111\,\mathrm{K}$,
+with fixed terminal anchors and no intermediate guides. Pressure, gravity,
+plasticity and geometric stiffness effects are excluded from this diagnostic.
+Mass is retained from the source but does not enter this static equilibrium.
+Static agreement therefore cannot verify the mass matrix or modal response.
+
+\begin{center}
+\begin{tabular}{lll}
+\toprule
+Quantity & Value & Basis\\
+\midrule
+$D_o,D_i$ & $0.813,\ 0.79394\,\mathrm{m}$ & Coursework givens\\
+$E$ & $213.233\,\mathrm{GPa}$ & Coursework constant\\
+$\alpha$ & $1.4\times10^{-5}\,\mathrm{K^{-1}}$ & Coursework constant\\
+$T_0,T_c$ & $293,111\,\mathrm{K}$ & Given temperatures; reference assumed\\
+$\nu$ & $0.30$ & Retained source assumption\\
+Bend radius & $1.4\,\mathrm{m}$ & Coursework given\\
+Vertical/top straight lengths & $6,4\,\mathrm{m}$ & Supplied geometry\\
+Benchmark bar length & $6\,\mathrm{m}$ & Verification choice\\
+CTUBE circumferential cells & 16 & Retained, fixed across studies\\
+\bottomrule
+\end{tabular}
+\end{center}
+The requirements and source-model distinction follow the supplied coursework and
+Stage 3 model \cite{brief,source}. These studies verify a declared discretised
+model, not the physical adequacy of rigid-section beam elbows.
+
+\section{Independent analytical checks}
+For a straight bar with displacement $u(x)$ and no distributed axial load,
+\begin{align}
+\epsilon_{\mathrm{th}}&=\alpha(T_c-T_0)=-0.002548,\\
+N&=EA\left(\frac{du}{dx}-\epsilon_{\mathrm{th}}\right),
+&\frac{dN}{dx}&=0.
+\end{align}
+The thermal constitutive convention follows the ANSYS reference-temperature
+specification \cite{tref}; the following solutions are obtained directly from
+these equations and boundary conditions.
+
+\subsection{One fixed end and one free end: BFree}
+The boundary conditions are $u(0)=0$ and $N(L)=0$. Equilibrium makes $N$ constant,
+so it is zero throughout. Integration then gives
+\begin{equation}
+u(x)=\epsilon_{\mathrm{th}}x,\qquad
+u(L)=-0.015288\,\mathrm{m},\qquad \sigma=0,\qquad R_x(0)=0.
+\end{equation}
+The macro fixes all six degrees of freedom at the left end; this removes rigid
+motions without restraining the free axial contraction. Cubic interpolation and
+12 equal straight elements are used. Check the whole axial displacement field,
+rotations, transverse motion, reactions and section forces, not only the tip.
+
+\subsection{Both ends fixed: BFixed}
+The boundary conditions are $u(0)=u(L)=0$. With constant $E,A$ and temperature,
+$du/dx$ is constant and integrates to zero, so
+\begin{align}
+u(x)&=0, & \sigma&=-E\epsilon_{\mathrm{th}}=543.317684\,\mathrm{MPa},\\
+N&=-EA\epsilon_{\mathrm{th}}>0,
+&R_x(0)&=-N,\qquad R_x(L)=+N.
+\end{align}
+The positive stress denotes tension. This high stress is an algebraic test of the
+prescribed elastic law; it is not a claim that a physical steel bar remains elastic
+under that restraint. No yield property has been supplied or inferred.
+Use the solver-reported section area $A_{\mathrm{FE}}$ to test the thermal force
+implementation and $N/A_{\mathrm{FE}}$ to recover this benchmark stress. Separately
+compare that section area with the ideal annulus; otherwise a section-integration
+difference could be mistaken for a thermal sign or reference-temperature error.
+
+\subsection{Zero temperature increment: Zero}
+With $T_c=T_0$, the thermal load vector is zero. For the supported, nonsingular
+linear system $K_{ff}u_f=0$, it follows that $u_f=0$ and all reactions and section
+forces vanish. The zero case uses the initial loop mesh and linear interpolation.
+It detects unintended loads, inherited state and temperature-reference mistakes.
+A zero solution alone cannot verify the stiffness magnitude.
+
+\section{Independent discretisation axes}
+For each interpolation family, halve the maximum straight-element length and
+double the number of chords per quarter bend. The nominal dimensions, section,
+restraints, constitutive values and loading remain unchanged.
+\begin{center}
+\begin{tabular}{lrrrr}
+\toprule
+Case pair & Chords per bend & Straight $h$ (m) & Elements & External nodes\\
+\midrule
+L16 / C16 & 16 & 0.500 & 96 & 97\\
+L32 / C32 & 32 & 0.250 & 192 & 193\\
+L64 / C64 & 64 & 0.125 & 384 & 385\\
+\bottomrule
+\end{tabular}
+\end{center}
+L uses BEAM188 KEYOPT(3)=0; C uses KEYOPT(3)=3. BEAM188 is a Timoshenko beam.
+The linear option reports one centroidal section result in both I/J output slots;
+the cubic option uses higher-order interpolation along each straight chord
+\cite{beam}. Cubic interpolation does not create a geometrically curved elbow
+or permit section ovalisation.
+
+With $n$ equal chords per quarter circle, each chord has length
+\begin{equation}
+\ell_c=2R\sin\left(\frac{\pi}{4n}\right),\qquad
+L_{\mathrm{bend,FE}}=2nR\sin\left(\frac{\pi}{4n}\right).
+\end{equation}
+Relative to the arc length $\pi R/2$, expansion of the sine gives
+\begin{equation}
+\frac{L_{\mathrm{bend,FE}}}{\pi R/2}
+=1-\frac{\pi^2}{96n^2}+O(n^{-4}).
+\end{equation}
+Thus this mesh study reduces both polygonal geometry error and displacement-field
+error. It does not isolate one of them. Compare L and C on identical node
+coordinates to isolate interpolation choice at each particular chord mesh.
+
+The section properties are held fixed while these axes are changed. Report
+\begin{equation}
+A=\frac{\pi}{4}(D_o^2-D_i^2),\qquad
+I=\frac{\pi}{64}(D_o^4-D_i^4),\qquad
+\delta_A=\left|\frac{A_{\mathrm{FE}}}{A}-1\right|,
+\quad \delta_{I_y,I_z}=\left|\frac{I_{y,z,\mathrm{FE}}}{I}-1\right|.
+\end{equation}
+The kernel retrieves section properties using SECP, PROP in the documented
+\texttt{*GET} interface \cite{get}. If these errors exceed the declared screen,
+perform a separate section-resolution study before accepting the model; do not
+change section resolution halfway through an existing mesh ladder.
+
+\section{Quantities of interest and consistency checks}
+Track the top midpoint at $(4.8,8.8,0)\,\mathrm{m}$, rather than one node number.
+It is node 49, 97 or 193 in these meshes. Record its signed $u_y$, the largest
+exported nodal displacement norm, the left-anchor $R_x$ and $M_z$, and the global
+sampled tensile and compressive nominal stress extrema. Also retain the element
+and output-slot location of each stress extreme. A node-sampled displacement
+maximum need not be the exact within-element maximum for cubic interpolation.
+
+For a circular annulus, the nominal axial--bending extremes are
+\begin{equation}
+\sigma_{\min/\max}=\frac{N}{A}
+\mp\frac{D_o}{2I}\sqrt{M_y^2+M_z^2}.
+\end{equation}
+The loop exports retain analytical $A,I$ to match the initial result. These are
+nominal stresses, excluding pressure hoop stress, elbow stress concentration,
+ovalisation and equivalent-stress shear contributions. For linear elements,
+labels I/J refer to repeated centroidal output, not independently sampled ends.
+That sampling difference must be considered when comparing L and C stresses.
+
+With no applied mechanical load, support-on-model reactions satisfy
+\begin{align}
+\vect r_F&=\sum_i\vect R_i=\vect0,\\
+\vect r_M&=\sum_i(\vect M_i+\vect x_i\times\vect R_i)=\vect0.
+\end{align}
+The moment check includes force lever arms about the global origin. Checking
+only the sum of the exported nodal couples would be incomplete. Define
+\begin{equation}
+S_F=\sum_i\|\vect R_i\|,\qquad
+S_M=\sum_i\left(\|\vect M_i\|+\|\vect x_i\times\vect R_i\|\right).
+\end{equation}
+Use $\|\vect r_F\|\leq10^{-3}\,\mathrm{N}+10^{-6}S_F$ and
+$\|\vect r_M\|\leq10^{-3}\,\mathrm{N\,m}+10^{-6}S_M$.
+Absolute floors allow the zero and free-bar cases to be assessed without dividing
+by a vanishing reaction scale.
+
+The loop's reflection symmetry requires paired $u_x$ and $\theta_z$ values to
+have opposite signs and paired $u_y$ values to agree. Check the reflected
+coordinates first. Fixed-node motions must vanish. Planar loading requires
+$u_z=\theta_x=\theta_y=0$. These checks detect inconsistency; they do not provide
+an independent exact loop displacement or stress solution.
+
+\section{Declared screening criteria and decisions}
+These are project verification screens, not coursework-specified tolerances or
+certified error bounds. They must remain visible if adjusted after investigation.
+\begin{itemize}
+\item Bar nonzero analytical responses: relative error at most $10^{-6}$ plus
+an absolute floor; free-bar force has only the absolute force floor.
+\item Translation/rotation absolute floors: $10^{-9}\,\mathrm{m}$ and
+$10^{-9}\,\mathrm{rad}$; force/moment floors: $10^{-3}\,\mathrm{N}$ and
+$10^{-3}\,\mathrm{N\,m}$; zero-stress floor: $1\,\mathrm{Pa}$.
+The restrained bar displacement uses the free-contraction scale for its mixed
+absolute/relative bound. Reflection checks additionally allow $10^{-6}$ of the
+corresponding response scale.
+\item FE section area and second moments: relative differences from the ideal
+annulus at most 1\%; failure triggers separate section-resolution work.
+\item Every chosen quantity of interest: at most 1\% change over each of the two
+successive refinements within each interpolation family; also compare L64/C64
+at the same 1\% screen. Coarser L/C differences are diagnostic, not a separate
+acceptance requirement.
+\end{itemize}
+For responses $Q_a,Q_b$, define the symmetric relative change
+\begin{equation}
+\eta_Q=\frac{|Q_b-Q_a|}{\max(|Q_a|,|Q_b|)}.
+\end{equation}
+If both magnitudes are below the corresponding absolute floor, compare the
+absolute difference with that floor instead. Report each signed response along
+with its change; never infer acceptance from a small denominator or omit a
+failed quantity.
+
+Passing these screens supports discretisation stability for the chosen outputs
+and stated model. It does not establish a 1\% error relative to the continuum
+solution. No Richardson extrapolation, observed order or grid-convergence index
+is claimed: these require additional evidence of an asymptotic regime, including
+attention to geometry approximation and stress-sampling differences. If a ladder
+fails, extend it (for example to 128 chords per bend and 0.0625 m straights),
+reconsider the last three mesh levels and investigate rather than relaxing the
+criterion silently. Keep each run and its failed checks as evidence.
+
+\section{Evidence required before advancement}
+Retain input snapshots, source commit, actual solver version, all case logs,
+error files, model archives, databases, result files and text exports. The driver
+completion message says only that the sequence was reached. The checker rejects
+missing records, duplicate identifiers, nonfinite values, solver errors, mismatched
+inputs and incomplete native outputs before granting a numerical screen.
+Warnings still require human review. The prepared Python parser tests, optional
+PyMAPDL launcher and native macros are unexecuted until the owner runs them.
+
+After this thermal increment, separately assess full cold operating loads and
+geometric stiffness, then modal correspondence/mass, hydraulic resolution,
+pressure-transfer balance, timestep, modal truncation and damping sensitivity.
+Thermal mesh agreement alone cannot close those Stage 4 requirements.
+
+\begin{thebibliography}{9}
+\bibitem{brief} UCL. MECH0074 Coursework 1, 2026/27, version 5. Supplied brief.
+\bibitem{source} Supplied Stage 3 model, ExpansionLoop\_Modal\_Displacements.mac.
+Source and input provenance are retained in the repository.
+\bibitem{beam} Ansys. BEAM188, Element Reference, Release 2024 R2.
+\url{https://ansyshelp.ansys.com/public/Views/Secured/corp/v242/en/ans_elem/Hlp_E_BEAM188.html}
+\bibitem{tref} Ansys. TREF, Command Reference, Release 2024 R2.
+\url{https://ansyshelp.ansys.com/public/Views/Secured/corp/v242/en/ans_cmd/Hlp_C_TREF.html}
+\bibitem{get} Ansys. *GET, Command Reference, Release 2024 R2.
+\url{https://ansyshelp.ansys.com/public/Views/Secured/corp/v242/en/ans_cmd/Hlp_C_GET.html}
+\end{thebibliography}
+\end{document}

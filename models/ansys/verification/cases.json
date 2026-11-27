@@ -1,0 +1,111 @@
+{
+  "schema_version": 1,
+  "status": "prepared; owner execution and review pending",
+  "cases": [
+    {
+      "id": "BFree",
+      "model": 1,
+      "keyopt3": 3,
+      "narc": 0,
+      "maxel_m": 0.5,
+      "temperature_K": 111,
+      "elements": 12,
+      "nodes": 13
+    },
+    {
+      "id": "BFixed",
+      "model": 2,
+      "keyopt3": 3,
+      "narc": 0,
+      "maxel_m": 0.5,
+      "temperature_K": 111,
+      "elements": 12,
+      "nodes": 13
+    },
+    {
+      "id": "Zero",
+      "model": 0,
+      "keyopt3": 0,
+      "narc": 16,
+      "maxel_m": 0.5,
+      "temperature_K": 293,
+      "elements": 96,
+      "nodes": 97
+    },
+    {
+      "id": "L16",
+      "model": 0,
+      "keyopt3": 0,
+      "narc": 16,
+      "maxel_m": 0.5,
+      "temperature_K": 111,
+      "elements": 96,
+      "nodes": 97
+    },
+    {
+      "id": "L32",
+      "model": 0,
+      "keyopt3": 0,
+      "narc": 32,
+      "maxel_m": 0.25,
+      "temperature_K": 111,
+      "elements": 192,
+      "nodes": 193
+    },
+    {
+      "id": "L64",
+      "model": 0,
+      "keyopt3": 0,
+      "narc": 64,
+      "maxel_m": 0.125,
+      "temperature_K": 111,
+      "elements": 384,
+      "nodes": 385
+    },
+    {
+      "id": "C16",
+      "model": 0,
+      "keyopt3": 3,
+      "narc": 16,
+      "maxel_m": 0.5,
+      "temperature_K": 111,
+      "elements": 96,
+      "nodes": 97
+    },
+    {
+      "id": "C32",
+      "model": 0,
+      "keyopt3": 3,
+      "narc": 32,
+      "maxel_m": 0.25,
+      "temperature_K": 111,
+      "elements": 192,
+      "nodes": 193
+    },
+    {
+      "id": "C64",
+      "model": 0,
+      "keyopt3": 3,
+      "narc": 64,
+      "maxel_m": 0.125,
+      "temperature_K": 111,
+      "elements": 384,
+      "nodes": 385
+    }
+  ],
+  "source_sha256": {
+    "b4_verify_case.mac": "fbad7b01e6f0e955c4fe3241074e54d299c8ccace66c0b203413a833692f4f3f",
+    "run_verification.mac": "932335f23b7c3269a2c91c90ad4979d66166e0dbd7f96da487129a3261e8386e"
+  },
+  "screening_tolerances": {
+    "mesh_relative_change": 0.01,
+    "balance_relative": 1e-06,
+    "force_absolute_N": 0.001,
+    "moment_absolute_Nm": 0.001,
+    "translation_absolute_m": 1e-09,
+    "rotation_absolute_rad": 1e-09,
+    "bar_relative_error": 1e-06,
+    "zero_stress_absolute_Pa": 1.0,
+    "section_property_relative_error": 0.01
+  }
+}

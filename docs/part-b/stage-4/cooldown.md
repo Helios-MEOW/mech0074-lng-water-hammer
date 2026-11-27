@@ -1,5 +1,7 @@
 # Thermal diagnostic and animations
 
+Current next step: [thermal verification and mesh refinement](verification.md). Animation work is deferred until the numerical results are accepted; the existing commands below remain available for later use.
+
 Read [cooldown.tex](cooldown.tex) for the derivation, data, assumptions and interpretation. The owner runs the commands below. The owner has executed the native thermal macro; [the selected outputs and review](../../../results/selected/stage4/cooldown-01/README.md) record the evidence and remaining verification. The Python runner and animation helpers remain unexecuted by the assistant. Documentation cited here is vendor documentation for software behaviour, not peer-reviewed evidence of physical accuracy.
 
 ## Animate the existing modal result now

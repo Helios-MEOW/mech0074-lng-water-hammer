@@ -228,5 +228,35 @@
     "full_solver_log_received": false,
     "convergence_established": false,
     "beam_result_location": "KEYOPT(3)=0: centroidal SMISC values repeated in end I/J output slots"
+  },
+  "thermal_verification": {
+    "status": "prepared; owner execution and review pending",
+    "guide_path": "docs/part-b/stage-4/verification.md",
+    "mathematics_path": "docs/part-b/stage-4/verification.tex",
+    "native_driver_path": "models/ansys/verification/run_verification.mac",
+    "case_contract_path": "models/ansys/verification/cases.json",
+    "optional_pymapdl_runner_path": "scripts/stage4/run_verification.py",
+    "checker_path": "scripts/stage4/check_verification.py",
+    "case_count": 9,
+    "control_cases": [
+      "BFree",
+      "BFixed",
+      "Zero"
+    ],
+    "mesh_series": {
+      "linear": [
+        "L16",
+        "L32",
+        "L64"
+      ],
+      "cubic": [
+        "C16",
+        "C32",
+        "C64"
+      ]
+    },
+    "owner_run_completed": false,
+    "tests_executed": false,
+    "animations_deferred": true
   }
 }
