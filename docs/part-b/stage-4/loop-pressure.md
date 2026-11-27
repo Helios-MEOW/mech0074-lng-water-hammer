@@ -2,7 +2,7 @@
 
 This suite tests PIPE288 on the complete loop before combining cooldown, gravity and pressure. The four straight-pipe controls are accepted within their recorded scope. They do not establish the response of bends or the treatment of pressure at the loop terminals.
 
-Read [loop-pressure.tex](loop-pressure.tex) for the givens, assumptions, derivations, force signs and declared tolerances. All 40 owner CSVs are now [retained with their receipt and local review commands](../../../results/selected/stage4/loop-pressure-01/README.md). Reported balance screens pass and all five PP32/PX32 response-file pairs are byte-identical. **Full numerical acceptance and solver-log review remain pending.** No repeat solve is requested; continue with the existing-run checks below. The assistant has not run a solver, numerical checker, test or document build.
+Read [loop-pressure.tex](loop-pressure.tex) for the givens, assumptions, derivations, force signs and declared tolerances. All 40 owner CSVs, the passing numerical report and four completed solver transcripts are [retained with their review](../../../results/selected/stage4/loop-pressure-01/README.md). **The declared linear static response screens are accepted**, with documented zero-gravity/free-surface warnings in three controls. The original report is unchanged; later transcript findings are in a separate receipt. Remaining secondary evidence will be supplied in final ZIP archives. No repeat solve is requested; the assistant has not run a solver, numerical checker, test or document build.
 
 ## What you are solving
 
@@ -34,16 +34,18 @@ Two implementation details are deliberately exposed:
 
 The suite suppresses pressure load stiffness and uses small-displacement, unprestressed static solves to isolate these identities. Those settings are not the final prestress prescription. No separate bend thrust, fluid added mass, manual liquid weight or flexibility factor is superimposed.
 
-## Review the completed exports first
+## Completed review and later local validation
 
-The [response review](loop-pressure-result-review.tex) records the inspected values. Update your existing Stage 4 checkout, then run:
+The [response review](loop-pressure-result-review.tex) records the passing owner checker report and the subsequent transcript review. All four cases and 29 paired comparison groups pass. The solver warnings, missing run-specific release banner and remaining evidence limits are recorded explicitly.
+
+The log parser was subsequently corrected to treat a missing release banner as unconfirmed provenance, while retaining actual solver-error rejection and warning review. The numerical calculations and thresholds are unchanged. Its ten regression tests have been source-reviewed and syntax-parsed only; owner test output is deferred to the final ZIP. No immediate rerun is requested. For later local validation:
 
 ```bash
 python3 -m unittest discover -s tests -p 'test_stage4_loop_pressure.py'
 python3 -m scripts.stage4.check_loop_pressure
 ```
 
-These commands use the retained CSVs by default and launch no solver. The checker and eight regression tests have been source-reviewed and syntax-parsed, but have not been executed here. The original response thresholds are unchanged. A numerical pass with the currently supplied archive is labelled `numerical_screens_pass_solver_logs_pending`; it is not complete solver acceptance. Return the report path printed by the checker, the test output and the four existing solver transcripts. Use `--logs-dir /your/path/b4loop01` if those logs are already available on Linux.
+These commands use the retained CSVs and transcripts by default and launch no solver. A fresh report is separate from the unchanged original owner report. Use `--logs-dir /your/path/b4loop01` for a different local transcript folder.
 
 The remaining launch instructions document reproducibility; they are not a request to repeat this run.
 
@@ -111,7 +113,7 @@ SectionStress component codes are 1 axial, 2 hoop, 3 radial and 4 native equival
 
 TerminalForces kind 1 is the predicted native terminal cap force already included by the pressure command. Kind 2 is the separately applied nodal correction, nonzero only in PX32. Do not apply both sets again as external loads.
 
-Return **all 40 CSVs, all four `*_solver.out` transcripts, any `.err` files, the two executed macros, `cases.json`, `source_commit.txt` and `source_sha256.txt`**, preferably together in one archive. Keep the full run folder, including `.db`, `.rst` and `_Model.cdb`, locally. The CDB is a model/load snapshot written before solution options; it is not by itself the complete executed analysis input. A few input-derived CSVs may exist even if a solve fails.
+All 40 CSVs and four transcripts have been received. The owner will send remaining secondary files in ZIP archives at the end, including available `.err` files, executed macros, `cases.json`, source records and local test output. No individual secondary-file upload is currently requested. Keep the full run folder, including `.db`, `.rst` and `_Model.cdb`, locally. The CDB is a model/load snapshot written before solution options; it is not by itself the complete executed analysis input. A few input-derived CSVs may exist even if a solve fails.
 
 ## How we will decide what happens next
 

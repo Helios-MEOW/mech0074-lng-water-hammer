@@ -65,6 +65,36 @@ class LoopPressureTests(unittest.TestCase):
                 path.write_text(bad)
                 self.assertTrue(inspect_logs(folder, "PP32", meta, {})["errors"])
 
+    def test_completed_log_without_release_keeps_version_unknown(self):
+        meta = dict(result_sets=1., result_load_step=1., result_substep=1.,
+                    result_time=1., result_set_verified=1., solver_cnvg_raw=0.)
+        text = ("*** LOAD STEP 1 SUBSTEP 1 COMPLETED.\n"
+                "B4_LOOP_CASE_EXPORTS_COMPLETE_REVIEW_CHECKS\n")
+        with tempfile.TemporaryDirectory() as td:
+            folder = Path(td)
+            (folder/"PP32_solver.out").write_text(text)
+            result = inspect_logs(folder, "PP32", meta, {})
+            self.assertTrue(result["completion_verified"])
+            self.assertEqual(result["errors"], [])
+            self.assertEqual(result["solver_releases"], [])
+            self.assertIn("solver release banner (version unconfirmed)", result["missing"])
+            (folder/"PP32_solver.out").write_text(text+"*** ERROR ***")
+            self.assertFalse(inspect_logs(folder, "PP32", meta, {})["completion_verified"])
+
+    def test_completed_warning_log_still_requires_review(self):
+        meta = dict(result_sets=1., result_load_step=1., result_substep=1.,
+                    result_time=1., result_set_verified=1., solver_cnvg_raw=0.)
+        text = ("*** WARNING ***\nNo vertical acceleration input.\n"
+                "*** LOAD STEP 1 SUBSTEP 1 COMPLETED.\n"
+                "B4_LOOP_CASE_EXPORTS_COMPLETE_REVIEW_CHECKS\n")
+        with tempfile.TemporaryDirectory() as td:
+            folder = Path(td)
+            (folder/"PT32_solver.out").write_text(text)
+            result = inspect_logs(folder, "PT32", meta, {})
+            self.assertTrue(result["completion_verified"])
+            self.assertEqual(result["errors"], [])
+            self.assertTrue(result["warnings"])
+
     def test_missing_logs_cannot_be_labelled_completed_review(self):
         self.assertEqual(disposition(True, {}), "numerical_screens_pass_solver_logs_pending")
         self.assertEqual(disposition(False, {}), "incomplete_or_numerical_review_required")

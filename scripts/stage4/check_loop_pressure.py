@@ -359,9 +359,11 @@ def inspect_logs(folder, cid, meta, hashes):
             if "B4_LOOP_CASE_EXPORTS_COMPLETE_REVIEW_CHECKS" not in {line.strip() for line in content.splitlines()}:
                 raise ValueError("case export completion marker absent")
             releases = sorted(set(re.findall(r"RELEASE\s+(20\d{2}\s+R\d+)", content)))
-            if not releases:
-                raise ValueError("solver release not found")
             result.update(completion_verified=True, solver_releases=releases)
+            if not releases:
+                # /OUTPUT may start after the release banner. Keep provenance
+                # incomplete without reclassifying a completed solve as failed.
+                result["missing"].append("solver release banner (version unconfirmed)")
         except ValueError as exc:
             result["errors"].append(str(exc))
         if re.search(r"\*{3}\s*WARNING", content, re.I):

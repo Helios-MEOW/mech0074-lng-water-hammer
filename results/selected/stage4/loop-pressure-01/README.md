@@ -1,39 +1,41 @@
-# First full-loop PIPE288 exports
+# First full-loop PIPE288 controls: reviewed static response
 
-Received on 27 November 2026 as `PX32_LoadBalance.zip`. Despite its name, the archive contains **all 40 CSVs**: ten for each of PT32, PG32, PP32 and PX32. Every CSV is retained byte-for-byte. [The receipt](archive-receipt.json) records archive/member hashes, sizes and row counts.
+The declared linear static response screens are accepted for continued baseline preparation. This record contains all 40 original CSVs, the unchanged owner checker report and four subsequently supplied solver transcripts. It does not establish the physical operating pressure or terminal traction, pressure mesh sensitivity, bend ovalisation or dynamic response.
 
-The archive contains no solver transcripts, error files, executed macros, source-identity records or native databases/results. The candidate inputs were supplied at commit `988034e5dcc3c6e8c0c4816e151a66725b29d6d0`; exact execution-time input identity and this run's solver release are not independently established by the archive. No repeat solve is requested solely for these omissions.
+## Received evidence
 
-## Observations from the supplied data
+`PX32_LoadBalance.zip`, received on 27 November 2026, contained ten CSVs for each of PT32, PG32, PP32 and PX32. Every CSV is retained byte-for-byte; [the original archive receipt](archive-receipt.json) records their hashes, sizes and row counts.
 
-| Case | Force residual norm, N | Moment residual norm, N m | Exported screens |
-| --- | ---: | ---: | --- |
-| PT32 | 0.00182512 | 0.0149415 | Both report pass |
-| PG32 | 0.144915 | 1.01710 | Both report pass |
-| PP32 | 0.0000189298 | 0.000149475 | Both report pass |
-| PX32 | 0.0000189298 | 0.000149475 | Both report pass |
+The [owner report](loop_pressure_report_20261127T210502475472.json) was supplied as `loop_pressure_report_20261127T210502475472(1).json`. Its bytes and original `numerical_screens_pass_solver_logs_pending` status are unchanged. The later [solver review receipt](solver-review-receipt.json) records the separate transcript review and hashes. All 48 report input hashes and five reviewer-source hashes match the retained files at commit `5bff8e6da97b388470655e2a1c6415697d6bdb96`. Repository hashes are not proof of execution-time source identity.
 
-All four metadata files report one readable load-step 1/substep 1 result at coordinate 1 and raw `CNVG=0`. This is consistent with the export guard used in earlier owner runs, but is not a substitute for a completed-step solver transcript.
+| Case | Check groups | Samples | Numerical result | Transcript warnings |
+| --- | ---: | ---: | --- | ---: |
+| PT32 | 122 | 2,434 | All pass | 4 |
+| PG32 | 126 | 3,019 | All pass | 0 |
+| PP32 | 122 | 2,434 | All pass | 4 |
+| PX32 | 122 | 2,434 | All pass | 4 |
 
-The PP32/PX32 displacement, rotation, wall-force/bending, shear/torsion and section-stress files are **byte-identical**. Their anchor-force differences agree with the exported terminal corrections in the inspected rows; anchor couples are unchanged. This directly supports the terminal-convention prediction for these exports.
+All 29 comparison groups pass, covering 11,390 samples with no failed samples. These include all eleven thermal/gravity formulation quantities, the signed pressure/thermal fields, terminal identities and coordinate correspondence. The five PP32/PX32 response-file pairs remain byte-identical. The checker also passes reconstructed force and moment balance; PG32's reconstructed moment residual is 1.01713024 N m against a 1.97538833 N m limit.
 
-Selected thermal/gravity responses and the pressure/thermal relation are consistent in the inspected rows. [The LaTeX review](../../../../docs/part-b/stage-4/loop-pressure-result-review.tex) gives the values and scope. A full pass of every declared paired numerical screen has not yet been established.
+## Solver completion and warning disposition
 
-## Complete the review locally
+Each transcript shows a completed static step 1/substep 1, readable corresponding result set, database save and `B4_LOOP_CASE_EXPORTS_COMPLETE_REVIEW_CHECKS`. All report 192 cubic PIPE288 elements, 577 nodes including internal cubic nodes and 3,450 equations. The thick-pipe setting is selected after the initial default thin-pipe note. No error, fatal or invalid-result marker was found in the supplied transcripts.
 
-From the repository root, run the prepared tests and exported-data checker:
+PT32, PP32 and PX32 each warn four times about retaining interior fluid/free-surface input without vertical acceleration. Zero gravity is intentional in these isolated component controls. Their static response identities pass, while the gravity case uses positive frame acceleration and has no such warning. The warnings are accepted only within this diagnostic scope; they do not validate a zero-gravity fluid model or dynamic mass behaviour. See [the LaTeX review](../../../../docs/part-b/stage-4/loop-pressure-result-review.tex) for the reasoning and vendor reference.
+
+The run-specific release is unknown: these transcripts have no release banner. Separate error-file coverage, executed inputs, native-file identity and regression-test output remain unconfirmed. Missing evidence is not described as clean.
+
+## Secondary files and later local checks
+
+Per the owner's instruction, remaining secondary evidence will be supplied in ZIP archives at the end. Preserve the complete run folders locally. There is no immediate upload request and no repeat solve or numerical-check request solely to change the original report's status.
+
+The checker was adjusted after this report to distinguish an absent release banner from a solver failure. Actual errors, invalid-result markers and incomplete steps still fail; warnings still require review. Response calculations and tolerances are unchanged. Two regression cases were added, bringing the suite to ten. These changes were source-reviewed and AST syntax-parsed only; tests were not run by the assistant, and owner test output is deferred.
+
+For later owner validation, from the repository root:
 
 ```bash
 python3 -m unittest discover -s tests -p 'test_stage4_loop_pressure.py'
 python3 -m scripts.stage4.check_loop_pressure
 ```
 
-No ANSYS solve is launched. The default inputs are these retained CSVs and the retained C32/G32 reference exports. Reports receive a new timestamped path under `runs/stage4/loop-pressure-review/`; the original CSVs are never edited. The checker and eight tests were source-reviewed and syntax-parsed only, not executed by the assistant.
-
-The numerical tolerances are those declared in [the original case contract](../../../../models/ansys/loop-pressure/cases.json). Additional metadata, geometry, connectivity and export-reconstruction checks use explicit round-off floors; they do not replace or loosen the declared response tolerances. The checker verifies all corresponding pressure/thermal fields, all eleven selected formulation quantities, pressure-terminal identities and independent global balance. It separates numerical status from missing solver logs.
-
-If the numerical screens pass with this archive alone, the status is `numerical_screens_pass_solver_logs_pending`. A zero exit status means the numerical screens passed with no supplied solver-log failure; it does not certify complete solver evidence. Return the generated JSON report and the test output, together with the four existing `PT32_solver.out`, `PG32_solver.out`, `PP32_solver.out` and `PX32_solver.out` files and any `.err` files.
-
-If the full run folder is on Linux, point the checker at it using `--run-dir /your/path/b4loop01`. If only the logs are elsewhere, use `--logs-dir /your/path/b4loop01`; the CSV defaults remain unchanged. The checker records supplied evidence coverage and hashes, rather than interpreting absent files as clean. Preserve the complete native run folder locally.
-
-Combined operating loads, pressure mesh sensitivity, bend ovalisation, prestressed modes and transient response remain outside this result record.
+No solver is launched. The default inputs are the retained CSVs, transcripts and C32/G32 references. A new report goes into a timestamped ignored run folder. Any new report remains separate from the original owner report and this human review. No numerical checker, test, simulation or document build was executed by the assistant.
