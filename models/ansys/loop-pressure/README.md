@@ -1,5 +1,7 @@
 # Full-loop pressure formulation controls
 
+All 40 owner CSVs are [retained with initial review and checker commands](../../../results/selected/stage4/loop-pressure-01/README.md). Complete paired checks and solver-log review remain pending. No repeat solve is requested.
+
 Read [the run guide](../../../docs/part-b/stage-4/loop-pressure.md) and [the derivation](../../../docs/part-b/stage-4/loop-pressure.tex) before running.
 
 Copy `run_loop_pressure.mac`, `b4_loop_case.mac` and `cases.json` into one fresh owner-run directory. Set that directory as MAPDL's working directory and issue:

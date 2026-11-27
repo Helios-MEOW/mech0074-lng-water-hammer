@@ -310,7 +310,7 @@
     }
   },
   "cold_operating_preparation": {
-    "status": "scoped gravity and straight-pipe controls accepted; four full-loop pressure/formulation cases prepared for owner execution; production pressure and terminal traction unresolved",
+    "status": "scoped gravity and straight-pipe controls accepted; 40 full-loop CSVs received with full paired checks and solver-log review pending; production pressure and terminal traction unresolved",
     "guide_path": "docs/part-b/stage-4/cold-operating-baseline.md",
     "mathematics_path": "docs/part-b/stage-4/cold-operating-baseline.tex",
     "accepted_mesh_case": null,
@@ -322,7 +322,7 @@
     "steady_pressure_representation": null,
     "uniform_teaching_pressure_adopted": null,
     "loop_pressure_diagnostic": {
-      "status": "prepared for owner execution; not runtime-verified",
+      "status": "all 40 owner CSVs received; terminal response identity and sampled comparisons reviewed; full owner checker and solver logs pending",
       "directory": "models/ansys/loop-pressure",
       "driver": "models/ansys/loop-pressure/run_loop_pressure.mac",
       "shared_macro": "models/ansys/loop-pressure/b4_loop_case.mac",
@@ -342,7 +342,7 @@
       "terminal_comparison": "native caps versus endpoint-only cancellation using actual first/last chord directions",
       "pressure_load_stiffness": false,
       "geometric_nonlinearity": false,
-      "owner_execution_completed": false,
+      "owner_execution_completed": null,
       "runtime_verified": false,
       "assistant_execution": false,
       "adopts_production_pressure_profile": false,
@@ -353,7 +353,22 @@
         "run_loop_pressure.mac": "0f25f00289a17d53c1343f3cb8c7df1a1dd6454585cd4c5c8e0aaa82744cf285",
         "b4_loop_case.mac": "d87c46c5d06875d43c7f8c4cec5d6ffe8ee43ff6ce018ab9b343e1e231dabfe8",
         "cases.json": "2960dc78d17c7a5c4890e8a5f269bbbfb3ec5091edd5726f0eda1e0f42661950"
-      }
+      },
+      "owner_exports_received": true,
+      "selected_results_path": "results/selected/stage4/loop-pressure-01",
+      "review_path": "docs/part-b/stage-4/loop-pressure-result-review.tex",
+      "solver_logs_received": false,
+      "error_files_received": false,
+      "reported_result_sets_verified": true,
+      "reported_balance_screens_pass": true,
+      "terminal_response_byte_identical_pairs": 5,
+      "full_paired_response_screen_accepted": false,
+      "owner_checker_path": "scripts/stage4/check_loop_pressure.py",
+      "regression_tests_path": "tests/test_stage4_loop_pressure.py",
+      "owner_checker_report_received": false,
+      "regression_results_received": false,
+      "executed_input_source_commit": null,
+      "repeat_solve_requested": false
     },
     "straight_pressure_diagnostic": {
       "status": "eight owner CSVs and 2024 R1 solver transcript reviewed; scoped straight-pipe response screen accepted; exact execution-input/native identity unconfirmed",

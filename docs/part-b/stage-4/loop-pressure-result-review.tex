@@ -1,0 +1,170 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm]{geometry}
+\usepackage{amsmath,amssymb,booktabs}
+\usepackage[hidelinks]{hyperref}
+\title{Stage 4: Review of the first full-loop pressure exports}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+
+\section{Evidence and scope}
+The supplied archive \texttt{PX32\_LoadBalance.zip} contains ten CSV files for
+each of PT32, PG32, PP32 and PX32. All 40 files are retained unchanged in
+\texttt{results/selected/stage4/loop-pressure-01}, with byte hashes and row
+counts in the accompanying receipt. This review distinguishes observations
+read directly from the exports, manually inspected response comparisons and
+the outstanding complete numerical review.
+
+The candidate input source is commit
+\texttt{988034e5dcc3c6e8c0c4816e151a66725b29d6d0}.
+No executed input snapshots, solver transcripts, error files or native result
+files accompany these CSVs. Consequently, execution-time input identity,
+solver release and full solution completion are not independently established
+by this archive. The reported result-set metadata is not treated as proof
+that the full transcript contains no errors or warnings.
+
+\section{Reported configuration and global balance}
+All cases report 193 explicit nodes, 192 cubic PIPE288 elements, 32 chords per
+quarter bend, 32 circumferential cells and 5 wall cells. Both terminal anchors
+are fixed. Reported pressures, temperatures and terminal-cancellation flags
+match the four-case definitions. PG32 reports the intended input correction
+$-4463.55\,\mathrm{Pa}$ for the numerical wetting head; its target pressure
+increment remains zero. The other three cases have zero gravity.
+
+All metadata files report one result set, load step 1, substep 1, coordinate 1
+and a verified-set flag of one. Each reports raw \texttt{CNVG}=0, as in the
+previous successful owner static runs. That scalar is retained without using
+it as an unconditional success or failure criterion.
+
+\begin{center}
+\begin{tabular}{lrrrr}
+\toprule
+Case & $\|\mathbf r_F\|$ (N) & Force limit (N) &
+ $\|\mathbf r_M\|$ (N m) & Moment limit (N m)\\
+\midrule
+PT32 & $0.00182512$ & $1.00000$ & $0.0149415$ & $1.00000$\\
+PG32 & $0.144915$ & $1.10160$ & $1.01710$ & $1.97539$\\
+PP32 & $0.0000189298$ & $1.59277$ & $0.000149475$ & $6.69059$\\
+PX32 & $0.0000189298$ & $1.59277$ & $0.000149475$ & $6.69059$\\
+\bottomrule
+\end{tabular}
+\end{center}
+These are exported residuals and limits; all eight exported balance flags
+report a pass. Independent reconstruction from coordinates, reactions, mass
+and terminal-force definitions is included in the prepared owner-local checker.
+The PG32 residual is small relative to the approximately
+$101603\,\mathrm N$ weight, but is not zero. No unique numerical cause is
+assigned from the CSVs alone.
+
+\section{Thermal and gravity reproduction: inspected quantities}
+At the upper midpoint, node 97, the observed signed displacements are
+\begin{center}
+\begin{tabular}{llrr}
+\toprule
+Candidate & Component & Prior beam model (mm) & Pipe model (mm)\\
+\midrule
+PT32 versus C32 & $U_Y$ & $-25.20172570$ & $-25.20172374$\\
+PG32 versus G32 & $U_Z$ & $-20.07396908$ & $-20.07179484$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The gravity sag changes by approximately $0.011\%$, well within the declared
+$1\%$ screen for this quantity. Thermal midpoint motion is essentially
+unchanged at the displayed scale.
+
+The left-anchor thermal $F_X$ changes from $-41613.62850$ to
+$-41619.05923\,\mathrm N$, and $M_Z$ from $212637.4843$ to
+$212665.2418\,\mathrm{N\,m}$. Both changes are approximately $0.013\%$.
+The left-anchor gravity moments change from
+$(259580.0563,-70225.77624)$ to
+$(259585.9546,-70227.37194)\,\mathrm{N\,m}$ for $(M_X,M_Y)$.
+These inspected components are consistent with their declared formulation
+screens. This observation does not certify the remaining extrema or the
+entire set of eleven selected thermal/gravity quantities.
+
+\section{Pressure--thermal relation}
+The original derivation predicts, under the deliberately fixed stiffness,
+\begin{equation}
+ \mathbf u_{\rm PP}=\kappa\mathbf u_{\rm PT},\qquad
+ \mathbf R_{\rm PP}=\kappa\mathbf R_{\rm PT},\qquad
+ N_{w,\rm PP}=\kappa N_{\rm PT}+T,
+\end{equation}
+where $T=p_gA_i$ and
+\begin{equation}
+ \kappa=\frac{(1-2\nu)p_gA_i}{EA_s\alpha(111-293)}.
+\end{equation}
+The input-derived values exported in PP32 are
+$T=296385.10228625\,\mathrm N$ and
+$\kappa=-0.0090708937866147$. These are analytical predictions calculated
+from the inputs, not fitted response factors.
+
+The PP32 upper-midpoint $U_Y$ is $+0.2286021594\,\mathrm{mm}$, consistent
+with the signed scaling of PT32's $-25.20172374\,\mathrm{mm}$. The
+left-anchor $F_X$ is $+377.5220336\,\mathrm N$ and $M_Z$ is
+$-1929.063822\,\mathrm{N\,m}$, also consistent in the inspected comparison.
+At the first element's $I$ end, PT32 wall force is
+$41606.52734\,\mathrm N$ and PP32 wall force is
+$296007.6875\,\mathrm N$. The additive cap thrust is essential to this
+comparison; simple multiplication by $\kappa$ would give the wrong wall force.
+Complete componentwise evaluation at all corresponding nodes and element ends
+remains for the prepared owner-local check. Equivalent stress is not scaled
+using this relation.
+
+\section{Terminal-force identity}
+All five PP32/PX32 file pairs containing displacements, rotations, wall axial
+force/bending, shear/torsion and section-stress extrema are byte-for-byte
+identical. Their recorded SHA-256 hashes agree pairwise. This establishes
+identity of every exported entry in those files, not merely agreement at one
+selected node. It does not establish identity of unexported internal fields.
+
+The terminal corrections in PX32 are
+\begin{align}
+ \Delta\mathbf f_s&=(+296295.8366,+7273.654526,0)\,\mathrm N,\\
+ \Delta\mathbf f_e&=(-296295.8366,+7273.654526,0)\,\mathrm N.
+\end{align}
+The resulting anchor reactions are
+\begin{center}
+\begin{tabular}{lrrr}
+\toprule
+Case/anchor & $F_X$ (N) & $F_Y$ (N) & $M_Z$ (N m)\\
+\midrule
+PP32 start & $+377.5220336$ & $+0.00000267038$ & $-1929.063822$\\
+PX32 start & $-295918.3146$ & $-7273.654523$ & $-1929.063822$\\
+PP32 end & $-377.5220373$ & $-0.0000212317$ & $+1929.063877$\\
+PX32 end & $+295918.3146$ & $-7273.654547$ & $+1929.063877$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The inspected differences satisfy
+$\mathbf R_{\rm PX}-\mathbf R_{\rm PP}=-\Delta\mathbf f$ to the
+displayed precision and declared tolerance. The anchor couples remain
+unchanged, as do the out-of-plane force components.
+
+The additional net force is $+14547.309052\,\mathrm N$ along $Y$ and
+its moment about the original origin is
+$+69827.08344954\,\mathrm{N\,m}$ about $Z$. The reaction sums balance
+these quantities. They follow from the actual first/last chord directions,
+whose $Y$ components are $\pm0.024541228522913$. They are the discrete
+terminal-direction effect described before execution, not a newly inferred
+physical pressure resultant for the smooth loop. These alternative anchor
+forces therefore do not by themselves determine the real support design.
+
+\section{Disposition}
+The archive is complete for the requested CSV exports. Reported balance
+screens pass, the five terminal-comparison response files are exactly
+identical, and the inspected reactions and thermal/gravity/pressure samples
+are consistent with the analytical expectations.
+
+Full acceptance remains pending the complete declared paired numerical checks
+and the four existing solver transcripts. A standard-library checker and
+regression tests have been prepared for owner execution; no numerical checker,
+test, solver or document build was executed in preparing this review. Missing
+logs are recorded separately from numerical failures, and no repeat solve is
+requested solely because those files were not included in the archive.
+
+The conclusions remain limited to the linear static chord model. The actual
+network pressure, physical terminal traction, combined operating state,
+pressure mesh sensitivity, bend ovalisation, prestress and transient response
+are not established by these results.
+\end{document}

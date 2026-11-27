@@ -1,0 +1,292 @@
+{
+  "received_date": "2026-11-27",
+  "archive_filename": "PX32_LoadBalance.zip",
+  "archive_bytes": 167200,
+  "archive_sha256": "b32a5b5a359fc8e6f4aedebbee2936287a374a4fa759b34e54422663e7e77094",
+  "retained_files_match_archive_bytes": true,
+  "csv_file_count": 40,
+  "files": [
+    {
+      "name": "PG32_AnchorReactions.csv",
+      "bytes": 287,
+      "sha256": "a3ba1ea15c5a01c4dc11158e2e739cefddf493c69b348b9375a166c0406b5485",
+      "data_rows": 2
+    },
+    {
+      "name": "PG32_ElementMass.csv",
+      "bytes": 23669,
+      "sha256": "036f5ae0d421fe3194e854c8df5921754989418901aceb49febf1a154686aebc",
+      "data_rows": 192
+    },
+    {
+      "name": "PG32_LoadBalance.csv",
+      "bytes": 2022,
+      "sha256": "b754793ca8c5429ba13c52682c3d90edb9f7bfa7beb6c917f1e936b225019819",
+      "data_rows": 45
+    },
+    {
+      "name": "PG32_Metadata.csv",
+      "bytes": 2313,
+      "sha256": "6055ae8a7130546ee5d1377d925ef2346261a903456730a3b5a59927fb152978",
+      "data_rows": 57
+    },
+    {
+      "name": "PG32_NodalRotations.csv",
+      "bytes": 12964,
+      "sha256": "3628be41843e3fec79a4d6d265f4034740cfbef670c249f9321873657a42bdd0",
+      "data_rows": 193
+    },
+    {
+      "name": "PG32_NodeDisplacements.csv",
+      "bytes": 23965,
+      "sha256": "fb1ca7fc88c19436ab79c2534b73e245accdfe64f53069d8dff86f2ee02855de",
+      "data_rows": 193
+    },
+    {
+      "name": "PG32_PipeEndResults.csv",
+      "bytes": 47292,
+      "sha256": "05e3b4e7c4e6080f328eabed79f6939bbce9bcdc3976cbc9a0e262337c6128c8",
+      "data_rows": 384
+    },
+    {
+      "name": "PG32_PipeShearTorsion.csv",
+      "bytes": 32680,
+      "sha256": "09b37940651ef0d91c9138dea9b103d889306da0f073aa0b79ce3919140d3658",
+      "data_rows": 384
+    },
+    {
+      "name": "PG32_SectionStress.csv",
+      "bytes": 44577,
+      "sha256": "13667af7b1c068b03a56422446ea1da459cf511cdf9554852dcd963e817eda26",
+      "data_rows": 768
+    },
+    {
+      "name": "PG32_TerminalForces.csv",
+      "bytes": 302,
+      "sha256": "0e580e795ef792fc2a00f767db462036d55c543bcaad9669a1daadc30833c249",
+      "data_rows": 4
+    },
+    {
+      "name": "PP32_AnchorReactions.csv",
+      "bytes": 287,
+      "sha256": "490a327209fc1a5c41361db2af5a1bc5dff838b48862f75882a30aeab74d20d2",
+      "data_rows": 2
+    },
+    {
+      "name": "PP32_ElementMass.csv",
+      "bytes": 23669,
+      "sha256": "036f5ae0d421fe3194e854c8df5921754989418901aceb49febf1a154686aebc",
+      "data_rows": 192
+    },
+    {
+      "name": "PP32_LoadBalance.csv",
+      "bytes": 2022,
+      "sha256": "643c19824fc4b79f81830f14e4cd8a046a3b36b321ed02a83db8e0d4b340423e",
+      "data_rows": 45
+    },
+    {
+      "name": "PP32_Metadata.csv",
+      "bytes": 2313,
+      "sha256": "57db4e1ed41080f474e0c9a2358546b770c36a9b9e067d0c553a268441b6ef12",
+      "data_rows": 57
+    },
+    {
+      "name": "PP32_NodalRotations.csv",
+      "bytes": 12964,
+      "sha256": "e21bac194e04bf855abc89537a06e127051d12fd9c9caec39eedd1440b44d6a5",
+      "data_rows": 193
+    },
+    {
+      "name": "PP32_NodeDisplacements.csv",
+      "bytes": 23965,
+      "sha256": "5312dc272c0d278b35530380ac63acc7c1cb5da4b9bbc9d42b626fb317265336",
+      "data_rows": 193
+    },
+    {
+      "name": "PP32_PipeEndResults.csv",
+      "bytes": 47292,
+      "sha256": "2faef4e709a09a2d2d7490ef1f9adb7ae780cae4d930f858cd4ccc7b31a7ff46",
+      "data_rows": 384
+    },
+    {
+      "name": "PP32_PipeShearTorsion.csv",
+      "bytes": 32680,
+      "sha256": "b48f105e224a5391ff68f6438e1f6ba750d965d633e7fc3da15e8b93f0328ab8",
+      "data_rows": 384
+    },
+    {
+      "name": "PP32_SectionStress.csv",
+      "bytes": 44577,
+      "sha256": "279a0fd64a49ae8ee93591737bba76b08ae9539939be16b081ee66f0a2363d5e",
+      "data_rows": 768
+    },
+    {
+      "name": "PP32_TerminalForces.csv",
+      "bytes": 302,
+      "sha256": "1ed6a314152328cfe8e0f5c9b7c9cf065e4686bf4cf7f0b918f8fe341451dabb",
+      "data_rows": 4
+    },
+    {
+      "name": "PT32_AnchorReactions.csv",
+      "bytes": 287,
+      "sha256": "ec13d8f29f94686ca4495a118e7a36144bb59b788f3a581fde6aa57216cb1da1",
+      "data_rows": 2
+    },
+    {
+      "name": "PT32_ElementMass.csv",
+      "bytes": 23669,
+      "sha256": "036f5ae0d421fe3194e854c8df5921754989418901aceb49febf1a154686aebc",
+      "data_rows": 192
+    },
+    {
+      "name": "PT32_LoadBalance.csv",
+      "bytes": 2022,
+      "sha256": "13ba85d6cadda42afcd378ec7c916e6d414e9d126ce28228311784b333bdfd56",
+      "data_rows": 45
+    },
+    {
+      "name": "PT32_Metadata.csv",
+      "bytes": 2313,
+      "sha256": "e2f7ca0bb0c3b9b1070b78dc97d2dfb6560ee62e6d63d21b0d4f9ce485b2c707",
+      "data_rows": 57
+    },
+    {
+      "name": "PT32_NodalRotations.csv",
+      "bytes": 12964,
+      "sha256": "a90a6dac1f4d01b433893ea897269b4e874dc74aa77c60d4e46857e2f70fa941",
+      "data_rows": 193
+    },
+    {
+      "name": "PT32_NodeDisplacements.csv",
+      "bytes": 23965,
+      "sha256": "e6d19d2dc5a504ff745e6df969d7f96cda1e0d162a53a7b8721507db7b3b418f",
+      "data_rows": 193
+    },
+    {
+      "name": "PT32_PipeEndResults.csv",
+      "bytes": 47292,
+      "sha256": "554cd18f3d6b8af4d26ffc4c91d2976d62ea77c9f410f787b5c3c283b12f35e2",
+      "data_rows": 384
+    },
+    {
+      "name": "PT32_PipeShearTorsion.csv",
+      "bytes": 32680,
+      "sha256": "3275c9b03feeee55991ce72957dd07ffc2ad8bc19b38d165930f19211159e112",
+      "data_rows": 384
+    },
+    {
+      "name": "PT32_SectionStress.csv",
+      "bytes": 44577,
+      "sha256": "14dac6b8f1b6cbe50c57abb8ac3a0413b6b2f54b58621b0d0fdfaebc976141a2",
+      "data_rows": 768
+    },
+    {
+      "name": "PT32_TerminalForces.csv",
+      "bytes": 302,
+      "sha256": "0e580e795ef792fc2a00f767db462036d55c543bcaad9669a1daadc30833c249",
+      "data_rows": 4
+    },
+    {
+      "name": "PX32_AnchorReactions.csv",
+      "bytes": 287,
+      "sha256": "33fa3d365813df65c2a793e186b73f6dc6e79800e5156cb562a752ed5cc39f3a",
+      "data_rows": 2
+    },
+    {
+      "name": "PX32_ElementMass.csv",
+      "bytes": 23669,
+      "sha256": "036f5ae0d421fe3194e854c8df5921754989418901aceb49febf1a154686aebc",
+      "data_rows": 192
+    },
+    {
+      "name": "PX32_LoadBalance.csv",
+      "bytes": 2022,
+      "sha256": "335ce534c1a1531c082c070dcdbef6525f3f7f020efed68e6b857a07bd051c12",
+      "data_rows": 45
+    },
+    {
+      "name": "PX32_Metadata.csv",
+      "bytes": 2313,
+      "sha256": "1dd48c6b932e97135106fc952d6dc5d2f2a9724da3afc7b1a52017d37326ed6e",
+      "data_rows": 57
+    },
+    {
+      "name": "PX32_NodalRotations.csv",
+      "bytes": 12964,
+      "sha256": "e21bac194e04bf855abc89537a06e127051d12fd9c9caec39eedd1440b44d6a5",
+      "data_rows": 193
+    },
+    {
+      "name": "PX32_NodeDisplacements.csv",
+      "bytes": 23965,
+      "sha256": "5312dc272c0d278b35530380ac63acc7c1cb5da4b9bbc9d42b626fb317265336",
+      "data_rows": 193
+    },
+    {
+      "name": "PX32_PipeEndResults.csv",
+      "bytes": 47292,
+      "sha256": "2faef4e709a09a2d2d7490ef1f9adb7ae780cae4d930f858cd4ccc7b31a7ff46",
+      "data_rows": 384
+    },
+    {
+      "name": "PX32_PipeShearTorsion.csv",
+      "bytes": 32680,
+      "sha256": "b48f105e224a5391ff68f6438e1f6ba750d965d633e7fc3da15e8b93f0328ab8",
+      "data_rows": 384
+    },
+    {
+      "name": "PX32_SectionStress.csv",
+      "bytes": 44577,
+      "sha256": "279a0fd64a49ae8ee93591737bba76b08ae9539939be16b081ee66f0a2363d5e",
+      "data_rows": 768
+    },
+    {
+      "name": "PX32_TerminalForces.csv",
+      "bytes": 302,
+      "sha256": "bafbe0fe9318ed4f4640c420e123285bdfb3f10e21d9e39587388d3abc5cdd0b",
+      "data_rows": 4
+    }
+  ],
+  "candidate_input_source_commit": "988034e5dcc3c6e8c0c4816e151a66725b29d6d0",
+  "executed_input_source_commit": null,
+  "executed_macro_snapshots_supplied": false,
+  "solver_logs_supplied": [],
+  "error_files_supplied": [],
+  "actual_solver_version_from_this_run": null,
+  "native_files_supplied": false,
+  "owner_checker_report_received": false,
+  "regression_results_received": false,
+  "reported_result_set_verified_all_cases": true,
+  "reported_balance_screens_pass_all_cases": true,
+  "terminal_comparison_byte_identity": [
+    {
+      "suffix": "NodeDisplacements",
+      "byte_identical": true,
+      "sha256": "5312dc272c0d278b35530380ac63acc7c1cb5da4b9bbc9d42b626fb317265336"
+    },
+    {
+      "suffix": "NodalRotations",
+      "byte_identical": true,
+      "sha256": "e21bac194e04bf855abc89537a06e127051d12fd9c9caec39eedd1440b44d6a5"
+    },
+    {
+      "suffix": "PipeEndResults",
+      "byte_identical": true,
+      "sha256": "2faef4e709a09a2d2d7490ef1f9adb7ae780cae4d930f858cd4ccc7b31a7ff46"
+    },
+    {
+      "suffix": "PipeShearTorsion",
+      "byte_identical": true,
+      "sha256": "b48f105e224a5391ff68f6438e1f6ba750d965d633e7fc3da15e8b93f0328ab8"
+    },
+    {
+      "suffix": "SectionStress",
+      "byte_identical": true,
+      "sha256": "279a0fd64a49ae8ee93591737bba76b08ae9539939be16b081ee66f0a2363d5e"
+    }
+  ],
+  "full_paired_numerical_acceptance": false,
+  "disposition": "CSV inspection consistent in sampled comparisons; full owner checker and solver-log review pending",
+  "assistant_numerical_execution": false,
+  "repeat_solve_requested": false
+}

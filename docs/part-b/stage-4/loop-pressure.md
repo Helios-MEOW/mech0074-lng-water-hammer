@@ -1,8 +1,8 @@
 # Stage 4: full-loop pressure formulation check
 
-The next step is to test PIPE288 on the complete loop before combining cooldown, gravity and pressure. The four straight-pipe controls are accepted within their recorded scope. They do not establish the response of bends or the treatment of pressure at the loop terminals.
+This suite tests PIPE288 on the complete loop before combining cooldown, gravity and pressure. The four straight-pipe controls are accepted within their recorded scope. They do not establish the response of bends or the treatment of pressure at the loop terminals.
 
-Read [loop-pressure.tex](loop-pressure.tex) for the givens, assumptions, derivations, force signs and declared tolerances. This suite is **prepared, not yet executed or accepted**. The assistant has not run a solver, numerical checker, test or document build.
+Read [loop-pressure.tex](loop-pressure.tex) for the givens, assumptions, derivations, force signs and declared tolerances. All 40 owner CSVs are now [retained with their receipt and local review commands](../../../results/selected/stage4/loop-pressure-01/README.md). Reported balance screens pass and all five PP32/PX32 response-file pairs are byte-identical. **Full numerical acceptance and solver-log review remain pending.** No repeat solve is requested; continue with the existing-run checks below. The assistant has not run a solver, numerical checker, test or document build.
 
 ## What you are solving
 
@@ -33,6 +33,19 @@ Two implementation details are deliberately exposed:
 - Native internal-fluid mass requires a numerical free-surface datum. Its artificial hydrostatic contribution is cancelled in the pressure input so PG32 remains gravity-only. The datum is not a reservoir elevation. The derivation explains the negative face-1 input in PG32; the intended net internal pressure increment is zero.
 
 The suite suppresses pressure load stiffness and uses small-displacement, unprestressed static solves to isolate these identities. Those settings are not the final prestress prescription. No separate bend thrust, fluid added mass, manual liquid weight or flexibility factor is superimposed.
+
+## Review the completed exports first
+
+The [response review](loop-pressure-result-review.tex) records the inspected values. Update your existing Stage 4 checkout, then run:
+
+```bash
+python3 -m unittest discover -s tests -p 'test_stage4_loop_pressure.py'
+python3 -m scripts.stage4.check_loop_pressure
+```
+
+These commands use the retained CSVs by default and launch no solver. The checker and eight regression tests have been source-reviewed and syntax-parsed, but have not been executed here. The original response thresholds are unchanged. A numerical pass with the currently supplied archive is labelled `numerical_screens_pass_solver_logs_pending`; it is not complete solver acceptance. Return the report path printed by the checker, the test output and the four existing solver transcripts. Use `--logs-dir /your/path/b4loop01` if those logs are already available on Linux.
+
+The remaining launch instructions document reproducibility; they are not a request to repeat this run.
 
 ## Get the files on Arch
 
