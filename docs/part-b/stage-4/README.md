@@ -1,6 +1,8 @@
 # Stage 4: first formulation and input handoff
 
-Current focus: [the straight-pipe pressure controls](pressure-check.md), with [the independent analytical derivation](pressure-check.tex). All eight owner CSVs and the solver transcript are received. [The review](pressure-result-review.tex) accepts the four-control response screen: responses match the declared screens and the 2024 R1 log confirms completed solution and exports, with no error or warning messages found. Exact executed-input/native identity remains unconfirmed. Proceed to defining pressure and end-boundary conventions for the loop; no repeat straight-pipe solve is required. The accepted thermal/gravity screen scope remains unchanged.
+Current focus: [four full-loop PIPE288 controls](loop-pressure.md), supported by [the pressure/thermal and terminal-force derivation](loop-pressure.tex). PT32 and PG32 reproduce the accepted thermal/gravity components; PP32 tests uniform pressure against an analytical scaling prediction; PX32 tests terminal-force accounting. The suite is prepared for owner execution, not yet run or accepted. The uniform pressure is a diagnostic assumption and does not adopt the unresolved network profile or physical terminal traction.
+
+[The straight-pipe pressure controls](pressure-check.md) remain accepted within [their recorded scope](pressure-result-review.tex): the eight CSVs and 2024 R1 solver transcript support the response screen. No repeat straight-pipe solve is required. The accepted thermal/gravity screen scope remains unchanged.
 
 Start with [formulation.tex](formulation.tex). It contains the scientific derivation, givens, assumptions and analytical expectations. This guide contains the learning sequence and local workflow.
 

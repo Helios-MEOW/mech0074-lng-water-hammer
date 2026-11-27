@@ -1,6 +1,6 @@
 # Stage 4: define the state before valve closure
 
-Start with [the mathematical specification](cold-operating-baseline.tex). The operating baseline remains a preparation step. The owner has supplied G32 and G64 gravity exports and solver logs; both reported balance screens pass and both static steps and exports completed in 2024 R1. [The owner-local comparison](gravity-check.md) passes both cases and all six quantities, with a largest change of 0.366618% against the 1% criterion. The scoped gravity response screen is accepted; steady-pressure definition is next. The thermal numerical screens have passed and the supplied macro source is owner-confirmed; raw thermal logs/native identity remain under review.
+Start with [the mathematical specification](cold-operating-baseline.tex). The operating baseline remains a preparation step. The owner has supplied G32 and G64 gravity exports and solver logs; both reported balance screens pass and both static steps and exports completed in 2024 R1. [The owner-local comparison](gravity-check.md) passes both cases and all six quantities, with a largest change of 0.366618% against the 1% criterion. The scoped gravity response screen is accepted. The next owner run is [the four-case full-loop pressure formulation suite](loop-pressure.md), whose [derivation](loop-pressure.tex) defines diagnostic pressure and terminal-force conventions. It is prepared but unrun; actual operating pressure and terminal traction remain unresolved. The thermal numerical screens have passed and the supplied macro source is owner-confirmed; raw thermal logs/native identity remain under review.
 
 ## Learning sequence
 
@@ -20,11 +20,11 @@ The pressure-loading and modal software references are cited in the LaTeX specif
 | Geometry | Source-defined 6 m legs, 4 m top straight and four 1.4 m bends in XY | Preserve nominal geometry while selecting the numerical representation |
 | Installation reference | Stress-free geometry at 293 K adopted for the thermal diagnostic | Carry this assumption explicitly into the candidate baseline |
 | Supports | Thermal diagnostic uses arrangement A: terminal anchors, no intermediate guides | Retain A as the proposed reference; document the operating support interpretation |
-| Mesh/interpolation | All 308 thermal case checks and 42 comparisons pass | Use C32 provisionally for G32; gravity/dynamic response convergence remains separate |
+| Mesh/interpolation | All 308 thermal case checks and 42 comparisons pass | Retain the 192-element representation for static preparation; PIPE288 formulation and pressure/dynamic mesh checks remain separate |
 | Gravity | Horizontal XY loop adopted; physical gravity (0, 0, −9.81) m/s²; G32/G64 balance screens reported pass | All six quantities pass the 1% paired screen; retain the 192-element mesh for baseline preparation |
 | Added mass | Source uses steel density plus LNG mass per length | Audit assembled mass and gravity reactions; thermal static checks did not test mass |
 | Steady pressure | Brief gives 0.7 MPa internal absolute and 0.101325 MPa external | Decide whether uniform teaching pressure is an adopted baseline approximation; actual network profile is not supplied |
-| Pressure implementation | Existing thermal model is BEAM188 with a CTUBE section | Specify equivalent loads and included pressure strains/stresses, or verify an appropriate pipe-element route before adoption |
+| Pressure implementation | Existing thermal model is BEAM188 with a CTUBE section | Run the prepared PT32/PG32/PP32/PX32 controls before deciding whether to adopt PIPE288 |
 | Hydraulic location | Local loop coordinates known; reservoir offset and full route unknown | Obtain actual bend stations and simultaneous histories before physical surge forcing |
 | Prestress treatment | Original modal reproduction was unprestressed | Compare the chosen cold-state formulation with an otherwise matching reference; do not reuse modes by assumption |
 

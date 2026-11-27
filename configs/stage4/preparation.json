@@ -310,7 +310,7 @@
     }
   },
   "cold_operating_preparation": {
-    "status": "scoped gravity and straight-pipe pressure response screens accepted; full-loop pressure and end-boundary conventions remain to be defined",
+    "status": "scoped gravity and straight-pipe controls accepted; four full-loop pressure/formulation cases prepared for owner execution; production pressure and terminal traction unresolved",
     "guide_path": "docs/part-b/stage-4/cold-operating-baseline.md",
     "mathematics_path": "docs/part-b/stage-4/cold-operating-baseline.tex",
     "accepted_mesh_case": null,
@@ -321,6 +321,40 @@
     ],
     "steady_pressure_representation": null,
     "uniform_teaching_pressure_adopted": null,
+    "loop_pressure_diagnostic": {
+      "status": "prepared for owner execution; not runtime-verified",
+      "directory": "models/ansys/loop-pressure",
+      "driver": "models/ansys/loop-pressure/run_loop_pressure.mac",
+      "shared_macro": "models/ansys/loop-pressure/b4_loop_case.mac",
+      "case_contract": "models/ansys/loop-pressure/cases.json",
+      "guide_path": "docs/part-b/stage-4/loop-pressure.md",
+      "mathematics_path": "docs/part-b/stage-4/loop-pressure.tex",
+      "case_names": [
+        "PT32",
+        "PG32",
+        "PP32",
+        "PX32"
+      ],
+      "expected_csv_count": 40,
+      "candidate_element": "PIPE288, cubic, thick-pipe, 3D; 192 straight chords",
+      "fluid_mass": "native Mint material 2 plus face-3 wetting datum; artificial hydrostatic head cancelled at initial Z=0",
+      "pressure_reference": "uniform 598675 Pa internal / zero external increment from common ambient; diagnostic only",
+      "terminal_comparison": "native caps versus endpoint-only cancellation using actual first/last chord directions",
+      "pressure_load_stiffness": false,
+      "geometric_nonlinearity": false,
+      "owner_execution_completed": false,
+      "runtime_verified": false,
+      "assistant_execution": false,
+      "adopts_production_pressure_profile": false,
+      "adopts_production_terminal_traction": false,
+      "software_reference_release": "2024 R2",
+      "target_owner_release": "2024 R1",
+      "input_sha256": {
+        "run_loop_pressure.mac": "0f25f00289a17d53c1343f3cb8c7df1a1dd6454585cd4c5c8e0aaa82744cf285",
+        "b4_loop_case.mac": "d87c46c5d06875d43c7f8c4cec5d6ffe8ee43ff6ce018ab9b343e1e231dabfe8",
+        "cases.json": "2960dc78d17c7a5c4890e8a5f269bbbfb3ec5091edd5726f0eda1e0f42661950"
+      }
+    },
     "straight_pressure_diagnostic": {
       "status": "eight owner CSVs and 2024 R1 solver transcript reviewed; scoped straight-pipe response screen accepted; exact execution-input/native identity unconfirmed",
       "macro_path": "models/ansys/stage4_pressure_checks.mac",

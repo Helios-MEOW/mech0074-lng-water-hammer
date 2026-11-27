@@ -1,0 +1,327 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm]{geometry}
+\usepackage{amsmath,amssymb,booktabs}
+\usepackage[hidelinks]{hyperref}
+\title{Stage 4: Full-loop pressure and terminal-force controls}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+
+\section{Question and evidence boundary}
+Can the candidate pipe formulation reproduce the established thermal and
+gravity responses, and can its pressure-induced motion and anchor forces be
+predicted independently? This is a four-case formulation diagnostic, not the
+pre-closure operating solution. The earlier thermal, gravity and straight-pipe
+response screens are recorded separately. No results for this suite exist yet.
+The owner runs the prepared macros; no assistant simulation, numerical check,
+test or document build has been performed.
+
+Use small-strain, isotropic, linear elasticity with constant properties and
+fixed supports. There is no flow, damping, ocean loading, geometric stiffness,
+pressure follower stiffness or elbow ovalisation. In particular, the numerical
+quarter bends remain chains of straight elements. A successful check verifies
+this stated model; it does not validate a deformable curved pipe wall.
+
+\begin{center}
+\begin{tabular}{lll}
+\toprule
+Quantity & Value & Basis\\
+\midrule
+$D_o,D_i$ & $0.813,\ 0.79394\,\mathrm{m}$ & Teaching inputs\\
+$E$ & $213.233\times10^9\,\mathrm{Pa}$ & Constant cold teaching modulus\\
+$\alpha$ & $1.4\times10^{-5}\,\mathrm{K}^{-1}$ & Teaching constant\\
+$\rho_s,\rho_f$ & $8000,\ 455\,\mathrm{kg\,m}^{-3}$ & Teaching inputs\\
+$\nu$ & $0.30$ & Retained assumption\\
+$T_{\rm ref},T_c$ & $293,\ 111\,\mathrm{K}$ & Installation assumption / cold input\\
+$R,L_v,W$ & $1.4,\ 6,\ 4\,\mathrm{m}$ & Source centreline geometry\\
+$p_{i,\rm abs},p_a$ & $700000,\ 101325\,\mathrm{Pa}$ & Teaching pressures\\
+$g$ & $9.81\,\mathrm{m\,s}^{-2}$ & Adopted gravity magnitude\\
+Orientation & XY, gravity along $-Z$ & Owner-adopted assumption\\
+Supports & Both terminals fixed, six DOFs & Arrangement A; no guides\\
+\bottomrule
+\end{tabular}
+\end{center}
+Straight lengths are tangent-to-tangent. Terminal coordinates are $(0,0,0)$
+and $(9.6,0,0)\,\mathrm{m}$; the upper midpoint is $(4.8,8.8,0)\,\mathrm{m}$.
+Each quarter bend has 32 chords; straight elements are at most $0.25\,\mathrm{m}$.
+There are 193 explicit nodes and 192 elements, before solver-internal nodes.
+PIPE288 uses cubic interpolation, thick-pipe treatment, 32 circumferential
+cells and 5 wall cells. Its straight initial geometry is distinct from its
+displacement interpolation order~\cite{pipe}.
+
+\section{Pressure reference and the four cases}
+Define a diagnostic load increment from common ambient pressure:
+\begin{equation}
+ (p_{i,\rm abs},p_{o,\rm abs})=(p_a,p_a)+(p_g,0),\qquad
+ p_g=700000-101325=598675\,\mathrm{Pa}.
+\end{equation}
+The incremental reference geometry is taken as stress-free for this diagnostic.
+The common-ambient component is not literally a zero-stress state. For an
+unrestrained isotropic solid it has $\boldsymbol\sigma=-p_a\mathbf I$ and
+$\varepsilon_x=-(1-2\nu)p_a/E$. It is deliberately omitted from this
+incremental comparison, as in the previously reviewed straight-pipe controls.
+No claim is made that an absolute-pressure analysis has identical strains.
+
+The uniform increment is chosen to isolate the formulation. It is not evidence
+for a uniform initial hydraulic network pressure: the network profile and
+terminal continuation remain unresolved in the production input contract.
+
+\begin{center}
+\begin{tabular}{llll}
+\toprule
+Case & Temperature & Mechanical load & Main comparison\\
+\midrule
+PT32 & $111\,\mathrm K$ & No pressure or gravity & Existing C32 thermal result\\
+PG32 & $293\,\mathrm K$ & Gravity with contained LNG & Existing G32 gravity result\\
+PP32 & $293\,\mathrm K$ & Uniform $(p_g,0)$, native caps & Scaled PT32 prediction\\
+PX32 & $293\,\mathrm K$ & PP32 plus terminal corrections & Identical motion; shifted reactions\\
+\bottomrule
+\end{tabular}
+\end{center}
+All cases keep the same geometry, section, material and restraints. Native cap
+loading is enabled on every element in every case. PX32 adds forces only at
+the two fully constrained endpoints; it does not disable caps on all elements.
+
+\section{Deriving the pressure--thermal equivalence}
+Let $a=D_i/2$, $b=D_o/2$, $A_s=\pi(b^2-a^2)$, $A_i=\pi a^2$ and
+$A_o=\pi b^2$. The axisymmetric circular-wall solution from radial equilibrium,
+with $\sigma_r(a)=-p_i$ and $\sigma_r(b)=-p_o$, is
+\begin{align}
+ \sigma_r&=A-\frac{B}{r^2}, & \sigma_\theta&=A+\frac{B}{r^2},\\
+ A&=\frac{p_i a^2-p_o b^2}{b^2-a^2}, &
+ B&=\frac{(p_i-p_o)a^2b^2}{b^2-a^2}.
+\end{align}
+Thus $\sigma_r+\sigma_\theta=2A$, independent of radius. Define the cap
+resultant $T=p_iA_i-p_oA_o=A_sA$, positive for net internal pressure.
+The mean axial constitutive law, including uniform thermal eigenstrain, is
+\begin{equation}
+ \varepsilon=\frac{N_w/A_s-2\nu A}{E}+\varepsilon_T,
+ \qquad \varepsilon_T=\alpha(T_c-T_{\rm ref}),
+\end{equation}
+where $N_w$ is tensile-positive wall force. Therefore
+\begin{align}
+ N_w&=EA_s(\varepsilon-\varepsilon_T)+2\nu T,\\
+ N_{\rm eff}:=N_w-T
+ &=EA_s\left(\varepsilon-\varepsilon_T-\varepsilon_p\right),
+ &\varepsilon_p&=\frac{(1-2\nu)T}{EA_s}.
+\end{align}
+The distinction between wall force and effective tension is essential: support
+load is not obtained by treating $N_w$ alone as the pressure-free axial
+resultant. The software's effective-tension convention is discussed in its
+hydrostatic theory reference~\cite{hydro}.
+
+For constant pressure, $\varepsilon_p$ is uniform. In the stated one-dimensional
+linear model it acts like a uniform axial thermal eigenstrain. With identical
+stiffness $\mathbf K$, zero prescribed support motions, and
+\begin{equation}
+ \varepsilon_{T,\rm PT}=\alpha(111-293)=-0.002548,\qquad
+ \kappa=\frac{\varepsilon_p}{\varepsilon_{T,\rm PT}},
+\end{equation}
+linearity gives the independent predictions
+\begin{align}
+ \mathbf u_{\rm PP}&=\kappa\mathbf u_{\rm PT},&
+ \boldsymbol\theta_{\rm PP}&=\kappa\boldsymbol\theta_{\rm PT},\\
+ \mathbf R_{\rm PP}&=\kappa\mathbf R_{\rm PT},&
+ \mathbf M_{\rm PP}&=\kappa\mathbf M_{\rm PT},\\
+ \mathbf V_{\rm PP}&=\kappa\mathbf V_{\rm PT},&
+ N_{w,\rm PP}&=\kappa N_{\rm PT}+T.
+\end{align}
+Here $\mathbf R$ includes support forces and couples; $\mathbf M$ includes
+section bending and torsion, and $\mathbf V$ is section shear. Compare signed
+components at corresponding nodes and element ends, not unrelated maxima.
+In particular, the additive $T$ in wall force must not be lost. This is a
+derived model identity to test, not a claimed solver result. Numerical section
+integration can leave a small discrepancy from analytical $A_s$.
+
+The pressure case also contains hoop and radial stresses, so equivalent stress
+does not obey this scaling rule. Do not combine extrema of different components
+at different points into a stress tensor. Export native equivalent-stress
+extrema separately and retain the result file for later pointwise recovery.
+
+The suite explicitly uses \texttt{NLGEOM,OFF}, \texttt{PSTRES,OFF} and
+\texttt{PRSCONTROL,NOPL}. The last command suppresses pressure load stiffness
+for this fixed-stiffness identity~\cite{prsc}. It is a deliberate verification
+restriction, not a recommendation for the eventual prestressed/dynamic model.
+Pressure follower stiffness can matter in that later problem~\cite{stiffness}.
+
+\section{Terminal force convention and its falsifiable prediction}
+For a straight element directed from $I$ to $J$, let $\mathbf t_e$ be its
+unit chord tangent. Uniform cap resultants are
+\begin{equation}
+ \mathbf f_I=-T\mathbf t_e,\qquad \mathbf f_J=T\mathbf t_e.
+\end{equation}
+Each pair has zero net force and moment. At a shared node the assembled
+contribution is $T(\mathbf t_{\rm in}-\mathbf t_{\rm out})$; it is already
+present through native pressure loading. Adding a second bend $pA$ force
+would double count that contribution.
+
+Let the first and last chord tangents be $\mathbf t_1$ and $\mathbf t_n$.
+PX32 adds only
+\begin{equation}
+ \Delta\mathbf f_s=+T\mathbf t_1,\qquad
+ \Delta\mathbf f_e=-T\mathbf t_n,
+\end{equation}
+which cancel the native terminal cap resultants. This is a boundary-convention
+experiment, not a claim that the real anchors coincide with open or closed ends.
+The adjacent pipe/closure/support free body must determine the physical terminal
+traction before adopting an operating model. Removing caps on every chord
+instead would change the interior pressure loading and is a different model.
+
+Partition the linear equations into free DOFs $f$ and constrained DOFs $c$:
+\begin{equation}
+ \mathbf K_{ff}\mathbf u_f=\mathbf f_f,
+ \qquad \mathbf R_c=\mathbf K_{cf}\mathbf u_f-\mathbf f_c,
+ \qquad \mathbf u_c=0.
+\end{equation}
+The terminal correction changes only $\mathbf f_c$. Consequently
+\begin{equation}
+ \mathbf u_{\rm PX}=\mathbf u_{\rm PP},\quad
+ \mathbf q_{\rm element,PX}=\mathbf q_{\rm element,PP},\quad
+ \mathbf R_{\rm PX}-\mathbf R_{\rm PP}=-\Delta\mathbf f_c.
+\end{equation}
+Rotations and recovered section stresses should likewise be unchanged. Applied
+terminal forces have no applied nodal couples, so each anchor's reaction couple
+should be unchanged. Its moment about the global origin nevertheless changes
+through $\mathbf r\times\Delta\mathbf R$.
+
+\subsection{A mesh-direction effect that must not be hidden}
+For $n$ chords per quarter bend, put $\delta=\pi/(2n)$. This geometry gives
+\begin{equation}
+ \mathbf t_1=(\cos(\delta/2),\sin(\delta/2),0),\qquad
+ \mathbf t_n=(\cos(\delta/2),-\sin(\delta/2),0).
+\end{equation}
+The ideal smooth curve has both endpoint tangents along $+X$, but the retained
+polygon does not. Thus the actual PX32 correction has
+\begin{equation}
+ \sum\Delta\mathbf f=(0,2T\sin(\delta/2),0),\qquad
+ \sum\mathbf r\times\Delta\mathbf f=(0,0,9.6T\sin(\delta/2)).
+\end{equation}
+This nonzero resultant is a discrete terminal-direction effect that vanishes
+as $n$ increases. It is not a physical net pressure force inferred for the
+ideal loop. The macro exports the actual tangents and terminal forces; its
+balance uses those values. Do not replace them silently with $+X$, or interpret
+PX32 support numbers as the final support design. The pressure/terminal mesh
+study remains separate from the accepted thermal/gravity mesh screens.
+
+\section{LNG mass and the pressure datum in PG32}
+PIPE sections specify an internal-fluid material through \texttt{SECDATA}
+and activate it using a sufficiently high face-3 free-surface coordinate
+\cite{secdata}. Use fluid density only for material 2, with no added-mass
+entry, no manual LNG weight and no ocean loading. This differs from the old
+BEAM188 added-mass interface.
+
+All initial centreline coordinates have $z=0$. Choose a numerical wetting datum
+$H=1\,\mathrm m$, which is not the reservoir level. The native internal
+pressure relation~\cite{hydro} is
+\begin{equation}
+ p_i(z)=p_{\rm input}+\rho_f g(H-z).
+\end{equation}
+Set $p_{\rm input}=p_{\rm target}-\rho_fgH$ so that at every initial centreline
+point $p_i(0)=p_{\rm target}$. In PG32 this gives
+$p_{\rm input}=-4463.55\,\mathrm{Pa}$, cancelling the otherwise unintended
+head while retaining LNG mass. This input is a pressure-datum correction,
+not a negative absolute liquid pressure or a cavitation claim. With $g=0$
+the correction vanishes. This prescription is specific to the present fixed,
+horizontal geometry and must not be copied unchanged into a large-deflection
+or vertically varying model.
+
+The independent translational mass prediction is
+\begin{equation}
+ m_e=(\rho_s A_{s,\rm FE}+\rho_f A_i)\ell_e,
+ \qquad W=g\sum_e m_e,
+\end{equation}
+where $A_{s,\rm FE}$ is the reported numerical section area and $\ell_e$ is
+the actual chord length. Pipe section properties are queried through the
+\texttt{PIPE} entity of \texttt{*GET}, not the beam \texttt{SECP} entity
+\cite{get}. Compare the predicted weight and its moment to
+support reactions. This is a weight check, not full dynamic mass-matrix
+verification. PG32 should also retain the gravity-only symmetry: negligible
+$U_X,U_Y,\theta_Z$ and in-plane support-force components. A material in-plane
+response would indicate unintended pressure or another formulation issue.
+
+\section{Force and moment balances}
+Let support forces and couples on the model be $\mathbf R_j,\mathbf C_j$.
+Use the original global origin, actual node coordinates, element-centre gravity
+forces $\mathbf w_e=(0,0,-gm_e)$ and the extra terminal forces above:
+\begin{align}
+ \mathbf r_F&=\sum_j\mathbf R_j+\sum_e\mathbf w_e+
+                  \sum_k\Delta\mathbf f_k,\\
+ \mathbf r_M&=\sum_j(\mathbf C_j+\mathbf x_j\times\mathbf R_j)
+       +\sum_e\mathbf x_e\times\mathbf w_e
+       +\sum_k\mathbf x_k\times\Delta\mathbf f_k.
+\end{align}
+Native uniform cap pairs have zero resultant about this origin, so no extra
+net pressure force is added to these equations. Forces transmitted to supports
+are the negative of the exported support-on-model reactions.
+The declared balance screens are
+\begin{align}
+ \|\mathbf r_F\|&\leq 1\,\mathrm N+10^{-6}(W+2|T|),\\
+ \|\mathbf r_M\|&\leq 1\,\mathrm{N\,m}
+                  +10^{-6}(W+2|T|)(9.6\,\mathrm m).
+\end{align}
+For the thermal-only case the absolute floors apply. These screens are
+necessary but cannot establish correct local loading on their own.
+
+\section{Predeclared comparisons and decisions}
+The machine-readable contract is \texttt{models/ansys/loop-pressure/cases.json};
+MAPDL does not read that file. The comparison rule is
+\begin{equation}
+ |q_{\rm obtained}-q_{\rm predicted}|\leq a_q+r|q_{\rm predicted}|.
+\end{equation}
+For PT32 versus C32 and PG32 versus G32 use $r=0.01$, with floors
+$10^{-8}\,\mathrm m$, $1\,\mathrm N$, $1\,\mathrm{N\,m}$ and
+$1000\,\mathrm{Pa}$ for displacement, force, moment and nominal normal stress.
+Thermal comparisons are upper-midpoint $U_Y$, maximum nodal displacement norm,
+left-anchor $F_X,M_Z$ and maximum absolute nominal axial-plus-bending stress.
+Gravity comparisons are upper-midpoint $U_Z$, maximum nodal displacement norm,
+left-anchor $M_X,M_Y$, maximum absolute torque and maximum absolute nominal
+axial-plus-bending stress. These are formulation screens, not a proof that
+the two section integrations are identical.
+
+For the componentwise PP32--PT32 identities use $r=0.001$, with floors
+$10^{-8}\,\mathrm m$, $10^{-8}\,\mathrm{rad}$, $1\,\mathrm N$ and
+$1\,\mathrm{N\,m}$. For PX32--PP32 use $r=10^{-6}$, with floors
+$10^{-10}\,\mathrm m$, $10^{-10}\,\mathrm{rad}$, $0.1\,\mathrm N$,
+$0.1\,\mathrm{N\,m}$ and $10\,\mathrm{Pa}$. In the reaction comparison,
+the predicted value is $-\Delta\mathbf f$ for the difference of reactions.
+For PG32 symmetry, require $|U_X|,|U_Y|\leq10^{-8}\,\mathrm m$,
+$|\theta_Z|\leq10^{-8}\,\mathrm{rad}$, anchor $|F_X|,|F_Y|\leq1\,\mathrm N$
+and $|M_Z|\leq1\,\mathrm{N\,m}$.
+
+Review finite values, IDs, counts, fixed-DOF residuals and case inputs before
+response comparisons. Require a completed owner solution log and readable
+load-step 1/substep 1 result at the static coordinate 1. Raw \texttt{CNVG}
+is diagnostic only because the earlier successful owner 2024 R1 runs reported
+zero. A completion marker alone is not numerical acceptance.
+
+If a criterion fails, retain the output and investigate the input, pressure
+datum, section properties, force conventions and software formulation; do not
+relax a tolerance simply to accept the result. Only after these controls can
+the chosen representation be considered for combined cold loading, followed
+by pressure mesh sensitivity, bend flexibility and matched prestress studies.
+
+\begin{thebibliography}{9}
+\bibitem{pipe} Ansys, \emph{Mechanical APDL Element Reference, PIPE288},
+Release 2024 R2.\newline
+\url{https://ansyshelp.ansys.com/public/Views/Secured/corp/v242/en/ans_elem/Hlp_E_PIPE288.html}
+\bibitem{secdata} Ansys, \emph{Command Reference, SECDATA: Pipes},
+Release 2024 R2.\newline
+\url{https://ansyshelp.ansys.com/public/Views/Secured/corp/v242/en/ans_cmd/Hlp_C_SECDATA.html}
+\bibitem{hydro} Ansys, \emph{Theory Reference, 12.7 Hydrostatic Loads},
+Release 2024 R2.\newline
+\url{https://ansyshelp.ansys.com/public/Views/Secured/corp/v242/en/ans_thry/pipe288_hydrostatic.html}
+\bibitem{prsc} Ansys, \emph{Command Reference, PRSCONTROL},
+Release 2024 R2.\newline
+\url{https://ansyshelp.ansys.com/public/Views/Secured/corp/v242/en/ans_cmd/Hlp_C_PRSCONTROL.html}
+\bibitem{stiffness} Ansys, \emph{Theory Reference, 3.4 Stress Stiffening},
+Release 2024 R2.\newline
+\url{https://ansyshelp.ansys.com/public/Views/Secured/corp/v242/en/ans_thry/thy_geo3.html}
+\bibitem{get} Ansys, \emph{Command Reference, *GET: PIPE section properties},
+Release 2024 R2.\newline
+\url{https://ansyshelp.ansys.com/public/Views/Secured/corp/v242/en/ans_cmd/Hlp_C_GET.html}
+\end{thebibliography}
+Software references establish command semantics; they are not experimental
+validation. The owner's observed release is 2024 R1, so the proposed path
+still requires owner execution and log review in that release.
+\end{document}
