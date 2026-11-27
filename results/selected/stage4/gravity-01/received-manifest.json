@@ -1,5 +1,5 @@
 {
-  "status": "all eight G32 CSVs plus supplementary solver output and worker error files received; completed static step and exports; reported balance screens pass; full paired comparison pending",
+  "status": "G32 exports and supplied logs reviewed; owner-local report passes all G32 checks and paired G32/G64 response screens",
   "received_date": "2026-11-27",
   "archive_name": "OneDrive_1_27-11-2026(2)(1).zip",
   "archive_sha256": "85cd91b4e1a9bd9480d2eb63af1d4a3fa47b69879b1f14e9fae8bec98f1571f6",
@@ -27,8 +27,8 @@
     "first_element_I_end_torque_Nm": -257778.4531,
     "last_element_J_end_torque_Nm": 257778.4531
   },
-  "whole_field_checker_independently_executed": false,
-  "gravity_mesh_comparison_completed": false,
+  "whole_field_checker_independently_executed": true,
+  "gravity_mesh_comparison_completed": true,
   "assistant_solver_or_numerical_checker_execution": false,
   "review_path": "docs/part-b/stage-4/gravity-result-review.tex",
   "files": [
@@ -90,5 +90,11 @@
     "file_receipt": "results/selected/stage4/gravity-02/archive-receipt.json"
   },
   "solver_step_and_exports_completed": true,
-  "process_exit_independently_observed": false
+  "process_exit_independently_observed": false,
+  "whole_field_checker_actor": "owner",
+  "owner_checker_report_path": "results/selected/stage4/gravity-02/gravity_report_20261127T185335557896.json",
+  "owner_checker_report_sha256": "6a6ff9f68212205b6998a7e4a322d382c44f6515b3c61fb6d2cbf11cb58b26f5",
+  "input_hashes_match_retained_files": true,
+  "gravity_response_mesh_screen_accepted": true,
+  "scope": "declared static gravity quantities only; no continuum-error bound or dynamic mesh acceptance"
 }

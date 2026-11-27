@@ -1,0 +1,31 @@
+{
+  "received_date": "2026-11-27",
+  "report_file": "gravity_report_20261127T185335557896.json",
+  "report_sha256": "6a6ff9f68212205b6998a7e4a322d382c44f6515b3c61fb6d2cbf11cb58b26f5",
+  "report_bytes": 731145,
+  "original_report_preserved_unchanged": true,
+  "original_status": "screens_pass_review_pending",
+  "review_disposition": "declared static gravity response screen accepted",
+  "checker_actor": "owner",
+  "checker_source_available_at_commit": "4a41bf15b56842c919787acd870a35a81e5870e4",
+  "executed_source_commit_recorded": null,
+  "python_version_recorded": null,
+  "regression_results_received": false,
+  "input_file_hashes_reviewed": 24,
+  "input_hashes_match_retained_files": true,
+  "case_check_counts": {
+    "G32": 1397,
+    "G64": 2741
+  },
+  "all_case_checks_pass": true,
+  "all_six_paired_comparisons_pass": true,
+  "retained_mesh_for_baseline_preparation": "192 cubic BEAM188 elements (C32/G32 representation)",
+  "limitations": [
+    "Native database/result identity and execution-time macro byte identity are not established by this checker.",
+    "Error-file coverage is listed per case; absent processor-zero files are not inferred clean.",
+    "A two-mesh response screen gives no convergence order or continuum-error bound.",
+    "Stress/torque extrema are sampled at exported element ends; nominal normal stress excludes shear.",
+    "Gravity weight checks do not establish the entire dynamic mass matrix or physical validation."
+  ],
+  "assistant_solver_checker_or_test_execution": false
+}

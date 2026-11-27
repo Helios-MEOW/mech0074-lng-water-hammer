@@ -310,7 +310,7 @@
     }
   },
   "cold_operating_preparation": {
-    "status": "G32/G64 CSVs and solver logs received; completed static steps and exports, reported balance screens pass; owner-local six-quantity comparison and steady-pressure representation pending",
+    "status": "owner G32/G64 report reviewed: all case and six paired response screens pass; scoped gravity mesh screen accepted; steady-pressure representation pending",
     "guide_path": "docs/part-b/stage-4/cold-operating-baseline.md",
     "mathematics_path": "docs/part-b/stage-4/cold-operating-baseline.tex",
     "accepted_mesh_case": null,
@@ -332,7 +332,7 @@
     ],
     "assistant_solver_or_test_execution": false,
     "provisional_mesh_candidate": "C32",
-    "mesh_candidate_basis": "192 cubic elements; all six C32-to-C64 thermal response changes below 0.01%; supplied macro identity owner-confirmed; raw-log/native identity review pending",
+    "mesh_candidate_basis": "192 cubic elements retained for baseline preparation: thermal response screens and six G32/G64 gravity response screens pass; pressure and dynamic mesh studies remain separate",
     "gravity_basis": "Horizontal XY orientation explicitly adopted by owner on 2026-11-27; 9.81 m/s2 is an explicit rounded modelling assumption.",
     "gravity_diagnostic": {
       "case_id": "G32",
@@ -363,18 +363,20 @@
       "selected_results_path": "results/selected/stage4/gravity-01",
       "result_review_path": "docs/part-b/stage-4/gravity-result-review.tex",
       "raw_solver_logs_received": true,
-      "gravity_mesh_convergence_established": false,
-      "runtime_verification_scope": "2024 R1 static step and export path completed in supplied solver output; independent numerical comparison pending",
+      "runtime_verification_scope": "2024 R1 static step and export path completed; owner-local exported-data and response checks pass",
       "actual_solver_release": "ANSYS 2024 R1",
       "supplied_logs_reviewed": true,
       "error_or_warning_markers_found": false,
-      "processor_zero_error_file_received": false
+      "processor_zero_error_file_received": false,
+      "gravity_response_mesh_screen_accepted": true,
+      "gravity_response_mesh_screen_scope": "six declared G32/G64 nodal/end-sampled static gravity quantities within 1%; no convergence order or continuum-error bound",
+      "owner_checker_report_path": "results/selected/stage4/gravity-02/gravity_report_20261127T185335557896.json"
     },
     "gravity_refinement": {
       "case_id": "G64",
       "macro_path": "models/ansys/stage4_gravity_refinement.mac",
       "macro_sha256": "de06e5e23277610ba98a8e6f6fdb7eb2d13af98eac7cba1006b3e57910852ff0",
-      "status": "owner G64 static step and exports completed in supplied log; reported balance screens pass; complete comparison pending",
+      "status": "owner G64 static step and exports completed; all case checks and six paired response comparisons pass",
       "expected_nodes": 385,
       "expected_elements": 384,
       "chords_per_bend": 64,
@@ -400,16 +402,35 @@
       "reported_force_balance_screen": true,
       "reported_moment_balance_screen": true,
       "selected_results_path": "results/selected/stage4/gravity-02",
-      "gravity_mesh_convergence_established": false
+      "gravity_response_mesh_screen_accepted": true,
+      "gravity_response_mesh_screen_scope": "six declared G32/G64 nodal/end-sampled static gravity quantities within 1%; no convergence order or continuum-error bound",
+      "owner_checker_report_path": "results/selected/stage4/gravity-02/gravity_report_20261127T185335557896.json"
     },
     "gravity_pair_checker": {
       "path": "scripts/stage4/check_gravity.py",
       "tests": "tests/test_stage4_gravity_verification.py",
-      "owner_execution_pending": true,
-      "regression_execution_pending": true,
+      "owner_execution_pending": false,
       "assistant_execution": false,
       "static_review": "source inspected and syntax-parsed only",
-      "scope": "retained exports and supplied logs; no native-file identity or full dynamic mass-matrix verification"
+      "scope": "retained exports and supplied logs; no native-file identity or full dynamic mass-matrix verification",
+      "owner_report_received": true,
+      "owner_report_path": "results/selected/stage4/gravity-02/gravity_report_20261127T185335557896.json",
+      "owner_report_sha256": "6a6ff9f68212205b6998a7e4a322d382c44f6515b3c61fb6d2cbf11cb58b26f5",
+      "owner_report_status": "screens_pass_review_pending",
+      "review_disposition": "declared gravity response screen accepted",
+      "case_check_counts": {
+        "G32": 1397,
+        "G64": 2741
+      },
+      "all_case_checks_pass": true,
+      "paired_comparison_count": 6,
+      "all_paired_comparisons_pass": true,
+      "input_hashes_match_retained_files": true,
+      "largest_relative_change": 0.0036661792903122164,
+      "largest_change_quantity": "nominal_normal_stress_absmax_Pa",
+      "regression_results_received": false,
+      "executed_source_commit_recorded": null,
+      "python_version_recorded": null
     }
   }
 }

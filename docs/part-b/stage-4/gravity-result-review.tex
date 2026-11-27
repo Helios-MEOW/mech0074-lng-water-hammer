@@ -152,19 +152,23 @@ Moment limit ($\mathrm{N\,m}$) & $0.9763676$ & $0.9763936$\\
 Both exported balance residuals remain below their declared limits. The
 tracked displacement changes by approximately $0.00222703\,\mathrm{mm}$,
 or $0.0111\%$ using the G64 magnitude as denominator. This is a manual
-comparison of the reported tracked point, not a complete six-quantity result.
+comparison of the reported tracked point; the subsequently received owner report completes the six-quantity comparison below.
 The small mass change is expected because finer straight chords approach the
 same curved centreline; ideal arc dimensions and the mass definition are
 unchanged. Increasing refinement need not monotonically decrease a solver's
 roundoff-scale equilibrium residual.
 
 \section{Independent owner-local checker}
-The prepared Python checker reads the retained exports and supplied logs; it
-does not launch ANSYS. Its source and regression tests have been inspected
-and syntax-parsed, but not executed by the assistant. The owner must run
-the five regression tests and the checker before accepting its numerical
-findings. Its JSON report preserves input hashes, individual checks and
-the six comparisons.
+The Python checker reads the retained exports and supplied logs; it does
+not launch ANSYS. The owner supplied its completed JSON report on
+27 November 2026. It passes all 1397 G32 checks, all 2741 G64 checks and all
+six paired comparisons, with empty error and warning lists. All 24 recorded
+input hashes match the retained files. The report is preserved unchanged,
+including its original \texttt{screens\_pass\_review\_pending} status.
+The review disposition is recorded separately below. The report does not
+record the Python version, executed source commit or regression-test output;
+these remain unrecorded rather than inferred. The assistant has not run the
+checker, tests or a solver.
 
 For each exported element, the checker reconstructs
 \begin{align}
@@ -218,11 +222,57 @@ bound, the full dynamic mass matrix, execution-time input byte identity,
 or native database/result identity. The retained source associations and
 expected macro hashes remain recorded; no repeat macro upload is required.
 
+\section{Completed owner-local comparison}
+The retained report is
+\texttt{gravity\_report\_20261127T185335557896.json}.
+Its response changes are reported with the G64 magnitude as reference:
+\begin{center}
+\begin{tabular}{lrrr}
+\toprule
+Quantity & G32 & G64 & Change (\%)\\
+\midrule
+Midpoint $u_z$ ($\mathrm{mm}$) & $-20.07397$ & $-20.07620$ & $0.011093$\\
+Maximum nodal $\|\vect u\|$ ($\mathrm{mm}$) & $20.07397$ & $20.07620$ & $0.011093$\\
+Left $M_x$ ($\mathrm{kN\,m}$) & $259.58006$ & $259.58603$ & $0.002301$\\
+Left $M_y$ ($\mathrm{kN\,m}$) & $-70.22578$ & $-70.22807$ & $0.003272$\\
+Maximum sampled $|T|$ ($\mathrm{kN\,m}$) & $257.77845$ & $258.70467$ & $0.358022$\\
+Maximum sampled $|\sigma|$ ($\mathrm{MPa}$) & $43.54868$ & $43.38961$ & $0.366618$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Every comparison passes the declared $1\%$ screen. The largest relative
+change is the nominal normal-stress quantity, followed by torque;
+judging convergence only by midpoint displacement would omit the more
+sensitive section responses.
+
+The maximum sampled torque is reported at element 1, I-end, in each mesh.
+The nominal normal-stress maximum occurs at element 26, I-end, in G32 and
+element 51, I-end, in G64. These labels differ with mesh density and do not
+alone identify a physical migration. Under the sequential first-bend
+connectivity, both nodes lie at the same bend fraction $25/32=50/64$.
+They are exported sample extrema, not a guarantee of the continuous
+interior maximum or equivalent stress.
+
+The owner checker independently reconstructed the equilibrium residuals:
+\begin{center}
+\begin{tabular}{lrr}
+\toprule
+Quantity & G32 & G64\\
+\midrule
+Force norm ($\mathrm{N}$) & $0.0001297009$ & $0.0005053169$\\
+Moment norm ($\mathrm{N\,m}$) & $0.002057629$ & $0.008282042$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Both are below their declared force and moment limits. The small differences
+from the MAPDL audit values are consistent with the lower precision of the
+reaction CSVs, and the implemented audit-consistency checks also pass.
+
 \section{Disposition}
 The received evidence supports completed G32/G64 static steps and exports,
 passing reported weight/moment balance and a small tracked-sag change.
-Acceptance of all six response quantities awaits the owner-local report.
-No additional ANSYS solve is requested at this point. Steady-pressure
+The owner-local report received on 27 November 2026 passes all six response quantities under the declared screen.
+Retain the 192-element cubic representation for continued linear static baseline preparation on this evidence. This accepts the declared gravity response screen, not a dynamic mesh or a continuum-error bound. No additional gravity solve is requested at this point. Steady-pressure
 representation is the next formulation decision; no pressure equilibrium,
 cold-state modes, physical transient or code assessment is claimed here.
 \end{document}

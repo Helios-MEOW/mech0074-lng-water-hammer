@@ -23,7 +23,7 @@ The subsequent `OneDrive_1_27-11-2026(3).zip` supplied `G32_solver.out` and work
 
 The prepared source remains retained, SHA-256 `e456e2b92f6b06dbc0ad99a1f61542a83ee0a799b37a279b90a06ea79e5022d9`. Its supplied-source association and matching exported settings are not an independent execution-time byte comparison. No repeat macro upload is requested.
 
-[G64 exports](../gravity-02/README.md) and logs are now also retained. The tracked sag changes by about 0.0111%; the complete six-quantity comparison awaits the [owner-local checker](../../../../docs/part-b/stage-4/gravity-check.md). No further ANSYS solve is requested at this stage. Gravity response convergence is not inferred from the earlier thermal study.
+[G64 exports](../gravity-02/README.md) and logs are now also retained. The received [owner-local report](../gravity-02/gravity_report_20261127T185335557896.json) passes all 1,397 G32 checks, 2,741 G64 checks and six paired quantities; the largest change is 0.366618%, below the 1% limit. All 24 input hashes match the retained files. See [the reviewed disposition](../../../../docs/part-b/stage-4/gravity-result-review.tex). No further ANSYS solve is requested at this stage. Gravity response convergence is not inferred from the earlier thermal study.
 
 No solver, numerical checker, regression test, plot or document build was executed by the assistant. The numerical residuals above were supplied by the owner's MAPDL export.
 
