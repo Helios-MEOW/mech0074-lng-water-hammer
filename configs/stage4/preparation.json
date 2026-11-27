@@ -230,7 +230,7 @@
     "beam_result_location": "KEYOPT(3)=0: centroidal SMISC values repeated in end I/J output slots"
   },
   "thermal_verification": {
-    "status": "owner BFree solve reported completion; original flag guard stopped exports; corrected result-set guard awaiting owner execution",
+    "status": "partial owner CSVs received for Zero and L16/L32/L64; sampled linear responses stable; full suite/log review pending",
     "guide_path": "docs/part-b/stage-4/verification.md",
     "mathematics_path": "docs/part-b/stage-4/verification.tex",
     "native_driver_path": "models/ansys/verification/run_verification.mac",
@@ -255,10 +255,27 @@
         "C64"
       ]
     },
-    "owner_run_completed": false,
+    "owner_run_completed": null,
     "tests_executed": false,
     "animations_deferred": true,
     "first_attempt_record": "results/selected/stage4/verification-01/README.md",
-    "case_contract_version": 2
+    "case_contract_version": 2,
+    "owner_partial_run_evidence_received": true,
+    "full_suite_evidence_complete": false,
+    "received_case_csvs": [
+      "Zero",
+      "L16",
+      "L32",
+      "L64"
+    ],
+    "pending_case_csvs": [
+      "BFree",
+      "BFixed",
+      "C16",
+      "C32",
+      "C64"
+    ],
+    "partial_export_record": "results/selected/stage4/verification-02-partial/README.md",
+    "linear_mesh_review": "docs/part-b/stage-4/linear-mesh-review.tex"
   }
 }

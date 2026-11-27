@@ -1,0 +1,149 @@
+{
+  "status": "partial owner exports; full verification pending",
+  "received_date": "2026-11-27",
+  "source_commit_expected_not_hash_confirmed": "e7916ebefe437d59a0dcdfb04ca4583711037fa2",
+  "executed_input_snapshots_received": false,
+  "current_run_solver_logs_received": false,
+  "native_files_received": false,
+  "received_cases": [
+    "Zero",
+    "L16",
+    "L32",
+    "L64"
+  ],
+  "missing_case_csvs": [
+    "BFree",
+    "BFixed",
+    "C16",
+    "C32",
+    "C64"
+  ],
+  "files": [
+    {
+      "name": "Zero_NodeDisplacements.csv",
+      "sha256": "5125cef4bb1f5658ce0749ca66aebf0298ca1f5747dd59535f4f9bbe04ba1a82",
+      "data_rows": 97,
+      "bytes": 12061
+    },
+    {
+      "name": "Zero_NodalRotations.csv",
+      "sha256": "de719e881e4b6182f68507f5aa2ca825a1a3ff89f43b0d7af482ccacb35d0b41",
+      "data_rows": 97,
+      "bytes": 6532
+    },
+    {
+      "name": "Zero_AnchorReactions.csv",
+      "sha256": "f679d547f6daa8343e507b21ef1d9f84f86417a139800b98f6d5965ebd57f319",
+      "data_rows": 2,
+      "bytes": 287
+    },
+    {
+      "name": "Zero_BeamEndResults.csv",
+      "sha256": "d1c0bd3c447d2637891d8841fa6b2ee3c671a09bda85cfe4ceafc08aef7a8d16",
+      "data_rows": 192,
+      "bytes": 23676
+    },
+    {
+      "name": "Zero_Metadata.csv",
+      "sha256": "c128951a657844d94da790c3e93fae1c9e4a69cf0c448367a9ba3564461d09fb",
+      "data_rows": 29,
+      "bytes": 1012
+    },
+    {
+      "name": "L16_NodeDisplacements.csv",
+      "sha256": "993d3ab80561439a261be555c984d7f7beb14ec00fdd108d8083e691f41b3b84",
+      "data_rows": 97,
+      "bytes": 12061
+    },
+    {
+      "name": "L16_NodalRotations.csv",
+      "sha256": "e8c2479ca68bed48db6b356346ac796dde93107123e3bbb72b297ab645d6c438",
+      "data_rows": 97,
+      "bytes": 6532
+    },
+    {
+      "name": "L16_AnchorReactions.csv",
+      "sha256": "e57fe7d4409043a23be6b6217ae59c3c64930f1c97f086148774040d7a65f724",
+      "data_rows": 2,
+      "bytes": 287
+    },
+    {
+      "name": "L16_BeamEndResults.csv",
+      "sha256": "8d31dca39eae053bb40754706427c11c2b316d983fbb02c55af640f2a653f5f9",
+      "data_rows": 192,
+      "bytes": 23676
+    },
+    {
+      "name": "L16_Metadata.csv",
+      "sha256": "8e927c66780647940e2cc7357b9d1e1acad6d1192747eca1bd972c9ebf7d94ea",
+      "data_rows": 29,
+      "bytes": 1012
+    },
+    {
+      "name": "L32_NodeDisplacements.csv",
+      "sha256": "b665117c44639bd27a800bf8cf0c5496925f76ebcf8ca88a312eca54f029bd7b",
+      "data_rows": 193,
+      "bytes": 23965
+    },
+    {
+      "name": "L32_NodalRotations.csv",
+      "sha256": "b2624d431791b4cd01e771e7324e4b303dacb741a74fb80ea8faa9c999717776",
+      "data_rows": 193,
+      "bytes": 12964
+    },
+    {
+      "name": "L32_AnchorReactions.csv",
+      "sha256": "c684684689b418a28931f6f0cc0504649c25c2d1a8a34365c61dde5ae6120540",
+      "data_rows": 2,
+      "bytes": 287
+    },
+    {
+      "name": "L32_BeamEndResults.csv",
+      "sha256": "28b7721231717f826259af7abc0d3a595b4733d6a412e38d5a3331339a1c2498",
+      "data_rows": 384,
+      "bytes": 47292
+    },
+    {
+      "name": "L32_Metadata.csv",
+      "sha256": "8ee9d4f2cd2618961c9747fbbcba141cd2efb0d030051186721e74c9793ea64f",
+      "data_rows": 29,
+      "bytes": 1012
+    },
+    {
+      "name": "L64_NodeDisplacements.csv",
+      "sha256": "f607fe1764a5186cd55616f61bf41c9e581446d0324307c23670fadff5504937",
+      "data_rows": 385,
+      "bytes": 47773
+    },
+    {
+      "name": "L64_NodalRotations.csv",
+      "sha256": "fbcde6aefca5817f2d1987947c6cd154e3e043535ad13d83678a6bd094e04452",
+      "data_rows": 385,
+      "bytes": 25828
+    },
+    {
+      "name": "L64_AnchorReactions.csv",
+      "sha256": "15c1d556baf78d15704e53d804b6b606990c2c277b2acd8ce3b76411f2d72b69",
+      "data_rows": 2,
+      "bytes": 287
+    },
+    {
+      "name": "L64_BeamEndResults.csv",
+      "sha256": "dfc0ae94542b9773b3bb55d3766f4ae8c50dc6042b6a3361f2bcba87d6b8a364",
+      "data_rows": 768,
+      "bytes": 94524
+    },
+    {
+      "name": "L64_Metadata.csv",
+      "sha256": "a1962225ab2bdd4029cdb4bdb3d8c33e135f9861704c69bf8689445734f173e9",
+      "data_rows": 29,
+      "bytes": 1012
+    }
+  ],
+  "L16_matches_initial_export_bytes": {
+    "NodeDisplacements": true,
+    "NodalRotations": true,
+    "AnchorReactions": true,
+    "BeamEndResults": true
+  }
+}

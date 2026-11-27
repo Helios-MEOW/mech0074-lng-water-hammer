@@ -1,0 +1,115 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm]{geometry}
+\usepackage{amsmath,booktabs}
+\usepackage[hidelinks]{hyperref}
+\title{Stage 4: Preliminary thermal linear-mesh results}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+
+\section{Available evidence and scope}
+Twenty owner-generated CSV files were supplied on 27 November 2026, covering
+the Zero, L16, L32 and L64 cases. Each case includes nodal translations, nodal
+rotations, anchor reactions, beam section results and metadata. The data are
+preserved with byte hashes in
+\texttt{results/selected/stage4/verification-02-partial/}.
+The results below are a partial review of supplied output, not a completed
+nine-case verification or a new numerical solution.
+
+The metadata specify linear BEAM188 interpolation, the coursework modulus
+$E=213.233\,\mathrm{GPa}$ and constant thermal expansivity
+$\alpha=1.4\times10^{-5}\,\mathrm{K^{-1}}$. L16, L32 and L64 use
+$T_0=293\,\mathrm{K}$ and $T_c=111\,\mathrm{K}$; Zero uses
+$T_c=T_0$. The specified section, geometry dimensions, terminal restraints and
+thermal assumptions are those documented in \texttt{verification.tex}.
+
+All four metadata files identify one saved result set, load step 1, substep 1 and
+static load coordinate 1. Their raw pre-postprocessing CNVG flags are zero,
+whereas the saved-set verification fields are one. This is consistent with the
+corrected export path. Result metadata alone do not replace complete solver-log
+review or independent response checks.
+
+\section{Zero-load and restraint observations}
+Every exported Zero translation, rotation, anchor reaction, beam resultant and
+nominal stress is zero at the printed precision. This is consistent with the
+expected response when the temperature increment vanishes.
+
+For all three cooled linear meshes, the terminal-node translations and rotations
+are zero in the exports. All exported $u_z$, $\theta_x$ and $\theta_y$ values are
+zero, consistent with the planar diagnostic. Opposite anchor forces and moments
+have the expected leading-order symmetry. Formal residual and whole-field
+symmetry checks remain part of the owner-run checker.
+
+The four L16 response CSVs are byte-identical to the previously selected initial
+thermal outputs. This establishes data consistency; without executed input
+snapshots and current logs, it does not independently establish run provenance.
+
+\section{Mesh-dependent response}
+The straight-element bounds are $0.5$, $0.25$ and $0.125\,\mathrm{m}$,
+with 16, 32 and 64 chords per quarter bend. The resulting meshes contain 96,
+192 and 384 elements and 97, 193 and 385 external nodes. The top midpoint
+$(4.8,8.8,0)\,\mathrm{m}$ is tracked using nodes 49, 97 and 193 respectively.
+
+\begin{center}
+\begin{tabular}{lrrr}
+\toprule
+Quantity & L16 & L32 & L64\\
+\midrule
+Top $u_y$ (mm) & $-25.204922$ & $-25.202184$ & $-25.201500$\\
+Left $|R_x|$ (kN) & $41.657241$ & $41.621045$ & $41.612005$\\
+Left $|M_z|$ (kN\,m) & $212.863498$ & $212.675384$ & $212.628401$\\
+Element 1 $\sigma_{\min}$ (MPa) & $-42.810577$ & $-42.793184$ & $-42.788840$\\
+Element 1 $\sigma_{\max}$ (MPa) & $46.269848$ & $46.252575$ & $46.248262$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The left-anchor signs are $R_x<0$ and $M_z>0$; the table gives their magnitudes.
+The stress entries are the nominal axial--bending values in the first element
+adjacent to the left anchor. They are not asserted to be the verified global
+stress extrema. For this linear interpolation, the I/J output slots both report
+the element-centroid quantity \cite{beam}; that centroid approaches the anchor
+as the bend is refined.
+
+For successive responses $Q_a$ and $Q_b$, the declared percentage change is
+\begin{equation}
+\eta_Q=100\frac{|Q_b-Q_a|}{\max(|Q_a|,|Q_b|)}.
+\end{equation}
+Using the unrounded exported values gives the following rounded comparisons:
+\begin{center}
+\begin{tabular}{lrr}
+\toprule
+Quantity & L16 to L32 (\%) & L32 to L64 (\%)\\
+\midrule
+Top $u_y$ & $0.0109$ & $0.0027$\\
+Left $R_x$ & $0.0869$ & $0.0217$\\
+Left $M_z$ & $0.0884$ & $0.0221$\\
+Element 1 $\sigma_{\min}$ & $0.0406$ & $0.0101$\\
+Element 1 $\sigma_{\max}$ & $0.0373$ & $0.0093$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Both refinements are below the declared 1\% screen for these reported quantities.
+They support weak mesh sensitivity of the sampled responses within the current
+linear beam model. A full convergence decision also requires the maximum sampled
+nodal displacement, verified global stress extrema, all consistency checks and
+the corresponding cubic series. No continuum-solution error bound is inferred.
+
+\section{Outstanding verification}
+The BFree and BFixed analytical benchmark exports and the C16, C32 and C64
+cubic-series exports have not yet been supplied in this batch. The current-run
+solver output/error files, executed macro snapshots, case contract and owner
+checker report are also absent. The earlier BFree logs describe the separate
+stopped attempt and cannot supply termination evidence for these new exports.
+
+Consequently, the zero-load response is consistent with expectation and the
+reported linear-mesh quantities satisfy their change screen, while acceptance
+of the full suite remains pending. No final interpolation or production mesh
+selection is made from this partial evidence. These thermal-only results do not
+resolve the full operating equilibrium or transient hydraulic/structural checks.
+
+\begin{thebibliography}{9}
+\bibitem{beam} Ansys. BEAM188, Element Reference, Release 2024 R2.
+\url{https://ansyshelp.ansys.com/public/Views/Secured/corp/v242/en/ans_elem/Hlp_E_BEAM188.html}
+\end{thebibliography}
+\end{document}
