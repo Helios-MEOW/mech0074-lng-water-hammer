@@ -16,7 +16,7 @@ import re
 from datetime import datetime, timezone
 from pathlib import Path
 
-ERROR = re.compile(r"\*{3}\s*(?:ERROR|FATAL)|B4_VERIFY_CASE_SOLUTION_NOT_CONVERGED", re.I)
+ERROR = re.compile(r"\*{3}\s*(?:ERROR|FATAL)|B4_VERIFY_CASE_(?:SOLUTION_NOT_CONVERGED|RESULT_SET_INVALID)", re.I)
 HEADERS = {
     "NodeDisplacements": "Node,X_m,Y_m,Z_m,UX_m,UY_m,UZ_m",
     "NodalRotations": "Node,ROTX_rad,ROTY_rad,ROTZ_rad",
@@ -94,6 +94,26 @@ def scaled_change(coarse: float, fine: float, absolute: float) -> tuple[float, b
     return abs(fine-coarse)/scale, False
 
 
+def require_completed_static_set(logtext: str, meta: dict[str, float]) -> None:
+    """Require independent completed-step and saved-set evidence; CNVG is diagnostic.
+
+    The owner's 2024 R1 DMP static solve reported completion but CNVG=0 before
+    POST1. Do not turn that raw flag into an unconditional pass/fail decision.
+    These checks establish output identity only; inspect_case still checks physics.
+    """
+    if ERROR.search(logtext):
+        raise ValueError("solver error/failure marker in the case output")
+    if not re.search(r"LOAD\s+STEP\s+1\s+SUBSTEP\s+1\s+COMPLETED\.", logtext, re.I):
+        raise ValueError("completed load step 1 / substep 1 absent from solver output")
+    expected = {"result_sets":1., "result_load_step":1., "result_substep":1.,
+                "result_time":1., "result_set_verified":1.}
+    for key,target in expected.items():
+        if key not in meta or not math.isfinite(meta[key]):
+            raise ValueError(f"missing/non-finite result identity: {key}")
+        if abs(meta[key]-target) > (1e-12 if key=="result_time" else 0.):
+            raise ValueError(f"unexpected result identity: {key}={meta[key]}")
+
+
 def inspect_case(folder: Path, case: dict, tol: dict) -> dict:
     cid = case["id"]
     errors, warnings, checks = [], [], []
@@ -134,11 +154,15 @@ def inspect_case(folder: Path, case: dict, tol: dict) -> dict:
                 if not math.isfinite(value):
                     raise ValueError("non-finite metadata")
                 meta[row["Metric"]] = value
+        require_completed_static_set(logtext,meta)
+        report["result_evidence"] = {key:meta[key] for key in (
+            "solver_cnvg_raw","result_sets","result_load_step","result_substep",
+            "result_time","result_set_verified")}
         expected = {"model":case["model"], "keyopt3":case["keyopt3"], "narc":case["narc"],
                     "maxel_m":case["maxel_m"], "nodes":case["nodes"], "elements":case["elements"],
                     "T_K":case["temperature_K"], "Tref_K":293., "alpha_per_K":1.4e-5,
                     "E_Pa":213.233e9, "Dout_m":.813, "Din_m":.79394,
-                    "bar_length_m":6., "section_cells":16., "solver_converged":1.,
+                    "bar_length_m":6., "section_cells":16.,
                     "anchor1":1., "anchor2":case["nodes"], "anchors":1 if case["model"]==1 else 2}
         for key, value in expected.items():
             check(f"metadata:{key}", meta[key]-value, max(1e-12,abs(value)*1e-12))

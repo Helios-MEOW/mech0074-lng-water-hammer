@@ -230,7 +230,7 @@
     "beam_result_location": "KEYOPT(3)=0: centroidal SMISC values repeated in end I/J output slots"
   },
   "thermal_verification": {
-    "status": "prepared; owner execution and review pending",
+    "status": "owner BFree solve reported completion; original flag guard stopped exports; corrected result-set guard awaiting owner execution",
     "guide_path": "docs/part-b/stage-4/verification.md",
     "mathematics_path": "docs/part-b/stage-4/verification.tex",
     "native_driver_path": "models/ansys/verification/run_verification.mac",
@@ -257,6 +257,8 @@
     },
     "owner_run_completed": false,
     "tests_executed": false,
-    "animations_deferred": true
+    "animations_deferred": true,
+    "first_attempt_record": "results/selected/stage4/verification-01/README.md",
+    "case_contract_version": 2
   }
 }

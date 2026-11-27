@@ -2,7 +2,7 @@
 
 Animations are deferred. The next deliverable is an owner-generated verification record for the thermal-only model: benchmark checks, mesh comparisons and an explicit decision about which mesh/interpolation is adequate for the chosen outputs.
 
-Read [verification.tex](verification.tex) for the givens, assumptions, analytical derivations, error definitions and criteria. The [initial thermal result](../../../results/selected/stage4/cooldown-01/README.md) remains unchanged. The new macros, checker, regression tests and PyMAPDL route are **prepared, not executed or validated in the owner environment**.
+Read [verification.tex](verification.tex) for the givens, assumptions, analytical derivations, error definitions and criteria. The [initial thermal result](../../../results/selected/stage4/cooldown-01/README.md) remains unchanged. The first owner attempt completed the BFree solve but hit an unsuitable post-solve flag check before export. [The attempt record](../../../results/selected/stage4/verification-01/README.md) preserves the evidence. The corrected macros/checker and updated regression tests are **prepared; corrected runtime verification remains pending**. The PyMAPDL launch route remains unverified.
 
 ## What the nine cases do
 
@@ -15,6 +15,12 @@ Read [verification.tex](verification.tex) for the givens, assumptions, analytica
 | C16, C32, C64 | Same three chord meshes; cubic | Assess mesh dependence within cubic interpolation and compare corresponding L/C cases |
 
 These are thermal static cases. Hydraulic, transient-timestep and modal-truncation checks follow later with the required inputs. Each series keeps the section, support arrangement and physical dimensions fixed. The section-property screen is separate from the longitudinal mesh ladder. The cubic option changes interpolation along straight chords; it does not create a curved/ovalising elbow model.
+
+## Correction after the first owner attempt
+
+The earlier kernel stopped when the raw pre-POST1 CNVG flag was zero, even though the owner's linear static solve reported load-step completion. The corrected revision reads and verifies the saved result-set identity and retains CNVG only as a diagnostic value. The checker also requires the completed-step message and rejects solver errors. This correction does not waive the analytical or equilibrium tests.
+
+Preserve the first attempt. Copy the current two macros and `cases.json` together into a fresh folder such as `N:\Desktop\b4verify02`, and use that folder in the `/CWD` command below. Update the repository checker too: the result metadata contract has changed. Do not mix old/new files or manually label the failed export attempt as passed. The `...1.out`, `...2.out`, `...3.out` files are distributed-process logs, not separate mesh cases.
 
 ## 1. Update and read the source
 
@@ -72,7 +78,7 @@ python scripts/stage4/check_verification.py runs/stage4/verification-01 \
 
 It writes `verification_report.json` and `verification_comparisons.csv` into the run directory. Exit code 1 means missing evidence, a failed consistency/analytical screen, or more refinement/investigation is required. The report preserves individual failures. `screens_pass_review_pending` means the declared numerical screens passed; solver warnings and the modelling interpretation still require review.
 
-The checker verifies complete, unique, finite tables; metadata and input hashes; native file presence; completion messages and errors; fixed-node motions; planar response and reflection symmetry; global force and moment balance including force lever arms; the analytical bar solutions; section properties; and successive mesh/interpolation differences. It reports nominal stress-extreme locations and checks the top midpoint by its coordinates.
+The checker verifies complete, unique, finite tables; metadata and input hashes; native file presence; completed-step messages, saved result-set identity and errors; fixed-node motions; planar response and reflection symmetry; global force and moment balance including force lever arms; the analytical bar solutions; section properties; and successive mesh/interpolation differences. It reports nominal stress-extreme locations and checks the top midpoint by its coordinates.
 
 To review together, provide the report/comparison files, the case CSVs and solver `.out`/`.err` logs. Keep the complete run directory locally. A completion marker or an attractive contour alone is insufficient evidence.
 
@@ -98,7 +104,7 @@ After a satisfactory review, select the interpolation and mesh for the next oper
 
 ## Owner-run source regression checks
 
-The small [checker regression suite](../../../tests/test_stage4_verification.py) exercises malformed/nonfinite records, duplicate/fractional IDs, the force-lever-arm moment term, near-zero comparison handling and prevention of false passes from missing results. It does not require ANSYS and does not replace solver verification:
+The small [checker regression suite](../../../tests/test_stage4_verification.py) exercises malformed/nonfinite records, duplicate/fractional IDs, the force-lever-arm moment term, near-zero comparison handling prevention of false passes from missing results, and acceptance of a completed saved set without requiring CNVG=1. The latter still rejects missing completion evidence, wrong set/time identities and solver-error markers. It does not require ANSYS and does not replace solver verification:
 
 ```bash
 python -m unittest discover -s tests -p 'test_stage4_verification.py'

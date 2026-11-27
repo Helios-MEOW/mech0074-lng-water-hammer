@@ -3,10 +3,23 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from scripts.stage4.check_verification import compare_cases, equilibrium, indexed, read_rows, scaled_change
+from scripts.stage4.check_verification import compare_cases, equilibrium, indexed, read_rows, scaled_change, require_completed_static_set
 
 
 class VerificationCheckerTests(unittest.TestCase):
+    def test_completed_saved_set_does_not_require_pre_post1_cnvg_flag(self):
+        meta = {"solver_cnvg_raw":0.,"result_sets":1.,"result_load_step":1.,
+                "result_substep":1.,"result_time":1.,"result_set_verified":1.}
+        log = "*** LOAD STEP     1   SUBSTEP     1  COMPLETED.    CUM ITER = 1\n"
+        self.assertIsNone(require_completed_static_set(log,meta))
+        for changed in (dict(meta,result_time=.5),dict(meta,result_sets=0.),
+                        dict(meta,result_substep=2.),dict(meta,result_time=float("nan"))):
+            with self.subTest(changed=changed), self.assertRaises(ValueError):
+                require_completed_static_set(log,changed)
+        for bad_log in ("Solution is done!",log+"*** ERROR ***",log+"B4_VERIFY_CASE_RESULT_SET_INVALID"):
+            with self.subTest(bad_log=bad_log), self.assertRaises(ValueError):
+                require_completed_static_set(bad_log,meta)
+
     def test_rejects_nonfinite_and_malformed_exports(self):
         with tempfile.TemporaryDirectory() as td:
             path = Path(td)/"data.csv"

@@ -1,6 +1,6 @@
 {
-  "schema_version": 1,
-  "status": "prepared; owner execution and review pending",
+  "schema_version": 2,
+  "status": "result-set guard corrected after owner BFree attempt; corrected revision awaiting execution",
   "cases": [
     {
       "id": "BFree",
@@ -94,7 +94,7 @@
     }
   ],
   "source_sha256": {
-    "b4_verify_case.mac": "fbad7b01e6f0e955c4fe3241074e54d299c8ccace66c0b203413a833692f4f3f",
+    "b4_verify_case.mac": "b7477209d4664cdfcd5447f3b95506b10df4c6a8e3f7393f54e64cd859af924e",
     "run_verification.mac": "932335f23b7c3269a2c91c90ad4979d66166e0dbd7f96da487129a3261e8386e"
   },
   "screening_tolerances": {

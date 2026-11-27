@@ -1,4 +1,4 @@
-! Prepared verification kernel; owner runtime checks pending.
+! Result-set guard corrected after owner BFree attempt; corrected runtime pending.
 ! Derived from unchanged stage4_cooldown.mac, sha256 c6b7a489ac681095...
 ! Called by run_verification.mac AFTER /CLEAR and case parameter assignment.
 ! MODEL: 0 loop; 1 free-ended bar; 2 fully restrained bar.
@@ -209,17 +209,41 @@ TIME,1                 ! Load-step coordinate, not one second of physical coolin
 NSUBST,1
 OUTRES,ALL,ALL
 SOLVE
-*GET,SOLVOK,ACTIVE,0,SOLU,CNVG
+! Retain the raw flag for diagnosis only. The owner 2024 R1 DMP run
+! completed its static load step but returned CNVG=0 here.
+*GET,CNVGRAW,ACTIVE,0,SOLU,CNVG
 FINISH
-*IF,SOLVOK,NE,1,THEN
-  /COM,B4_VERIFY_CASE_SOLUTION_NOT_CONVERGED
-  /OUTPUT
-  *RETURN
+
+! ----------------------- RESULT-SET IDENTITY ------------------------
+! FINISH allows default DMP result-file combination. POST1/SET reads results.
+! A completed readable set is necessary, not sufficient, for acceptance:
+! the owner checker also requires a completed-step log, no solver errors,
+! complete exports and the independent numerical/analytical checks.
+/POST1
+FILE,%CASEID%,rst
+SET,LAST
+*GET,NSETS,ACTIVE,0,SET,NSET
+*GET,RLOAD,ACTIVE,0,SET,LSTP
+*GET,RSUB,ACTIVE,0,SET,SBST
+*GET,RTIME,ACTIVE,0,SET,TIME
+RESOK = 1
+*IF,NSETS,NE,1,THEN
+  RESOK = 0
+*ENDIF
+*IF,RLOAD,NE,1,THEN
+  RESOK = 0
+*ENDIF
+*IF,RSUB,NE,1,THEN
+  RESOK = 0
+*ENDIF
+TERROR = ABS(RTIME-1)
+*IF,TERROR,GT,1E-12,THEN
+  RESOK = 0
 *ENDIF
 
 ! ----------------------- PHYSICAL OUTPUTS ---------------------------
-/POST1
-SET,LAST
+! No *RETURN: an invalid case skips exports and reaches the caller normally.
+*IF,RESOK,EQ,1,THEN
 ALLSEL,ALL
 RSYS,0
 *CFOPEN,%CASEID%_NodeDisplacements,csv
@@ -349,11 +373,26 @@ RSYS,0
 ('Iyy_FE_m4,',E22.14)
 *VWRITE,IZZFE
 ('Izz_FE_m4,',E22.14)
-*VWRITE,SOLVOK
-('solver_converged,',E22.14)
+*VWRITE,CNVGRAW
+('solver_cnvg_raw,',E22.14)
+*VWRITE,NSETS
+('result_sets,',E22.14)
+*VWRITE,RLOAD
+('result_load_step,',E22.14)
+*VWRITE,RSUB
+('result_substep,',E22.14)
+*VWRITE,RTIME
+('result_time,',E22.14)
+*VWRITE,RESOK
+('result_set_verified,',E22.14)
 *CFCLOS
 /GOPR
 SAVE
 FINISH
 /COM,B4_VERIFY_CASE_EXPORTS_COMPLETE
+*ELSE
+/GOPR
+FINISH
+/COM,B4_VERIFY_CASE_RESULT_SET_INVALID
+*ENDIF
 /OUTPUT

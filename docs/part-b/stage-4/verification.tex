@@ -220,12 +220,22 @@ criterion silently. Keep each run and its failed checks as evidence.
 
 \section{Evidence required before advancement}
 Retain input snapshots, source commit, actual solver version, all case logs,
-error files, model archives, databases, result files and text exports. The driver
+error files, model archives, databases, result files and text exports. An initial owner BFree attempt completed load step 1, substep 1 in the
+solver log but returned zero from the pre-POST1 CNVG query. The original guard
+therefore stopped before exporting results. This is evidence of an unsuitable
+completion test, not evidence that the analytical benchmark passed. The corrected
+kernel reads the case result file in POST1 and checks one saved set, load step 1,
+substep 1 and static load coordinate 1; the raw flag remains diagnostic metadata.
+SET reads result data, and ACTIVE/SET retrieval supplies the result-set identity
+\cite{get,set}. For distributed execution the default combination occurs when
+leaving solution; the kernel reads results after that transition \cite{dmp}.
+The checker separately requires a completed-step log and rejects solver errors.
+The driver
 completion message says only that the sequence was reached. The checker rejects
 missing records, duplicate identifiers, nonfinite values, solver errors, mismatched
 inputs and incomplete native outputs before granting a numerical screen.
-Warnings still require human review. The prepared Python parser tests, optional
-PyMAPDL launcher and native macros are unexecuted until the owner runs them.
+Warnings still require human review. The corrected Python parser tests and native macros await owner execution; the
+optional PyMAPDL launcher also remains unverified.
 
 After this thermal increment, separately assess full cold operating loads and
 geometric stiffness, then modal correspondence/mass, hydraulic resolution,
@@ -242,5 +252,9 @@ Source and input provenance are retained in the repository.
 \url{https://ansyshelp.ansys.com/public/Views/Secured/corp/v242/en/ans_cmd/Hlp_C_TREF.html}
 \bibitem{get} Ansys. *GET, Command Reference, Release 2024 R2.
 \url{https://ansyshelp.ansys.com/public/Views/Secured/corp/v242/en/ans_cmd/Hlp_C_GET.html}
+\bibitem{set} Ansys. SET, Command Reference, Release 2024 R2.
+\url{https://ansyshelp.ansys.com/public/Views/Secured/corp/v242/en/ans_cmd/Hlp_C_SET.html}
+\bibitem{dmp} Ansys. DMPOPTION, Command Reference, Release 2024 R2.
+\url{https://ansyshelp.ansys.com/public/Views/Secured/corp/v242/en/ans_cmd/Hlp_C_DMPOPTION.html}
 \end{thebibliography}
 \end{document}
