@@ -21,8 +21,10 @@ operating-state solution or accepted production mesh.
 The nominal source has four quarter-circle bends of radius $1.4\,\mathrm{m}$,
 two $6\,\mathrm{m}$ straight legs and a $4\,\mathrm{m}$ upper straight, with
 terminal anchors and no intermediate guides in the proposed reference.
-The source calls the XY geometry a plan view. Consequently, an in-plane leg
-label does not establish physical elevation or the direction of gravity.
+The source calls the XY geometry a plan view. A horizontal loop is now adopted
+explicitly, with physical gravity $\vect g=(0,0,-9.81)\,\mathrm{m\,s^{-2}}$.
+Orientation and the rounded gravity magnitude are modelling assumptions; an
+in-plane leg label alone does not establish physical elevation.
 These geometry/support choices originate from the supplied model, while
 the pipe dimensions, temperatures and properties below originate from the
 coursework brief \cite{brief,source}.
@@ -90,9 +92,11 @@ The gravity-only case must satisfy, about a common origin,
 +\int_{\ell}\vect x(s)\times m'\vect g\,ds&=\vect0.
 \end{align}
 In MAPDL, \texttt{ACEL} specifies reference-frame acceleration, so its sign is
-opposite to physical gravity \cite{acel}. No numerical gravity vector is selected
-until physical orientation and inclusion are established. A downward reaction
-check based solely on a drawing-axis label would be unjustified.
+opposite to physical gravity \cite{acel}. The adopted horizontal-loop gravity
+therefore uses positive $Z$ reference-frame acceleration. The separate
+\texttt{gravity-check.tex} derives the prepared G32 component, FE-consistent
+weight prediction and complete force/moment balance. This component is prepared
+for execution and does not yet provide a solved operating state.
 
 \section{Pressure reference and representation}
 The teaching pressure difference is

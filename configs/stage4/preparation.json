@@ -91,7 +91,7 @@
     "structural_solver_and_version": null,
     "pressure_loading_approximation": "one-way compact pressure contribution, conditional on scale and load-transfer checks",
     "thermal_linearisation": null,
-    "gravity_included": null
+    "gravity_included": true
   },
   "geometry_handoff": {
     "coordinate_basis_confirmed": true,
@@ -310,24 +310,52 @@
     }
   },
   "cold_operating_preparation": {
-    "status": "formulation prepared; operating inputs and thermal acceptance pending; no new solver implementation or result",
+    "status": "horizontal XY orientation adopted; G32 diagnostic prepared for owner execution; steady-pressure representation and full operating solution pending",
     "guide_path": "docs/part-b/stage-4/cold-operating-baseline.md",
     "mathematics_path": "docs/part-b/stage-4/cold-operating-baseline.tex",
     "accepted_mesh_case": null,
-    "gravity_vector_m_s2": null,
+    "gravity_vector_m_s2": [
+      0,
+      0,
+      -9.81
+    ],
     "steady_pressure_representation": null,
     "uniform_teaching_pressure_adopted": null,
     "cold_modal_formulation": null,
     "operating_solution_file": null,
     "proposed_component_cases": [
       "T",
-      "G_if_included",
+      "G",
       "P",
       "O-L",
       "O-N"
     ],
     "assistant_solver_or_test_execution": false,
     "provisional_mesh_candidate": "C32",
-    "mesh_candidate_basis": "192 cubic elements; all six C32-to-C64 thermal response changes below 0.01%; supplied macro identity owner-confirmed; raw-log/native identity review pending"
+    "mesh_candidate_basis": "192 cubic elements; all six C32-to-C64 thermal response changes below 0.01%; supplied macro identity owner-confirmed; raw-log/native identity review pending",
+    "gravity_basis": "Horizontal XY orientation explicitly adopted by owner on 2026-11-27; 9.81 m/s2 is an explicit rounded modelling assumption.",
+    "gravity_diagnostic": {
+      "case_id": "G32",
+      "mesh_basis": "provisional C32",
+      "macro_path": "models/ansys/stage4_gravity.mac",
+      "guide_path": "docs/part-b/stage-4/gravity-check.md",
+      "mathematics_path": "docs/part-b/stage-4/gravity-check.tex",
+      "owner_execution_completed": false,
+      "runtime_verified": false,
+      "assistant_execution": false,
+      "temperature_equals_reference_K": 293,
+      "constant_modulus_Pa": 213233000000,
+      "supports": "two terminal anchors, six DOFs fixed; no intermediate guides",
+      "expected_nodes": 193,
+      "expected_elements": 192,
+      "pressure_included": false,
+      "thermal_strain_included": false,
+      "geometric_nonlinearity": false,
+      "force_tolerance": "0.001 N + 1e-6 * predicted FE weight",
+      "moment_tolerance": "0.001 N m + 1e-6 * predicted FE weight * 9.6 m",
+      "software_reference_release": "2024 R2",
+      "target_owner_release": "2024 R1",
+      "macro_sha256": "e456e2b92f6b06dbc0ad99a1f61542a83ee0a799b37a279b90a06ea79e5022d9"
+    }
   }
 }

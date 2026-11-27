@@ -1,0 +1,183 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm]{geometry}
+\usepackage{amsmath,amssymb,booktabs}
+\usepackage[hidelinks]{hyperref}
+\newcommand{\vect}[1]{\boldsymbol{#1}}
+\title{Stage 4: Gravity loading and contained-liquid weight verification}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+
+\section{Purpose and assumptions}
+The gravity component tests the weight carried by the structural model and the
+resulting support-force and support-moment balance. The loop is assumed to lie
+in a horizontal XY plane, with physical gravity
+\begin{equation}
+\vect g=(0,0,-g),\qquad g=9.81\,\mathrm{m\,s^{-2}}.
+\end{equation}
+Orientation and the rounded gravity magnitude are modelling assumptions, not
+specified coursework values. The nominal geometry and support arrangement A
+are retained: two terminal anchors constrain all six beam degrees of freedom;
+there are no intermediate guides. This is an idealised support configuration,
+not a representation of an established installation.
+
+Geometry and material inputs follow the brief and supplied source as distinguished
+below \cite{brief,source}.
+
+The first diagnostic, G32, uses the provisional C32 representation: 192 cubic
+BEAM188 elements and 193 external nodes, with 32 chords per quarter bend and
+maximum straight-element length $0.25\,\mathrm{m}$. Thermal convergence supports
+this starting choice but does not establish convergence of gravity-induced
+bending, torsion or subsequent dynamics.
+
+\begin{center}
+\begin{tabular}{lll}
+\toprule
+Quantity & Value & Basis\\
+\midrule
+Outer/inner diameter & $0.813/0.79394\,\mathrm{m}$ & Brief\\
+Steel/LNG density & $8000/455\,\mathrm{kg\,m^{-3}}$ & Brief\\
+Young's modulus & $213.233\,\mathrm{GPa}$ & Brief\\
+Poisson ratio & $0.30$ & Source assumption\\
+Bend radius & $1.4\,\mathrm{m}$ & Brief\\
+Straight legs/top & $6/4\,\mathrm{m}$ & Source assumptions\\
+Gravity magnitude & $9.81\,\mathrm{m\,s^{-2}}$ & Adopted assumption\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The material modulus is the same constant used in the thermal component.
+For G32 the imposed temperature equals its reference, $293\,\mathrm{K}$, so
+$\epsilon_T=\alpha(T-T_{\mathrm{ref}})=0$. This numerical choice isolates gravity;
+it does not introduce a separate room-temperature material law.
+Pressure, thermal contraction, flow-induced forces and geometric nonlinearity
+are excluded from this component. Steel and LNG weight are included once;
+insulation, valves, external buoyancy and other hardware are excluded.
+
+\section{Independent weight prediction}
+For the ideal annulus and bore,
+\begin{equation}
+A_s=\frac{\pi}{4}(D_o^2-D_i^2),\qquad
+A_f=\frac{\pi D_i^2}{4},\qquad
+m'_{\mathrm{ideal}}=\rho_s A_s+\rho_f A_f.
+\end{equation}
+The ideal centreline arc length is
+\begin{equation}
+L_{\mathrm{arc}}=2L_v+L_t+2\pi R.
+\end{equation}
+Each quarter bend has $n$ straight chords subtending $\pi/(2n)$.
+Bisecting one chord gives a right triangle with half-chord length
+$R\sin[\pi/(4n)]$, hence
+\begin{equation}
+L_{\mathrm{chord}}=2L_v+L_t+8nR\sin\left(\frac{\pi}{4n}\right).
+\end{equation}
+This distinction matters even with cubic interpolation: the initial BEAM188
+geometry remains straight between its end nodes \cite{beam}.
+
+The discretised beam section has area $A_{s,\mathrm{FE}}$, read from the
+section properties. The mass prediction consistent with the actual model is
+\begin{align}
+m'_{\mathrm{FE}}&=\rho_s A_{s,\mathrm{FE}}+\rho_f A_f,\\
+\ell_e&=\|\vect x_{J,e}-\vect x_{I,e}\|,\\
+m_e&=m'_{\mathrm{FE}}\ell_e,\qquad
+M_{\mathrm{FE}}=\sum_e m_e,\qquad W_{\mathrm{FE}}=gM_{\mathrm{FE}}.
+\end{align}
+Steel enters through material density and LNG through section added mass per
+unit length \cite{seccontrol}. No additional nodal weight is applied.
+An element audit exports $\ell_e$, $m_e$ and the original element midpoint
+$\vect x_{c,e}=(\vect x_{I,e}+\vect x_{J,e})/2$ independently of support reactions.
+
+For uniform line mass on each straight chord, its midpoint is its mass centroid.
+Therefore
+\begin{equation}
+\vect x_{\mathrm{CG}}=\frac{1}{M_{\mathrm{FE}}}
+\sum_e m_e\vect x_{c,e}.
+\end{equation}
+Agreement of gravity reactions with this prediction tests the total
+translational weight and its first moments. It does not verify all entries of
+the dynamic mass matrix, rotary inertia or modal normalisation.
+
+\section{Gravity load and equilibrium checks}
+For virtual displacement $\delta\vect u=\vect N_u\delta\vect d$,
+\begin{equation}
+\delta W_G=\sum_e\int_{\ell_e}\delta\vect u^{\mathsf T}m'_{\mathrm{FE}}\vect g\,ds
+=\delta\vect d^{\mathsf T}\vect f_G,\qquad
+\vect f_G=\sum_e\int_{\ell_e}\vect N_u^{\mathsf T}
+m'_{\mathrm{FE}}\vect g\,ds.
+\end{equation}
+The component problem is $\vect K_{ff}\vect d_G=\vect f_{G,f}$ with zero
+prescribed anchor motion. In MAPDL, \texttt{ACEL} describes acceleration of the
+reference frame, opposite to physical gravity. Consequently this case uses
+\texttt{ACEL,0,0,9.81} \cite{acel}. Three-dimensional beam degrees of freedom
+remain active; restricting the beam to XY would suppress this load response.
+
+About the global origin, the prescribed gravity resultant and moment are
+\begin{align}
+\vect F_G&=(0,0,-W_{\mathrm{FE}}),\\
+\vect M_{G,O}
+&=\sum_e\vect x_{c,e}\times m_e\vect g\\
+&=\left(-g\sum_e m_e y_{c,e},\
+g\sum_e m_e x_{c,e},\ 0\right).
+\end{align}
+Reactions exported from MAPDL are forces and couples exerted by the supports
+on the pipe. The residuals are
+\begin{align}
+\vect r_F&=\sum_a\vect R_a+\vect F_G,\\
+\vect r_M&=\sum_a\left(\vect x_a\times\vect R_a+\vect M_a\right)
++\vect M_{G,O}.
+\end{align}
+The lever-arm term cannot be omitted. In particular, the anchors lie at
+$y=0$ while much of the pipe lies at $y>0$, so the anchor couples must balance
+the corresponding gravity moment.
+
+The declared diagnostic screens are
+\begin{align}
+\|\vect r_F\|&\leq10^{-3}\,\mathrm{N}+10^{-6}W_{\mathrm{FE}},\\
+\|\vect r_M\|&\leq10^{-3}\,\mathrm{N\,m}
++10^{-6}W_{\mathrm{FE}}L_{\mathrm{ref}},\qquad
+L_{\mathrm{ref}}=4R+L_t=9.6\,\mathrm{m}.
+\end{align}
+These are implementation tolerances, not experimental uncertainty estimates.
+The symmetric model should also have equal vertical anchor reactions,
+$R_{A,z}=R_{B,z}=W_{\mathrm{FE}}/2$, and zero anchor motions.
+Under the linear planar-frame idealisation, in-plane displacement components
+$u_x,u_y$ and global rotation $\theta_z$ should be zero up to numerical error.
+Review the complete exported fields rather than an animation alone.
+
+\section{Result interpretation}
+Gravity can generate both bending and torsion along this curved planar frame.
+The normal stress estimates
+\begin{equation}
+\sigma_{\min,\max}=\frac{N}{A_s}
+\mp\frac{D_o}{2I}\sqrt{M_y^2+M_z^2},\qquad
+I=\frac{\pi}{64}(D_o^4-D_i^4)
+\end{equation}
+include axial force and bending only. They are not equivalent stress and do not
+include torsional or transverse shear. Torsional moment and both transverse
+shear forces are therefore exported separately with their signs and local-axis
+convention. End-slot samples need not capture every interior extreme under
+distributed loading.
+
+Acceptance requires a completed solver step, readable matching result set,
+complete finite exports, expected geometry/restraints and the balance checks.
+A completion marker or two passing balance flags alone is insufficient.
+The macro is prepared for owner execution; no G32 result is available in this
+specification. Gravity mesh sensitivity, full operating equilibrium, cold-state
+modes and physical surge remain subsequent tasks.
+
+\begin{thebibliography}{9}
+\bibitem{brief} UCL. MECH0074 Coursework 1, 2026/27, version 5. Supplied brief.
+\bibitem{source} Supplied Stage 3 model,
+\texttt{ExpansionLoop\_Modal\_Displacements.mac}; original retained in repository.
+\bibitem{beam} Ansys. BEAM188, Element Reference, Release 2024 R2.
+\url{https://ansyshelp.ansys.com/public/Views/Secured/corp/v242/en/ans_elem/Hlp_E_BEAM188.html}
+\bibitem{seccontrol} Ansys. SECCONTROL, Command Reference, Release 2024 R2.
+\url{https://ansyshelp.ansys.com/public/Views/Secured/corp/v242/en/ans_cmd/Hlp_C_SECCONTROL.html}
+\bibitem{acel} Ansys. ACEL, Command Reference, Release 2024 R2.
+\url{https://ansyshelp.ansys.com/public/Views/Secured/corp/v242/en/ans_cmd/Hlp_C_ACEL.html}
+\end{thebibliography}
+The vendor references specify command semantics. They do not provide experimental
+validation. The available reference is Release 2024 R2; execution in the owner's
+observed Release 2024 R1 remains to be checked locally.
+\end{document}
