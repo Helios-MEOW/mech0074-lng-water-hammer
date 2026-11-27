@@ -1,0 +1,115 @@
+{
+  "review_date": "2026-11-27",
+  "basis": "owner terminal checker summary plus direct PH32 file inspection; no numerical checker rerun",
+  "owner_reported_status": "cold_numerical_screens_pass_review_pending",
+  "owner_reported_cases_pass": [
+    "PH32",
+    "OL32",
+    "OX32"
+  ],
+  "owner_report_path": "/home/helios/Projects/mech0074-lng-water-hammer/runs/stage4/cold-review/cold_report_20261127T220525529137.json",
+  "full_owner_json_received": false,
+  "PH32_solver_release_from_error_files": "2024 R1",
+  "OL32_OX32_raw_files_received": false,
+  "PH32_warning_disposition": "Interior material/free-surface input with intentionally zero vertical acceleration; same isolated static diagnostic warning as reviewed controls. No error markers found in supplied files. Does not establish a dynamic fluid model.",
+  "secondary_evidence": "final ZIP archives as agreed",
+  "files": {
+    "PH32_AnchorReactions.csv": {
+      "bytes": 287,
+      "sha256": "d4e9225f8a08969f4f21ecb160bcc0376e89f3f675e8fbd08579ce7327ab3c3e",
+      "data_rows": 2
+    },
+    "PH32_ElementMass.csv": {
+      "bytes": 23669,
+      "sha256": "036f5ae0d421fe3194e854c8df5921754989418901aceb49febf1a154686aebc",
+      "data_rows": 192
+    },
+    "PH32_LoadBalance.csv": {
+      "bytes": 2022,
+      "sha256": "55a9162f2f49f97df55853fd73f52637520bd9cf70f2ceda6e8370cb9cd59b1f",
+      "data_rows": 45
+    },
+    "PH32_Metadata.csv": {
+      "bytes": 2311,
+      "sha256": "82729bdd6000c4001311579f719f7fd2f6343667a037285a098b235e62ce22ab",
+      "data_rows": 57
+    },
+    "PH32_NodalRotations.csv": {
+      "bytes": 12964,
+      "sha256": "c736c731f6d1628015666a371b5a9e4f11648c6e298bd4226d2e239e10da51e8",
+      "data_rows": 193
+    },
+    "PH32_NodeDisplacements.csv": {
+      "bytes": 23965,
+      "sha256": "c7ba0861255b4dc6da529b0eb58c5f6b3c44878e53dbecfd500091859ac5563a",
+      "data_rows": 193
+    },
+    "PH32_PipeEndResults.csv": {
+      "bytes": 47292,
+      "sha256": "6d7f847867976f9cbcb070ed78e2f9e7b09faaa2ad7eb7d374b9a3e0f574ed66",
+      "data_rows": 384
+    },
+    "PH32_PipeShearTorsion.csv": {
+      "bytes": 32680,
+      "sha256": "1eb3e2c42a4c0b01fa5e72da1460e24944c33ec73d2a63eeac28f6f3fa00c3bd",
+      "data_rows": 384
+    },
+    "PH32_SectionStress.csv": {
+      "bytes": 44577,
+      "sha256": "d4b5d28cdfbeca31b030fa41475b0ab19a4b5543572d0f605699c39e1c3e6933",
+      "data_rows": 768
+    },
+    "PH32_TerminalForces.csv": {
+      "bytes": 302,
+      "sha256": "ecb93b34d06d2b19badcbd5bfa11d5a72a0bac76b9365b4d66168833ec441d6b",
+      "data_rows": 4
+    },
+    "PH32_0.err": {
+      "bytes": 1292,
+      "sha256": "eb119898a3b0beacbb063f3bc84635a7ba3c72b25efad9a77a1804ecb7e89acd",
+      "warning_lines": [
+        3,
+        8,
+        13,
+        18
+      ],
+      "error_lines": []
+    },
+    "PH32_1.err": {
+      "bytes": 383,
+      "sha256": "63e928395f2f21a6e0e950282ebd71336ba9015ff369ba6a0768cbc9d8e6f33e",
+      "warning_lines": [
+        3
+      ],
+      "error_lines": []
+    },
+    "PH32_2.err": {
+      "bytes": 383,
+      "sha256": "43dd9ce4e92be098474d67b5c4c0f1d242ec0c55bf2a5cb607ab6b771f729473",
+      "warning_lines": [
+        3
+      ],
+      "error_lines": []
+    },
+    "PH32_3.err": {
+      "bytes": 383,
+      "sha256": "f9d62c92fb476024a790b6c120eb96e6c1bc3a674977d0dd0099068d8cbbd3e4",
+      "warning_lines": [
+        3
+      ],
+      "error_lines": []
+    },
+    "PH32_solver.out": {
+      "bytes": 35015,
+      "sha256": "e23e54c7f5dbf24c565f0c0d427fd20c2e044324291c765d73d37c6598166953",
+      "warning_lines": [
+        628,
+        633,
+        638,
+        643
+      ],
+      "error_lines": []
+    }
+  },
+  "assistant_numerical_execution": false
+}

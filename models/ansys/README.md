@@ -122,3 +122,7 @@ The [completed response review](../../docs/part-b/stage-4/loop-pressure-result-r
 ## Combined linear cold state
 
 The [PH32/OL32/OX32 batch](cold-baseline/README.md) reuses the reviewed component controls to verify combined cooldown, gravity and full absolute pressure. [Prepare and run it](../../docs/part-b/stage-4/cold-state-run.md) in a fresh owner folder; the optional PyMAPDL launcher drives the same macros. [The derivation](../../docs/part-b/stage-4/cold-state-superposition.tex) explains the common-ambient component, signed superposition and terminal sensitivity. The batch is prepared, not executed or accepted. Original completed macros remain unchanged.
+
+## Baseline, refined and modified dynamic models
+
+The [modal handoff batch](dynamics/README.md) prepares D32, D64 and L832 cold/modal pairs with 40 mass-normalized modes each. [The run guide](../../docs/part-b/stage-4/modal-handoff-run.md) and [derivation](../../docs/part-b/stage-4/modal-handoff.tex) describe classification and shape-matched frequency checks. The basis excludes prestress explicitly. Actual dynamic support reactions will be recovered from a native transient solution rather than summed modal static reactions. No modal batch result has yet been received.

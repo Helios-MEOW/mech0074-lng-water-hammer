@@ -1,6 +1,8 @@
 # Run the combined cold state
 
-This is the next owner run: three small static cases, with the existing PT32, PG32 and PP32 exports reused as references. It supplies a fixed-stiffness operating reference and checks load accounting before dynamic implementation. The run is prepared, not yet accepted.
+**Checkpoint:** the owner reports PH32, OL32 and OX32 numerical screens passing. [The received PH32 evidence](../../../results/selected/stage4/cold-01/README.md) confirms the previously scoped zero-gravity warnings and identifies 2024 R1. Detailed OL32/OX32 data and the full JSON remain deferred. Continue to [the modal handoff](modal-handoff-run.md); these instructions remain for reproducibility, not a request to repeat the completed batch.
+
+This is the next owner run: three small static cases, with the existing PT32, PG32 and PP32 exports reused as references. It supplies a fixed-stiffness operating reference and checks load accounting before dynamic implementation. The original run is completed according to the owner checker summary; detailed acceptance remains scoped to the received evidence.
 
 The teaching baseline adopts uniform internal absolute pressure 700000 Pa, external absolute pressure 101325 Pa, the unloaded stress-free geometry at 293 K, cooldown to 111 K, horizontal XY orientation and physical gravity −Z. Geometry, material properties and fixed terminal restraints remain those already reviewed. Native pressure caps define the OL32 reference convention; OX32 cancels only the endpoint resultants as a separate sensitivity. Neither convention is asserted to reproduce an unspecified real network continuation.
 

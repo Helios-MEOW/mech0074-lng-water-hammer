@@ -310,7 +310,7 @@
     }
   },
   "cold_operating_preparation": {
-    "status": "three-case combined linear cold-state batch prepared; owner execution and acceptance pending; prior component screens accepted",
+    "status": "owner reports cold numerical screens pass; PH32 warnings and release reviewed; combined raw data review deferred; modal handoff prepared",
     "guide_path": "docs/part-b/stage-4/cold-operating-baseline.md",
     "mathematics_path": "docs/part-b/stage-4/cold-operating-baseline.tex",
     "accepted_mesh_case": null,
@@ -540,7 +540,7 @@
       "python_version_recorded": null
     },
     "linear_cold_baseline": {
-      "status": "prepared_not_executed",
+      "status": "owner_reported_numerical_screens_pass_PH32_warning_reviewed",
       "directory": "models/ansys/cold-baseline",
       "driver": "models/ansys/cold-baseline/run_cold_baseline.mac",
       "shared_macro": "models/ansys/cold-baseline/b4_cold_case.mac",
@@ -564,11 +564,20 @@
       "unloaded_installation_reference": true,
       "terminal_reference_convention": "native caps at fixed terminals; endpoint-cancelled sensitivity retained separately",
       "actual_network_terminal_traction": null,
-      "owner_execution_completed": false,
+      "owner_execution_completed": true,
       "response_screen_accepted": false,
       "assistant_execution": false,
       "regression_tests_executed": false,
-      "optional_pymapdl_route_verified": false
+      "optional_pymapdl_route_verified": false,
+      "owner_checker_summary_received": true,
+      "owner_reported_numerical_screens_pass": true,
+      "owner_full_checker_json_received": false,
+      "independent_combined_response_review_complete": false,
+      "can_prepare_next_stage": true,
+      "checkpoint": "results/selected/stage4/cold-01/README.md",
+      "PH32_direct_files_received": true,
+      "PH32_solver_release": "2024 R1",
+      "PH32_warning_disposition": "same intentionally zero-gravity interior-fluid/free-surface warning; scoped static use accepted; no error markers found"
     }
   },
   "illustrative_network_preparation": {
@@ -576,5 +585,25 @@
     "configuration": "configs/stage4/illustrative-network.json",
     "physical_team_network_confirmed": false,
     "four_hour_plan": "docs/part-b/stage-4/four-hour-run-plan.md"
+  },
+  "dynamic_model_preparation": {
+    "status": "prepared_not_executed",
+    "directory": "models/ansys/dynamics",
+    "guide": "docs/part-b/stage-4/modal-handoff-run.md",
+    "derivation": "docs/part-b/stage-4/modal-handoff.tex",
+    "prepare_script": "scripts/stage4/prepare_modal_handoff.py",
+    "checker": "scripts/stage4/check_modal_handoff.py",
+    "models": [
+      "D32",
+      "D64",
+      "L832"
+    ],
+    "requested_modes_per_model": 40,
+    "normalization": "mass matrix requested",
+    "prestress_included": false,
+    "transient_method_planned": "native full linear transient; total reactions recovered from transient results",
+    "assistant_execution": false,
+    "tests_executed": false,
+    "owner_results_received": false
   }
 }
