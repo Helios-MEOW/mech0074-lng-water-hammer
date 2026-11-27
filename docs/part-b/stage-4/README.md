@@ -1,6 +1,6 @@
 # Stage 4: first formulation and input handoff
 
-Current focus: [the straight-pipe pressure controls](pressure-check.md), with [the independent analytical derivation](pressure-check.tex). All eight owner CSVs are now received. [The response review](pressure-result-review.tex) finds the four controls consistent with their analytical predictions and declared screens; solver-log and executed-input identity review remain pending. This supports pressure-formulation preparation before a full-loop operating model. No repeat solve is requested solely from these exports. The accepted thermal/gravity screen scope remains unchanged.
+Current focus: [the straight-pipe pressure controls](pressure-check.md), with [the independent analytical derivation](pressure-check.tex). All eight owner CSVs and the solver transcript are received. [The review](pressure-result-review.tex) accepts the four-control response screen: responses match the declared screens and the 2024 R1 log confirms completed solution and exports, with no error or warning messages found. Exact executed-input/native identity remains unconfirmed. Proceed to defining pressure and end-boundary conventions for the loop; no repeat straight-pipe solve is required. The accepted thermal/gravity screen scope remains unchanged.
 
 Start with [formulation.tex](formulation.tex). It contains the scientific derivation, givens, assumptions and analytical expectations. This guide contains the learning sequence and local workflow.
 

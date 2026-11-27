@@ -1,14 +1,14 @@
 {
   "received_date": "2026-11-27",
-  "status": "CSV response review consistent; solver log and executed-input identity pending",
+  "status": "Straight-pipe response screen accepted within documented scope; 2024 R1 static step and exports completed; execution-input/native identity unconfirmed",
   "review_method": "Read supplied exports and compare with the documented analytical predictions; no numerical checker executed by the assistant",
   "actual_run_directory": null,
-  "actual_solver_release": null,
+  "actual_solver_release": "ANSYS 2024 R1 (24.1), Windows x64",
   "executed_source_commit": null,
   "executed_macro_sha256": null,
   "prepared_source_commit": "042ba00555759cda688a326825877c60857a39dc",
   "prepared_macro_sha256": "32d9d8c6c7b6786dfaf88286baf6bc48f2fdb1442ea465bfd0ce4ba9ab2af190",
-  "solver_log_received": false,
+  "solver_log_received": true,
   "error_files_received": false,
   "executed_macro_received": false,
   "owner_checker_report_received": false,
@@ -64,6 +64,20 @@
       "bytes": 1659,
       "sha256": "dc19307a3e17abaf92520d65589b0654d726f9b90e7f0f376e316840e1409047",
       "data_rows": 48
+    },
+    {
+      "filename": "PCheck_solver.out",
+      "bytes": 85190,
+      "sha256": "6fa0ef4a30d5fbda865333b7e0c2c9625ad3ee57a3e775bab53005d714549b4d",
+      "lines": 1714
     }
-  ]
+  ],
+  "owner_static_step_completed": true,
+  "owner_export_path_completed": true,
+  "supplied_solver_log_error_or_warning_markers_found": false,
+  "pressure_control_screen_accepted": true,
+  "acceptance_scope": "Four linear static straight-pipe controls and reviewed response exports; no automated checker count, curved-loop formulation, mass or dynamic acceptance",
+  "independent_executed_input_identity_verified": false,
+  "independent_native_file_identity_verified": false,
+  "repeat_solve_required": false
 }

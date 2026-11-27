@@ -9,8 +9,8 @@
 \maketitle
 
 \section{Evidence and scope}
-Eight owner-generated CSV files were received for the four straight-pipe
-pressure controls. The files are retained unchanged in
+Eight owner-generated CSV files and the subsequent solver transcript were
+received for the four straight-pipe pressure controls. The files are retained unchanged in
 \texttt{results/selected/stage4/pressure-01}, with byte counts and SHA-256 hashes
 in the accompanying provenance record. The numerical predictions and
 predeclared tolerances are derived in \texttt{pressure-check.tex}.
@@ -24,13 +24,40 @@ The data-row counts are 17 metadata entries, 4 case records, 52 translations,
 records and 48 analytical targets, matching the prepared export contract.
 The recorded saved-set number, load step, substep and time are all 1, with
 \texttt{saved\_result\_identity\_ok=1}. The raw \texttt{CNVG} value is 0.
-Neither flag alone establishes error-free solver completion.
+Neither flag alone establishes error-free solver completion. The subsequently
+received transcript confirms a completed static load step and substep, the
+solution-completion message, successful reading of the result set, database
+save and \texttt{B4\_PRESSURE\_EXPORTS\_COMPLETE}.
 
-The solver transcript, error files and executed input snapshot were not included
-in this receipt. The actual solver release, execution commit and input identity
-are therefore unconfirmed for this run. The prepared source revision is
+The transcript identifies ANSYS 2024 R1 (24.1), Windows x64, using four
+distributed processes. No error or warning messages were found in the supplied
+transcript. Separate processor error files, the executed input snapshot and
+native-file identity have not been independently verified. The execution commit
+and exact executed-input hash therefore remain unconfirmed. The prepared source revision is
 \texttt{042ba00555759cda688a326825877c60857a39dc}; this is not substituted for
 the unknown execution commit.
+
+\section{Solver and formulation evidence}
+The transcript records the intended dimensions, modulus, Poisson ratio,
+pressure parameters and section discretisation, followed by a three-dimensional
+small-deformation static analysis. There are 36 elements of the capped type
+and 12 of the cap-load-excluded type. The initial PIPE288 creation note reports
+the default thin-pipe option; subsequent option listings show the change to
+thick-pipe treatment, which is confirmed for both types in the solver's
+element-technology review. Its recommendation of quadratic interpolation is
+explicitly a suggestion only. The selected cubic interpolation is retained.
+
+The solver creates 96 internal interpolation nodes in addition to the 52
+explicit nodes. The resulting equation count is consistent with the prescribed
+constraints:
+\begin{equation}
+n_{\rm eq}=6(52+96)-(4\times6+1)=863.
+\end{equation}
+Thus the solver's total of 148 nodes does not contradict the 52-node export
+contract. The log records the same result-set identity and representative
+exported stresses as the CSV receipt. Its raw \texttt{CNVG=0} is retained in
+the evidence; completed-step, readable-result and export records establish the
+observed execution path rather than that flag alone.
 
 \section{Analytical comparison}
 For inner and outer radii $a,b$, define
@@ -138,10 +165,12 @@ absence of all stress or elastic strain when defining the reference state.
 \section{Disposition}
 The inspected displacement, strain, reaction, wall-force and recovered-stress
 responses are consistent with the four analytical controls and their declared
-screens. This supports the proposed straight-pipe pressure and cap-load
-conventions. It does not establish complete-run acceptance without the
-solver transcript and executed-input identity, nor provide an automated
-check count. No repeat solve is indicated solely by the current CSV results.
+screens. Together with the completed 2024 R1 solution and export transcript,
+this accepts the straight-pipe response screen within its stated scope.
+Exact executed-input and native-file identity remain unconfirmed; this record
+does not claim a complete provenance audit or an automated check count.
+These remaining identity limitations do not prevent preparation of the next
+loop formulation. No repeat solve is required by the supplied evidence.
 
 The actual initial loop pressure profile and installation pressure datum remain
 unresolved. A loop element substitution still requires thermal and gravity

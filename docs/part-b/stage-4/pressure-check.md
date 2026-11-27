@@ -2,7 +2,7 @@
 
 This diagnostic asks whether our pressure formulation gives the correct wall stress, axial strain and support reactions. The completed thermal and gravity checks do not establish this. [The derivation](pressure-check.tex) specifies the controls implemented in [stage4_pressure_checks.mac](../../../models/ansys/stage4_pressure_checks.mac).
 
-All eight owner CSVs have now been received. [The exported-response review](pressure-result-review.tex) finds the inspected quantities consistent with the analytical controls and declared screens. [The retained evidence](../../../results/selected/stage4/pressure-01/README.md) records the remaining solver-log and executed-input review; no repeat solve is requested solely from these exports. The reference notebook is not an input. The existing loop macros and their received results are unchanged. No solver, numerical checker, test or document build was executed by the assistant.
+All eight owner CSVs and the solver transcript have now been received. [The review](pressure-result-review.tex) finds the inspected quantities consistent with the analytical controls and declared screens. The log confirms completed solution and exports in ANSYS 2024 R1, with no error or warning messages found in the supplied transcript. The scoped straight-pipe response screen is accepted. [The retained evidence](../../../results/selected/stage4/pressure-01/README.md) records the remaining executed-input/native identity limitations; no repeat solve is required. The reference notebook is not an input. The existing loop macros and their received results are unchanged. No solver, numerical checker, test or document build was executed by the assistant.
 
 ## What the model does
 
@@ -24,7 +24,7 @@ PNoCap is an idealised diagnostic, not an unsealed flowing pipe. PFree is an inc
 3. **One static solution:** no time history or dynamics is implied by the load-step coordinate of 1. A readable saved result set is required before response export. The raw CNVG flag is recorded but is not the sole gate, following the observed owner linear-solver behaviour.
 4. **Separate exports and predictions:** nodal motion, reactions, element forces and stress recovery are exported. Analytical targets are calculated solely from input dimensions, material and pressure. An export marker is not a passing verification result.
 
-The model is a candidate pressure formulation. Moving the loop from BEAM188 to pipe/elbow elements would need its own reproduction and sensitivity checks. This straight control does not address bend ovalisation, pressure stiffening, modal mass or transient response. The documentation uses Ansys 2024 R2 references. Earlier owner runs used 2024 R1; the actual pressure-run release and full completion record await its solver transcript.
+The model is a candidate pressure formulation. Moving the loop from BEAM188 to pipe/elbow elements would need its own reproduction and sensitivity checks. This straight control does not address bend ovalisation, pressure stiffening, modal mass or transient response. The documentation uses Ansys 2024 R2 references; the received pressure transcript now confirms completion of this solve/export path in 2024 R1.
 
 ## Retrieve and preserve the input on Arch
 
@@ -116,7 +116,7 @@ For these cases, hoop and von Mises maxima correspond to the inner-surface targe
 
 ## Return the evidence and review it
 
-Send the eight CSVs, `PCheck_solver.out`, all generated error files, the exact macro snapshot, `source_commit.txt`, `working_tree.txt`, `input.sha256` and `run_notes.txt`. A ZIP of those small files is convenient. Keep `PCheck.db`, `PCheck.rst` and `PCheck_Model.cdb` locally; they are not required in the first small upload but remain available if recovery needs investigation.
+For reproducibility, retain the eight CSVs, `PCheck_solver.out`, all generated error files, the exact macro snapshot, `source_commit.txt`, `working_tree.txt`, `input.sha256` and `run_notes.txt` together with `PCheck.db`, `PCheck.rst` and `PCheck_Model.cdb`. The eight CSVs and main solver transcript from the current run are already retained and reviewed; there is no request to resend them or repeat the solve. Missing execution metadata remain explicitly unconfirmed in the evidence record.
 
 Review solver completion and warnings, input identity, row coverage, every axial displacement/strain, signed reactions, forces, stress ranges, area consistency and per-specimen force/moment balance. Use the declared tolerances in [pressure-check.tex](pressure-check.tex). No numerical checker or pass/fail summary is supplied in this first increment; the raw exports preserve the evidence for independent review. Do not infer a passing screen from filenames or the export marker.
 

@@ -13,8 +13,9 @@ Does the proposed pressure formulation reproduce pressure thrust, the axial
 Poisson response and the three normal wall stresses before it is applied to
 the expansion loop? Four independent straight specimens isolate these effects.
 This document defines the analytical predictions. Received response exports
-are reviewed separately in \texttt{pressure-result-review.tex}; solver-log
-and executed-input identity review remain pending.
+and the completed 2024 R1 solver transcript are reviewed separately in
+\texttt{pressure-result-review.tex}. The scoped response screen is accepted;
+exact executed-input and native-file identity remain unconfirmed.
 The companion \texttt{stage4\_pressure\_checks.mac} is prepared for owner execution.
 It does not modify the completed thermal or gravity models.
 
@@ -219,7 +220,8 @@ Prestressed modes, transient load transfer and actual end-boundary treatment
 remain separate tasks.
 
 The cited software documentation is 2024 R2; the observed owner solver is
-2024 R1. Commands and export recovery await owner execution on that release.
+2024 R1. The received transcript confirms completion of this control solve
+and export path on that release; see the separate result review.
 Preserve the macro snapshot, commit, solver version, full log, error files,
 native model and results. The export-completion marker indicates only the
 export path completed after a readable result set, not analytical acceptance.
