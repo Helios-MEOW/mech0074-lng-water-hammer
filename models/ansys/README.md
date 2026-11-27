@@ -1,5 +1,7 @@
 # Native Stage 3 model handoff
 
+For the current Stage 4 increment, use [stage4_pressure_checks.mac](stage4_pressure_checks.mac) with [the pressure run guide](../../docs/part-b/stage-4/pressure-check.md) and [its derivation](../../docs/part-b/stage-4/pressure-check.tex). This standalone four-specimen PIPE288 diagnostic tests pressure thrust and axial Poisson response before any loop-element substitution. It is prepared source awaiting owner execution; existing completed macro inputs remain unchanged.
+
 The original Stage_3_ansys.zip contains a Mechanical APDL macro and usage notes. The owner subsequently supplied modal CSV exports on 27 November 2026; see the received-output record below. Native result files were not included in that upload.
 
 ## Source and reproduction

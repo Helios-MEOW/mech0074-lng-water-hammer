@@ -310,7 +310,7 @@
     }
   },
   "cold_operating_preparation": {
-    "status": "owner G32/G64 report reviewed: all case and six paired response screens pass; scoped gravity mesh screen accepted; steady-pressure representation pending",
+    "status": "scoped gravity mesh screen accepted; four straight-pipe pressure controls prepared for owner execution; full-loop steady-pressure representation pending",
     "guide_path": "docs/part-b/stage-4/cold-operating-baseline.md",
     "mathematics_path": "docs/part-b/stage-4/cold-operating-baseline.tex",
     "accepted_mesh_case": null,
@@ -321,6 +321,28 @@
     ],
     "steady_pressure_representation": null,
     "uniform_teaching_pressure_adopted": null,
+    "straight_pressure_diagnostic": {
+      "status": "prepared source; no owner pressure-run evidence received",
+      "macro_path": "models/ansys/stage4_pressure_checks.mac",
+      "macro_sha256": "32d9d8c6c7b6786dfaf88286baf6bc48f2fdb1442ea465bfd0ce4ba9ab2af190",
+      "guide_path": "docs/part-b/stage-4/pressure-check.md",
+      "mathematics_path": "docs/part-b/stage-4/pressure-check.tex",
+      "job_name": "PCheck",
+      "case_names": ["PFree", "PFixed", "PNoCap", "PHydro"],
+      "candidate_element": "PIPE288, cubic, thick-pipe, 3D",
+      "specimen_length_m": 6,
+      "elements_per_specimen": 12,
+      "circumferential_cells": 32,
+      "wall_cells": 5,
+      "software_reference_release": "2024 R2",
+      "target_owner_release": "2024 R1",
+      "changes_existing_loop_formulation": false,
+      "adopts_full_loop_pressure_profile": false,
+      "owner_execution_completed": false,
+      "runtime_verified": false,
+      "assistant_execution": false,
+      "analytical_acceptance": null
+    },
     "cold_modal_formulation": null,
     "operating_solution_file": null,
     "proposed_component_cases": [

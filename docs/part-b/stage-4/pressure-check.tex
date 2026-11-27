@@ -1,0 +1,239 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm]{geometry}
+\usepackage{amsmath,amssymb,booktabs}
+\usepackage[hidelinks]{hyperref}
+\title{Stage 4: Straight-pipe pressure verification}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+
+\section{Question and scope}
+Does the proposed pressure formulation reproduce pressure thrust, the axial
+Poisson response and the three normal wall stresses before it is applied to
+the expansion loop? Four independent straight specimens isolate these effects.
+This document derives predictions; no pressure run has yet been received.
+The companion \texttt{stage4\_pressure\_checks.mac} is prepared for owner execution.
+It does not modify the completed thermal or gravity models.
+
+The formulation is small-strain, isotropic, linear elasticity with constant
+properties, a circular uniform pipe, spatially uniform pressures and no body
+forces. Axial stress is uniform away from physical end details. Ideal end
+loads are represented as section resultants; cap flexibility, welds and local
+clamp stresses are outside this one-dimensional model. Tensile stress, axial
+extension and global $+X$ reaction are positive. Each specimen runs along $+X$.
+
+\begin{center}
+\begin{tabular}{lll}
+\toprule
+Quantity & Value & Basis\\
+\midrule
+$D_o,D_i$ & $0.813,\ 0.79394\,\mathrm{m}$ & Teaching inputs\\
+$E$ & $213.233\times10^9\,\mathrm{Pa}$ & Teaching cold modulus\\
+$p_{i,0},p_a$ & $700000,\ 101325\,\mathrm{Pa}$ & Absolute teaching pressures\\
+$\nu$ & $0.30$ & Retained modelling assumption\\
+$L$ & $6\,\mathrm{m}$ & Chosen verification length\\
+Axial elements per specimen & $12$ & Chosen diagnostic discretisation\\
+Circumferential/wall cells & $32/5$ & Chosen section discretisation\\
+\bottomrule
+\end{tabular}
+\end{center}
+The teaching-input provenance is recorded in
+\texttt{configs/stage4/preparation.json} and the baseline derivation.
+The cold modulus is held fixed to isolate pressure; there is no thermal strain,
+gravity, fluid inertia, added mass, flow, damping or large-displacement effect.
+The four specimens are disconnected and placed at different $Y$ coordinates
+only to distinguish them. One static solve contains four independent systems.
+
+\section{Derivation of the wall stress field}
+Let $a=D_i/2$, $b=D_o/2$, $A_s=\pi(b^2-a^2)$,
+$A_i=\pi a^2$ and $A_o=\pi b^2$. Positive $p_i,p_o$ denote inward
+compressive pressure at their respective surfaces. Axisymmetric radial
+equilibrium, without body force, is
+\begin{equation}
+\frac{d\sigma_r}{dr}+\frac{\sigma_r-\sigma_\theta}{r}=0.
+\end{equation}
+For radial displacement $u_r(r)$ and constant axial strain $e$,
+$\epsilon_r=u_r'$, $\epsilon_\theta=u_r/r$, $\epsilon_x=e$.
+With Lam\'e elastic constants $G=E/[2(1+\nu)]$ and
+$\lambda=E\nu/[(1+\nu)(1-2\nu)]$, isotropic Hooke's law gives
+\begin{align}
+\sigma_r&=2G u_r'+\lambda(u_r'+u_r/r+e),\\
+\sigma_\theta&=2G u_r/r+\lambda(u_r'+u_r/r+e).
+\end{align}
+Substitution into equilibrium cancels the constant-$e$ term:
+\begin{equation}
+u_r''+\frac{u_r'}{r}-\frac{u_r}{r^2}=0,
+\qquad u_r=C_1r+C_2/r.
+\end{equation}
+Consequently the stresses have the form
+\begin{equation}
+\sigma_r=A-\frac{B}{r^2},\qquad
+\sigma_\theta=A+\frac{B}{r^2}.
+\end{equation}
+Applying $\sigma_r(a)=-p_i$ and $\sigma_r(b)=-p_o$ yields
+\begin{equation}\label{eq:lame}
+A=\frac{p_i a^2-p_o b^2}{b^2-a^2},\qquad
+B=\frac{(p_i-p_o)a^2b^2}{b^2-a^2}.
+\end{equation}
+These equations follow from equilibrium, compatibility and elasticity;
+they are independent targets for the finite-element calculation.
+
+In particular, $\sigma_r+\sigma_\theta=2A$ throughout the wall.
+The axial constitutive relation is therefore
+\begin{equation}\label{eq:axial}
+\boxed{\epsilon_x=\frac{\sigma_x-2\nu A}{E}},\qquad
+u_x(x)=\epsilon_x x,\qquad N_w=A_s\sigma_x.
+\end{equation}
+The pressure contribution is not equivalent to simply adding a hoop stress
+after an otherwise uniaxial calculation. The transverse normal stresses affect
+axial deformation even when the net axial wall force is zero.
+
+\section{End thrust, restraint and the four controls}
+For a capped specimen, the signed right-end pressure resultant is
+\begin{equation}
+T=p_i A_i-p_o A_o=A_s A;
+\end{equation}
+the left-end resultant is $-T$. Define $c=1$ when these cap loads are included
+and $c=0$ when omitted, so $T_c=cT$. With support-on-pipe reactions $R_L,R_R$,
+end equilibrium gives
+\begin{equation}\label{eq:reaction}
+R_R=N_w-T_c,\qquad R_L=T_c-N_w,\qquad R_L+R_R=0.
+\end{equation}
+The wall force and effective axial tension are distinct quantities; for the
+capped idealisation, $N_{\rm eff}=N_w-T$ \cite{hydro}.
+A free closed specimen can carry tensile wall stress while its effective
+tension and support reactions vanish. This diagnostic does not test the
+geometric stiffness associated with effective tension.
+
+All left section-centre nodes have six zero displacement/rotation constraints
+to suppress rigid-body motion. This does not explicitly clamp radial section
+expansion. Only case 2 additionally fixes right-end $U_X$; the other right
+degrees of freedom remain free.
+Set $p_g=p_{i,0}-p_a=598675\,\mathrm{Pa}$.
+
+\begin{center}
+\begin{tabular}{llll}
+\toprule
+Case & $(p_i,p_o)$ & End condition & Prediction\\
+\midrule
+1: PFree & $(p_g,0)$ & Capped, right free & $\sigma_x=A$\\
+2: PFixed & $(p_g,0)$ & Capped, right $U_X=0$ & $\sigma_x=2\nu A$\\
+3: PNoCap & $(p_g,0)$ & Cap loads omitted & $\sigma_x=0$\\
+4: PHydro & $(p_a,p_a)$ & Capped, right free & $\sigma_x=-p_a$\\
+\bottomrule
+\end{tabular}
+\end{center}
+For PFree, $\epsilon_x=(1-2\nu)A/E>0$ and both reactions vanish.
+For PFixed, $\epsilon_x=0$; hence
+$R_R=-(1-2\nu)T$ and $R_L=(1-2\nu)T$.
+Its axial wall stress remains tensile: fixed length does not mean zero stress.
+For PNoCap, $\epsilon_x=-2\nu A/E<0$ despite zero axial wall force.
+This is an ideal cap-load-excluded control, not an unsealed pipe carrying
+a real pressurised flow. For PHydro, $A=-p_a$, $B=0$,
+all three normal stresses equal $-p_a$, and
+$\epsilon_x=-(1-2\nu)p_a/E$. Its von Mises stress is zero despite nonzero strain.
+
+\section{Pressure datum and stress recovery}
+PFree is a differential-pressure increment from a common ambient state.
+It is not the full absolute-pressure stress state. For the same linear free
+capped specimen, the pressure pairs satisfy
+\begin{equation}
+(700000,101325)=(598675,0)+(101325,101325)\quad[\mathrm{Pa}].
+\end{equation}
+Thus its complete absolute-pressure solution is the sum of the PFree and
+PHydro fields after mapping their identical local coordinates. Equal pressure
+on both surfaces adds a hydrostatic stress and a small elastic strain;
+it cannot be discarded from absolute stress or geometry without declaring the
+reference state. If installation geometry already includes ambient compression,
+its subsequent pressure increment uses that installed reference. The full-loop
+reference choice remains to be settled explicitly. These diagnostic pressures
+do not establish the actual initial hydraulic pressure profile.
+
+With no shear stress in these axisymmetric controls,
+\begin{equation}
+\sigma_{\rm VM}(r)=\sqrt{\frac{(\sigma_x-\sigma_\theta)^2+
+(\sigma_\theta-\sigma_r)^2+(\sigma_r-\sigma_x)^2}{2}}
+=\sqrt{(\sigma_x-A)^2+3B^2/r^4}.
+\end{equation}
+For the stated pressure pairs, maxima occur at $r=a$ and minima at $r=b$,
+or are equal when $B=0$. Evaluate the three stresses at the same radius before
+forming the invariant. Do not combine separately located stress maxima.
+This invariant is a diagnostic here, not a piping-code assessment.
+
+\section{Implementation and review criteria}
+The candidate uses PIPE288 with cubic interpolation, three-dimensional motion,
+thick-pipe treatment and an explicit cap-load switch. The element reference
+defines axial/hoop/radial stress output and the section-force output sequence
+\cite{pipe}. The ratio $D_o/t$ is about $85$; retaining radial stress is a
+deliberate choice. The cross section uses $N_c=32$ and $N_t=5$ in the documented
+PIPE section fields \cite{section}. Constant internal and external pressures
+are applied with \texttt{SFE} on faces 1 and 2; no extra nodal $pA$ load is
+applied \cite{sfe,hydro}.
+
+Generalised forces, axial strain and section area are exported at both element
+ends. Section-node stress extrema use \texttt{*GET,SECR} \cite{get} with
+averaged section-node results. These are numerical stress-recovery values,
+not exact boundary tractions. Elastic section stresses are extrapolated from
+the integration-point solution \cite{theory}. Compare their extrema with the
+analytical surface predictions, retaining a separate recovery tolerance.
+If that screen fails, inspect through-wall values and refine the section
+before changing an acceptance threshold.
+
+For a measured quantity $q_h$ and analytical $q_*$, use
+$|q_h-q_*|\leq a_q+r_q S_q$, with predeclared scales:
+\begin{center}
+\begin{tabular}{llll}
+\toprule
+Quantity & $a_q$ & $r_q$ & $S_q$\\
+\midrule
+Axial displacement at each node & $10^{-10}\,\mathrm{m}$ & $10^{-3}$ & $|\epsilon_x L|$\\
+Axial strain & $10^{-11}$ & $10^{-3}$ & $|\epsilon_x|$\\
+Wall force and axial reactions & $10^{-3}\,\mathrm{N}$ & $10^{-3}$ & $|T|$\\
+Recovered normal/VM stresses & $10\,\mathrm{Pa}$ & $10^{-2}$ & $\max(|q_*|,p_i,p_o)$\\
+Wall area & $10^{-10}\,\mathrm{m^2}$ & $10^{-3}$ & $A_s$\\
+\bottomrule
+\end{tabular}
+\end{center}
+For PNoCap, use the pressure scale $T=p_iA_i-p_oA_o$ in tolerances even though
+the applied cap load $T_c$ is zero. For zero displacement/strain targets the
+absolute tolerance applies. Transverse translations and rotations should be
+below $10^{-10}\,\mathrm{m}$ and $10^{-10}\,\mathrm{rad}$.
+Transverse reaction and element shear magnitudes should be below
+$10^{-3}\,\mathrm{N}+10^{-6}|T|$; reaction/element moments should be below
+$10^{-3}\,\mathrm{N\,m}+10^{-6}|T|L$.
+Check resultant force and moment balance for each specimen about its own
+left end, including the two signed cap loads. Reaction sums use the tighter
+$10^{-3}\,\mathrm{N}+10^{-6}|T|$ force tolerance. These are engineering screens,
+not proven error bounds or standards-based limits.
+
+Review all elements and explicit nodes, not only the tip. Reconcile axial
+wall force, section area, direct stress and section axial stress. The initial
+section and length discretisations are proposed controls, not a convergence
+study. If the controls pass, this establishes only these linear straight-pipe
+behaviours. A loop-element change still needs thermal/gravity reproduction,
+curvature/ovalisation justification, mass checks and mesh sensitivity.
+Prestressed modes, transient load transfer and actual end-boundary treatment
+remain separate tasks.
+
+The cited software documentation is 2024 R2; the observed owner solver is
+2024 R1. Commands and export recovery await owner execution on that release.
+Preserve the macro snapshot, commit, solver version, full log, error files,
+native model and results. The export-completion marker indicates only the
+export path completed after a readable result set, not analytical acceptance.
+
+\begin{thebibliography}{9}
+\bibitem{pipe} Ansys, \emph{PIPE288 Element Reference}, Release 2024 R2.
+\url{https://ansyshelp.ansys.com/public/Views/Secured/corp/v242/en/ans_elem/Hlp_E_PIPE288.html}
+\bibitem{section} Ansys, \emph{SECDATA: PIPE sections}, Release 2024 R2.
+\url{https://ansyshelp.ansys.com/public/Views/Secured/corp/v242/en/ans_cmd/Hlp_C_SECDATA.html}
+\bibitem{sfe} Ansys, \emph{SFE Command Reference}, Release 2024 R2.
+\url{https://ansyshelp.ansys.com/public/Views/Secured/corp/v242/en/ans_cmd/Hlp_C_SFE.html}
+\bibitem{get} Ansys, \emph{*GET: Postprocessing, SECR}, Release 2024 R2.
+\url{https://ansyshelp.ansys.com/public/Views/Secured/corp/v242/en/ans_cmd/Hlp_C_GET.html}
+\bibitem{theory} Ansys, \emph{PIPE288 Theory Reference}, Release 2024 R2.
+\url{https://ansyshelp.ansys.com/public/Views/Secured/corp/v242/en/ans_thry/thy_el288.html}
+\bibitem{hydro} Ansys, \emph{Hydrostatic Loads}, Release 2024 R2.
+\url{https://ansyshelp.ansys.com/public/Views/Secured/corp/v242/en/ans_thry/pipe288_hydrostatic.html}
+\end{thebibliography}
+\end{document}

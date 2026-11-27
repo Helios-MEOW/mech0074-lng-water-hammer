@@ -1,0 +1,383 @@
+! Stage 4: independent straight-pipe pressure controls, revision 1.
+! OWNER EXECUTION ONLY. Prepared source; no runtime verification yet.
+! Read docs/part-b/stage-4/pressure-check.md and pressure-check.tex.
+! Use a fresh MAPDL session and empty directory: /CLEAR destroys its model.
+! Four disconnected specimens in one static job; none is the loop baseline.
+FINISH
+/CLEAR,NOSTART
+CASEID='PCheck'
+/FILNAME,%CASEID%,1
+/OUTPUT,%CASEID%_solver,out
+/GOPR
+/TITLE,Stage 4 straight-pipe pressure controls
+
+! SI, tension positive. Constant cold modulus, but no thermal strain.
+PI=ACOS(-1)
+DOUT=0.813
+DIN=0.79394
+WALLT=(DOUT-DIN)/2
+RA=DIN/2
+RB=DOUT/2
+AST=PI*(RB**2-RA**2)
+AIN=PI*RA**2
+AOUT=PI*RB**2
+EXX=213.233E9
+NUXY=0.30
+PLEN=6
+NEL=12
+NCIRC=32
+NTHICK=5
+PG=598675
+PA=101325
+*DIM,PIN,ARRAY,4
+*DIM,POUT,ARRAY,4
+*DIM,CAPON,ARRAY,4
+*DIM,FIXEND,ARRAY,4
+*DIM,EDATA,ARRAY,2,9
+*DIM,TARGET,ARRAY,12
+! 1=PFree; 2=PFixed; 3=PNoCap; 4=PHydro.
+PIN(1)=PG
+PIN(2)=PG
+PIN(3)=PG
+PIN(4)=PA
+POUT(4)=PA
+CAPON(1)=1
+CAPON(2)=1
+CAPON(4)=1
+FIXEND(2)=1
+
+/PREP7
+MP,EX,1,EXX
+MP,PRXY,1,NUXY
+! No density, added mass, acceleration, temperature or ocean loading.
+! Static axisymmetric pressure controls do not test a mass matrix.
+*DO,ITYPE,1,2
+  ET,ITYPE,PIPE288
+  KEYOPT,ITYPE,3,3
+  KEYOPT,ITYPE,4,2
+  KEYOPT,ITYPE,5,0
+  KCAP=ITYPE-1
+  KEYOPT,ITYPE,6,KCAP
+  KEYOPT,ITYPE,7,1
+  KEYOPT,ITYPE,9,1
+  KEYOPT,ITYPE,11,1
+  KEYOPT,ITYPE,15,0
+*ENDDO
+SECTYPE,1,PIPE
+! PIPE fields: Do,Tw,Nc,Ss,Nt,Mint,Mins,Tins; Ss deliberately blank.
+SECDATA,DOUT,WALLT,NCIRC,,NTHICK
+MAT,1
+SECNUM,1
+*DO,ICASE,1,4
+  NBASE=(ICASE-1)*(NEL+1)
+  EBASE=(ICASE-1)*NEL
+  YPOS=2*(ICASE-1)
+  *DO,INODE,0,NEL
+    NID=NBASE+INODE+1
+    XPOS=PLEN*INODE/NEL
+    N,NID,XPOS,YPOS,0
+  *ENDDO
+  ITYPE=2-CAPON(ICASE)
+  TYPE,ITYPE
+  *DO,IE,1,NEL
+    IEL=EBASE+IE
+    NLEFT=NBASE+IE
+    NRIGHT=NLEFT+1
+    EN,IEL,NLEFT,NRIGHT
+    SFE,IEL,1,PRES,1,PIN(ICASE)
+    SFE,IEL,2,PRES,1,POUT(ICASE)
+  *ENDDO
+  NLEFT=NBASE+1
+  NRIGHT=NBASE+NEL+1
+  D,NLEFT,ALL,0
+  *IF,FIXEND(ICASE),EQ,1,THEN
+    D,NRIGHT,UX,0
+  *ENDIF
+*ENDDO
+! End thrust is built into types with KEYOPT(6)=0: no separate F=pA.
+ALLSEL,ALL
+*GET,NNODES,NODE,0,COUNT
+*GET,NELEMS,ELEM,0,COUNT
+CDWRITE,DB,%CASEID%_Model,cdb
+FINISH
+/SOLU
+ANTYPE,STATIC
+NLGEOM,OFF
+TIME,1
+NSUBST,1
+OUTRES,ALL,ALL
+OUTPR,ESOL,ALL
+SOLVE
+*GET,CNVGRAW,ACTIVE,0,SOLU,CNVG
+FINISH
+/POST1
+FILE,%CASEID%,rst
+SET,LAST
+*GET,NSETS,ACTIVE,0,SET,NSET
+*GET,RLOAD,ACTIVE,0,SET,LSTP
+*GET,RSUB,ACTIVE,0,SET,SBST
+*GET,RTIME,ACTIVE,0,SET,TIME
+RESOK=1
+*IF,NSETS,NE,1,THEN
+  RESOK=0
+*ENDIF
+*IF,RLOAD,NE,1,THEN
+  RESOK=0
+*ENDIF
+*IF,RSUB,NE,1,THEN
+  RESOK=0
+*ENDIF
+TERROR=ABS(RTIME-1)
+*IF,TERROR,GT,1E-12,THEN
+  RESOK=0
+*ENDIF
+! CNVG is diagnostic only; prior owner linear runs returned 0 on success.
+! A readable set is necessary, not sufficient: review the complete log.
+*CFOPEN,%CASEID%_meta,csv
+*VWRITE
+('quantity,value')
+*VWRITE,DOUT
+('outer_diameter_m,',E22.14)
+*VWRITE,DIN
+('inner_diameter_m,',E22.14)
+*VWRITE,EXX
+('E_Pa,',E22.14)
+*VWRITE,NUXY
+('poisson_ratio,',E22.14)
+*VWRITE,PLEN
+('length_each_m,',E22.14)
+*VWRITE,NEL
+('elements_each,',F8.0)
+*VWRITE,NCIRC
+('section_circumferential_cells,',F8.0)
+*VWRITE,NTHICK
+('section_wall_cells,',F8.0)
+*VWRITE,NNODES
+('explicit_nodes,',F8.0)
+*VWRITE,NELEMS
+('elements,',F8.0)
+*VWRITE,AST
+('analytical_wall_area_m2,',E22.14)
+*VWRITE,CNVGRAW
+('raw_CNVG,',F8.0)
+*VWRITE,NSETS
+('result_set_number,',F8.0)
+*VWRITE,RLOAD
+('result_load_step,',F8.0)
+*VWRITE,RSUB
+('result_substep,',F8.0)
+*VWRITE,RTIME
+('result_time,',E22.14)
+*VWRITE,RESOK
+('saved_result_identity_ok,',F8.0)
+*CFCLOS
+
+*IF,RESOK,EQ,1,THEN
+ALLSEL,ALL
+RSYS,0
+*CFOPEN,%CASEID%_cases,csv
+*VWRITE
+('case,pi_Pa,po_Pa,cap_on,right_UX_fixed,left_node,right_node')
+*DO,ICASE,1,4
+  NLEFT=(ICASE-1)*(NEL+1)+1
+  NRIGHT=NLEFT+NEL
+  PIVAL=PIN(ICASE)
+  POVAL=POUT(ICASE)
+  CAPVAL=CAPON(ICASE)
+  FIXVAL=FIXEND(ICASE)
+  *VWRITE,ICASE,PIVAL,POVAL,CAPVAL,FIXVAL,NLEFT,NRIGHT
+  (F4.0,',',2(E18.10,','),3(F8.0,','),F8.0)
+*ENDDO
+*CFCLOS
+
+*CFOPEN,%CASEID%_nodes,csv
+*VWRITE
+('case,node,x_m,ux_m,uy_m,uz_m')
+*DO,ICASE,1,4
+  *DO,INODE,1,NEL+1
+    NID=(ICASE-1)*(NEL+1)+INODE
+    *GET,XPOS,NODE,NID,LOC,X
+    *GET,UXVAL,NODE,NID,U,X
+    *GET,UYVAL,NODE,NID,U,Y
+    *GET,UZVAL,NODE,NID,U,Z
+    *VWRITE,ICASE,NID,XPOS,UXVAL,UYVAL,UZVAL
+    (F4.0,',',F8.0,',',3(E22.14,','),E22.14)
+  *ENDDO
+*ENDDO
+*CFCLOS
+*CFOPEN,%CASEID%_rotations,csv
+*VWRITE
+('case,node,rx_rad,ry_rad,rz_rad')
+*DO,ICASE,1,4
+  *DO,INODE,1,NEL+1
+    NID=(ICASE-1)*(NEL+1)+INODE
+    *GET,RXVAL,NODE,NID,ROT,X
+    *GET,RYVAL,NODE,NID,ROT,Y
+    *GET,RZVAL,NODE,NID,ROT,Z
+    *VWRITE,ICASE,NID,RXVAL,RYVAL,RZVAL
+    (F4.0,',',F8.0,',',2(E22.14,','),E22.14)
+  *ENDDO
+*ENDDO
+*CFCLOS
+
+! One row per actually constrained DOF. No RF request at free DOFs.
+*CFOPEN,%CASEID%_reactions,csv
+*VWRITE
+('case,node,dof,value_SI')
+*DO,ICASE,1,4
+  NLEFT=(ICASE-1)*(NEL+1)+1
+  *GET,RFX,NODE,NLEFT,RF,FX
+  *GET,RFY,NODE,NLEFT,RF,FY
+  *GET,RFZ,NODE,NLEFT,RF,FZ
+  *GET,RMX,NODE,NLEFT,RF,MX
+  *GET,RMY,NODE,NLEFT,RF,MY
+  *GET,RMZ,NODE,NLEFT,RF,MZ
+  *VWRITE,ICASE,NLEFT,RFX
+  (F4.0,',',F8.0,',1,',E22.14)
+  *VWRITE,ICASE,NLEFT,RFY
+  (F4.0,',',F8.0,',2,',E22.14)
+  *VWRITE,ICASE,NLEFT,RFZ
+  (F4.0,',',F8.0,',3,',E22.14)
+  *VWRITE,ICASE,NLEFT,RMX
+  (F4.0,',',F8.0,',4,',E22.14)
+  *VWRITE,ICASE,NLEFT,RMY
+  (F4.0,',',F8.0,',5,',E22.14)
+  *VWRITE,ICASE,NLEFT,RMZ
+  (F4.0,',',F8.0,',6,',E22.14)
+  *IF,FIXEND(ICASE),EQ,1,THEN
+    NRIGHT=NLEFT+NEL
+    *GET,RFX,NODE,NRIGHT,RF,FX
+    *VWRITE,ICASE,NRIGHT,RFX
+    (F4.0,',',F8.0,',1,',E22.14)
+  *ENDIF
+*ENDDO
+*CFCLOS
+
+ETABLE,FXI,SMISC,1
+ETABLE,MYI,SMISC,2
+ETABLE,MZI,SMISC,3
+ETABLE,TQI,SMISC,4
+ETABLE,VZI,SMISC,5
+ETABLE,VYI,SMISC,6
+ETABLE,EXI,SMISC,7
+ETABLE,SDI,SMISC,31
+ETABLE,ARI,NMISC,29
+ETABLE,FXJ,SMISC,14
+ETABLE,MYJ,SMISC,15
+ETABLE,MZJ,SMISC,16
+ETABLE,TQJ,SMISC,17
+ETABLE,VZJ,SMISC,18
+ETABLE,VYJ,SMISC,19
+ETABLE,EXJ,SMISC,20
+ETABLE,SDJ,SMISC,36
+ETABLE,ARJ,NMISC,30
+*CFOPEN,%CASEID%_elements,csv
+*VWRITE
+('case,element,end,quantity,value_SI')
+*DO,ICASE,1,4
+  *DO,IE,1,NEL
+    IEL=(ICASE-1)*NEL+IE
+    *GET,EDATA(1,1),ELEM,IEL,ETAB,FXI
+    *GET,EDATA(1,2),ELEM,IEL,ETAB,MYI
+    *GET,EDATA(1,3),ELEM,IEL,ETAB,MZI
+    *GET,EDATA(1,4),ELEM,IEL,ETAB,TQI
+    *GET,EDATA(1,5),ELEM,IEL,ETAB,VZI
+    *GET,EDATA(1,6),ELEM,IEL,ETAB,VYI
+    *GET,EDATA(1,7),ELEM,IEL,ETAB,EXI
+    *GET,EDATA(1,8),ELEM,IEL,ETAB,SDI
+    *GET,EDATA(1,9),ELEM,IEL,ETAB,ARI
+    *GET,EDATA(2,1),ELEM,IEL,ETAB,FXJ
+    *GET,EDATA(2,2),ELEM,IEL,ETAB,MYJ
+    *GET,EDATA(2,3),ELEM,IEL,ETAB,MZJ
+    *GET,EDATA(2,4),ELEM,IEL,ETAB,TQJ
+    *GET,EDATA(2,5),ELEM,IEL,ETAB,VZJ
+    *GET,EDATA(2,6),ELEM,IEL,ETAB,VYJ
+    *GET,EDATA(2,7),ELEM,IEL,ETAB,EXJ
+    *GET,EDATA(2,8),ELEM,IEL,ETAB,SDJ
+    *GET,EDATA(2,9),ELEM,IEL,ETAB,ARJ
+    *DO,IEND,1,2
+      *DO,IQ,1,9
+        ! Copy to scalar: prevent *VWRITE from traversing an array column.
+        VALUE=EDATA(IEND,IQ)
+        *VWRITE,ICASE,IEL,IEND,IQ,VALUE
+        (F4.0,',',F8.0,',',2(F4.0,','),E22.14)
+      *ENDDO
+    *ENDDO
+  *ENDDO
+*ENDDO
+*CFCLOS
+
+! PIPE stress coordinates: X=axial, Y=hoop, Z=radial (not global XYZ).
+! Section-node extrema are extrapolated/averaged, not surface tractions.
+*CFOPEN,%CASEID%_stress,csv
+*VWRITE
+('case,element,component,min_Pa,max_Pa')
+*DO,ICASE,1,4
+  *DO,IE,1,NEL
+    IEL=(ICASE-1)*NEL+IE
+    *GET,SLO,SECR,IEL,S,X,MIN
+    *GET,SHI,SECR,IEL,S,X,MAX
+    *VWRITE,ICASE,IEL,SLO,SHI
+    (F4.0,',',F8.0,',1,',E22.14,',',E22.14)
+    *GET,SLO,SECR,IEL,S,Y,MIN
+    *GET,SHI,SECR,IEL,S,Y,MAX
+    *VWRITE,ICASE,IEL,SLO,SHI
+    (F4.0,',',F8.0,',2,',E22.14,',',E22.14)
+    *GET,SLO,SECR,IEL,S,Z,MIN
+    *GET,SHI,SECR,IEL,S,Z,MAX
+    *VWRITE,ICASE,IEL,SLO,SHI
+    (F4.0,',',F8.0,',3,',E22.14,',',E22.14)
+    *GET,SLO,SECR,IEL,S,EQV,MIN
+    *GET,SHI,SECR,IEL,S,EQV,MAX
+    *VWRITE,ICASE,IEL,SLO,SHI
+    (F4.0,',',F8.0,',4,',E22.14,',',E22.14)
+  *ENDDO
+*ENDDO
+*CFCLOS
+
+! Analytical predictions: computed from inputs, NEVER from FE responses.
+! These are reference targets, not accepted results or pass/fail flags.
+*CFOPEN,%CASEID%_targets,csv
+*VWRITE
+('case,quantity,expected_SI')
+*DO,ICASE,1,4
+  LAMEA=(PIN(ICASE)*RA**2-POUT(ICASE)*RB**2)/(RB**2-RA**2)
+  LAMEB=(PIN(ICASE)-POUT(ICASE))*RA**2*RB**2/(RB**2-RA**2)
+  THRUST=CAPON(ICASE)*(PIN(ICASE)*AIN-POUT(ICASE)*AOUT)
+  SAX=THRUST/AST
+  *IF,FIXEND(ICASE),EQ,1,THEN
+    SAX=2*NUXY*LAMEA
+  *ENDIF
+  EAX=(SAX-2*NUXY*LAMEA)/EXX
+  NWALL=SAX*AST
+  STHI=LAMEA+LAMEB/RA**2
+  STHO=LAMEA+LAMEB/RB**2
+  SRI=-PIN(ICASE)
+  SRO=-POUT(ICASE)
+  TARGET(1)=PLEN*EAX
+  TARGET(2)=EAX
+  TARGET(3)=SAX
+  TARGET(4)=NWALL
+  TARGET(5)=THRUST-NWALL
+  TARGET(6)=NWALL-THRUST
+  TARGET(7)=STHI
+  TARGET(8)=STHO
+  TARGET(9)=SRI
+  TARGET(10)=SRO
+  TARGET(11)=SQRT(((SAX-STHI)**2+(STHI-SRI)**2+(SRI-SAX)**2)/2)
+  TARGET(12)=SQRT(((SAX-STHO)**2+(STHO-SRO)**2+(SRO-SAX)**2)/2)
+  *DO,IQ,1,12
+    VALUE=TARGET(IQ)
+    *VWRITE,ICASE,IQ,VALUE
+    (2(F4.0,','),E22.14)
+  *ENDDO
+*ENDDO
+*CFCLOS
+SAVE
+/COM,B4_PRESSURE_EXPORTS_COMPLETE
+/COM,Exports require owner review; this marker does not mean checks passed.
+*ELSE
+/COM,B4_PRESSURE_RESULT_IDENTITY_FAILED
+*ENDIF
+FINISH
+/OUTPUT

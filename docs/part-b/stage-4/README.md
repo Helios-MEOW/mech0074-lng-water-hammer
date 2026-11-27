@@ -1,5 +1,7 @@
 # Stage 4: first formulation and input handoff
 
+Current next step: [the straight-pipe pressure controls](pressure-check.md), with [the independent analytical derivation](pressure-check.tex). A standalone macro prepares four controls for owner execution: free capped, axially fixed, cap-load-excluded and equal-pressure specimens. This is pressure-formulation verification before a full-loop operating model; no pressure result has been received. The accepted thermal/gravity screen scope remains unchanged.
+
 Start with [formulation.tex](formulation.tex). It contains the scientific derivation, givens, assumptions and analytical expectations. This guide contains the learning sequence and local workflow.
 
 The owner supplied modal exports on 27 November 2026 from ANSYS 2024 R1. The inspected files contain 30 modes, 97 node coordinates and 2,910 records in each eigenvector export; the supplied error file contains one LTOP naming warning and no errors. The full solver output, native databases and conventions file were not included, so complete-run verification remains open. The existing synthetic examples remain examples.
