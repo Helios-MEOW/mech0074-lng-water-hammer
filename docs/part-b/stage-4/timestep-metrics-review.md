@@ -4,6 +4,11 @@ Reviewed 28 November 2026. This document reads reported metrics; it does not
 rerun the numerical comparison or the solver. The original attached files are
 identified in `timestep-review-receipt.json` beside this document.
 
+Update: the owner has now returned the six focused histories and maximum-error
+times. See the [focused history review](timestep-histories-review.md) for the
+subsequent interpretation and prepared T125 comparison. The figures no longer
+need to be requested. The original receipt and metrics below remain unchanged.
+
 ## Finding
 
 The comparison is B32 at 0.5 ms against T250 at 0.25 ms, over the complete

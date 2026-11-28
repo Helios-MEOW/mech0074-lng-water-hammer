@@ -43,8 +43,8 @@ Speaker notes:
 > remains unconfirmed.
 
 Sources in notes: [model derivation](transient-study.tex),
-[force preparation](../../../../scripts/stage4/prepare_transient_study.py),
-[native full transient](../../../../models/ansys/transient/b4_full_transient.mac).
+[force preparation](../../../scripts/stage4/prepare_transient_study.py),
+[native full transient](../../../models/ansys/transient/b4_full_transient.mac).
 
 ## Slide 2 — Baseline motion and stress
 
@@ -84,7 +84,7 @@ Speaker notes:
 > within the record, and the later motion represents its formal continuation.
 
 Sources in notes: native B32 `RunStatus.csv` and full `History.csv` in
-[the retained B32 review](../../../../results/selected/stage4/transient-b32-01/README.md).
+[the retained B32 review](../../../results/selected/stage4/transient-b32-01/README.md).
 Movie source: owner's reviewed B32a01 export. No new simulation is needed to
 update camera or captions.
 
@@ -162,7 +162,8 @@ Speaker notes:
 > motion, and compared structural and hydraulic refinements. Those screens
 > passed. The timestep comparison is still open: peak differences are below
 > one percent, but anchor Y-force histories differ by up to about six percent.
-> We therefore keep the numerical conclusion
+> The differences become larger later in the record, so a further full-record
+> timestep comparison is prepared. We keep the numerical conclusion
 > provisional. Slower closure is the preferred candidate for the longer-record
 > check once the timestep is resolved. The work goes beyond a single attractive
 > contour by tracing the loading, separating cold and transient motion, and
@@ -171,6 +172,7 @@ Speaker notes:
 
 Sources in notes: owner-returned comparison summary from
 `stage4-20261128T212309999402Z`, the [detailed metric review](timestep-metrics-review.md),
+the [returned focused history review](timestep-histories-review.md),
 retained Z06 review, and the derivation above. The longer
 record remains outstanding. Thermal static exports are now reviewed, with
 their zero-gravity warning recorded and the final execution-provenance ZIP pending.
@@ -181,7 +183,7 @@ their zero-gravity warning recorded and the final execution-provenance ZIP pendi
 | --- | --- | --- |
 | Modal excitation | $Q_i=\phi_i^T\Delta f$ and six mode-specific histories/spectra | Local modal figure output and its provenance |
 | Thermal accommodation | $K u_{th}=f_{th}$, TH6/TH8 movement and anchor-load comparison | Final execution-provenance ZIP and independent stress comparison |
-| Timestep review | Native coincident-time comparison and peak/RMS definitions | Existing `metrics.json` plus `provenance.json` |
+| Timestep review | Returned figures, exact peak/waveform metrics and worst-difference times | Prepared T125 owner-run exports and T250/T125 comparison |
 | Damping | 0.5%, 1%, 2% Rayleigh target comparison | Existing design/damping suite output |
 | Preferred design persistence | Same-model longer-duration comparison | New owner-run preferred-case result after timestep decision |
 | Nonlinear closure extension | Matched start/end speed and duration, documented profile | Profile inputs and numerical settings agreed after review |

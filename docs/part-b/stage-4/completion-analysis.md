@@ -1,4 +1,4 @@
-# Analysis while the thermal controls run
+# Stage 4 completion analysis
 
 Update: the owner has supplied completed TH6/TH8 exports. Their
 [thermal review](thermal-results-review.md) fills the isolated-cooling result
@@ -9,7 +9,22 @@ All commands below run on the owner's Arch computer. They read acquired or
 previously prepared data; they do not launch ANSYS. The evidence is pinned to
 `a095c4264eee5e1af3639da7507e2cee14b89d54`. Keep the existing evidence worktree.
 
-## Immediate next action: focused timestep histories
+## Current action: one further timestep comparison
+
+The owner has supplied the six focused figures and their metrics/provenance.
+The [history review](timestep-histories-review.md) records the result: close
+peaks, with later force/displacement differences still exceeding the waveform
+screen. The worst reported anchor differences occur at 0.7910 and 0.9555 s.
+An early-time check would miss them.
+
+One isolated T125 case is now prepared at 0.125 ms over the same complete 1 s.
+Use the [native run instructions and complete input ZIP](t125-run.md). It has
+8000 dynamic steps and retains the full solver and original load tables. No
+solver run, pass or wall-clock speed-up is claimed. Continue the independent
+analysis below while the owner runs it. New profile/long-record settings remain
+provisional until that comparison is reviewed.
+
+## Reproducing the completed focused figures
 
 Use the existing comparison data to locate the discrepancy before scheduling
 another long transient solve. This command produces six figures while retaining
@@ -32,15 +47,16 @@ git pull --ff-only
 
 Run the comparison only after the tests pass. Exit status 1 with a completed
 output and `review_required` remains the expected numerical-screen outcome,
-not a failure to create the figures. Return the six PNGs, `metrics.json` and
-`provenance.json` together. Keep the generated PDFs for the presentation.
+not a failure to create the figures. These figures, `metrics.json` and
+`provenance.json` have now been returned and reviewed; they need not be sent
+again. Keep the generated PDFs for the presentation.
 
 The six channels cover the well-matched displacement envelope, tensile and
 compressive stress envelopes, a sensitive bend displacement and both anchor
 Y-force increments. Inspect their differences near the newly reported maximum
 error times. This can guide a further refinement but cannot establish timestep
-convergence without evidence. A 0.125 ms full-record check remains a candidate,
-not a newly launched job. No fast modal solver is substituted without its own
+convergence without evidence. The 0.125 ms full-record check is prepared,
+but has not been launched by the assistant. No fast modal solver is substituted without its own
 accuracy check against the completed full-transient reference.
 
 ## Independent presentation analysis
