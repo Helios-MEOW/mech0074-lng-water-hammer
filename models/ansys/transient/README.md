@@ -1,6 +1,6 @@
 # Owner-run transient study
 
-**Current action:** use [run_refinements.mac](run_refinements.mac) for M64, H800 and T250, following [the folder and launch guide](../../../docs/part-b/stage-4/refinement-run.md). B32 is a completed reference and Z06 passed its declared zero-control screens; do not restart the original full batch for this increment.
+**Current action on this branch:** let the active M64 run finish, then evaluate the [modal acceleration candidate](../../../docs/part-b/stage-4/modal-acceleration.md) against completed full B32 before launching the remaining cases. It changes the numerical solution method and requires owner validation. The original [full refinement wrapper](run_refinements.mac) remains available, with its [original guide](../../../docs/part-b/stage-4/refinement-run.md); do not restart that batch over existing outputs.
 
 Prepare from the repository root with `python3 -m scripts.stage4.prepare_transient_study --modal-dir PATH --run-dir NEW_PATH`.
 The preparer reads completed modal exports, generates illustrative hydraulic histories and stages the native batch. It never starts ANSYS.
