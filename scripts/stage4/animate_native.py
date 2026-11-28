@@ -250,7 +250,11 @@ def render(data, field, args, output):
     movie = output / (field + ".mp4")
     slowdown = 1.0 / (args.fps * (data["time"][1] - data["time"][0]))
     try:
-        plot.open_movie(str(movie), framerate=args.fps, quality=9, codec="libx264")
+        # ImageIO defaults to multiples of 16 and rescales 1080 to 1088.
+        # Preserve full HD with the even dimensions required by yuv420p.
+        # This controls ImageIO's resize policy, not H.264's internal block size.
+        plot.open_movie(str(movie), framerate=args.fps, quality=9, codec="libx264",
+                        pixelformat="yuv420p", macro_block_size=2)
         plot.show(auto_close=False, interactive=False)
         for frame, time in enumerate(data["time"]):
             mesh.copy_from(surface(frame))
@@ -270,6 +274,8 @@ def render(data, field, args, output):
             "units": label, "peak_frame": peak_frame,
             "peak_physical_time_s": float(data["time"][peak_frame]),
             "frames": len(values), "playback_slowdown": float(slowdown),
+            "encoding": {"requested_frame_size_px": [1920, 1080], "codec": "libx264",
+                         "pixel_format": "yuv420p", "imageio_macro_block_size": 2},
             "range_basis": "All exported frames, not all native result sets",
             "association": "element-end envelope" if cell_field else "nodal values"}
 

@@ -6,10 +6,12 @@ resultants. Python/PyVista renders that smaller export on the owner's Arch
 computer. This route needs no ANSYS installation or DPF server on Arch and
 does not solve again. It avoids transferring or committing native result files.
 
-**Status:** source prepared; native export, regression tests and rendering await
-owner-local execution. The owner reported that mesh and hydraulic comparisons
-met the declared screens, while 30 of 56 timestep channels require review.
-Animations remain provisional. A completed export is not convergence acceptance.
+**Status:** B32 native export completed in MAPDL 2024 R1 with 401 frames,
+193 nodes and 192 elements. The supplied files passed structural inspection;
+the owner subsequently reported three completed local movies after the
+renderer cross-checks. Visual inspection and regression-test results remain
+pending. Mesh and hydraulic comparisons met the declared screens, while 30 of
+56 timestep channels require review. Animations remain provisional.
 
 ## What the pictures represent
 
@@ -130,6 +132,14 @@ absolute displayed value. The output path is printed and defaults to a fresh
 hashes, source revision, package versions, units, scale, frame times and limits.
 The PNG's time is recorded there: it is a **sampled** extremum, not necessarily
 the full-rate peak. Partial movies are marked unusable if rendering fails.
+
+The writer explicitly uses H.264 (`libx264`), `yuv420p` and ImageIO's
+`macro_block_size=2` resize policy to preserve the even 1920×1080 frame size.
+Earlier renders used ImageIO's default multiple-of-16 policy, which rescaled
+1080 rows to 1088 and issued a warning. Such movies can still be inspected;
+regenerate only the visualisation when exact 1080p delivery is needed. No new
+MAPDL export or structural solve is required. Encoding settings are recorded
+with each movie in the provenance file.
 
 Other combinations:
 
