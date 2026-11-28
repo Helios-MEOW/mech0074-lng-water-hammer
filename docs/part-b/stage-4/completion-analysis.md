@@ -1,0 +1,127 @@
+# Analysis while the thermal controls run
+
+All commands below run on the owner's Arch computer. They read acquired or
+previously prepared data; they do not launch ANSYS. The evidence is pinned to
+`a095c4264eee5e1af3639da7507e2cee14b89d54`. Keep the existing evidence worktree.
+
+```sh
+cd "$HOME/Projects/mech0074-lng-water-hammer"
+git switch Helios-MEOW/data-visualisation
+git pull --ff-only
+.venv/bin/python -m unittest discover -s tests -p 'test_stage4_modal_forcing.py'
+.venv/bin/python scripts/stage4/analyse_modal_forcing.py \
+  --evidence-root ../mech0074-stage4-evidence/results/incoming/stage4
+.venv/bin/python scripts/stage4/compare_responses.py \
+  --evidence-root ../mech0074-stage4-evidence/results/incoming/stage4 \
+  --groups design damping --formats pdf png
+```
+
+Use the same virtual environment as the successful 36-figure run. Dependencies
+are already declared in `requirements-visualisation.txt`. If the new numerical
+tests fail, retain their output and stop before interpreting the modal plots.
+The test source was prepared without execution in the assistant environment.
+
+The modal command produces 18 paired history/spectrum figures: six modes each
+for B32, S200 and L8, with `modal_metrics.csv`, `modal_metrics.json` and provenance.
+The second command produces the four design/damping comparisons, evaluates all
+56 channels per pair and draws the principal response histories. These are
+descriptive comparisons; neither command declares design acceptance.
+
+## What the modal figure means
+
+For signed, mass-normalised eigenvectors, $\phi_i^T M\phi_i=1$, the prepared
+modal load is
+
+$$Q_i(t)=\phi_i^T\Delta\mathbf f(t)
+=\sum_{j=1}^{4}\phi_i(\mathbf r_j)^T\Delta\mathbf F_j(t).$$
+
+Opposite global bend forces can reinforce a flexible mode. Their net resultant
+alone is therefore insufficient to assess vibration. The saved CSV already
+contains this projection; the new script does not regenerate pressures or
+rerun the structure. It pairs each mode with its own natural frequency in the
+appropriate geometry's frequency table. L8 mode numbers are not assumed to
+identify the same shapes as B32.
+
+For $N$ uniform native samples with step $h$, remove the signed mean only for
+the spectrum and apply the symmetric Hann window:
+
+$$w_n=\tfrac12\left[1-\cos\left(\frac{2\pi n}{N-1}\right)\right],
+\quad X_k=\sum_{n=0}^{N-1}w_n(Q_n-\bar Q)e^{-2\pi i kn/N}.$$
+
+The plotted one-sided amplitude is $A_k=2|X_k|/\sum_n w_n$, except at DC and
+the even-length Nyquist bin, where the factor two is omitted. Frequencies are
+$f_k=k/(Nh)$. This compensates coherent window gain for a sinusoid; a finite
+nonstationary transient remains dependent on window and record length. It is
+an amplitude spectrum, not a power spectral density or a Fourier transform in
+continuous-time units. No zero-padding, resampling or smoothing is used.
+
+The recorded bin spacing is $1/(Nh)$, while the first-to-last sample span is
+$(N-1)h$. Bin spacing does not equal the resolution of two nearby spectral
+features; the window broadens peaks. The main CSV reports the nearest spectral
+bin to each natural frequency, not an interpolated value exactly at it. The
+full spectrum is calculated; the figure displays up to the larger of 50 Hz and
+$1.5f_i$, limited by the sampled bandwidth.
+
+Frequency overlap is evidence of potential excitation, not proof of resonance
+or modal response participation. Under the existing linear model, a modal
+response would also depend on
+
+$$\hat\eta_i(\omega)=
+\frac{\hat Q_i(\omega)}{\omega_i^2-\omega^2+2\mathrm i\zeta_i\omega_i\omega}.$$
+
+This transfer relation explains the role of natural frequency and damping; the
+new script does not use it to replace the full transient response. It does not
+FFT the time-varying global stress maximum, whose material location can change.
+
+Primary implementation references, accessed 28 November 2026:
+[NumPy FFT conventions](https://numpy.org/doc/stable/reference/routines.fft.html)
+and [Hann-window definition](https://numpy.org/doc/stable/reference/generated/numpy.hanning.html).
+
+## Preserve the physical interpretation
+
+The default analysis covers the full saved one-second load record. For B32/L8,
+this includes the formal single-phase continuation after the recorded
+nonpositive-pressure event. A positive-pressure interval is not automatically
+phase-valid for LNG. Keep this qualification in the presentation caption or
+speaker notes, as requested, rather than adding overlays to the animation.
+
+An explicit `--end-time 0.2` creates a separate shortened-record analysis using
+only native samples at or before that time. It neither clips pressure nor
+certifies phase stability. A shorter record gives coarser frequency bins and
+cannot replace the complete-record comparison without explanation.
+
+## The timestep files are separate from the animation data
+
+`b32a01` contains the animation export. The 36-figure comparison reported the
+following output directory on the owner's Arch machine:
+
+```text
+/home/helios/Projects/mech0074-lng-water-hammer/runs/visualisation/stage4-20261128T212309999402Z
+```
+
+The files needed are **`metrics.json` and `provenance.json`** in that directory.
+No native RST, DB or animation frames are needed. `metrics.csv` is an alternative
+for the detailed metrics, but provenance should accompany it. If the directory
+was moved, locate candidates without rerunning the solver:
+
+```sh
+rg --files --hidden --no-ignore runs/visualisation -g 'metrics.json' -g 'metrics.csv' -g 'provenance.json'
+```
+
+Thirty of the 56 timestep channels were flagged. Review the actual waveform
+error, peak error, RMS difference, signed extrema and peak times together. Do
+not infer that 0.25 ms is accepted simply because it is finer, or change the
+screen after observing the results. A pairwise difference does not establish
+convergence order. This review controls the settings for further transient
+profile cases and the longer preferred-case run; it does not block thermal
+controls, existing-load spectra, or draft slides.
+
+## Presentation handoff
+
+The ready-to-edit four-slide content and speaker notes are in
+[presentation-draft.md](presentation-draft.md). Existing numerical statements
+are attributed to retained native summaries. Thermal, modal and timestep
+findings remain placeholders until their owner-local outputs are reviewed.
+The UCL template/current editable deck must be supplied before these contents
+can be placed into its actual slide masters. The teammate's reference deck is
+not the source of the model values used here.

@@ -17,6 +17,7 @@ This coursework studies how valve closure generates travelling pressure waves an
 | Prepare figures and animations | [Visualisation specification](docs/visualisation.md) |
 | Animate the actual loop from native results | [Citrix export and Arch rendering](docs/part-b/stage-4/native-animation.md) |
 | Compare completed response histories and export figures | [Local comparison suite](docs/part-b/stage-4/response-comparisons.md) and [notebook](notebooks/stage4_response_comparisons.ipynb) |
+| Finish thermal controls and presentation analysis | [Independent thermal runs](docs/part-b/stage-4/thermal-controls.md), [acquired-data analysis](docs/part-b/stage-4/completion-analysis.md) and [four-minute slide content](docs/part-b/stage-4/presentation-draft.md) |
 | Understand runtime and multicore options | [MAPDL performance](docs/part-b/stage-4/performance.md) |
 | Prepare the assessed ZIP or a later public release | [Publication and packaging](docs/publishing.md) |
 
