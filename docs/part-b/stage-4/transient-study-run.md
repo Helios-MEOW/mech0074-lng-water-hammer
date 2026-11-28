@@ -1,5 +1,7 @@
 # Combined owner-run Stage 4 transient study
 
+**Current owner checkpoint:** `b4trans03` has verified preparation inputs and a passing modal preflight, but its Z0 solve was interrupted at transient substep 166/200. Use the [Z0-only retry guide](transient-retry-run.md) next. It reuses the existing inputs without rerunning the preparation below. The full response batch remains pending.
+
 This package reuses the completed `b4modes01` exports. It handles the precisely identified old bend-CSV defect read-only; it neither edits the original exports nor repeats the modal solves. Preparation performs mode matching, checks the pressure calculation against an independent delayed-wave solution and generates one native batch.
 
 The source is prepared and reviewed, but the new computations, regression tests and ANSYS commands have not been executed by the assistant. The owner runs Python on Arch and ANSYS in the UCL session. The [LaTeX specification](transient-study.tex) states the equations, inputs, scope and acceptance criteria.
@@ -69,7 +71,7 @@ Upload the ZIP named in the script's `Prepared` message. It normally uses `b4tra
 
 The owner's `b4trans02` attempt completed the Z0 cold static solve but stopped before transient integration at `B4_TRANSIENT_FORCE_TABLE_INVALID`. The original guard mistakenly used a TABLE expression as an integer-row lookup. For a time table, that expression returns an interpolated load, so a zero-force table was incorrectly compared against a nonzero time. The corrected preparer retains the guard and checks ARRAY copies of the stored columns. [The received startup record](../../../results/selected/stage4/transient-02-startup/README.md) records the scope and evidence.
 
-Pull the updated branch, retain `b4trans02`, and prepare a fresh folder such as `b4trans03` using the existing extracted modal input folder. Copy the complete new folder to Citrix and run its driver there. No modal solve is repeated. The corrected native checks still require owner execution; a source fix is not a transient pass.
+That recovery has now been executed in `b4trans03`: the corrected table guard passes and transient integration starts. All 119 prepared inputs match the manifest, and the owner modal report passes. The run is nevertheless incomplete at substep 166/200. Retain both earlier folders and follow the [focused retry instructions](transient-retry-run.md); no new preparation or modal solve is required. The [received interrupted record](../../../results/selected/stage4/transient-03-interrupted/README.md) distinguishes completed checks from the missing zero-control acceptance.
 
 ## Interpretation and next decision
 
