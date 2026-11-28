@@ -211,7 +211,7 @@ def render(data, field, args, output):
     mesh = surface(0)
     # Separate viewports keep the camera-fitted scene out of the text bands.
     # There is still only one pipe scene; the other rows hold annotations.
-    row_weights = [0.14, 0.65, 0.21]
+    row_weights = [0.12, 0.74, 0.14]
     plot = pv.Plotter(off_screen=True, window_size=(1920, 1080),
                       shape=(3, 1), row_weights=row_weights, border=False)
     plot.set_background("white")
@@ -245,15 +245,12 @@ def render(data, field, args, output):
     plot.subplot(2, 0)
     # Explicitly reuse the pipe mapper so colours and physical limits agree.
     plot.add_scalar_bar(title="", mapper=pipe_actor.mapper, vertical=False,
-                         position_x=0.25, position_y=0.48, width=0.50, height=0.20,
+                         position_x=0.25, position_y=0.26, width=0.50, height=0.30,
                          label_font_size=22, n_labels=5, font_family="times",
                          bold=False, color="black", fmt="%.3g", interactive=False)
-    # Footer-local coordinates leave separate bands for the title, ticks and notes.
-    text_at(label, 0.5, 0.84, 20, "center")
-    detail = "Element-end envelope; uniform around each display section" if cell_field else "Nodal values; colours use unamplified displacement"
-    text_at(f"Grey outline: {reference_label} | {detail}", 0.5, 0.30, 16, "center")
-    text_at("PROVISIONAL: timestep review pending | Illustrative network; phase stability unverified",
-            0.5, 0.10, 16, "center", "#7a2525")
+    # Interpretation and validity captions belong on the presentation slide.
+    # Keep the colour-bar title clear of its ticks in the smaller footer.
+    text_at(label, 0.5, 0.76, 20, "center")
     plot.subplot(1, 0)
     plot.add_axes(xlabel="x", ylabel="y", zlabel="z", color="black",
                   label_size=(0.32, 0.14), viewport=(0.025, 0.04, 0.16, 0.36))
@@ -310,13 +307,9 @@ def render(data, field, args, output):
         plot.show(auto_close=False, interactive=False)
         for frame, time in enumerate(data["time"]):
             mesh.copy_from(surface(frame))
-            cutoff = data["spec"]["nonpositive_pressure_time_s"]
-            beyond = cutoff is not None and time >= cutoff
             plot.subplot(0, 0)
             text_at(f"Physical time: {time:.4f} s | Playback slowed {slowdown:.3g}x",
                     0.04, 0.40, 16, name="clock")
-            text_at("Beyond nonpositive-pressure event: formal continuation" if beyond else "",
-                    0.5, 0.10, 14, "center", "#7a2525", name="phase")
             plot.subplot(1, 0)
             plot.write_frame()
             if frame == peak_frame:
@@ -332,10 +325,18 @@ def render(data, field, args, output):
             "camera_position": camera_position,
             "camera_controls": {"view": args.view, "azimuth_deg": args.azimuth,
                                 "elevation_deg": args.elevation},
-            "layout": {"rows": ["header", "pipe", "colour_bar_and_captions"],
+            "layout": {"rows": ["header", "pipe", "colour_bar"],
                        "row_weights": row_weights, "axis_title_font_size": axis_title_size,
                        "axis_tick_font_size": axis_tick_size,
                        "axis_screen_size": axis_screen_size},
+            "external_caption_context": {
+                "reference_outline": reference_label,
+                "colour_values": "Unamplified physical values",
+                "stress_surface": "Element-end envelope, not a resolved wall-stress contour" if cell_field else None,
+                "nonpositive_pressure_time_s": data["spec"]["nonpositive_pressure_time_s"],
+                "interpretation": "Illustrative single-phase model; full record includes formal continuation; phase stability unverified",
+                "numerical_status": "Provisional; timestep review pending",
+                "placement": "Reference, provisional and phase-event captions omitted from figure at owner's request"},
             "motion_components": ["x", "y", "z"], "field_controls_colour_only": True,
             "display_surface": "Shared rings at native nodes; 48 quads per element; lighting off",
             "range_basis": "All exported frames, not all native result sets",

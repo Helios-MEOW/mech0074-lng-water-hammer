@@ -209,16 +209,21 @@ out-of-plane motion is added to make it more visible.
 
 The grey outline is the reference tube silhouette. Its visible portions depend
 on occlusion and the actual displacement. Offset labels with leader lines
-identify both anchors. A single pipe scene occupies the middle 65% of the frame;
-the top 14% holds the heading, clock and motion description, and the bottom 21%
-holds the colour bar and captions. These are separate non-overlapping rendering
+identify both anchors. A single pipe scene occupies the middle 74% of the frame;
+the top 12% holds the heading, clock and motion description, and the bottom 14%
+holds the colour bar and its title. These are separate non-overlapping rendering
 viewports, so fitting the upright model cannot push its coordinate frame across
-the colour bar. The footer separates its title, tick labels, reference caption
-and provisional note. Axis titles use font size 28 and ticks size 22, with an
+the colour bar. The footer separates the bar title and tick labels. The three
+annotations beginning "Grey outline", "PROVISIONAL" and "Beyond nonpositive-pressure"
+are omitted from the figure at the owner's request; their interpretation belongs
+in the presentation caption or accompanying discussion. Axis titles use font
+size 28 and ticks size 22, with an
 explicit VTK-version-aware screen-size setting; the orientation triad is larger
 too. The colour bar uses the pipe actor's mapper, preserving its physical scale.
 Camera position, layout and the inclusion of all three motion components are
-stored in provenance.
+stored in provenance. Each movie also records `external_caption_context`,
+including the reference state, stress interpretation, nonpositive-pressure
+time and pending numerical review, so removing overlays does not discard context.
 
 PyVista uses the local graphics stack; ImageIO/FFmpeg writes the movies. No
 browser, cloud service or solver connection is used. If off-screen rendering
@@ -279,9 +284,12 @@ The current CLI prepares single-case movies, not a quantitative side-by-side
 case comparison.
 
 Solver timestamps are converted once: $t=t_{\mathrm{solver}}-0.001\,\mathrm{s}$.
-At and after the configured first nonpositive-pressure time, the video explicitly
-labels the formal continuation. Earlier positive pressure does not validate
-LNG phase stability. The provisional timestep label remains throughout.
+The configured first nonpositive-pressure time is retained in provenance rather
+than overlaid on the video. The complete record includes formal single-phase
+continuation beyond that event; earlier positive pressure does not validate LNG
+phase stability. Timestep review remains pending. State these qualifications
+in the presentation caption or accompanying discussion, together with the
+reference outline and deformation scale where needed.
 
 ## Software references
 
