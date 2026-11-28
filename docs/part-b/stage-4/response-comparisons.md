@@ -60,6 +60,10 @@ folder outside the evidence directory. No data are downloaded by the suite.
   resultant; all 56 channels per pair are assessed regardless of plot selection.
 - `--groups convergence design damping`: include all seven comparisons.
 - `--formats pdf png` or `--dpi 300`: change export formats or raster resolution.
+- `--comparisons timestep`: select only that comparison within the chosen groups.
+- `--channels anchor1.df_y global.sigma_max`: plot only the named channels,
+  overriding the key-figure subset unless `--figures none` is set. All 56
+  channels still receive numerical metrics and retain their existing screens.
 
 Exit code 0 means generation completed and selected convergence channels were
 within the declared screens. It is not final engineering acceptance. Code 1
@@ -128,6 +132,11 @@ differences are left blank; the absolute screen is used. The configuration's
 absolute tolerances are $10^{-7}$ m, 1 N, 1 N m and 100 Pa. These are explicit
 project screening choices, not material allowables. The 1 N m moment tolerance
 and waveform screen extend the earlier peak-only screening protocol.
+
+`max_difference_time_s` locates the largest absolute difference on the common
+native time grid, accompanied by the two signed values at that instant. Ties
+use the first occurrence. Identical histories have no distinguished error time
+and these three fields are null. This time can differ from both peak times.
 
 The unit conversion to mm, kN, kN m and MPa occurs only for plotting. Metrics
 remain in SI. For anchor increments, compute the vector difference first:

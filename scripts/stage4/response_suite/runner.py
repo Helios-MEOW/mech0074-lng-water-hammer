@@ -59,7 +59,8 @@ def _validate_config(config):
 
 
 def run_suite(evidence_root: Path, output: Path | None = None, config_path: Path = DEFAULT_CONFIG,
-              groups=("convergence",), figure_level="key", formats=("pdf", "svg", "png"), dpi=600) -> dict:
+              groups=("convergence",), figure_level="key", formats=("pdf", "svg", "png"), dpi=600,
+              comparisons=None, channels=None) -> dict:
     """Run explicitly on the owner's computer. Never imports a solver interface."""
     evidence_root, config_path = Path(evidence_root).resolve(), Path(config_path).resolve()
     config_raw = config_path.read_bytes()
@@ -72,6 +73,11 @@ def run_suite(evidence_root: Path, output: Path | None = None, config_path: Path
     if not formats or set(formats) - {"pdf", "svg", "png"} or dpi < 72:
         raise EvidenceError("Supported formats: pdf, svg, png; dpi must be at least 72")
     pairs = [p for p in config["comparisons"] if p["kind"] in groups]
+    if comparisons is not None:
+        unknown = set(comparisons) - {p["id"] for p in pairs}
+        if unknown:
+            raise EvidenceError("Comparisons absent from selected groups: " + ", ".join(sorted(unknown)))
+        pairs = [p for p in pairs if p["id"] in comparisons]
     if not pairs:
         raise EvidenceError("No comparisons selected")
     names = list(dict.fromkeys(p[k] for p in pairs for k in ("baseline", "reference")))
@@ -82,11 +88,14 @@ def run_suite(evidence_root: Path, output: Path | None = None, config_path: Path
         match_locations(b, r, pair["kind"], config["settings"]["coordinate_atol_m"])
         if set(b.series) != set(r.series):
             raise EvidenceError("Cases do not contain the same response channels")
+        if channels is not None and set(channels) - set(b.series):
+            raise EvidenceError("Unknown plot channels: " + ", ".join(sorted(set(channels) - set(b.series))))
         for key, series in b.series.items():
             metric, difference = compare_series(series, r.series[key], config["settings"], pair["kind"])
             metric = {"comparison": pair["id"], "kind": pair["kind"], "baseline": b.name, "reference": r.name, **metric}
             rows.append(metric)
-            if figure_level == "all" or (figure_level == "key" and series.key_figure):
+            draw = (key in channels) if channels is not None else (figure_level == "all" or series.key_figure)
+            if figure_level != "none" and draw:
                 plot_jobs.append((b, r, key, metric, difference, pair))
     # No output is created until all required inputs and comparisons validate.
     stamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%S%fZ")
@@ -123,7 +132,9 @@ def run_suite(evidence_root: Path, output: Path | None = None, config_path: Path
         "declared_evidence_commit": config["evidence_commit"], "observed_evidence_checkout_commit": _git_revision(evidence_root),
         "input_identities": {name: cases[name].provenance for name in names},
         "versions": versions, "platform": platform.platform(),
-        "settings": {"groups": list(groups), "figure_level": figure_level, "formats": list(formats), "png_dpi": dpi},
+        "settings": {"groups": list(groups), "figure_level": figure_level, "formats": list(formats), "png_dpi": dpi,
+                     "comparison_ids": [p["id"] for p in pairs],
+                     "plot_channels": list(channels) if channels is not None else None},
         "processing": "SI calculations; no smoothing, interpolation, phase alignment or solver calls. Common native times for differences; all native samples for peaks.",
         "interpretation": "Pairwise numerical screens only; no asymptotic-convergence, physical-validation or design-code claim.",
         "thermal_controls": "TH6/TH8 controls are outside this pinned transient evidence dataset. Consult the separate thermal review; combined cold loads here do not isolate thermal accommodation.",
@@ -173,11 +184,14 @@ def main(argv=None) -> int:
     parser.add_argument("--output", type=Path, help="New directory only; default is a timestamped runs/visualisation folder")
     parser.add_argument("--groups", nargs="+", choices=["convergence", "design", "damping"], default=["convergence"])
     parser.add_argument("--figures", choices=["key", "all", "none"], default="key")
+    parser.add_argument("--comparisons", nargs="+", help="Comparison IDs within the selected groups, e.g. timestep")
+    parser.add_argument("--channels", nargs="+", help="Explicit plot channels; all channels still receive numerical metrics")
     parser.add_argument("--formats", nargs="+", choices=["pdf", "svg", "png"], default=["pdf", "svg", "png"])
     parser.add_argument("--dpi", type=int, default=600)
     args = parser.parse_args(argv)
     try:
-        result = run_suite(args.evidence_root, args.output, args.config, args.groups, args.figures, args.formats, args.dpi)
+        result = run_suite(args.evidence_root, args.output, args.config, args.groups, args.figures, args.formats, args.dpi,
+                           args.comparisons, args.channels)
     except (EvidenceError, OSError, ValueError, KeyError) as exc:
         parser.exit(2, f"Comparison stopped: {exc}\n")
     print(json.dumps(result, indent=2))

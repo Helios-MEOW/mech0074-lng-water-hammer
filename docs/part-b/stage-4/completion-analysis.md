@@ -9,6 +9,44 @@ All commands below run on the owner's Arch computer. They read acquired or
 previously prepared data; they do not launch ANSYS. The evidence is pinned to
 `a095c4264eee5e1af3639da7507e2cee14b89d54`. Keep the existing evidence worktree.
 
+## Immediate next action: focused timestep histories
+
+Use the existing comparison data to locate the discrepancy before scheduling
+another long transient solve. This command produces six figures while retaining
+metrics for all 56 timestep channels. The new `max_difference_time_s` field and
+the signed values at that instant distinguish the worst waveform discrepancy
+from the times of the response peaks. No tolerances are relaxed.
+
+```sh
+cd "$HOME/Projects/mech0074-lng-water-hammer"
+git switch Helios-MEOW/data-visualisation
+git pull --ff-only
+.venv/bin/python -m unittest discover -s tests -p 'test_stage4_response_suite.py'
+.venv/bin/python scripts/stage4/compare_responses.py \
+  --evidence-root ../mech0074-stage4-evidence/results/incoming/stage4 \
+  --comparisons timestep \
+  --channels global.du global.sigma_min global.sigma_max \
+    bend1.du_y anchor1.df_y anchor2.df_y \
+  --formats pdf png
+```
+
+Run the comparison only after the tests pass. Exit status 1 with a completed
+output and `review_required` remains the expected numerical-screen outcome,
+not a failure to create the figures. Return the six PNGs, `metrics.json` and
+`provenance.json` together. Keep the generated PDFs for the presentation.
+
+The six channels cover the well-matched displacement envelope, tensile and
+compressive stress envelopes, a sensitive bend displacement and both anchor
+Y-force increments. Inspect their differences near the newly reported maximum
+error times. This can guide a further refinement but cannot establish timestep
+convergence without evidence. A 0.125 ms full-record check remains a candidate,
+not a newly launched job. No fast modal solver is substituted without its own
+accuracy check against the completed full-transient reference.
+
+## Independent presentation analysis
+
+The following commands may run while the timestep plots are being reviewed:
+
 ```sh
 cd "$HOME/Projects/mech0074-lng-water-hammer"
 git switch Helios-MEOW/data-visualisation

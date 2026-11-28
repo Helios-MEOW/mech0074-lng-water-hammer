@@ -28,6 +28,21 @@ def series(values, times=None, unit="m"):
 
 
 class ComparisonTests(unittest.TestCase):
+    def test_largest_waveform_error_is_located_separately_from_peak(self):
+        metric, _ = compare_series(series([0, 2, .5, 0], [0, 1, 2, 3]),
+                                   series([0, 2, 1, 0], [0, 1, 2, 3]), SETTINGS, "convergence")
+        self.assertEqual(metric["peak_error_percent"], 0)
+        self.assertEqual(metric["baseline_peak_time_s"], 1)
+        self.assertEqual(metric["max_difference_time_s"], 2)
+        self.assertEqual(metric["baseline_at_max_difference_SI"], .5)
+        self.assertEqual(metric["reference_at_max_difference_SI"], 1)
+
+    def test_identical_histories_have_no_distinguished_error_time(self):
+        metric, _ = compare_series(series([0, 1, 0]), series([0, 1, 0]), SETTINGS, "convergence")
+        self.assertIsNone(metric["max_difference_time_s"])
+        self.assertIsNone(metric["baseline_at_max_difference_SI"])
+        self.assertIsNone(metric["reference_at_max_difference_SI"])
+
     def test_known_amplitude_error(self):
         metric, difference = compare_series(series([0, 0.99, 0]), series([0, 1, 0]), SETTINGS, "convergence")
         self.assertAlmostEqual(metric["waveform_error_percent"], 1)

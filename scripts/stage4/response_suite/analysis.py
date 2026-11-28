@@ -216,6 +216,7 @@ def compare_series(base: Series, reference: Series, settings: dict, kind: str) -
     allowed = max(absolute_tol, relative_tol * amplitude)
     pb, pr = int(np.argmax(abs(b))), int(np.argmax(abs(r)))
     absolute_error = float(np.max(abs(difference)))
+    difference_index = int(np.argmax(abs(difference)))
     peak_error = float(abs(abs(b[pb]) - abs(r[pr])))
     rms_error = float(np.sqrt(np.mean(difference**2)))
     passed = absolute_error <= allowed and peak_error <= allowed
@@ -224,6 +225,9 @@ def compare_series(base: Series, reference: Series, settings: dict, kind: str) -
         "reference_amplitude_SI": amplitude, "allowed_absolute_difference_SI": allowed,
         "normalization": "reference_amplitude" if relative_resolved else "absolute_tolerance_only",
         "max_absolute_difference_SI": absolute_error, "rms_difference_SI": rms_error,
+        "max_difference_time_s": float(base.time[difference_index]) if absolute_error > 0 else None,
+        "baseline_at_max_difference_SI": float(b[difference_index]) if absolute_error > 0 else None,
+        "reference_at_max_difference_SI": float(r[idx[difference_index]]) if absolute_error > 0 else None,
         "waveform_error_percent": 100 * absolute_error / amplitude if relative_resolved else None,
         "rms_error_percent": 100 * rms_error / amplitude if relative_resolved else None,
         "peak_error_percent": 100 * peak_error / amplitude if relative_resolved else None,
