@@ -1,36 +1,60 @@
-# MECH0074 — LNG water hammer and expansion-loop dynamics
+# LNG water hammer and expansion-loop dynamics
 
-Reproducible coursework models for pressure waves, liquid-filled pipe vibration, cryogenic contraction and transient structural response.
+UCL MECH0074 — Engineering in Extreme Environments, 2026/27.
 
-## Status
+This coursework studies how valve closure generates travelling pressure waves and how those waves excite a cold, liquid-filled expansion loop. We examine loop motion, anchor loads, nominal longitudinal stress and the effects of closure time and loop dimensions.
 
-Part B is being developed stage by stage. Read the [branch map and local-execution agreement](docs/part-b/WORKFLOW.md) before working. The current B1 increment documents the model and analytical predictions; it does not supply newly executed simulation results. B2/B3 are prepared as work branches. Existing B4 prototype work is retained on its own branch and must be assessed on its recorded evidence.
+**Status: coursework in progress.** This branch contains the current Stage 4 implementation, selected owner-run evidence and preparation for a future release. It is not a validated LNG design tool or a piping-code compliance assessment. The repository remains private.
 
-The owner runs all simulations, tests and document builds locally. Presentation preparation remains deferred until results exist.
+## Start here
 
-Current B4 checkpoint: [the owner-run B32 reference is complete](results/selected/stage4/transient-b32-01/README.md), following the scoped Z06 zero-control acceptance. Next are [separate mesh, hydraulic-grid and structural-time-step comparisons](docs/part-b/stage-4/refinement-run.md). Numerical response convergence and physical LNG validity are not established. Read the [current guide](docs/part-b/stage-4/README.md), [LaTeX formulation](docs/part-b/stage-4/formulation.tex) and [input contract](docs/part-b/stage-4/input-contract.md) for scope. All reported numerical results are owner-generated; no assistant-hosted computation accompanies this increment.
-
-## Layout
-
-| Path | Purpose |
+| Reader | Entry point |
 | --- | --- |
-| `configs/` | Supplied parameters and explicitly unresolved inputs |
-| `src/hydraulics/` | One-dimensional pressure-wave solver |
-| `src/coupling/` | Hydraulic-station mapping and pressure-to-force transfer |
-| `src/postprocessing/` | Modal, convergence and design comparisons |
-| `models/abaqus/` | Model generation, job control and output extraction |
-| `notebooks/` | Optional local Jupyter entry points |
-| `tests/` | Analytical benchmarks and numerical checks |
-| `docs/` | Setup, assumptions, verification and provenance |
-| `results/selected/` | Small, reviewed outputs with run metadata |
-| `runs/` | Local generated jobs and large results; ignored by Git |
+| Understand equations, implementation and software choices | [Stage 4 walkthrough notebook](notebooks/stage4_model_walkthrough.ipynb) |
+| Find the right branch and contribution route | [Branch guide](docs/BRANCHES.md) |
+| Install the local reading/plotting environment | [Setup](docs/setup.md) |
+| Run or review Stage 4 | [Stage 4 guide](docs/part-b/stage-4/README.md) and [refinement instructions](docs/part-b/stage-4/refinement-run.md) |
+| Prepare figures and animations | [Visualisation specification](docs/visualisation.md) |
+| Understand runtime and multicore options | [MAPDL performance](docs/part-b/stage-4/performance.md) |
+| Prepare the assessed ZIP or a later public release | [Publication and packaging](docs/publishing.md) |
 
-Start with [setup](docs/setup.md), [assumptions](docs/assumptions.md) and [verification](docs/verification.md).
+## Coursework structure
 
-## Development
+| Part | Purpose | Dependency |
+| --- | --- | --- |
+| A | Literature review and physical context | Can proceed independently; informs final interpretation |
+| B1 — pressure waves | Pressure rise, propagation, reflection and forcing frequencies | Supplies pressure histories and hydraulic stations |
+| B2 — cantilever verification | Verify the fluid-filled structural formulation on a simpler beam | Informs B3 |
+| B3 — loop modes | Establish geometry, restraints, mode shapes and frequencies | Supplies B4 structural model and modal diagnostics |
+| B4 — cold and transient response | Apply travelling bend loads and compare two modifications | Requires hydraulics and structural evidence |
 
-Use task branches and review changes before merging into `main`. Record the model inputs, software versions and commit for each run. Do not commit credentials or licence files. Do not delete branches or rewrite shared history without explicit agreement.
+B4 currently uses an **explicit illustrative 100 m hydraulic network**, not a confirmed team network. Its lossless single-phase pressure becomes nonpositive at about 0.201 s in the baseline. Full-record responses remain formal model responses; positive pressure before that event does not establish LNG phase stability.
 
-## Submission
+## Active implementation and evidence
 
-GitHub is the development record. The brief also requires a reproducible ZIP uploaded to Moodle; see [submission](docs/submission.md). No open-source licence has been assigned to this coursework repository.
+The active path is Python preparation → native ANSYS Mechanical APDL macros → native CSV/results → local review and visualisation. Python checks modal handoffs, calculates the illustrative characteristic solution, maps bend loads and records input identities. MAPDL 2024 R1 performs the full structural transient. PyMAPDL is an optional interface to the same solver; the selected evidence does not establish a production PyMAPDL transient launch.
+
+Z06 passed its three declared zero-surge screens. [B32 completed the forced solve and exports](results/selected/stage4/transient-b32-01/README.md). Response refinement, damping sensitivity and design conclusions require their own evidence. Completion is not convergence or physical validation.
+
+## Repository map
+
+| Path | Contents |
+| --- | --- |
+| `configs/` | Teaching inputs and explicit assumptions |
+| `scripts/stage4/` | Preparation, checks and optional owner-run automation |
+| `models/ansys/` | Current native static/modal/transient macros and guards |
+| `src/coupling/`, `examples/stage4/` | Earlier modal/CSV and Abaqus-interface prototypes; not the production MAPDL response |
+| `src/hydraulics/`, `src/postprocessing/` | Reserved scaffold; current B4 hydraulics is in `scripts/stage4/transient_inputs.py` |
+| `notebooks/` | Explanatory notebook and local plotting entry point |
+| `tests/` | Owner-run regression checks |
+| `docs/` | Derivations, execution guides and evidence interpretation |
+| `results/selected/` | Deliberately retained small outputs with provenance |
+| `runs/` | Ignored local jobs, figures and large native results |
+
+## Reproduction and contribution
+
+Use Python 3.10+ for the existing source syntax; see [setup](docs/setup.md). The notebook can be read without execution. Optional cells run on the owner's machine and never launch ANSYS. Simulations, numerical analysis, tests and document builds remain owner-run; no hosted computation or automatic workflow is configured.
+
+Read [main/AGENTS.md](https://github.com/Helios-MEOW/mech0074-lng-water-hammer/blob/main/AGENTS.md) and the [working agreement](docs/part-b/WORKFLOW.md). Use task branches, retain provenance and obtain owner approval before merging. GitHub currently reports `main` as unprotected; see the branch guide for the enforcement limitation.
+
+No open-source licence has been assigned. Keep credentials, licence configuration, installers and unapproved third-party material out of a public release. GitHub does not replace the assessed Moodle ZIP; see [publication and packaging](docs/publishing.md).

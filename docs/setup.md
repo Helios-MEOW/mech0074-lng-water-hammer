@@ -1,30 +1,51 @@
-# Setup and implementation sequence
+# Local setup
 
-## Computing
+Read the [working agreement](part-b/WORKFLOW.md). The owner runs simulations, numerical analysis, tests, notebooks and document builds. Source preparation does not execute or validate the model. The owner-selected UCL Windows ANSYS session through Citrix is authorised; Citrix is the display/access client.
 
-Read [the Part B working agreement](part-b/WORKFLOW.md) first. All simulations, tests, notebooks, post-processing and document builds are executed by the owner on their own computer. The assistant prepares and reviews files and commands. Do not use Colab, hosted notebooks, GitHub Actions or assistant/cloud runtimes for execution.
+## Read and plot
 
-The initial B1 implementation is planned in MATLAB. Python can support independent checking when deliberately introduced and run locally. Structural work will use the owner's available licensed ANSYS installation; older Abaqus material remains an unselected alternative, not a completed ANSYS model.
+The explanatory notebook renders on GitHub without installation. For its optional cells, from the repository root on Linux:
 
-Record the installed MATLAB, Python and structural-solver versions when each is first used. Add dependencies alongside the implementation that needs them. A documentation-only increment does not require numerical dependencies to be installed.
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements-visualisation.txt
+python -m jupyterlab notebooks/stage4_model_walkthrough.ipynb
+```
 
-## Current sequence
+Python 3.10+ is required by existing source syntax. The dependency file is an installation specification, not a tested lockfile. Record actual versions locally:
 
-1. Derive the B1 100 m acoustic benchmark, record assumptions and analytical expectations.
-2. Explain and implement the characteristic update in a separate increment.
-3. Have the owner execute B1 locally; review boundary, waveform, resolution and frequency checks.
-4. Derive and verify B2 liquid-filled cantilever behaviour and candidate structural elements.
-5. Define and verify B3 loop geometry, supports and modes.
-6. Verify B4 pressure-to-force transfer, then compare cold-loop transient cases.
+```bash
+mkdir -p runs/visualisation-environment
+python --version > runs/visualisation-environment/python.txt
+python -m pip freeze > runs/visualisation-environment/requirements-resolved.txt
+git rev-parse HEAD > runs/visualisation-environment/source-commit.txt
+```
 
-Stages can be prepared independently where their inputs permit, but each numerical conclusion must be supported by local execution evidence.
+On Windows create the environment with `py -m venv .venv` and activate `.venv\Scripts\Activate.ps1`. Jupyter runs on the machine reading/plotting data, which need not be the solver host.
 
-## Structural formulation
+## Current solver path
 
-Fluid added mass, pipe bending and bend flexibility require explicit checks. Element selection, mesh refinement, time-step refinement and modal truncation are separate decisions. Historical Abaqus candidate notes do not select an ANSYS element or justify a mesh. Do not transfer settings from a different material or loading problem without a new justification.
+Use [the native MAPDL guide](part-b/stage-4/README.md) and the specific case instructions. The recorded solver is Mechanical APDL 2024 R1 through the university licence. Use a fresh working folder on the solver host; preserve the startup banner, inputs, output and all error files. Copy native results to durable owner storage after normal exit.
 
-## Interfaces
+For a new study only:
 
-Hydraulics must export time_s, station_m and a declared pressure quantity in Pa.
-Load mapping must preserve station travel times and declare axes, signs, force units and steady/transient separation.
-Structural results must declare node/section identifiers, coordinate frame, units and whether values include the steady baseline.
+```bash
+python -m scripts.stage4.prepare_transient_study --modal-dir /absolute/path/to/complete-modal-run --run-dir /absolute/path/to/new-study
+```
+
+This requires the complete modal handoff and its contract, writes preparation/provenance files and does not launch ANSYS. Selected Git evidence is not necessarily a complete executable run folder. **Reuse existing b4trans03 preparation for the current refinement run; do not regenerate it because documentation was added.**
+
+PyMAPDL optionally controls the same solver. Install `requirements-stage4-ansys.txt` on an authorised host with MAPDL access. The existing cooldown/verification runners expose `--nproc` and select SMP; they are not general transient launchers. See [performance](part-b/stage-4/performance.md) for a native 1/2/4-core trial.
+
+## Other implementations and checks
+
+B1 MATLAB work remains on its branch. Current B4 lossless hydraulics is Python. Earlier `src/coupling/` modal/Abaqus examples use different CSV and normalisation contracts; read those before reuse. Abaqus is not a dependency of the current native run.
+
+Run relevant regression checks locally when changing their implementation, for example:
+
+```bash
+python -m unittest discover -s tests -p 'test_stage4_transient_inputs.py'
+```
+
+Record the actual outcome. Source/JSON inspection establishes structure only. No solver, numerical checker, regression suite, notebook execution or LaTeX build accompanied this documentation increment.

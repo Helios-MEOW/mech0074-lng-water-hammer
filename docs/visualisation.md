@@ -1,0 +1,23 @@
+# Stage 4 visualisation specification
+
+Consume immutable owner-generated exports; keep plotting separate from solving. The notebook supplies an initial local plot cell. Remaining figures await their required exports.
+
+| Figure | Input | Purpose and conventions |
+| --- | --- | --- |
+| Loop/cold state | Native geometry and cold displacement | Axes, restraints, negative-Z gravity, warm/cold reference and deformation scale |
+| Bend pressures/forces | `*_Pressure.csv`, eight force tables | Hydraulic stations, local arrival times; Pa/MPa versus N/kN; absolute versus incremental pressure |
+| Baseline response | `*_History.csv`, `*_BendMotion.csv` | Total versus cold-relative motion, mm, physical peak time and location where recoverable |
+| Anchor demand | `*_Anchors.csv` | Signed components and resultant; anchor identity; total versus initial-state increment |
+| Nominal stress | `*_History.csv` | Signed longitudinal extrema in MPa; not von Mises or code stress |
+| Numerical comparisons | B32 versus M64, H800, T250 | Separate mesh, hydraulic and structural-step effects; histories and peak changes |
+| Damping/design | B32, D005/D020, S200/L8, TH6/TH8 | Sensitivity and thermal-only metrics remain distinct; ranking follows reviewed evidence |
+| Modal forcing | `*_ModalForcing.csv`, matching modes | Signed projections, normalisation, natural frequencies and declared spectral convention |
+| Animation | Native `.rst` and geometry | Physical time, source case, units, deformation scale; total or incremental motion explicitly stated |
+
+Native response `Time_s` already excludes the 0.001 s initialization offset. Force-table `Solver_time_s` includes it. Never subtract twice. Native mass-normalised modal-force columns use `N_per_sqrt_kg`; earlier prototype CSVs use a different modal convention.
+
+For spectra state sample spacing, sample count, detrending, window, one/two-sided scaling and bins. Exact DFT bin spacing is `1/(N*dt)`; last-minus-first time is `(N-1)*dt`. Distinguish forcing spectra from response spectra; frequency coincidence alone does not establish resonance.
+
+Prefer vector PDF/SVG for static charts and labelled PNGs for slides. Use line styles as well as colour, consistent comparison axes and restrained precision. Show unsmoothed traces first; document filtering/resampling, and retain raw data for peak/convergence checks.
+
+Record source revision, input hashes, software versions, units, case, baseline, time origin and processing for each selected figure. Keep unreviewed outputs under `runs/visualisation/`. The baseline nonpositive-pressure event near 0.201 s is a model-breakdown indicator, not a calculated LNG saturation boundary. Retain this qualification when showing full-record formal responses.

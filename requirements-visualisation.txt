@@ -1,0 +1,5 @@
+# Owner-local notebook reading and plotting; no solver included.
+# Record exact resolved versions with each run. This is not a lockfile.
+jupyterlab
+numpy
+matplotlib
