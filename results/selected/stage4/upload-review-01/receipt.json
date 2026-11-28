@@ -1,0 +1,2112 @@
+{
+  "status": "received_completion_and_file_integrity_reviewed_numerical_acceptance_pending",
+  "review_date": "2026-11-28",
+  "source": {
+    "repository": "Helios-MEOW/mech0074-lng-water-hammer",
+    "branch": "Helios-MEOW/b4-run-evidence",
+    "commit": "a095c4264eee5e1af3639da7507e2cee14b89d54"
+  },
+  "basis": "Native solver text and CSV structure inspection; Git blob identity against previously supplied CSVs. No simulation or numerical convergence checker executed.",
+  "inventory": {
+    "total_files": 1361,
+    "run_files": 1358,
+    "run_folders": 23,
+    "bytes_including_intake_setup": 125793668,
+    "groups": {
+      "(intake setup)": {
+        "files": 3,
+        "bytes": 5451,
+        "status": [],
+        "manifests": []
+      },
+      "B4_cooldown01": {
+        "files": 14,
+        "bytes": 58814,
+        "status": [],
+        "manifests": []
+      },
+      "B4_run02": {
+        "files": 24,
+        "bytes": 580161,
+        "status": [],
+        "manifests": []
+      },
+      "D005": {
+        "files": 41,
+        "bytes": 5285866,
+        "status": [
+          "D005T_RunStatus.csv",
+          "D005_only_progress.txt"
+        ],
+        "manifests": []
+      },
+      "D020": {
+        "files": 41,
+        "bytes": 5286598,
+        "status": [
+          "D020T_RunStatus.csv",
+          "D020_only_progress.txt"
+        ],
+        "manifests": []
+      },
+      "L8": {
+        "files": 41,
+        "bytes": 5301574,
+        "status": [
+          "L8T_RunStatus.csv",
+          "L8_only_progress.txt"
+        ],
+        "manifests": []
+      },
+      "S200": {
+        "files": 42,
+        "bytes": 5372599,
+        "status": [
+          "S200T_RunStatus.csv",
+          "S200_only_progress.txt"
+        ],
+        "manifests": [
+          "study_manifest.json"
+        ]
+      },
+      "b4b3201": {
+        "files": 41,
+        "bytes": 5365315,
+        "status": [
+          "B32T_RunStatus.csv",
+          "B32_progress.txt"
+        ],
+        "manifests": [
+          "study_manifest.json"
+        ]
+      },
+      "b4cold01 - Copy": {
+        "files": 66,
+        "bytes": 727309,
+        "status": [],
+        "manifests": [
+          "cases.json",
+          "run-manifest.json"
+        ]
+      },
+      "b4cold01": {
+        "files": 63,
+        "bytes": 733924,
+        "status": [],
+        "manifests": [
+          "cases.json",
+          "run-manifest.json"
+        ]
+      },
+      "b4gravity01": {
+        "files": 34,
+        "bytes": 241005,
+        "status": [],
+        "manifests": []
+      },
+      "b4gravity02": {
+        "files": 26,
+        "bytes": 358112,
+        "status": [],
+        "manifests": []
+      },
+      "b4loop01": {
+        "files": 79,
+        "bytes": 972692,
+        "status": [],
+        "manifests": [
+          "cases.json"
+        ]
+      },
+      "b4modes01": {
+        "files": 117,
+        "bytes": 6356135,
+        "status": [],
+        "manifests": [
+          "cases.json",
+          "run-manifest.json"
+        ]
+      },
+      "b4pressure01": {
+        "files": 26,
+        "bytes": 364004,
+        "status": [],
+        "manifests": []
+      },
+      "b4ref01": {
+        "files": 81,
+        "bytes": 13665249,
+        "status": [
+          "H800T_RunStatus.csv",
+          "M64T_RunStatus.csv",
+          "refinement_progress.txt"
+        ],
+        "manifests": [
+          "study_manifest.json"
+        ]
+      },
+      "b4t250": {
+        "files": 39,
+        "bytes": 8566288,
+        "status": [],
+        "manifests": [
+          "study_manifest.json"
+        ]
+      },
+      "b4trans02": {
+        "files": 155,
+        "bytes": 25555526,
+        "status": [],
+        "manifests": [
+          "study_manifest.json"
+        ]
+      },
+      "b4trans03": {
+        "files": 158,
+        "bytes": 25759918,
+        "status": [],
+        "manifests": [
+          "study_manifest.json"
+        ]
+      },
+      "b4verify01": {
+        "files": 19,
+        "bytes": 56571,
+        "status": [],
+        "manifests": []
+      },
+      "b4verify02": {
+        "files": 128,
+        "bytes": 936529,
+        "status": [],
+        "manifests": []
+      },
+      "b4z007": {
+        "files": 24,
+        "bytes": 518958,
+        "status": [
+          "Z06T_RunStatus.csv",
+          "Z06_progress.txt"
+        ],
+        "manifests": []
+      },
+      "t250_parallel01": {
+        "files": 61,
+        "bytes": 13212637,
+        "status": [
+          "T250T_RunStatus.csv",
+          "T250_only_progress.txt"
+        ],
+        "manifests": [
+          "study_manifest.json"
+        ]
+      },
+      "z0": {
+        "files": 38,
+        "bytes": 512433,
+        "status": [
+          "Z06_progress.txt"
+        ],
+        "manifests": []
+      }
+    }
+  },
+  "cases": [
+    {
+      "case_id": "Z06",
+      "folder": "results/incoming/stage4/b4z007",
+      "run_id": "Z06T",
+      "cold_id": "Z06C",
+      "metrics_as_exported": {
+        "result_sets": "0.20200000000000E+03",
+        "transient_steps": "0.20000000000000E+03",
+        "structural_dt_s": "0.50000000000000E-03",
+        "duration_s": "0.10000000000000E+00",
+        "initialization_offset_s": "0.10000000000000E-02",
+        "Rayleigh_alpha_per_s": "0.84773019232790E+00",
+        "Rayleigh_beta_s": "0.37006957255564E-04",
+        "maximum_incremental_displacement_m": "0.24097403089441E-10",
+        "maximum_total_displacement_m": "0.32041030759854E-01",
+        "minimum_nominal_longitudinal_stress_Pa": "-0.44306359501768E+08",
+        "maximum_nominal_longitudinal_stress_Pa": "0.70516390209238E+08",
+        "peak_total_anchor_force_N": "0.65436364545727E+05",
+        "peak_incremental_anchor_force_N": "0.71335310324803E-03",
+        "peak_total_anchor_moment_Nm": "0.34166237426991E+06",
+        "maximum_stress_extrema_change_from_initial_Pa": "0.00000000000000E+00",
+        "zero_surge_control_pass": "0.10000000000000E+01"
+      },
+      "completion_marker_present": true,
+      "dynok_one": true,
+      "solver_log_diagnostics": [],
+      "solver_log_git_blob_sha": "7d534a8bb1ecdf97d18613fa731c09183665e84f",
+      "transient_error_file": "results/incoming/stage4/b4z007/Z06T.err",
+      "cold_csv_files": [
+        {
+          "path": "results/incoming/stage4/b4z007/Z06C_AnchorReactions.csv",
+          "git_blob_sha": "6b9295b7357486f22c3cc5134d4f49bfb4e1588b"
+        },
+        {
+          "path": "results/incoming/stage4/b4z007/Z06C_ElementMass.csv",
+          "git_blob_sha": "0bbe1990c28d2d41d4f7692c83222e58128a5017"
+        },
+        {
+          "path": "results/incoming/stage4/b4z007/Z06C_LoadBalance.csv",
+          "git_blob_sha": "f8d116ef3813e6c9b367732814085319b3131c73"
+        },
+        {
+          "path": "results/incoming/stage4/b4z007/Z06C_Metadata.csv",
+          "git_blob_sha": "2e6b03c678f5f1475d48db82adad95b2f7f5d7b8"
+        },
+        {
+          "path": "results/incoming/stage4/b4z007/Z06C_NodalRotations.csv",
+          "git_blob_sha": "204d2170e5a6bd2b722e5def33c16bc975e50cf5"
+        },
+        {
+          "path": "results/incoming/stage4/b4z007/Z06C_NodeDisplacements.csv",
+          "git_blob_sha": "82fae2fd164c08eb8eb6a695606906c1e7761fd5"
+        },
+        {
+          "path": "results/incoming/stage4/b4z007/Z06C_PipeEndResults.csv",
+          "git_blob_sha": "de7e770ffac75f460539b5379ce7403d281b8fe2"
+        },
+        {
+          "path": "results/incoming/stage4/b4z007/Z06C_PipeShearTorsion.csv",
+          "git_blob_sha": "6fc033131424fc5af8c50f3271d949d977544db8"
+        },
+        {
+          "path": "results/incoming/stage4/b4z007/Z06C_SectionStress.csv",
+          "git_blob_sha": "b3723ca412b7d301e1af8d4431d187709dac4d62"
+        },
+        {
+          "path": "results/incoming/stage4/b4z007/Z06C_TerminalForces.csv",
+          "git_blob_sha": "82396bf1b3166ba63c9189a989a3d5e6e93e3201"
+        }
+      ],
+      "csv_files": [
+        {
+          "case": "Z06",
+          "path": "results/incoming/stage4/b4z007/Z06T_History.csv",
+          "name": "Z06T_History.csv",
+          "sha": "02b2b2822d3faa43c45fdaceb8fbfb82023bfef1",
+          "size": 19362,
+          "previous_attachment_found": true,
+          "matches_uploaded_blob": true,
+          "sha256": "e6f411488e555ffa47fc21e87ad9cc5a88ece6dc0845b72643da9717b605024b",
+          "columns": [
+            "Time_s",
+            "U_increment_max_m",
+            "U_total_max_m",
+            "Sigma_min_Pa",
+            "Sigma_max_Pa"
+          ],
+          "rows": 201,
+          "malformed_rows": [],
+          "rows_with_blank_fields": [],
+          "duplicate_string_keys": 0,
+          "first_key": [
+            "0.0000000000E+00"
+          ],
+          "last_key": [
+            "0.1000000000E+00"
+          ]
+        },
+        {
+          "case": "Z06",
+          "path": "results/incoming/stage4/b4z007/Z06T_Anchors.csv",
+          "name": "Z06T_Anchors.csv",
+          "sha": "ff1e707dda6a86776bfb4deb91892984ab1c3b07",
+          "size": 51904,
+          "previous_attachment_found": true,
+          "matches_uploaded_blob": true,
+          "sha256": "65957a9ed38fde0008a6f31ca625e7c9b13dcb878b47c43bd5ebd86466ddb507",
+          "columns": [
+            "Time_s",
+            "Node",
+            "FX_N",
+            "FY_N",
+            "FZ_N",
+            "MX_Nm",
+            "MY_Nm",
+            "MZ_Nm"
+          ],
+          "rows": 402,
+          "malformed_rows": [],
+          "rows_with_blank_fields": [],
+          "duplicate_string_keys": 0,
+          "first_key": [
+            "0.00000000E+00",
+            "1."
+          ],
+          "last_key": [
+            "0.10000000E+00",
+            "193."
+          ]
+        },
+        {
+          "case": "Z06",
+          "path": "results/incoming/stage4/b4z007/Z06T_BendMotion.csv",
+          "name": "Z06T_BendMotion.csv",
+          "sha": "026ffb269c12ceb49b280360cd510b0527ca721d",
+          "size": 103762,
+          "previous_attachment_found": true,
+          "matches_uploaded_blob": true,
+          "sha256": "40e5449e505a990c82ac73408fa0f48acdfd353c873b019e850759e483067e3f",
+          "columns": [
+            "Time_s",
+            "Node",
+            "UX_m",
+            "UY_m",
+            "UZ_m",
+            "dUX_m",
+            "dUY_m",
+            "dUZ_m"
+          ],
+          "rows": 804,
+          "malformed_rows": [],
+          "rows_with_blank_fields": [],
+          "duplicate_string_keys": 0,
+          "first_key": [
+            "0.00000000E+00",
+            "17."
+          ],
+          "last_key": [
+            "0.10000000E+00",
+            "177."
+          ]
+        },
+        {
+          "case": "Z06",
+          "path": "results/incoming/stage4/b4z007/Z06T_RunStatus.csv",
+          "name": "Z06T_RunStatus.csv",
+          "sha": "e2f9f64a20caa430414702ce16bc28bf386daaab",
+          "size": 812,
+          "previous_attachment_found": true,
+          "matches_uploaded_blob": true,
+          "sha256": "2721e0802ed166d629b7fb96fa514553c8273a852fc96d5a5758f4503992db25",
+          "columns": [
+            "Metric",
+            "Value"
+          ],
+          "rows": 16,
+          "malformed_rows": [],
+          "rows_with_blank_fields": [],
+          "duplicate_string_keys": 0,
+          "first_key": [
+            "result_sets"
+          ],
+          "last_key": [
+            "zero_surge_control_pass"
+          ]
+        }
+      ]
+    },
+    {
+      "case_id": "B32",
+      "folder": "results/incoming/stage4/b4b3201",
+      "run_id": "B32T",
+      "cold_id": "B32C",
+      "metrics_as_exported": {
+        "result_sets": "0.20020000000000E+04",
+        "transient_steps": "0.20000000000000E+04",
+        "structural_dt_s": "0.50000000000000E-03",
+        "duration_s": "0.10000000000000E+01",
+        "initialization_offset_s": "0.10000000000000E-02",
+        "Rayleigh_alpha_per_s": "0.84773019232790E+00",
+        "Rayleigh_beta_s": "0.37006957255564E-04",
+        "maximum_incremental_displacement_m": "0.20230237318078E-01",
+        "maximum_total_displacement_m": "0.41208205146637E-01",
+        "minimum_nominal_longitudinal_stress_Pa": "-0.18177702500448E+09",
+        "maximum_nominal_longitudinal_stress_Pa": "0.23155871733265E+09",
+        "peak_total_anchor_force_N": "0.61516922148944E+06",
+        "peak_incremental_anchor_force_N": "0.60582924871360E+06",
+        "peak_total_anchor_moment_Nm": "0.10200394548904E+07",
+        "maximum_stress_extrema_change_from_initial_Pa": "0.16104232712342E+09",
+        "zero_surge_control_pass": "0.00000000000000E+00"
+      },
+      "completion_marker_present": true,
+      "dynok_one": true,
+      "solver_log_diagnostics": [],
+      "solver_log_git_blob_sha": "b5ffd5db76797ef12d7a6c82ad4d451b775cde74",
+      "transient_error_file": "results/incoming/stage4/b4b3201/B32T.err",
+      "cold_csv_files": [
+        {
+          "path": "results/incoming/stage4/b4b3201/B32C_AnchorReactions.csv",
+          "git_blob_sha": "68b2d488d65b2fda9dfaf5e618afd885c4cd547a"
+        },
+        {
+          "path": "results/incoming/stage4/b4b3201/B32C_ElementMass.csv",
+          "git_blob_sha": "0bbe1990c28d2d41d4f7692c83222e58128a5017"
+        },
+        {
+          "path": "results/incoming/stage4/b4b3201/B32C_LoadBalance.csv",
+          "git_blob_sha": "215601fec2437ada27a5bad9f11a1f53f3eda3a4"
+        },
+        {
+          "path": "results/incoming/stage4/b4b3201/B32C_Metadata.csv",
+          "git_blob_sha": "2e6b03c678f5f1475d48db82adad95b2f7f5d7b8"
+        },
+        {
+          "path": "results/incoming/stage4/b4b3201/B32C_NodalRotations.csv",
+          "git_blob_sha": "9bbae40b2647133547c8dc17dc89827fa0397c4c"
+        },
+        {
+          "path": "results/incoming/stage4/b4b3201/B32C_NodeDisplacements.csv",
+          "git_blob_sha": "77d7335b86803d1233b8371063644ce4fe64d38e"
+        },
+        {
+          "path": "results/incoming/stage4/b4b3201/B32C_PipeEndResults.csv",
+          "git_blob_sha": "de7e770ffac75f460539b5379ce7403d281b8fe2"
+        },
+        {
+          "path": "results/incoming/stage4/b4b3201/B32C_PipeShearTorsion.csv",
+          "git_blob_sha": "f52e9fc5d147f97545e199668c37cb2748c5530f"
+        },
+        {
+          "path": "results/incoming/stage4/b4b3201/B32C_SectionStress.csv",
+          "git_blob_sha": "8fc0612a435b7bd9601c7e394773a79b7fdb7f43"
+        },
+        {
+          "path": "results/incoming/stage4/b4b3201/B32C_TerminalForces.csv",
+          "git_blob_sha": "82396bf1b3166ba63c9189a989a3d5e6e93e3201"
+        }
+      ],
+      "csv_files": [
+        {
+          "case": "B32",
+          "path": "results/incoming/stage4/b4b3201/B32T_History.csv",
+          "name": "B32T_History.csv",
+          "sha": "95ddd2b55e3428fea8122e26eef9e6cea80638ec",
+          "size": 192162,
+          "previous_attachment_found": true,
+          "matches_uploaded_blob": true,
+          "sha256": "a4361d2fc074e16c2cf17e167b9ca819a4394036d3329933ee85ab92ace67d27",
+          "columns": [
+            "Time_s",
+            "U_increment_max_m",
+            "U_total_max_m",
+            "Sigma_min_Pa",
+            "Sigma_max_Pa"
+          ],
+          "rows": 2001,
+          "malformed_rows": [],
+          "rows_with_blank_fields": [],
+          "duplicate_string_keys": 0,
+          "first_key": [
+            "0.0000000000E+00"
+          ],
+          "last_key": [
+            "0.1000000000E+01"
+          ]
+        },
+        {
+          "case": "B32",
+          "path": "results/incoming/stage4/b4b3201/B32T_Anchors.csv",
+          "name": "B32T_Anchors.csv",
+          "sha": "ab7eb69024b1028ceae55139036861550133adf4",
+          "size": 516304,
+          "previous_attachment_found": true,
+          "matches_uploaded_blob": true,
+          "sha256": "3264b6cd0cc1e9ef148f63674139c7957210cdafb2704536da7216e81a7432b0",
+          "columns": [
+            "Time_s",
+            "Node",
+            "FX_N",
+            "FY_N",
+            "FZ_N",
+            "MX_Nm",
+            "MY_Nm",
+            "MZ_Nm"
+          ],
+          "rows": 4002,
+          "malformed_rows": [],
+          "rows_with_blank_fields": [],
+          "duplicate_string_keys": 0,
+          "first_key": [
+            "0.00000000E+00",
+            "1."
+          ],
+          "last_key": [
+            "0.10000000E+01",
+            "193."
+          ]
+        },
+        {
+          "case": "B32",
+          "path": "results/incoming/stage4/b4b3201/B32T_BendMotion.csv",
+          "name": "B32T_BendMotion.csv",
+          "sha": "d9d9c1f6a7f0aaba3be975ffa8a2c68a2535d63d",
+          "size": 1032562,
+          "previous_attachment_found": true,
+          "matches_uploaded_blob": true,
+          "sha256": "3df6ee6321539a1c8ce92bb0ec790fb264fa0411601ba171081e6a66f92a1f26",
+          "columns": [
+            "Time_s",
+            "Node",
+            "UX_m",
+            "UY_m",
+            "UZ_m",
+            "dUX_m",
+            "dUY_m",
+            "dUZ_m"
+          ],
+          "rows": 8004,
+          "malformed_rows": [],
+          "rows_with_blank_fields": [],
+          "duplicate_string_keys": 0,
+          "first_key": [
+            "0.00000000E+00",
+            "17."
+          ],
+          "last_key": [
+            "0.10000000E+01",
+            "177."
+          ]
+        },
+        {
+          "case": "B32",
+          "path": "results/incoming/stage4/b4b3201/B32T_RunStatus.csv",
+          "name": "B32T_RunStatus.csv",
+          "sha": "c82683fe86168acbfcba0edce132b4a09ccc9ce6",
+          "size": 812,
+          "previous_attachment_found": true,
+          "matches_uploaded_blob": true,
+          "sha256": "50f1f222e4c0b1b89a32dd42b9f3c98245976e08311c456cd6d8163e4b3a25c6",
+          "columns": [
+            "Metric",
+            "Value"
+          ],
+          "rows": 16,
+          "malformed_rows": [],
+          "rows_with_blank_fields": [],
+          "duplicate_string_keys": 0,
+          "first_key": [
+            "result_sets"
+          ],
+          "last_key": [
+            "zero_surge_control_pass"
+          ]
+        }
+      ]
+    },
+    {
+      "case_id": "M64",
+      "folder": "results/incoming/stage4/b4ref01",
+      "run_id": "M64T",
+      "cold_id": "M64C",
+      "metrics_as_exported": {
+        "result_sets": "0.20020000000000E+04",
+        "transient_steps": "0.20000000000000E+04",
+        "structural_dt_s": "0.50000000000000E-03",
+        "duration_s": "0.10000000000000E+01",
+        "initialization_offset_s": "0.10000000000000E-02",
+        "Rayleigh_alpha_per_s": "0.84773019232790E+00",
+        "Rayleigh_beta_s": "0.37006957255564E-04",
+        "maximum_incremental_displacement_m": "0.20214089475443E-01",
+        "maximum_total_displacement_m": "0.41199424467049E-01",
+        "minimum_nominal_longitudinal_stress_Pa": "-0.18156015705425E+09",
+        "maximum_nominal_longitudinal_stress_Pa": "0.23183501843924E+09",
+        "peak_total_anchor_force_N": "0.61530844272507E+06",
+        "peak_incremental_anchor_force_N": "0.60569821590344E+06",
+        "peak_total_anchor_moment_Nm": "0.10204196849919E+07",
+        "maximum_stress_extrema_change_from_initial_Pa": "0.16151534353448E+09",
+        "zero_surge_control_pass": "0.00000000000000E+00"
+      },
+      "completion_marker_present": true,
+      "dynok_one": true,
+      "solver_log_diagnostics": [],
+      "solver_log_git_blob_sha": "747a4c4b18ae972a238839fc3c80b51e6398d26f",
+      "transient_error_file": "results/incoming/stage4/b4ref01/M64T.err",
+      "cold_csv_files": [
+        {
+          "path": "results/incoming/stage4/b4ref01/M64C_AnchorReactions.csv",
+          "git_blob_sha": "0c4c56229e34d23b49ca09774b7db1ce32811de8"
+        },
+        {
+          "path": "results/incoming/stage4/b4ref01/M64C_ElementMass.csv",
+          "git_blob_sha": "25355c72ea418c1e6d926eeb95d7c29a264dce43"
+        },
+        {
+          "path": "results/incoming/stage4/b4ref01/M64C_LoadBalance.csv",
+          "git_blob_sha": "73481075d263487fb7ec74cfc0069a470f01f249"
+        },
+        {
+          "path": "results/incoming/stage4/b4ref01/M64C_Metadata.csv",
+          "git_blob_sha": "8ad9db5624446971a129a3f1bdfb92de03f0a563"
+        },
+        {
+          "path": "results/incoming/stage4/b4ref01/M64C_NodalRotations.csv",
+          "git_blob_sha": "8a37adc2327919ddbb337efdd54528633cab3c63"
+        },
+        {
+          "path": "results/incoming/stage4/b4ref01/M64C_NodeDisplacements.csv",
+          "git_blob_sha": "9214d5a02c61244e54cde4a5141a442f4135e482"
+        },
+        {
+          "path": "results/incoming/stage4/b4ref01/M64C_PipeEndResults.csv",
+          "git_blob_sha": "d26299973997aca1f4b2b4f3124017c0ececbf45"
+        },
+        {
+          "path": "results/incoming/stage4/b4ref01/M64C_PipeShearTorsion.csv",
+          "git_blob_sha": "1e3d398b1e229324f89fef4485a3f470ae2db127"
+        },
+        {
+          "path": "results/incoming/stage4/b4ref01/M64C_SectionStress.csv",
+          "git_blob_sha": "326fbcd011f7e1473975b47db6c6ebcbac2029a2"
+        },
+        {
+          "path": "results/incoming/stage4/b4ref01/M64C_TerminalForces.csv",
+          "git_blob_sha": "85620ec2771fe29d7e52e707d685628f14bc456a"
+        }
+      ],
+      "csv_files": [
+        {
+          "case": "M64",
+          "path": "results/incoming/stage4/b4ref01/M64T_History.csv",
+          "name": "M64T_History.csv",
+          "sha": "d6748c4c08279a5bee1bf7ce7226116b4ea247b9",
+          "size": 192162,
+          "previous_attachment_found": true,
+          "matches_uploaded_blob": true,
+          "sha256": "9efb35c553e6b89e4e5875f4d2836a64b0795ed433b5815f4e44adf1e86c9883",
+          "columns": [
+            "Time_s",
+            "U_increment_max_m",
+            "U_total_max_m",
+            "Sigma_min_Pa",
+            "Sigma_max_Pa"
+          ],
+          "rows": 2001,
+          "malformed_rows": [],
+          "rows_with_blank_fields": [],
+          "duplicate_string_keys": 0,
+          "first_key": [
+            "0.0000000000E+00"
+          ],
+          "last_key": [
+            "0.1000000000E+01"
+          ]
+        },
+        {
+          "case": "M64",
+          "path": "results/incoming/stage4/b4ref01/M64T_Anchors.csv",
+          "name": "M64T_Anchors.csv",
+          "sha": "174016090f86c3e284dbe626fcaa92abe9d2af02",
+          "size": 516304,
+          "previous_attachment_found": true,
+          "matches_uploaded_blob": true,
+          "sha256": "b8284e2b5556a63f133c3a468480b6ce056125a310caffb8bb8a9bfdb2882866",
+          "columns": [
+            "Time_s",
+            "Node",
+            "FX_N",
+            "FY_N",
+            "FZ_N",
+            "MX_Nm",
+            "MY_Nm",
+            "MZ_Nm"
+          ],
+          "rows": 4002,
+          "malformed_rows": [],
+          "rows_with_blank_fields": [],
+          "duplicate_string_keys": 0,
+          "first_key": [
+            "0.00000000E+00",
+            "1."
+          ],
+          "last_key": [
+            "0.10000000E+01",
+            "385."
+          ]
+        },
+        {
+          "case": "M64",
+          "path": "results/incoming/stage4/b4ref01/M64T_BendMotion.csv",
+          "name": "M64T_BendMotion.csv",
+          "sha": "9528cf521e8635c72956d146530a00c68950f7af",
+          "size": 1032562,
+          "previous_attachment_found": true,
+          "matches_uploaded_blob": true,
+          "sha256": "64a9b87a3c0410cc33196b96866d070a2cee6023856f5d3373d0c3b5cb95ff19",
+          "columns": [
+            "Time_s",
+            "Node",
+            "UX_m",
+            "UY_m",
+            "UZ_m",
+            "dUX_m",
+            "dUY_m",
+            "dUZ_m"
+          ],
+          "rows": 8004,
+          "malformed_rows": [],
+          "rows_with_blank_fields": [],
+          "duplicate_string_keys": 0,
+          "first_key": [
+            "0.00000000E+00",
+            "33."
+          ],
+          "last_key": [
+            "0.10000000E+01",
+            "353."
+          ]
+        },
+        {
+          "case": "M64",
+          "path": "results/incoming/stage4/b4ref01/M64T_RunStatus.csv",
+          "name": "M64T_RunStatus.csv",
+          "sha": "4b428f1d87e6c0c06ff725693c7b46d146b36629",
+          "size": 812,
+          "previous_attachment_found": true,
+          "matches_uploaded_blob": true,
+          "sha256": "77872c27e7ee6979c6efdfb44a67c1e29a9c5f244dbf74482f710aa3e91e72bb",
+          "columns": [
+            "Metric",
+            "Value"
+          ],
+          "rows": 16,
+          "malformed_rows": [],
+          "rows_with_blank_fields": [],
+          "duplicate_string_keys": 0,
+          "first_key": [
+            "result_sets"
+          ],
+          "last_key": [
+            "zero_surge_control_pass"
+          ]
+        }
+      ]
+    },
+    {
+      "case_id": "H800",
+      "folder": "results/incoming/stage4/b4ref01",
+      "run_id": "H800T",
+      "cold_id": "H800C",
+      "metrics_as_exported": {
+        "result_sets": "0.20020000000000E+04",
+        "transient_steps": "0.20000000000000E+04",
+        "structural_dt_s": "0.50000000000000E-03",
+        "duration_s": "0.10000000000000E+01",
+        "initialization_offset_s": "0.10000000000000E-02",
+        "Rayleigh_alpha_per_s": "0.84773019232790E+00",
+        "Rayleigh_beta_s": "0.37006957255564E-04",
+        "maximum_incremental_displacement_m": "0.20229665423509E-01",
+        "maximum_total_displacement_m": "0.41207853344380E-01",
+        "minimum_nominal_longitudinal_stress_Pa": "-0.18180049616967E+09",
+        "maximum_nominal_longitudinal_stress_Pa": "0.23157968386188E+09",
+        "peak_total_anchor_force_N": "0.61529924334320E+06",
+        "peak_incremental_anchor_force_N": "0.60588488569647E+06",
+        "peak_total_anchor_moment_Nm": "0.10201416511380E+07",
+        "maximum_stress_extrema_change_from_initial_Pa": "0.16106329365265E+09",
+        "zero_surge_control_pass": "0.00000000000000E+00"
+      },
+      "completion_marker_present": true,
+      "dynok_one": true,
+      "solver_log_diagnostics": [],
+      "solver_log_git_blob_sha": "8a657200c2745f116fefd16e0cf52b4cbd961281",
+      "transient_error_file": "results/incoming/stage4/b4ref01/H800T.err",
+      "cold_csv_files": [
+        {
+          "path": "results/incoming/stage4/b4ref01/H800C_AnchorReactions.csv",
+          "git_blob_sha": "68b2d488d65b2fda9dfaf5e618afd885c4cd547a"
+        },
+        {
+          "path": "results/incoming/stage4/b4ref01/H800C_ElementMass.csv",
+          "git_blob_sha": "0bbe1990c28d2d41d4f7692c83222e58128a5017"
+        },
+        {
+          "path": "results/incoming/stage4/b4ref01/H800C_LoadBalance.csv",
+          "git_blob_sha": "215601fec2437ada27a5bad9f11a1f53f3eda3a4"
+        },
+        {
+          "path": "results/incoming/stage4/b4ref01/H800C_Metadata.csv",
+          "git_blob_sha": "2e6b03c678f5f1475d48db82adad95b2f7f5d7b8"
+        },
+        {
+          "path": "results/incoming/stage4/b4ref01/H800C_NodalRotations.csv",
+          "git_blob_sha": "9bbae40b2647133547c8dc17dc89827fa0397c4c"
+        },
+        {
+          "path": "results/incoming/stage4/b4ref01/H800C_NodeDisplacements.csv",
+          "git_blob_sha": "77d7335b86803d1233b8371063644ce4fe64d38e"
+        },
+        {
+          "path": "results/incoming/stage4/b4ref01/H800C_PipeEndResults.csv",
+          "git_blob_sha": "de7e770ffac75f460539b5379ce7403d281b8fe2"
+        },
+        {
+          "path": "results/incoming/stage4/b4ref01/H800C_PipeShearTorsion.csv",
+          "git_blob_sha": "f52e9fc5d147f97545e199668c37cb2748c5530f"
+        },
+        {
+          "path": "results/incoming/stage4/b4ref01/H800C_SectionStress.csv",
+          "git_blob_sha": "8fc0612a435b7bd9601c7e394773a79b7fdb7f43"
+        },
+        {
+          "path": "results/incoming/stage4/b4ref01/H800C_TerminalForces.csv",
+          "git_blob_sha": "82396bf1b3166ba63c9189a989a3d5e6e93e3201"
+        }
+      ],
+      "csv_files": [
+        {
+          "case": "H800",
+          "path": "results/incoming/stage4/b4ref01/H800T_History.csv",
+          "name": "H800T_History.csv",
+          "sha": "81053eb3ec48121a8d380c0893438fc5209d08da",
+          "size": 192162,
+          "previous_attachment_found": true,
+          "matches_uploaded_blob": true,
+          "sha256": "a91d7e40a5d6acf83412dc384723662af20d6a2546780c85c75d528bf21e1dc1",
+          "columns": [
+            "Time_s",
+            "U_increment_max_m",
+            "U_total_max_m",
+            "Sigma_min_Pa",
+            "Sigma_max_Pa"
+          ],
+          "rows": 2001,
+          "malformed_rows": [],
+          "rows_with_blank_fields": [],
+          "duplicate_string_keys": 0,
+          "first_key": [
+            "0.0000000000E+00"
+          ],
+          "last_key": [
+            "0.1000000000E+01"
+          ]
+        },
+        {
+          "case": "H800",
+          "path": "results/incoming/stage4/b4ref01/H800T_Anchors.csv",
+          "name": "H800T_Anchors.csv",
+          "sha": "3b6cfebbb1a3d94a66ec7702ca4d0a0d71f9d2c4",
+          "size": 516304,
+          "previous_attachment_found": true,
+          "matches_uploaded_blob": true,
+          "sha256": "bffe6bc03bbbe02f623610f46356c4a6c5289ac033c8fca21c81b5bab306b19c",
+          "columns": [
+            "Time_s",
+            "Node",
+            "FX_N",
+            "FY_N",
+            "FZ_N",
+            "MX_Nm",
+            "MY_Nm",
+            "MZ_Nm"
+          ],
+          "rows": 4002,
+          "malformed_rows": [],
+          "rows_with_blank_fields": [],
+          "duplicate_string_keys": 0,
+          "first_key": [
+            "0.00000000E+00",
+            "1."
+          ],
+          "last_key": [
+            "0.10000000E+01",
+            "193."
+          ]
+        },
+        {
+          "case": "H800",
+          "path": "results/incoming/stage4/b4ref01/H800T_BendMotion.csv",
+          "name": "H800T_BendMotion.csv",
+          "sha": "e3126994b9bc2ca00312f80a9d41fbc1a63acd52",
+          "size": 1032562,
+          "previous_attachment_found": true,
+          "matches_uploaded_blob": true,
+          "sha256": "e3bda0062fa85d7695b6fed069277ee1ed0af5025f8e5fb5f28f332afb24d4e1",
+          "columns": [
+            "Time_s",
+            "Node",
+            "UX_m",
+            "UY_m",
+            "UZ_m",
+            "dUX_m",
+            "dUY_m",
+            "dUZ_m"
+          ],
+          "rows": 8004,
+          "malformed_rows": [],
+          "rows_with_blank_fields": [],
+          "duplicate_string_keys": 0,
+          "first_key": [
+            "0.00000000E+00",
+            "17."
+          ],
+          "last_key": [
+            "0.10000000E+01",
+            "177."
+          ]
+        },
+        {
+          "case": "H800",
+          "path": "results/incoming/stage4/b4ref01/H800T_RunStatus.csv",
+          "name": "H800T_RunStatus.csv",
+          "sha": "5df8c3d45a392a754acf026b75964f429610a92e",
+          "size": 812,
+          "previous_attachment_found": true,
+          "matches_uploaded_blob": true,
+          "sha256": "442310a452d66c3e28d64ff35b23415608bebf53a28ba688626be9b4c53fa7df",
+          "columns": [
+            "Metric",
+            "Value"
+          ],
+          "rows": 16,
+          "malformed_rows": [],
+          "rows_with_blank_fields": [],
+          "duplicate_string_keys": 0,
+          "first_key": [
+            "result_sets"
+          ],
+          "last_key": [
+            "zero_surge_control_pass"
+          ]
+        }
+      ]
+    },
+    {
+      "case_id": "T250",
+      "folder": "results/incoming/stage4/t250_parallel01",
+      "run_id": "T250T",
+      "cold_id": "T250C",
+      "metrics_as_exported": {
+        "result_sets": "0.40020000000000E+04",
+        "transient_steps": "0.40000000000000E+04",
+        "structural_dt_s": "0.25000000000000E-03",
+        "duration_s": "0.10000000000000E+01",
+        "initialization_offset_s": "0.10000000000000E-02",
+        "Rayleigh_alpha_per_s": "0.84773019232790E+00",
+        "Rayleigh_beta_s": "0.37006957255564E-04",
+        "maximum_incremental_displacement_m": "0.20231726368253E-01",
+        "maximum_total_displacement_m": "0.41149207213691E-01",
+        "minimum_nominal_longitudinal_stress_Pa": "-0.18085286246788E+09",
+        "maximum_nominal_longitudinal_stress_Pa": "0.22999493728415E+09",
+        "peak_total_anchor_force_N": "0.61468458206202E+06",
+        "peak_incremental_anchor_force_N": "0.61045241300715E+06",
+        "peak_total_anchor_moment_Nm": "0.10143927030731E+07",
+        "maximum_stress_extrema_change_from_initial_Pa": "0.15947854707491E+09",
+        "zero_surge_control_pass": "0.00000000000000E+00"
+      },
+      "completion_marker_present": true,
+      "dynok_one": true,
+      "solver_log_diagnostics": [],
+      "solver_log_git_blob_sha": "11816fffd61cf1cf575ed607be92ffa87c21c6a3",
+      "transient_error_file": "results/incoming/stage4/t250_parallel01/T250T.err",
+      "cold_csv_files": [
+        {
+          "path": "results/incoming/stage4/t250_parallel01/T250C_AnchorReactions.csv",
+          "git_blob_sha": "68b2d488d65b2fda9dfaf5e618afd885c4cd547a"
+        },
+        {
+          "path": "results/incoming/stage4/t250_parallel01/T250C_ElementMass.csv",
+          "git_blob_sha": "0bbe1990c28d2d41d4f7692c83222e58128a5017"
+        },
+        {
+          "path": "results/incoming/stage4/t250_parallel01/T250C_LoadBalance.csv",
+          "git_blob_sha": "215601fec2437ada27a5bad9f11a1f53f3eda3a4"
+        },
+        {
+          "path": "results/incoming/stage4/t250_parallel01/T250C_Metadata.csv",
+          "git_blob_sha": "2e6b03c678f5f1475d48db82adad95b2f7f5d7b8"
+        },
+        {
+          "path": "results/incoming/stage4/t250_parallel01/T250C_NodalRotations.csv",
+          "git_blob_sha": "9bbae40b2647133547c8dc17dc89827fa0397c4c"
+        },
+        {
+          "path": "results/incoming/stage4/t250_parallel01/T250C_NodeDisplacements.csv",
+          "git_blob_sha": "77d7335b86803d1233b8371063644ce4fe64d38e"
+        },
+        {
+          "path": "results/incoming/stage4/t250_parallel01/T250C_PipeEndResults.csv",
+          "git_blob_sha": "de7e770ffac75f460539b5379ce7403d281b8fe2"
+        },
+        {
+          "path": "results/incoming/stage4/t250_parallel01/T250C_PipeShearTorsion.csv",
+          "git_blob_sha": "f52e9fc5d147f97545e199668c37cb2748c5530f"
+        },
+        {
+          "path": "results/incoming/stage4/t250_parallel01/T250C_SectionStress.csv",
+          "git_blob_sha": "8fc0612a435b7bd9601c7e394773a79b7fdb7f43"
+        },
+        {
+          "path": "results/incoming/stage4/t250_parallel01/T250C_TerminalForces.csv",
+          "git_blob_sha": "82396bf1b3166ba63c9189a989a3d5e6e93e3201"
+        }
+      ],
+      "csv_files": [
+        {
+          "case": "T250",
+          "path": "results/incoming/stage4/t250_parallel01/T250T_History.csv",
+          "name": "T250T_History.csv",
+          "sha": "61e71e7c5b4e897cd34c9a7fc2cfc4f4eef92348",
+          "size": 384162,
+          "previous_attachment_found": true,
+          "matches_uploaded_blob": true,
+          "sha256": "f5d669379a2788208383400eee63bca2219c88765d93fa8b9c602bc7bd010b6d",
+          "columns": [
+            "Time_s",
+            "U_increment_max_m",
+            "U_total_max_m",
+            "Sigma_min_Pa",
+            "Sigma_max_Pa"
+          ],
+          "rows": 4001,
+          "malformed_rows": [],
+          "rows_with_blank_fields": [],
+          "duplicate_string_keys": 0,
+          "first_key": [
+            "0.0000000000E+00"
+          ],
+          "last_key": [
+            "0.1000000000E+01"
+          ]
+        },
+        {
+          "case": "T250",
+          "path": "results/incoming/stage4/t250_parallel01/T250T_Anchors.csv",
+          "name": "T250T_Anchors.csv",
+          "sha": "a0b7efb498a89c5a2a8b88e53492eaa5ee628128",
+          "size": 1032304,
+          "previous_attachment_found": true,
+          "matches_uploaded_blob": true,
+          "sha256": "cee56d6b7778df06bce7e8d9f9fe48e2a7331e66dcd11a41784093b5e17334c6",
+          "columns": [
+            "Time_s",
+            "Node",
+            "FX_N",
+            "FY_N",
+            "FZ_N",
+            "MX_Nm",
+            "MY_Nm",
+            "MZ_Nm"
+          ],
+          "rows": 8002,
+          "malformed_rows": [],
+          "rows_with_blank_fields": [],
+          "duplicate_string_keys": 0,
+          "first_key": [
+            "0.00000000E+00",
+            "1."
+          ],
+          "last_key": [
+            "0.10000000E+01",
+            "193."
+          ]
+        },
+        {
+          "case": "T250",
+          "path": "results/incoming/stage4/t250_parallel01/T250T_BendMotion.csv",
+          "name": "T250T_BendMotion.csv",
+          "sha": "14da6bbcfa1ee1793a8a6d2610f8b7a98a9a3b35",
+          "size": 2064562,
+          "previous_attachment_found": true,
+          "matches_uploaded_blob": true,
+          "sha256": "d85331d9ffdec37159ea917537e137f00f26eb8232c55f84e58115aa2810d7d6",
+          "columns": [
+            "Time_s",
+            "Node",
+            "UX_m",
+            "UY_m",
+            "UZ_m",
+            "dUX_m",
+            "dUY_m",
+            "dUZ_m"
+          ],
+          "rows": 16004,
+          "malformed_rows": [],
+          "rows_with_blank_fields": [],
+          "duplicate_string_keys": 0,
+          "first_key": [
+            "0.00000000E+00",
+            "17."
+          ],
+          "last_key": [
+            "0.10000000E+01",
+            "177."
+          ]
+        },
+        {
+          "case": "T250",
+          "path": "results/incoming/stage4/t250_parallel01/T250T_RunStatus.csv",
+          "name": "T250T_RunStatus.csv",
+          "sha": "cc846390274e640f5c74b6d39e247d2f540b37e9",
+          "size": 812,
+          "previous_attachment_found": true,
+          "matches_uploaded_blob": true,
+          "sha256": "e1c74881deb9d16cded867d0674b8d9d02c60495643b5842df3e3ed427648b49",
+          "columns": [
+            "Metric",
+            "Value"
+          ],
+          "rows": 16,
+          "malformed_rows": [],
+          "rows_with_blank_fields": [],
+          "duplicate_string_keys": 0,
+          "first_key": [
+            "result_sets"
+          ],
+          "last_key": [
+            "zero_surge_control_pass"
+          ]
+        }
+      ]
+    },
+    {
+      "case_id": "S200",
+      "folder": "results/incoming/stage4/S200",
+      "run_id": "S200T",
+      "cold_id": "S200C",
+      "metrics_as_exported": {
+        "result_sets": "0.20020000000000E+04",
+        "transient_steps": "0.20000000000000E+04",
+        "structural_dt_s": "0.50000000000000E-03",
+        "duration_s": "0.10000000000000E+01",
+        "initialization_offset_s": "0.10000000000000E-02",
+        "Rayleigh_alpha_per_s": "0.84773019232790E+00",
+        "Rayleigh_beta_s": "0.37006957255564E-04",
+        "maximum_incremental_displacement_m": "0.44366819789703E-02",
+        "maximum_total_displacement_m": "0.33110439917763E-01",
+        "minimum_nominal_longitudinal_stress_Pa": "-0.70098842863090E+08",
+        "maximum_nominal_longitudinal_stress_Pa": "0.90059089660307E+08",
+        "peak_total_anchor_force_N": "0.27406050257285E+06",
+        "peak_incremental_anchor_force_N": "0.22834862720565E+06",
+        "peak_total_anchor_moment_Nm": "0.41001607351729E+06",
+        "maximum_stress_extrema_change_from_initial_Pa": "0.25792483361322E+08",
+        "zero_surge_control_pass": "0.00000000000000E+00"
+      },
+      "completion_marker_present": true,
+      "dynok_one": true,
+      "solver_log_diagnostics": [],
+      "solver_log_git_blob_sha": "8b7c80d94dba81f249ca9c5e7d9a9af42638341d",
+      "transient_error_file": "results/incoming/stage4/S200/S200T.err",
+      "cold_csv_files": [
+        {
+          "path": "results/incoming/stage4/S200/S200C_AnchorReactions.csv",
+          "git_blob_sha": "68b2d488d65b2fda9dfaf5e618afd885c4cd547a"
+        },
+        {
+          "path": "results/incoming/stage4/S200/S200C_ElementMass.csv",
+          "git_blob_sha": "0bbe1990c28d2d41d4f7692c83222e58128a5017"
+        },
+        {
+          "path": "results/incoming/stage4/S200/S200C_LoadBalance.csv",
+          "git_blob_sha": "215601fec2437ada27a5bad9f11a1f53f3eda3a4"
+        },
+        {
+          "path": "results/incoming/stage4/S200/S200C_Metadata.csv",
+          "git_blob_sha": "2e6b03c678f5f1475d48db82adad95b2f7f5d7b8"
+        },
+        {
+          "path": "results/incoming/stage4/S200/S200C_NodalRotations.csv",
+          "git_blob_sha": "9bbae40b2647133547c8dc17dc89827fa0397c4c"
+        },
+        {
+          "path": "results/incoming/stage4/S200/S200C_NodeDisplacements.csv",
+          "git_blob_sha": "77d7335b86803d1233b8371063644ce4fe64d38e"
+        },
+        {
+          "path": "results/incoming/stage4/S200/S200C_PipeEndResults.csv",
+          "git_blob_sha": "de7e770ffac75f460539b5379ce7403d281b8fe2"
+        },
+        {
+          "path": "results/incoming/stage4/S200/S200C_PipeShearTorsion.csv",
+          "git_blob_sha": "f52e9fc5d147f97545e199668c37cb2748c5530f"
+        },
+        {
+          "path": "results/incoming/stage4/S200/S200C_SectionStress.csv",
+          "git_blob_sha": "8fc0612a435b7bd9601c7e394773a79b7fdb7f43"
+        },
+        {
+          "path": "results/incoming/stage4/S200/S200C_TerminalForces.csv",
+          "git_blob_sha": "82396bf1b3166ba63c9189a989a3d5e6e93e3201"
+        }
+      ],
+      "csv_files": [
+        {
+          "case": "S200",
+          "path": "results/incoming/stage4/S200/S200T_History.csv",
+          "name": "S200T_History.csv",
+          "sha": "99147295ff109a0e43cdb1921767b2aebc2fde43",
+          "size": 192162,
+          "previous_attachment_found": true,
+          "matches_uploaded_blob": true,
+          "sha256": "f59bc9da682b6200e390dc3bc45f0a0bda3b94f34c23f03fd97d60e8aca662a4",
+          "columns": [
+            "Time_s",
+            "U_increment_max_m",
+            "U_total_max_m",
+            "Sigma_min_Pa",
+            "Sigma_max_Pa"
+          ],
+          "rows": 2001,
+          "malformed_rows": [],
+          "rows_with_blank_fields": [],
+          "duplicate_string_keys": 0,
+          "first_key": [
+            "0.0000000000E+00"
+          ],
+          "last_key": [
+            "0.1000000000E+01"
+          ]
+        },
+        {
+          "case": "S200",
+          "path": "results/incoming/stage4/S200/S200T_Anchors.csv",
+          "name": "S200T_Anchors.csv",
+          "sha": "dd13c3103ccd1acc4a1a49232a718b49dc02cdc7",
+          "size": 516304,
+          "previous_attachment_found": true,
+          "matches_uploaded_blob": true,
+          "sha256": "1e89840c293672d9761db5038c3e0d351dd0ec975e203569d414ddc067355265",
+          "columns": [
+            "Time_s",
+            "Node",
+            "FX_N",
+            "FY_N",
+            "FZ_N",
+            "MX_Nm",
+            "MY_Nm",
+            "MZ_Nm"
+          ],
+          "rows": 4002,
+          "malformed_rows": [],
+          "rows_with_blank_fields": [],
+          "duplicate_string_keys": 0,
+          "first_key": [
+            "0.00000000E+00",
+            "1."
+          ],
+          "last_key": [
+            "0.10000000E+01",
+            "193."
+          ]
+        },
+        {
+          "case": "S200",
+          "path": "results/incoming/stage4/S200/S200T_BendMotion.csv",
+          "name": "S200T_BendMotion.csv",
+          "sha": "29bd6bda910b4e1d9986d10a4a882e1e34eb68eb",
+          "size": 1032562,
+          "previous_attachment_found": true,
+          "matches_uploaded_blob": true,
+          "sha256": "76caa96999c9f7b29dd091457204ae763843db78a37ad744060c02db43639732",
+          "columns": [
+            "Time_s",
+            "Node",
+            "UX_m",
+            "UY_m",
+            "UZ_m",
+            "dUX_m",
+            "dUY_m",
+            "dUZ_m"
+          ],
+          "rows": 8004,
+          "malformed_rows": [],
+          "rows_with_blank_fields": [],
+          "duplicate_string_keys": 0,
+          "first_key": [
+            "0.00000000E+00",
+            "17."
+          ],
+          "last_key": [
+            "0.10000000E+01",
+            "177."
+          ]
+        },
+        {
+          "case": "S200",
+          "path": "results/incoming/stage4/S200/S200T_RunStatus.csv",
+          "name": "S200T_RunStatus.csv",
+          "sha": "dfad1e838f062161c11bdc38738af2620ba6c1bc",
+          "size": 812,
+          "previous_attachment_found": true,
+          "matches_uploaded_blob": true,
+          "sha256": "5385e70c23be6483bef41454eea6e47d1220187aad69530d58fb33293270490b",
+          "columns": [
+            "Metric",
+            "Value"
+          ],
+          "rows": 16,
+          "malformed_rows": [],
+          "rows_with_blank_fields": [],
+          "duplicate_string_keys": 0,
+          "first_key": [
+            "result_sets"
+          ],
+          "last_key": [
+            "zero_surge_control_pass"
+          ]
+        }
+      ]
+    },
+    {
+      "case_id": "L8",
+      "folder": "results/incoming/stage4/L8",
+      "run_id": "L8T",
+      "cold_id": "L8C",
+      "metrics_as_exported": {
+        "result_sets": "0.20020000000000E+04",
+        "transient_steps": "0.20000000000000E+04",
+        "structural_dt_s": "0.50000000000000E-03",
+        "duration_s": "0.10000000000000E+01",
+        "initialization_offset_s": "0.10000000000000E-02",
+        "Rayleigh_alpha_per_s": "0.60907549434894E+00",
+        "Rayleigh_beta_s": "0.45825442620761E-04",
+        "maximum_incremental_displacement_m": "0.13293627446491E-01",
+        "maximum_total_displacement_m": "0.52909970857144E-01",
+        "minimum_nominal_longitudinal_stress_Pa": "-0.17123638953477E+09",
+        "maximum_nominal_longitudinal_stress_Pa": "0.24017393263335E+09",
+        "peak_total_anchor_force_N": "0.70050913645846E+06",
+        "peak_incremental_anchor_force_N": "0.67892666997170E+06",
+        "peak_total_anchor_moment_Nm": "0.10464188544539E+07",
+        "maximum_stress_extrema_change_from_initial_Pa": "0.15946302183365E+09",
+        "zero_surge_control_pass": "0.00000000000000E+00"
+      },
+      "completion_marker_present": true,
+      "dynok_one": true,
+      "solver_log_diagnostics": [],
+      "solver_log_git_blob_sha": "c042550516c04e351bfd9853a18472d00420408c",
+      "transient_error_file": "results/incoming/stage4/L8/L8T.err",
+      "cold_csv_files": [
+        {
+          "path": "results/incoming/stage4/L8/L8C_AnchorReactions.csv",
+          "git_blob_sha": "283562da83cdd5630115c8c47a980f43f3cf6b79"
+        },
+        {
+          "path": "results/incoming/stage4/L8/L8C_ElementMass.csv",
+          "git_blob_sha": "1507c7ac8cde85adf6f750d555cdbde2c67d9659"
+        },
+        {
+          "path": "results/incoming/stage4/L8/L8C_LoadBalance.csv",
+          "git_blob_sha": "9833f180c4fd85cf488a057d177bf52a68bf5c87"
+        },
+        {
+          "path": "results/incoming/stage4/L8/L8C_Metadata.csv",
+          "git_blob_sha": "c7aff5915b2c11e24c582d132de70229643683d1"
+        },
+        {
+          "path": "results/incoming/stage4/L8/L8C_NodalRotations.csv",
+          "git_blob_sha": "757a4cf3e4b9cf0c0202b573f474f737f845dae6"
+        },
+        {
+          "path": "results/incoming/stage4/L8/L8C_NodeDisplacements.csv",
+          "git_blob_sha": "982983cc46d01a6be81b5351cf7be8c7d75b9fa3"
+        },
+        {
+          "path": "results/incoming/stage4/L8/L8C_PipeEndResults.csv",
+          "git_blob_sha": "c2a2ba049118c053bf7567f33523187ec80b68e1"
+        },
+        {
+          "path": "results/incoming/stage4/L8/L8C_PipeShearTorsion.csv",
+          "git_blob_sha": "a990de26190c0ac83426e32577fbc1344119b1a7"
+        },
+        {
+          "path": "results/incoming/stage4/L8/L8C_SectionStress.csv",
+          "git_blob_sha": "7f13baeb2cfb6e8ef6dd42f599c165ce0772e440"
+        },
+        {
+          "path": "results/incoming/stage4/L8/L8C_TerminalForces.csv",
+          "git_blob_sha": "652a3f079c0fb506c50d7f10a6dc2ce5a4052ee1"
+        }
+      ],
+      "csv_files": [
+        {
+          "case": "L8",
+          "path": "results/incoming/stage4/L8/L8T_History.csv",
+          "name": "L8T_History.csv",
+          "sha": "cf3065b3aabd4855a4fae1d3fa741c855e05e667",
+          "size": 192162,
+          "previous_attachment_found": true,
+          "matches_uploaded_blob": true,
+          "sha256": "7174e86d84281f92d10e68b1c623bcd951ec640a0cca608e26340b4f019f7a4c",
+          "columns": [
+            "Time_s",
+            "U_increment_max_m",
+            "U_total_max_m",
+            "Sigma_min_Pa",
+            "Sigma_max_Pa"
+          ],
+          "rows": 2001,
+          "malformed_rows": [],
+          "rows_with_blank_fields": [],
+          "duplicate_string_keys": 0,
+          "first_key": [
+            "0.0000000000E+00"
+          ],
+          "last_key": [
+            "0.1000000000E+01"
+          ]
+        },
+        {
+          "case": "L8",
+          "path": "results/incoming/stage4/L8/L8T_Anchors.csv",
+          "name": "L8T_Anchors.csv",
+          "sha": "15ea92e50249ad55bda28f490c9ca46d1f70607c",
+          "size": 516304,
+          "previous_attachment_found": true,
+          "matches_uploaded_blob": true,
+          "sha256": "2f444b3c9a5f2d2beb40cc9f5e499b4e041d09b3216c4c34512fd337f5edba84",
+          "columns": [
+            "Time_s",
+            "Node",
+            "FX_N",
+            "FY_N",
+            "FZ_N",
+            "MX_Nm",
+            "MY_Nm",
+            "MZ_Nm"
+          ],
+          "rows": 4002,
+          "malformed_rows": [],
+          "rows_with_blank_fields": [],
+          "duplicate_string_keys": 0,
+          "first_key": [
+            "0.00000000E+00",
+            "1."
+          ],
+          "last_key": [
+            "0.10000000E+01",
+            "209."
+          ]
+        },
+        {
+          "case": "L8",
+          "path": "results/incoming/stage4/L8/L8T_BendMotion.csv",
+          "name": "L8T_BendMotion.csv",
+          "sha": "0939da9f61361638db6904333358e1fcb24d123a",
+          "size": 1032562,
+          "previous_attachment_found": true,
+          "matches_uploaded_blob": true,
+          "sha256": "9ca11e79ef9e90d4d7ddcdb897bdc084aaa4e164f560a7e966d5ecbee26078d2",
+          "columns": [
+            "Time_s",
+            "Node",
+            "UX_m",
+            "UY_m",
+            "UZ_m",
+            "dUX_m",
+            "dUY_m",
+            "dUZ_m"
+          ],
+          "rows": 8004,
+          "malformed_rows": [],
+          "rows_with_blank_fields": [],
+          "duplicate_string_keys": 0,
+          "first_key": [
+            "0.00000000E+00",
+            "17."
+          ],
+          "last_key": [
+            "0.10000000E+01",
+            "193."
+          ]
+        },
+        {
+          "case": "L8",
+          "path": "results/incoming/stage4/L8/L8T_RunStatus.csv",
+          "name": "L8T_RunStatus.csv",
+          "sha": "d8a30512b9730d365cf62eb4f70053551dad5acb",
+          "size": 812,
+          "previous_attachment_found": true,
+          "matches_uploaded_blob": true,
+          "sha256": "1b9cbe345625d1d07fe0c3fa20d4ce6a75d17ecd3461a1f2081f281fdce2f809",
+          "columns": [
+            "Metric",
+            "Value"
+          ],
+          "rows": 16,
+          "malformed_rows": [],
+          "rows_with_blank_fields": [],
+          "duplicate_string_keys": 0,
+          "first_key": [
+            "result_sets"
+          ],
+          "last_key": [
+            "zero_surge_control_pass"
+          ]
+        }
+      ]
+    },
+    {
+      "case_id": "D005",
+      "folder": "results/incoming/stage4/D005",
+      "run_id": "D005T",
+      "cold_id": "D005C",
+      "metrics_as_exported": {
+        "result_sets": "0.20020000000000E+04",
+        "transient_steps": "0.20000000000000E+04",
+        "structural_dt_s": "0.50000000000000E-03",
+        "duration_s": "0.10000000000000E+01",
+        "initialization_offset_s": "0.10000000000000E-02",
+        "Rayleigh_alpha_per_s": "0.42386509616395E+00",
+        "Rayleigh_beta_s": "0.18503478627782E-04",
+        "maximum_incremental_displacement_m": "0.21215801974323E-01",
+        "maximum_total_displacement_m": "0.41697625457312E-01",
+        "minimum_nominal_longitudinal_stress_Pa": "-0.19532414302403E+09",
+        "maximum_nominal_longitudinal_stress_Pa": "0.24487425842246E+09",
+        "peak_total_anchor_force_N": "0.66955838467686E+06",
+        "peak_incremental_anchor_force_N": "0.66784333342599E+06",
+        "peak_total_anchor_moment_Nm": "0.10823159566159E+07",
+        "maximum_stress_extrema_change_from_initial_Pa": "0.17435786821322E+09",
+        "zero_surge_control_pass": "0.00000000000000E+00"
+      },
+      "completion_marker_present": true,
+      "dynok_one": true,
+      "solver_log_diagnostics": [],
+      "solver_log_git_blob_sha": "b96d7b0fb51f4c0a7b28f04b07c1fa426a43842a",
+      "transient_error_file": "results/incoming/stage4/D005/D005T.err",
+      "cold_csv_files": [
+        {
+          "path": "results/incoming/stage4/D005/D005C_AnchorReactions.csv",
+          "git_blob_sha": "6b9295b7357486f22c3cc5134d4f49bfb4e1588b"
+        },
+        {
+          "path": "results/incoming/stage4/D005/D005C_ElementMass.csv",
+          "git_blob_sha": "0bbe1990c28d2d41d4f7692c83222e58128a5017"
+        },
+        {
+          "path": "results/incoming/stage4/D005/D005C_LoadBalance.csv",
+          "git_blob_sha": "f8d116ef3813e6c9b367732814085319b3131c73"
+        },
+        {
+          "path": "results/incoming/stage4/D005/D005C_Metadata.csv",
+          "git_blob_sha": "2e6b03c678f5f1475d48db82adad95b2f7f5d7b8"
+        },
+        {
+          "path": "results/incoming/stage4/D005/D005C_NodalRotations.csv",
+          "git_blob_sha": "204d2170e5a6bd2b722e5def33c16bc975e50cf5"
+        },
+        {
+          "path": "results/incoming/stage4/D005/D005C_NodeDisplacements.csv",
+          "git_blob_sha": "82fae2fd164c08eb8eb6a695606906c1e7761fd5"
+        },
+        {
+          "path": "results/incoming/stage4/D005/D005C_PipeEndResults.csv",
+          "git_blob_sha": "de7e770ffac75f460539b5379ce7403d281b8fe2"
+        },
+        {
+          "path": "results/incoming/stage4/D005/D005C_PipeShearTorsion.csv",
+          "git_blob_sha": "6fc033131424fc5af8c50f3271d949d977544db8"
+        },
+        {
+          "path": "results/incoming/stage4/D005/D005C_SectionStress.csv",
+          "git_blob_sha": "b3723ca412b7d301e1af8d4431d187709dac4d62"
+        },
+        {
+          "path": "results/incoming/stage4/D005/D005C_TerminalForces.csv",
+          "git_blob_sha": "82396bf1b3166ba63c9189a989a3d5e6e93e3201"
+        }
+      ],
+      "csv_files": [
+        {
+          "case": "D005",
+          "path": "results/incoming/stage4/D005/D005T_History.csv",
+          "name": "D005T_History.csv",
+          "sha": "13c9412cbea4d1339cea826d155a4752568703d9",
+          "size": 192162,
+          "previous_attachment_found": true,
+          "matches_uploaded_blob": true,
+          "sha256": "d7d3631a35202c89809b9e1d5852e2042b47f1bbf9adeb44a0c402e5107e1631",
+          "columns": [
+            "Time_s",
+            "U_increment_max_m",
+            "U_total_max_m",
+            "Sigma_min_Pa",
+            "Sigma_max_Pa"
+          ],
+          "rows": 2001,
+          "malformed_rows": [],
+          "rows_with_blank_fields": [],
+          "duplicate_string_keys": 0,
+          "first_key": [
+            "0.0000000000E+00"
+          ],
+          "last_key": [
+            "0.1000000000E+01"
+          ]
+        },
+        {
+          "case": "D005",
+          "path": "results/incoming/stage4/D005/D005T_Anchors.csv",
+          "name": "D005T_Anchors.csv",
+          "sha": "605cb65d359ee7f71f54b97dafa5befd41929f26",
+          "size": 516304,
+          "previous_attachment_found": true,
+          "matches_uploaded_blob": true,
+          "sha256": "f8a05f8a4196dfdec03aff53350d604480ca34a178c3ddf8fdb8340b57d67f3e",
+          "columns": [
+            "Time_s",
+            "Node",
+            "FX_N",
+            "FY_N",
+            "FZ_N",
+            "MX_Nm",
+            "MY_Nm",
+            "MZ_Nm"
+          ],
+          "rows": 4002,
+          "malformed_rows": [],
+          "rows_with_blank_fields": [],
+          "duplicate_string_keys": 0,
+          "first_key": [
+            "0.00000000E+00",
+            "1."
+          ],
+          "last_key": [
+            "0.10000000E+01",
+            "193."
+          ]
+        },
+        {
+          "case": "D005",
+          "path": "results/incoming/stage4/D005/D005T_BendMotion.csv",
+          "name": "D005T_BendMotion.csv",
+          "sha": "02873a7563a5d97c761f790bd1f0e8fa39e535e6",
+          "size": 1032562,
+          "previous_attachment_found": true,
+          "matches_uploaded_blob": true,
+          "sha256": "d9f95b89213ce371f184c6c10e665d1be730183b93d027a132efe9a2c38490c4",
+          "columns": [
+            "Time_s",
+            "Node",
+            "UX_m",
+            "UY_m",
+            "UZ_m",
+            "dUX_m",
+            "dUY_m",
+            "dUZ_m"
+          ],
+          "rows": 8004,
+          "malformed_rows": [],
+          "rows_with_blank_fields": [],
+          "duplicate_string_keys": 0,
+          "first_key": [
+            "0.00000000E+00",
+            "17."
+          ],
+          "last_key": [
+            "0.10000000E+01",
+            "177."
+          ]
+        },
+        {
+          "case": "D005",
+          "path": "results/incoming/stage4/D005/D005T_RunStatus.csv",
+          "name": "D005T_RunStatus.csv",
+          "sha": "706cf2449308435b7f27a4b7490d6387d8a12460",
+          "size": 812,
+          "previous_attachment_found": true,
+          "matches_uploaded_blob": true,
+          "sha256": "634acdbd832d20d1453f7ff2043f5cb03199fdbd40d89ad195d802c8d7cd7937",
+          "columns": [
+            "Metric",
+            "Value"
+          ],
+          "rows": 16,
+          "malformed_rows": [],
+          "rows_with_blank_fields": [],
+          "duplicate_string_keys": 0,
+          "first_key": [
+            "result_sets"
+          ],
+          "last_key": [
+            "zero_surge_control_pass"
+          ]
+        }
+      ]
+    },
+    {
+      "case_id": "D020",
+      "folder": "results/incoming/stage4/D020",
+      "run_id": "D020T",
+      "cold_id": "D020C",
+      "metrics_as_exported": {
+        "result_sets": "0.20020000000000E+04",
+        "transient_steps": "0.20000000000000E+04",
+        "structural_dt_s": "0.50000000000000E-03",
+        "duration_s": "0.10000000000000E+01",
+        "initialization_offset_s": "0.10000000000000E-02",
+        "Rayleigh_alpha_per_s": "0.16954603846558E+01",
+        "Rayleigh_beta_s": "0.74013914511128E-04",
+        "maximum_incremental_displacement_m": "0.18519487850141E-01",
+        "maximum_total_displacement_m": "0.40482893665394E-01",
+        "minimum_nominal_longitudinal_stress_Pa": "-0.15922408123508E+09",
+        "maximum_nominal_longitudinal_stress_Pa": "0.20901730420003E+09",
+        "peak_total_anchor_force_N": "0.60063153596554E+06",
+        "peak_incremental_anchor_force_N": "0.56139315982713E+06",
+        "peak_total_anchor_moment_Nm": "0.91576904331008E+06",
+        "maximum_stress_extrema_change_from_initial_Pa": "0.13850091399079E+09",
+        "zero_surge_control_pass": "0.00000000000000E+00"
+      },
+      "completion_marker_present": true,
+      "dynok_one": true,
+      "solver_log_diagnostics": [],
+      "solver_log_git_blob_sha": "7ad74d699f5d7b72d150410642e0a99b3948f5c5",
+      "transient_error_file": "results/incoming/stage4/D020/D020T.err",
+      "cold_csv_files": [
+        {
+          "path": "results/incoming/stage4/D020/D020C_AnchorReactions.csv",
+          "git_blob_sha": "6b9295b7357486f22c3cc5134d4f49bfb4e1588b"
+        },
+        {
+          "path": "results/incoming/stage4/D020/D020C_ElementMass.csv",
+          "git_blob_sha": "0bbe1990c28d2d41d4f7692c83222e58128a5017"
+        },
+        {
+          "path": "results/incoming/stage4/D020/D020C_LoadBalance.csv",
+          "git_blob_sha": "f8d116ef3813e6c9b367732814085319b3131c73"
+        },
+        {
+          "path": "results/incoming/stage4/D020/D020C_Metadata.csv",
+          "git_blob_sha": "2e6b03c678f5f1475d48db82adad95b2f7f5d7b8"
+        },
+        {
+          "path": "results/incoming/stage4/D020/D020C_NodalRotations.csv",
+          "git_blob_sha": "204d2170e5a6bd2b722e5def33c16bc975e50cf5"
+        },
+        {
+          "path": "results/incoming/stage4/D020/D020C_NodeDisplacements.csv",
+          "git_blob_sha": "82fae2fd164c08eb8eb6a695606906c1e7761fd5"
+        },
+        {
+          "path": "results/incoming/stage4/D020/D020C_PipeEndResults.csv",
+          "git_blob_sha": "de7e770ffac75f460539b5379ce7403d281b8fe2"
+        },
+        {
+          "path": "results/incoming/stage4/D020/D020C_PipeShearTorsion.csv",
+          "git_blob_sha": "6fc033131424fc5af8c50f3271d949d977544db8"
+        },
+        {
+          "path": "results/incoming/stage4/D020/D020C_SectionStress.csv",
+          "git_blob_sha": "b3723ca412b7d301e1af8d4431d187709dac4d62"
+        },
+        {
+          "path": "results/incoming/stage4/D020/D020C_TerminalForces.csv",
+          "git_blob_sha": "82396bf1b3166ba63c9189a989a3d5e6e93e3201"
+        }
+      ],
+      "csv_files": [
+        {
+          "case": "D020",
+          "path": "results/incoming/stage4/D020/D020T_History.csv",
+          "name": "D020T_History.csv",
+          "sha": "c1553e94b29ef964b881ec36e0d28ae56993afae",
+          "size": 192162,
+          "previous_attachment_found": true,
+          "matches_uploaded_blob": true,
+          "sha256": "56a0c403726cff19ef88b110c005355d8f3107fb4383bea9d03bef481925815c",
+          "columns": [
+            "Time_s",
+            "U_increment_max_m",
+            "U_total_max_m",
+            "Sigma_min_Pa",
+            "Sigma_max_Pa"
+          ],
+          "rows": 2001,
+          "malformed_rows": [],
+          "rows_with_blank_fields": [],
+          "duplicate_string_keys": 0,
+          "first_key": [
+            "0.0000000000E+00"
+          ],
+          "last_key": [
+            "0.1000000000E+01"
+          ]
+        },
+        {
+          "case": "D020",
+          "path": "results/incoming/stage4/D020/D020T_Anchors.csv",
+          "name": "D020T_Anchors.csv",
+          "sha": "5226de520d9030cdbc31b5add0429c827ae0f001",
+          "size": 516304,
+          "previous_attachment_found": true,
+          "matches_uploaded_blob": true,
+          "sha256": "dba28e188cf373ef6d314ae0a79337f90f825d0a4fb79a4a3fa149000f2c961a",
+          "columns": [
+            "Time_s",
+            "Node",
+            "FX_N",
+            "FY_N",
+            "FZ_N",
+            "MX_Nm",
+            "MY_Nm",
+            "MZ_Nm"
+          ],
+          "rows": 4002,
+          "malformed_rows": [],
+          "rows_with_blank_fields": [],
+          "duplicate_string_keys": 0,
+          "first_key": [
+            "0.00000000E+00",
+            "1."
+          ],
+          "last_key": [
+            "0.10000000E+01",
+            "193."
+          ]
+        },
+        {
+          "case": "D020",
+          "path": "results/incoming/stage4/D020/D020T_BendMotion.csv",
+          "name": "D020T_BendMotion.csv",
+          "sha": "9be75888df43236e39a5fc991871e9bb87b9dbb5",
+          "size": 1032562,
+          "previous_attachment_found": true,
+          "matches_uploaded_blob": true,
+          "sha256": "947459968098b0273438c8b254ccc7921d2769705b3fc60d8fae5bd130e11f57",
+          "columns": [
+            "Time_s",
+            "Node",
+            "UX_m",
+            "UY_m",
+            "UZ_m",
+            "dUX_m",
+            "dUY_m",
+            "dUZ_m"
+          ],
+          "rows": 8004,
+          "malformed_rows": [],
+          "rows_with_blank_fields": [],
+          "duplicate_string_keys": 0,
+          "first_key": [
+            "0.00000000E+00",
+            "17."
+          ],
+          "last_key": [
+            "0.10000000E+01",
+            "177."
+          ]
+        },
+        {
+          "case": "D020",
+          "path": "results/incoming/stage4/D020/D020T_RunStatus.csv",
+          "name": "D020T_RunStatus.csv",
+          "sha": "5bb3a94005e7feedba4986afaffdf7c1cf0b81c0",
+          "size": 812,
+          "previous_attachment_found": true,
+          "matches_uploaded_blob": true,
+          "sha256": "1bb4f72e9e853c2ea0d5ed495fbe2885ebdec04e82b1f54215ad685640de1172",
+          "columns": [
+            "Metric",
+            "Value"
+          ],
+          "rows": 16,
+          "malformed_rows": [],
+          "rows_with_blank_fields": [],
+          "duplicate_string_keys": 0,
+          "first_key": [
+            "result_sets"
+          ],
+          "last_key": [
+            "zero_surge_control_pass"
+          ]
+        }
+      ]
+    }
+  ],
+  "shared_macros": [
+    {
+      "name": "b4_dynamic_cold.mac",
+      "source_path": "models/ansys/dynamics/b4_dynamic_cold.mac",
+      "source_git_blob_sha": "a8f4a226219c9ef99218f7ade64e13355a774aca",
+      "copies": [
+        {
+          "case_id": "B32",
+          "path": "results/incoming/stage4/b4b3201/b4_dynamic_cold.mac",
+          "git_blob_sha": "a8f4a226219c9ef99218f7ade64e13355a774aca",
+          "matches_source": true
+        },
+        {
+          "case_id": "M64",
+          "path": "results/incoming/stage4/b4ref01/b4_dynamic_cold.mac",
+          "git_blob_sha": "a8f4a226219c9ef99218f7ade64e13355a774aca",
+          "matches_source": true
+        },
+        {
+          "case_id": "H800",
+          "path": "results/incoming/stage4/b4ref01/b4_dynamic_cold.mac",
+          "git_blob_sha": "a8f4a226219c9ef99218f7ade64e13355a774aca",
+          "matches_source": true
+        },
+        {
+          "case_id": "T250",
+          "path": "results/incoming/stage4/t250_parallel01/b4_dynamic_cold.mac",
+          "git_blob_sha": "a8f4a226219c9ef99218f7ade64e13355a774aca",
+          "matches_source": true
+        },
+        {
+          "case_id": "S200",
+          "path": "results/incoming/stage4/S200/b4_dynamic_cold.mac",
+          "git_blob_sha": "a8f4a226219c9ef99218f7ade64e13355a774aca",
+          "matches_source": true
+        },
+        {
+          "case_id": "L8",
+          "path": "results/incoming/stage4/L8/b4_dynamic_cold.mac",
+          "git_blob_sha": "a8f4a226219c9ef99218f7ade64e13355a774aca",
+          "matches_source": true
+        },
+        {
+          "case_id": "D005",
+          "path": "results/incoming/stage4/D005/b4_dynamic_cold.mac",
+          "git_blob_sha": "a8f4a226219c9ef99218f7ade64e13355a774aca",
+          "matches_source": true
+        },
+        {
+          "case_id": "D020",
+          "path": "results/incoming/stage4/D020/b4_dynamic_cold.mac",
+          "git_blob_sha": "a8f4a226219c9ef99218f7ade64e13355a774aca",
+          "matches_source": true
+        }
+      ]
+    },
+    {
+      "name": "b4_full_transient.mac",
+      "source_path": "models/ansys/transient/b4_full_transient.mac",
+      "source_git_blob_sha": "45f91bb96b7d4564ce7e6d2852d9c65cec453341",
+      "copies": [
+        {
+          "case_id": "B32",
+          "path": "results/incoming/stage4/b4b3201/b4_full_transient.mac",
+          "git_blob_sha": "45f91bb96b7d4564ce7e6d2852d9c65cec453341",
+          "matches_source": true
+        },
+        {
+          "case_id": "M64",
+          "path": "results/incoming/stage4/b4ref01/b4_full_transient.mac",
+          "git_blob_sha": "45f91bb96b7d4564ce7e6d2852d9c65cec453341",
+          "matches_source": true
+        },
+        {
+          "case_id": "H800",
+          "path": "results/incoming/stage4/b4ref01/b4_full_transient.mac",
+          "git_blob_sha": "45f91bb96b7d4564ce7e6d2852d9c65cec453341",
+          "matches_source": true
+        },
+        {
+          "case_id": "T250",
+          "path": "results/incoming/stage4/t250_parallel01/b4_full_transient.mac",
+          "git_blob_sha": "45f91bb96b7d4564ce7e6d2852d9c65cec453341",
+          "matches_source": true
+        },
+        {
+          "case_id": "S200",
+          "path": "results/incoming/stage4/S200/b4_full_transient.mac",
+          "git_blob_sha": "45f91bb96b7d4564ce7e6d2852d9c65cec453341",
+          "matches_source": true
+        },
+        {
+          "case_id": "L8",
+          "path": "results/incoming/stage4/L8/b4_full_transient.mac",
+          "git_blob_sha": "45f91bb96b7d4564ce7e6d2852d9c65cec453341",
+          "matches_source": true
+        },
+        {
+          "case_id": "D005",
+          "path": "results/incoming/stage4/D005/b4_full_transient.mac",
+          "git_blob_sha": "45f91bb96b7d4564ce7e6d2852d9c65cec453341",
+          "matches_source": true
+        },
+        {
+          "case_id": "D020",
+          "path": "results/incoming/stage4/D020/b4_full_transient.mac",
+          "git_blob_sha": "45f91bb96b7d4564ce7e6d2852d9c65cec453341",
+          "matches_source": true
+        }
+      ]
+    },
+    {
+      "name": "b4_transient_export.mac",
+      "source_path": "models/ansys/transient/b4_transient_export.mac",
+      "source_git_blob_sha": "1571d18afb0a6fe82d492e11f2f7b49b8791e197",
+      "copies": [
+        {
+          "case_id": "B32",
+          "path": "results/incoming/stage4/b4b3201/b4_transient_export.mac",
+          "git_blob_sha": "1571d18afb0a6fe82d492e11f2f7b49b8791e197",
+          "matches_source": true
+        },
+        {
+          "case_id": "M64",
+          "path": "results/incoming/stage4/b4ref01/b4_transient_export.mac",
+          "git_blob_sha": "1571d18afb0a6fe82d492e11f2f7b49b8791e197",
+          "matches_source": true
+        },
+        {
+          "case_id": "H800",
+          "path": "results/incoming/stage4/b4ref01/b4_transient_export.mac",
+          "git_blob_sha": "1571d18afb0a6fe82d492e11f2f7b49b8791e197",
+          "matches_source": true
+        },
+        {
+          "case_id": "T250",
+          "path": "results/incoming/stage4/t250_parallel01/b4_transient_export.mac",
+          "git_blob_sha": "1571d18afb0a6fe82d492e11f2f7b49b8791e197",
+          "matches_source": true
+        },
+        {
+          "case_id": "S200",
+          "path": "results/incoming/stage4/S200/b4_transient_export.mac",
+          "git_blob_sha": "1571d18afb0a6fe82d492e11f2f7b49b8791e197",
+          "matches_source": true
+        },
+        {
+          "case_id": "L8",
+          "path": "results/incoming/stage4/L8/b4_transient_export.mac",
+          "git_blob_sha": "1571d18afb0a6fe82d492e11f2f7b49b8791e197",
+          "matches_source": true
+        },
+        {
+          "case_id": "D005",
+          "path": "results/incoming/stage4/D005/b4_transient_export.mac",
+          "git_blob_sha": "1571d18afb0a6fe82d492e11f2f7b49b8791e197",
+          "matches_source": true
+        },
+        {
+          "case_id": "D020",
+          "path": "results/incoming/stage4/D020/b4_transient_export.mac",
+          "git_blob_sha": "1571d18afb0a6fe82d492e11f2f7b49b8791e197",
+          "matches_source": true
+        }
+      ]
+    }
+  ],
+  "zero_macro": {
+    "path": "results/incoming/stage4/b4z007/run_z0_fresh.mac",
+    "source_path": "models/ansys/transient/run_z0_fresh.mac",
+    "git_blob_sha": "5f743431ab79c4a2463e80f7095a3790525e75d0",
+    "matches_source": true
+  },
+  "diagnostic_dispositions": [
+    {
+      "case_id": "H800",
+      "source": "results/incoming/stage4/b4ref01/H800T.err",
+      "event": "run_T250.mac missing at 17:33:51",
+      "disposition": "Post-H800 attempt to continue into intentionally withheld T250 driver. H800 exports completed. Use the independent completed T250 run in t250_parallel01.",
+      "scope": "Explained orchestration warning; not a claim of numerical convergence."
+    },
+    {
+      "case_id": "D020",
+      "source": "results/incoming/stage4/D020/D020T.err",
+      "event": "SIG$BREAK and SIG$SEGV at 20:28:12",
+      "solve_finished_log_time": "19:55:34",
+      "post_export_cpu_time": "3753.797",
+      "first_error_cpu_time": "3766.688",
+      "disposition": "Error follows solve and export completion. All four core CSVs exactly match the earlier attachments. Preserve the diagnostic; no rerun warranted solely by this late crash. Native RST/DB files have not been inspected."
+    }
+  ],
+  "remaining": [
+    "Full corresponding time-history comparison and convergence acceptance, including common physical station mapping and timestep alignment.",
+    "TH6 and TH8 thermal-only outputs absent from this snapshot; only their input macros are present.",
+    "Complete association and hash reconciliation of force tables and driver inputs against preparation manifests; shared solution macros and zero-control macro already match the repository source by Git blob identity.",
+    "Final-run launcher argument records are not found in selected redirected solver logs; do not infer core counts or a controlled speedup benchmark.",
+    "Earlier verification folders inventoried but not all re-reviewed in this receipt."
+  ],
+  "scope_limits": {
+    "assistant_solver_execution": false,
+    "assistant_numerical_checker_execution": false,
+    "physical_phase_stability_verified": false,
+    "interpretation": "Illustrative lossless single-phase hydraulics and unprestressed linear structural response; completion does not establish physical LNG validity, convergence or code compliance."
+  }
+}
