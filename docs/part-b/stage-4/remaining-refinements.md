@@ -1,76 +1,77 @@
-# Run H800 and T250 independently after M64
+# Run independent Stage 4 refinements concurrently
 
-The owner is letting M64 finish. This route changes the launch configuration to four-core shared-memory parallelism (SMP), with separate entry macros for the two remaining cases. It does not change the numerical solver formulation. It is a proposed acceleration route: no multicore speedup has yet been measured.
+H800 and T250 are independent full-transient cases once the common baseline checks and their prepared inputs are available. Neither case reads the other's results. Use separate MAPDL sessions and separate working folders. Concurrent execution changes scheduling, not the numerical formulation.
 
-## Leave M64 undisturbed
+Current owner workflow: M64 has completed, H800 is running in the original sequential session, and T250 will be launched separately if another solver licence and spare host resources are available. No concurrent performance measurement has yet been made.
 
-If the current run uses `run_refinements.mac`, it will attempt H800 immediately after all four M64 response CSVs exist. **Only while M64 is still the active case**, rename the unused `run_H800.mac` and `run_T250.mac` files in that folder to `run_H800.mac.hold` and `run_T250.mac.hold`, using File Explorer with filename extensions visible. Do not rename files if that next case has already started. Do not edit the running wrapper, M64 files or shared macros.
+## Launch T250 while H800 continues
 
-The expected later missing-H800-input message prevents the next case being opened. The existing wrapper then records H800 incomplete because its exports are absent. `STARTED_H800` in the progress file means an attempted call, not proof that H800 ran. This deliberate stop does not invalidate M64: verify `M64T_History.csv`, `M64T_Anchors.csv`, `M64T_BendMotion.csv` and `M64T_RunStatus.csv`, and review M64 logs separately. Wait for complete return from input processing, then exit normally. Preserve the entire M64 folder and native results.
-
-## Stage two fresh folders
-
-In Citrix File Explorer, open `%LOCALAPPDATA%` and create `MECH0074\h800_smp4_01` and `MECH0074\t250_smp4_01`. These are local to the Windows solver host, not your Arch computer or the redirected N: drive. Keep durable copies after each case completes, because the Citrix profile may be temporary.
-
-Each folder needs **13 unchanged computational inputs**, copied from the original prepared run:
-
-| Inputs | H800 folder | T250 folder |
-| --- | --- | --- |
-| Three shared macros | `b4_dynamic_cold.mac`, `b4_full_transient.mac`, `b4_transient_export.mac` | Same three |
-| Original driver | `run_H800.mac` | `run_T250.mac` |
-| Force table macro | `H800T_tables.mac` | `T250T_tables.mac` |
-| Eight force CSVs | `H800T_B1X.csv` through `H800T_B4Y.csv` (B1–B4, X and Y) | Corresponding `T250T_` files |
-
-If copying a held driver, restore its original `.mac` filename in the **new folder only**. Do not copy old outputs, databases, result files or locks. Also retain `study_manifest.json`, `modal_preflight.json`, and the matching `*_Pressure.csv` and `*_ModalForcing.csv` as audit files. The expected computational hashes remain those in [refinement-input-contract.json](../../../models/ansys/transient/refinement-input-contract.json).
-
-Add [run_H800_only.mac](../../../models/ansys/transient/run_H800_only.mac) to the H800 folder and [run_T250_only.mac](../../../models/ansys/transient/run_T250_only.mac) to the T250 folder. These wrappers check required file presence and common existing output names, then call the original driver unchanged. They do not compute hashes or assert scientific acceptance.
-
-## Launch each through the 2024 R1 Product Launcher
-
-After M64 has finished, launch **one case at a time**:
-
-1. Select a fresh working folder from the two above.
-2. Use a unique initial job name such as `H8S401` or `T25S401`, not the case's reserved `H800C/H800T/T250C/T250T` names.
-3. On **High Performance Computing Setup**, select **Shared-Memory Parallel (SMP)** and **4 cores**, within the allocated host resources and available licence. If the host allows fewer, use that allocation. Keep the startup transcript to establish the effective setting.
-4. For H800 enter:
-
-```apdl
-/INPUT,run_H800_only,mac
-```
-
-For T250, in its own fresh session/folder, enter:
+1. Leave the running H800 session and its active inputs unchanged. If T250 has not started, enable filename extensions in Citrix File Explorer and rename the unused `run_T250.mac` in the original run folder to `run_T250.mac.hold`. Keep it held in that original folder. This prevents `run_refinements.mac` from launching a duplicate T250 after H800 finishes. Do not edit the running wrapper or shared macros. If T250 has already started there, do not launch another copy.
+2. In Citrix File Explorer, enter `%LOCALAPPDATA%` and create `MECH0074\t250_parallel01`. This is a fresh folder on the Windows solver host, not the Arch machine. Copy the 13 computational inputs listed below from the prepared run. Copy the held driver and restore its name to `run_T250.mac` in this NEW folder only.
+3. Add [run_T250_only.mac](../../../models/ansys/transient/run_T250_only.mac) to the new folder. Keep the original inputs unchanged; do not copy result files, databases, locks or the sequential wrapper.
+4. Open a second **Mechanical APDL Product Launcher 2024 R1** in Citrix. Choose the same available solver product as the current run. Set its working directory to the new folder's expanded absolute path and initial job name to `T25P01`. Do not use the reserved `T250C` or `T250T` names for the initial session.
+5. Under High Performance Computing Setup, select **Shared-Memory Parallel (SMP), 1 core** for the additional session as an initial resource budget. This is a proposed scheduling choice, not a measured optimum. Check CPU/RAM headroom in the Windows host's Task Manager and stay within the allocated host resources. An idle logical processor alone does not prove an additional physical-core allocation. Do not increase both sessions to four cores without capacity for the total. Retain the new session's startup transcript.
+6. Launch the new session. A separate simultaneous solver checkout must be available. If checkout is denied, preserve the prepared folder and leave H800 running; do not release H800's licence to force concurrency. The new session is independent of the existing Workbench/MAPDL session.
+7. In the NEW T250 MAPDL window, enter:
 
 ```apdl
 /INPUT,run_T250_only,mac
 ```
 
-The corresponding command-line flags are `-smp -np 4`. Setting these is a launch operation; the wrapper cannot convert an already running one-core session. Four-core SMP uses threads in one process, unlike the earlier four-process INTELMPI attempts [1]. Do not switch back to DMP as part of this change.
+The existing driver runs T250's own cold initialization and then its 4,000-step full transient. No modal approximation, coarser step or result thinning is introduced. The macro does not start H800 or any other case.
 
-No separate benchmark is required before these full cases. During each production run, note wall-clock time over a block of 100 completed dynamic steps, after initialization, and compare with later blocks. This provides an evolving estimate without another simulation. Cold setup, export time and shared-host contention still affect completion time. Do not infer a fourfold gain from selecting four cores. B32 has only 3,450 equations; Ansys explicitly warns that small models with many steps may scale poorly [2].
+While both sessions run, compare wall-clock times for blocks of 100 completed dynamic steps, including H800's rate before and after T250 starts. CPU time is not elapsed time, especially across sessions. If resource contention reduces throughput, revise scheduling for subsequent cases instead of assuming that more simultaneous jobs must be faster. Do not close a busy GUI to stop a solve.
 
-Keep the session open until `B4_H800_EXPORTS_READY_FOR_REVIEW` or `B4_T250_EXPORTS_READY_FOR_REVIEW` and full input return. An early solution-complete dialog is not the final export marker. Each wrapper runs only its named case. Exit normally before packaging files.
+The expected missing-input message in the ORIGINAL session, when it eventually attempts the held T250 driver, does not invalidate H800. Its sequential progress file may say `INCOMPLETE_T250`; assess H800's own completed exports and logs separately. The new T250 session has its own `T250_only_progress.txt`.
 
-## What remains comparable
+## Exact files for the new folder
+
+| Inputs | T250 folder |
+| --- | --- |
+| Three shared macros | `b4_dynamic_cold.mac`, `b4_full_transient.mac`, `b4_transient_export.mac` |
+| Original driver | `run_T250.mac` (restore this name only in the new folder) |
+| Force table macro | `T250T_tables.mac` |
+| Eight force CSVs | `T250T_B1X.csv`, `T250T_B1Y.csv`, `T250T_B2X.csv`, `T250T_B2Y.csv`, `T250T_B3X.csv`, `T250T_B3Y.csv`, `T250T_B4X.csv`, `T250T_B4Y.csv` |
+
+Also retain `study_manifest.json`, `modal_preflight.json`, `T250T_Pressure.csv` and `T250T_ModalForcing.csv` as audit files. The computational input hashes remain those in [refinement-input-contract.json](../../../models/ansys/transient/refinement-input-contract.json). The independent wrapper checks file presence and common existing outputs; it does not compute hashes or establish scientific acceptance.
+
+Do not copy the entire live run folder: it contains growing, potentially locked outputs and the multi-case wrapper. Native results can become large. Keep adequate free space and copy the completed folder to durable owner storage after normal exit, because a Citrix local profile may be temporary.
+
+## Completion and timing
+
+Keep the new session open until `B4_T250_EXPORTS_READY_FOR_REVIEW` and full return from input processing. An early solution-complete dialog is not the final export marker. Exit normally before packaging the completed case. Preserve native `.rst` and `.db` files for later animations.
+
+Return the compact CSV/log/error/input evidence described in [refinement-run.md](refinement-run.md), plus the startup transcript and `T250_only_progress.txt`. Record that the run overlapped H800 and the selected core count, working directory, start/end times and input provenance. Preserve the original folder's progress file without treating its deliberate missing-T250 message as failure of the separately executed case.
+
+If H800 and T250 would take about one and two hours separately, concurrency could reduce the combined elapsed time towards two hours from a simultaneous start. That is a conditional estimate, not a measured runtime: shared CPU, memory, disk and licence constraints can change it.
+
+## Numerical settings remain unchanged
 
 | Setting | H800 | T250 |
 | --- | --- | --- |
-| Structural mesh | B32 mesh | B32 mesh |
+| Structural mesh | B32: 192 pipe elements | B32: 192 pipe elements |
 | Hydraulic cells | 800 | 400 |
 | Structural step | 0.0005 s | 0.00025 s |
 | Duration / dynamic steps | 1 s / 2000 | 1 s / 4000 |
 | Expected result sets / history rows | 2002 / 2001 | 4002 / 4001 |
 
-The original full transient Newmark integration, material properties, pressure tables, supports, damping, PIPE288 section quadrature and every-step result output are preserved. The two cases are independent once the common prepared inputs exist. Running them simultaneously is an optional throughput change only when separate solver licences and sufficient allocated cores/RAM are confirmed; two four-core jobs need capacity for both. Sequential SMP4 is the default.
+The original full transient Newmark integration, material properties, pressure tables, supports, damping, PIPE288 section quadrature and every-step result output are preserved. All response values remain formal single-phase model results; numerical refinement does not resolve the recorded nonpositive-pressure limitation.
 
-Modal superposition could reduce future linear transient costs, but adopting it here would require modal truncation and stress/reaction recovery checks against the full transient reference. Changing algorithms now would mix solver approximation with the hydraulic/time-step comparisons. No such solver replacement is included.
+## Scheduling subsequent studies
 
-Return the same compact CSV/log/error/input evidence requested in [refinement-run.md](refinement-run.md), including the startup transcript and each `*_only_progress.txt`. Keep `.rst` and `.db` for later animations. Treat all response values as formal single-phase model results; refinement does not resolve the previously recorded nonpositive-pressure limitation.
+After a shared prerequisite passes, prefer concurrent independent cases within the available solver checkouts and allocated CPU/RAM/I/O capacity. Use one isolated folder and one independent entry macro per case, with distinct initial job names and immutable input copies. H800 can similarly be launched with [run_H800_only.mac](../../../models/ansys/transient/run_H800_only.mac) in its own folder; choose its core count in the launcher, not from the wrapper's historical four-core comment.
 
-## Verification and sources
+Keep dependent work ordered: cold-state verification precedes dependent modal/transient acceptance, and reduced-order candidates require comparison with the full reference before substitution. A case's cold initialization and transient solve remain ordered within its own session. Running cases concurrently does not remove any numerical acceptance checks.
 
-These wrappers were inspected as source only. The assistant has run no ANSYS job, numerical analysis, test or benchmark. Their successful execution and any speed gain remain to be established on the owner's host.
+Do not start the complete sequential `run_refinements.mac` in a second session alongside cases it would repeat. The modal-acceleration branch is a separate, unvalidated candidate; it is not required for this concurrent full-solver workflow.
 
-1. Ansys, *Activating Parallel Processing in a Shared-Memory Architecture*, 2024 R2: https://ansyshelp.ansys.com/public/Views/Secured/corp/v242/en/ans_dan/Hlp_G_ADVPARA_1.html
-2. Ansys, *SMP Troubleshooting*, 2024 R2: https://ansyshelp.ansys.com/public/Views/Secured/corp/v242/en/ans_dan/smptrouble.html
+## Source review and references
 
-The accessible official reference is 2024 R2; the observed installed solver is 2024 R1. Retain its startup output to confirm the actual mode and core count.
+Only launch documentation and a wrapper comment changed for this workflow. No ANSYS job, numerical checker, benchmark or test was executed by the assistant. Concurrent execution, licence availability and wall-clock benefit remain to be confirmed on the owner's Windows host.
+
+Official software documentation is the appropriate source for launcher and licensing behaviour. The accessible references below are 2024 R2; the installed solver is 2024 R1, so preserve its actual startup settings.
+
+1. Ansys, *Mechanical APDL Product Launcher*: https://ansyshelp.ansys.com/public/Views/Secured/corp/v242/en/ans_ope/launcherhelp.html
+2. Ansys, *Activating Parallel Processing in a Shared-Memory Architecture*: https://ansyshelp.ansys.com/public/Views/Secured/corp/v242/en/ans_dan/Hlp_G_ADVPARA_1.html
+3. Ansys, *SMP Troubleshooting* (oversubscription, small models and I/O): https://ansyshelp.ansys.com/public/Views/Secured/corp/v242/en/ans_dan/smptrouble.html
+4. Ansys, *Ansys Workbench Licensing Methods* (concurrent solves require separate checkouts; MAPDL retains its checkout): https://ansyshelp.ansys.com/public/Views/Secured/corp/v242/en/licensing/alic_wblicmethods.html

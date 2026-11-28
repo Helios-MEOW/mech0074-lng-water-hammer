@@ -1,5 +1,6 @@
 ! Owner-only independent T250 run. Source-reviewed, not solver-executed.
-! Set SMP and 4 allocated cores in the Product Launcher BEFORE opening MAPDL.
+! Select SMP/core count within host allocation BEFORE opening MAPDL.
+! Concurrent with H800: start with 1 spare core; use a separate fresh folder.
 ! This wrapper cannot set or verify the active process's CPU allocation.
 ! Fresh disposable session; fresh folder containing unchanged prepared inputs.
 ! Existence/freshness guards are not input hashes or numerical acceptance.
