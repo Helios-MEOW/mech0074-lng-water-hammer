@@ -164,16 +164,17 @@ Other combinations:
   --fields ut sigma_min bending --motion total --scale 1 --view xy
 ```
 
-### One pipe, all three displacement components, a new orientation
+### One pipe, all three displacement components, upright isometric view
 
-This produces one magnitude-coloured movie with simultaneous x/y/z motion:
+This produces one magnitude-coloured movie with simultaneous x/y/z motion.
+The loop's legs rise vertically on screen in an upright isometric view:
 
 ```bash
 .venv/bin/python scripts/stage4/animate_native.py \
   --export-dir "$HOME/Desktop/b4anim01" \
   --evidence-root ../mech0074-stage4-evidence/results/incoming/stage4 \
   --fields du --motion incremental --scale 10 --fps 30 \
-  --azimuth -60 --elevation 35
+  --view upright-iso
 ```
 
 Camera azimuth is measured about global +z, from +x towards +y. Elevation is
@@ -182,13 +183,22 @@ result components. Omitting both angles uses the selected `--view` preset:
 
 | Option | Camera view |
 | --- | --- |
+| `--view upright-iso` (default) | Isometric view from the (+x, −y, +z) direction, with projected +y vertically upwards; the loop appears upright |
 | `--view iso` | Oblique overview from azimuth −60°, elevation 35°; both anchors face the viewer |
 | `--view xy` | Top view from +z; x horizontal, y vertical |
 | `--view xz` | Side view from −y; x horizontal, z vertical |
 | `--view yz` | End view from +x; y horizontal, z vertical |
 
-Either angle overrides the preset; an omitted companion angle uses −60° or
-35°, respectively. Use `--view xy` for an exact top view instead of a custom
+The upright preset uses parallel projection, camera offset proportional to
+$(1,-1,1)$ and view-up $(0,1,0)$. Equal absolute direction components give equal
+foreshortening of the three coordinate axes. This is a camera orientation,
+not a change to the physical horizontal XY loop or gravity in global −Z.
+The axes widget continues to identify the original global coordinates.
+
+Either angle overrides the entire preset, including its view-up direction;
+custom angles use global +z as view-up. Remove earlier `--azimuth` and
+`--elevation` arguments when using `--view upright-iso`. An omitted companion
+angle uses −60° or 35°, respectively. Use `--view xy` for an exact top view instead of a custom
 90° elevation. All motion components remain active in every view. A top or
 side projection can conceal motion along its viewing direction, so use an
 oblique view to inspect simultaneous three-dimensional motion. No extra

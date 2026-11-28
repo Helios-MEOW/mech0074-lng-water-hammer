@@ -265,6 +265,12 @@ def render(data, field, args, output):
         az, el = np.deg2rad([azimuth, elevation])
         direction = np.array([np.cos(el) * np.cos(az), np.cos(el) * np.sin(az), np.sin(el)])
         up = [0, 0, 1]
+    elif args.view == "upright-iso":
+        # Equal-axis viewing direction gives true isometric foreshortening.
+        # Project global +y vertically so the XY loop's legs appear upright.
+        # This changes only the camera: model coordinates and loads stay fixed.
+        direction = np.array([1.0, -1.0, 1.0]) / np.sqrt(3.0)
+        up = [0, 1, 0]
     else:
         direction = {"xy": np.array([0, 0, 1]), "xz": np.array([0, -1, 0]),
                      "yz": np.array([1, 0, 0])}[args.view]
@@ -323,7 +329,8 @@ def main():
     parser.add_argument("--motion", choices=["incremental", "total"], default="incremental")
     parser.add_argument("--scale", type=float, default=10)
     parser.add_argument("--fps", type=int, default=30)
-    parser.add_argument("--view", choices=["iso", "xy", "xz", "yz"], default="iso")
+    parser.add_argument("--view", choices=["upright-iso", "iso", "xy", "xz", "yz"],
+                        default="upright-iso", help="Camera preset; default: upright-iso")
     parser.add_argument("--azimuth", type=float, help="Camera degrees about +z, from +x; overrides view")
     parser.add_argument("--elevation", type=float, help="Camera degrees above the xy plane; overrides view")
     parser.add_argument("--check-only", action="store_true")
