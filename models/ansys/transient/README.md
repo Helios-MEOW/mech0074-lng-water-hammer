@@ -1,6 +1,6 @@
 # Owner-run transient study
 
-**Current action:** launch S200, L8, D005 and D020 independently using [the four-case parallel guide](../../../docs/part-b/stage-4/parallel-sensitivity-cases.md). Each case has its own `run_CASE_only.mac` wrapper, working directory and MAPDL session. M64 and H800 exports have been received; the owner reports T250 still running. Numerical acceptance remains pending. Preserve B32 and Z06, and do not restart the original full batch.
+**Current action:** review [the completed design and damping cases](../../../results/selected/stage4/design-sensitivity-01/README.md). Native completion and summary metrics are recorded for S200, L8, D005 and D020; M64, H800 and T250 exports have also been received. Complete the history, input-provenance and cold/thermal-state reviews before final acceptance. Preserve all native results. The [four-case parallel guide](../../../docs/part-b/stage-4/parallel-sensitivity-cases.md) documents the executed workflow.
 
 Prepare from the repository root with `python3 -m scripts.stage4.prepare_transient_study --modal-dir PATH --run-dir NEW_PATH`.
 The preparer reads completed modal exports, generates illustrative hydraulic histories and stages the native batch. It never starts ANSYS.
