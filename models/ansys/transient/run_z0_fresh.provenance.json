@@ -1,0 +1,22 @@
+{
+  "source_commit": "ddb102d779cd25f107a13c4d0f917e202e6c8879",
+  "status": "source_reviewed_not_executed",
+  "macro_sha256": "a58e596c87587bc3d7a7cb39b1007463239a93cf84aa49bb786c8492ffbebf01",
+  "embedded_sources": [
+    "models/ansys/dynamics/b4_dynamic_cold.mac",
+    "models/ansys/transient/b4_full_transient.mac",
+    "models/ansys/transient/b4_transient_export.mac",
+    "results/selected/stage4/transient-03-interrupted/run_Z0.mac"
+  ],
+  "changes": [
+    "Inline source macros into one APDL input file",
+    "Define the Z0 zero-force histories directly on 441 time knots; no external CSV reads",
+    "Use Z06C/Z06T output names with an existing-output guard",
+    "Keep the session open with a final pass/review marker"
+  ],
+  "limitations": [
+    "No solver or numerical validation executed by the assistant",
+    "Process count/mode inherited from the owner MAPDL session",
+    "This zero control does not exercise CSV file transfer for later nonzero cases"
+  ]
+}
