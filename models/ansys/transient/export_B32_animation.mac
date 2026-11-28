@@ -2,12 +2,12 @@
 ! Working directory must contain the completed B32T.db and B32T.rst.
 ! Never launch in a session which is solving. No SOLVE, SAVE or result overwrite.
 FINISH
-*INQUIRE,AVEX,EXIST,B32T,db
+/INQUIRE,AVEX,EXIST,B32T,db
 *IF,AVEX,NE,1,THEN
   /COM,B4_ANIMATION_STOP: B32T.db missing from working directory
   *RETURN
 *ENDIF
-*INQUIRE,AVEX,EXIST,B32T,rst
+/INQUIRE,AVEX,EXIST,B32T,rst
 *IF,AVEX,NE,1,THEN
   /COM,B4_ANIMATION_STOP: B32T.rst missing from working directory
   *RETURN
@@ -17,7 +17,7 @@ RESUME,B32T,db,,,1
 AVOUT = 'B32a01'
 AVSTR = 5
 ! For a repeat export change AVOUT, e.g. B32a02. Do not erase old evidence.
-*INQUIRE,AVEX,EXIST,%AVOUT%_started,txt
+/INQUIRE,AVEX,EXIST,%AVOUT%_started,txt
 *IF,AVEX,EQ,1,THEN
   /COM,B4_ANIMATION_STOP: output prefix used; choose a fresh AVOUT
   *RETURN
