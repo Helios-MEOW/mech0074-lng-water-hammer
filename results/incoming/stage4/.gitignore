@@ -1,0 +1,19 @@
+# This intake folder tracks only the text evidence listed below.
+# Keep directories traversable so nested run folders retain their names.
+*
+!*/
+!/.gitignore
+!/.gitattributes
+!/README.md
+!*.[cC][sS][vV]
+!*.[mM][aA][cC]
+!*.[oO][uU][tT]
+!*.[eE][rR][rR]
+!*.[lL][oO][gG]
+!*.[jJ][sS][oO][nN]
+!*.[tT][xX][tT]
+
+# Do not ingest repository/environment directories copied by accident.
+.git/
+.venv/
+__pycache__/

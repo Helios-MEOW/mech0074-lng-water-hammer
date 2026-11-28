@@ -1,0 +1,3 @@
+# Keep native evidence bytes, including Windows CRLF line endings.
+# Applies recursively; overrides core.autocrlf within this intake folder.
+** -text
