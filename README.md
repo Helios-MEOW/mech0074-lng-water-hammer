@@ -15,6 +15,7 @@ This coursework studies how valve closure generates travelling pressure waves an
 | Install the local reading/plotting environment | [Setup](docs/setup.md) |
 | Run or review Stage 4 | [Stage 4 guide](docs/part-b/stage-4/README.md) and [refinement instructions](docs/part-b/stage-4/refinement-run.md) |
 | Prepare figures and animations | [Visualisation specification](docs/visualisation.md) |
+| Compare completed response histories and export figures | [Local comparison suite](docs/part-b/stage-4/response-comparisons.md) and [notebook](notebooks/stage4_response_comparisons.ipynb) |
 | Understand runtime and multicore options | [MAPDL performance](docs/part-b/stage-4/performance.md) |
 | Prepare the assessed ZIP or a later public release | [Publication and packaging](docs/publishing.md) |
 
@@ -34,7 +35,12 @@ B4 currently uses an **explicit illustrative 100 m hydraulic network**, not a co
 
 The active path is Python preparation → native ANSYS Mechanical APDL macros → native CSV/results → local review and visualisation. Python checks modal handoffs, calculates the illustrative characteristic solution, maps bend loads and records input identities. MAPDL 2024 R1 performs the full structural transient. PyMAPDL is an optional interface to the same solver; the selected evidence does not establish a production PyMAPDL transient launch.
 
-Z06 passed its three declared zero-surge screens. [B32 completed the forced solve and exports](results/selected/stage4/transient-b32-01/README.md). Response refinement, damping sensitivity and design conclusions require their own evidence. Completion is not convergence or physical validation.
+Z06 passed its three declared zero-surge screens. B32, M64, H800, T250, S200,
+L8, D005 and D020 now have completed exports on the separate evidence branch,
+reviewed at [this immutable evidence review](https://github.com/Helios-MEOW/mech0074-lng-water-hammer/blob/4a954dec7d1a8c6cd6f536c630161d0ae7cce7a6/results/selected/stage4/upload-review-01/README.md).
+The comparison suite is prepared for local execution. Full history acceptance
+remains pending; TH6 and TH8 thermal-only controls have not been run. Completion
+is not convergence or physical validation.
 
 ## Repository map
 

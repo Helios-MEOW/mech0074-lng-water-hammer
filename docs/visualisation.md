@@ -1,6 +1,18 @@
 # Stage 4 visualisation specification
 
-Consume immutable owner-generated exports; keep plotting separate from solving. The notebook supplies an initial local plot cell. Remaining figures await their required exports.
+Consume immutable owner-generated exports; keep plotting separate from solving.
+
+The [response comparison suite](part-b/stage-4/response-comparisons.md) now
+provides a local CLI and [walkthrough notebook](../notebooks/stage4_response_comparisons.ipynb)
+for B32/M64/H800/T250 comparisons, with optional design and damping comparisons.
+It binds to the reviewed evidence upload by file hashes, writes numerical
+metrics and paired overlay/difference figures, and records provenance. Source
+is prepared; local tests, numerical execution and visual review remain pending.
+
+Figure styling uses centred titles, mathematical units, clear legends, and
+case-specific colours, markers and line styles. Plain-text labels are sanitised
+for identifier underscores while mathematical subscripts remain intentional.
+Static exports include vector PDF/SVG and 600-dpi PNG. No solver is invoked.
 
 | Figure | Input | Purpose and conventions |
 | --- | --- | --- |
