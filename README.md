@@ -43,7 +43,9 @@ reviewed at [this immutable evidence review](https://github.com/Helios-MEOW/mech
 The owner has run the comparison suite: mesh and hydraulic screens passed;
 30 of 56 timestep channels require review. Detailed history acceptance remains
 pending. Native animation postprocessing is prepared, with local execution and
-visual review pending. TH6 and TH8 thermal-only controls have not been run.
+visual review pending. TH6 and TH8 now have completed owner-run static exports;
+the [thermal review](docs/part-b/stage-4/thermal-results-review.md) records
+greater thermal movement but lower anchor restraint loads for the longer legs.
 Completion is not convergence or physical validation.
 
 ## Repository map

@@ -142,8 +142,10 @@ their controlling material location may change. They are not von Mises stress.
 
 Pairwise screens do not estimate an observed convergence order or grid
 convergence index. Design/damping comparisons are labelled descriptive and are
-never assigned convergence pass/fail status. Thermal-only TH6 and TH8 have not
-been run, so no isolated thermal accommodation claim is made.
+never assigned convergence pass/fail status. The separate owner-run TH6/TH8
+controls now have a [thermal review](thermal-results-review.md). This comparison
+suite does not ingest them, and its combined cold quantities do not isolate
+thermal accommodation.
 
 ## Figure specification and review
 

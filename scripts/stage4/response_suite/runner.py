@@ -126,7 +126,7 @@ def run_suite(evidence_root: Path, output: Path | None = None, config_path: Path
         "settings": {"groups": list(groups), "figure_level": figure_level, "formats": list(formats), "png_dpi": dpi},
         "processing": "SI calculations; no smoothing, interpolation, phase alignment or solver calls. Common native times for differences; all native samples for peaks.",
         "interpretation": "Pairwise numerical screens only; no asymptotic-convergence, physical-validation or design-code claim.",
-        "thermal_controls": "TH6 and TH8 have not been run; no isolated thermal-improvement conclusion is available.",
+        "thermal_controls": "TH6/TH8 controls are outside this pinned transient evidence dataset. Consult the separate thermal review; combined cold loads here do not isolate thermal accommodation.",
         "figures": [],
     }
     _write_json(output / "provenance.json", provenance)
@@ -158,7 +158,7 @@ def run_suite(evidence_root: Path, output: Path | None = None, config_path: Path
     lines += ["", "[Numerical metrics](metrics.csv) · [Detailed metrics](metrics.json) · [Provenance](provenance.json)", "",
               "Peak time is reported, not automatically accepted. Tied peaks use the first sampled occurrence. Near-zero channels use the declared absolute screen.", "",
               "Grey shading starts at the earlier recorded nonpositive network pressure; it is not a measured LNG saturation boundary. Earlier times are not automatically phase-valid.", "",
-              "TH6 and TH8 were not run. Design comparisons include combined cold loads and do not establish isolated thermal accommodation.", "", "## Figures", ""]
+              "This suite does not ingest TH6/TH8 controls. Design comparisons include combined cold loads; consult the separate thermal review for isolated cooling.", "", "## Figures", ""]
     for item in gallery:
         links = " · ".join(f"[{Path(p).suffix[1:].upper()}]({p})" for p in item["files"])
         lines.append(f"- {clean_label(item['comparison'])}: {item['title']} — {links}")

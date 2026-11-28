@@ -1,5 +1,10 @@
 # Analysis while the thermal controls run
 
+Update: the owner has supplied completed TH6/TH8 exports. Their
+[thermal review](thermal-results-review.md) fills the isolated-cooling result
+in the presentation draft. The existing-load analysis commands below remain
+independent of those controls.
+
 All commands below run on the owner's Arch computer. They read acquired or
 previously prepared data; they do not launch ANSYS. The evidence is pinned to
 `a095c4264eee5e1af3639da7507e2cee14b89d54`. Keep the existing evidence worktree.
@@ -125,8 +130,9 @@ controls, existing-load spectra, or draft slides.
 
 The ready-to-edit four-slide content and speaker notes are in
 [presentation-draft.md](presentation-draft.md). Existing numerical statements
-are attributed to retained native summaries. Thermal, modal and timestep
-findings remain placeholders until their owner-local outputs are reviewed.
+are attributed to retained native summaries. Thermal and timestep findings now
+have separate reviews. Modal findings await the owner-local spectral output,
+and full-history timestep acceptance remains open.
 The UCL template/current editable deck must be supplied before these contents
 can be placed into its actual slide masters. The teammate's reference deck is
 not the source of the model values used here.

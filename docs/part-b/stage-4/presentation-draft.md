@@ -111,9 +111,10 @@ phase limitations apply. Total quantities include the cold operating state.
 Stress is nominal longitudinal tension.”
 
 Visual replacement once reviewed: a compact comparison plot from the local
-design suite, retaining the table's exact quantities. Reserve one small line
-below it for **TH6/TH8 isolated thermal comparison**. Do not fill that line
-using the combined cold-state displacement.
+design suite, retaining the table's exact quantities. Add one line below it:
+**Cooling alone: the 8 m loop moves more (29.591 versus 25.202 mm), with lower
+anchor X-force (24.877 versus 41.619 kN).** These are the separate TH8/TH6 native
+thermal exports, not the combined cold-state displacement.
 
 Speaker notes:
 
@@ -125,15 +126,17 @@ Speaker notes:
 > stress and anchor force increase. The longer loop already has a larger cold
 > deformation. It also changes the hydraulic stations and the damping
 > calibration, so this is a combined design comparison. We cannot attribute
-> every difference to flexibility alone. The separate thermal controls will
-> show how each geometry accommodates cooling without gravity and pressure.
+> every difference to flexibility alone. The separate thermal controls show
+> greater movement but smaller anchor loads for the longer loop under cooling
+> alone. That benefit does not carry over to every operating response.
 > Our damping variants also show that the chosen damping assumptions influence
 > peak demand. The forcing spectra will help us explain which modes the bend
 > loads can excite. We will judge the design using displacement, restraint
 > demand and numerical confidence together.
 
 Sources in notes: [immutable native design/damping review](https://github.com/Helios-MEOW/mech0074-lng-water-hammer/blob/a095c4264eee5e1af3639da7507e2cee14b89d54/results/selected/stage4/design-sensitivity-01/README.md),
-[comparison definitions](response-comparisons.md).
+[comparison definitions](response-comparisons.md) and the
+[TH6/TH8 thermal review](thermal-results-review.md).
 The table transcribes reported rounded native summaries; it is not a newly
 executed numerical comparison. Do not present all four peaks as simultaneous.
 
@@ -169,14 +172,15 @@ Speaker notes:
 Sources in notes: owner-returned comparison summary from
 `stage4-20261128T212309999402Z`, the [detailed metric review](timestep-metrics-review.md),
 retained Z06 review, and the derivation above. The longer
-record and thermal controls have not yet supplied accepted outputs.
+record remains outstanding. Thermal static exports are now reviewed, with
+their zero-gravity warning recorded and the final execution-provenance ZIP pending.
 
 ## Backup material and exact completion slots
 
 | Backup / slot | Content that can be prepared now | Evidence needed to finish |
 | --- | --- | --- |
 | Modal excitation | $Q_i=\phi_i^T\Delta f$ and six mode-specific histories/spectra | Local modal figure output and its provenance |
-| Thermal accommodation | $K u_{th}=f_{th}$, identical cooling, 6/8 m geometry | TH6/TH8 displacements, anchor reactions, nominal stress and logs |
+| Thermal accommodation | $K u_{th}=f_{th}$, TH6/TH8 movement and anchor-load comparison | Final execution-provenance ZIP and independent stress comparison |
 | Timestep review | Native coincident-time comparison and peak/RMS definitions | Existing `metrics.json` plus `provenance.json` |
 | Damping | 0.5%, 1%, 2% Rayleigh target comparison | Existing design/damping suite output |
 | Preferred design persistence | Same-model longer-duration comparison | New owner-run preferred-case result after timestep decision |
