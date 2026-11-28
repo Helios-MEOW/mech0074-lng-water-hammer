@@ -1,5 +1,7 @@
 # Three numerical refinements after B32
 
+**Owner update: M64 is already running.** Let it finish, then use [the separate H800 and T250 launch route](remaining-refinements.md) with four-core SMP where allocated resources permit. Do not rerun this full three-case wrapper or change the active M64 session. The one-core instructions below record the original recovery route, not an optimal performance setting.
+
 B32 has completed its 2000 transient steps and response exports. Its received main logs contain no error, warning or fatal markers; the sampled force-table guards and final result-set guard pass. [The result record](../../../results/selected/stage4/transient-b32-01/README.md) states the remaining limits. Preserve B32 and Z06; neither needs another solve for this increment.
 
 The next entry point is [run_refinements.mac](../../../models/ansys/transient/run_refinements.mac). It runs **M64, then H800, then T250**, with separate cold initialization and outputs for each. Each comparison changes one discretisation relative to B32.
