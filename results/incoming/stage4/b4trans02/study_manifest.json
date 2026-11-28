@@ -1,0 +1,2927 @@
+{
+  "created_utc": "2026-11-27T23:39:41.097305+00:00",
+  "status": "prepared_not_executed",
+  "source_commit": "e1f860f2b08611158ab652ccb2890b067cedcaab",
+  "git_status": "",
+  "python": "3.14.8",
+  "cases": [
+    {
+      "model": "D32",
+      "cells": 400,
+      "closure_s": 0.02,
+      "dt_s": 0.0005,
+      "zeta": 0.01,
+      "duration_s": 0.1,
+      "zero": true,
+      "case_id": "Z0",
+      "runid": "Z0T",
+      "steps": 200,
+      "bends": [
+        {
+          "bend": 1,
+          "node": 17,
+          "local_arc_s_m": 1.0995574287564276,
+          "network_s_m": 38.70132771373072,
+          "direction": [
+            1.0,
+            -1.0,
+            0.0
+          ]
+        },
+        {
+          "bend": 2,
+          "node": 73,
+          "local_arc_s_m": 9.298672286269284,
+          "network_s_m": 46.90044257124357,
+          "direction": [
+            -1.0,
+            1.0,
+            0.0
+          ]
+        },
+        {
+          "bend": 3,
+          "node": 121,
+          "local_arc_s_m": 15.497787143782137,
+          "network_s_m": 53.09955742875643,
+          "direction": [
+            1.0,
+            1.0,
+            0.0
+          ]
+        },
+        {
+          "bend": 4,
+          "node": 177,
+          "local_arc_s_m": 23.696902001294994,
+          "network_s_m": 61.29867228626929,
+          "direction": [
+            -1.0,
+            -1.0,
+            0.0
+          ]
+        }
+      ],
+      "hydraulics": {
+        "cells": 400,
+        "dx_m": 0.25,
+        "dt_s": 0.00022727272727272727,
+        "courant": 1.0,
+        "closure_s": 0.02,
+        "duration_requested_s": 0.1,
+        "final_sample_s": 0.1,
+        "stations_m": [
+          38.70132771373072,
+          46.90044257124357,
+          53.09955742875643,
+          61.29867228626929
+        ],
+        "minimum_network_absolute_Pa": 700000.0,
+        "first_nonpositive_absolute_s": null,
+        "exact_reference_max_error_Pa": 4.656612873077393e-10,
+        "reference_error_over_Joukowsky": 6.202614549553637e-16,
+        "Joukowsky_scale_Pa": 750750.0,
+        "fundamental_Hz": 2.75,
+        "period_s": 0.36363636363636365,
+        "model_scope": "formal single-phase lossless illustration; positivity alone does not establish LNG phase stability"
+      },
+      "uniform_pressure_balance": {
+        "pressure_increment_Pa": 1.0,
+        "force_N": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "moment_Nm": [
+          0.0,
+          0.0,
+          1.4852030716383524e-10
+        ]
+      },
+      "Rayleigh_alpha_per_s": 0.8477301923279035,
+      "Rayleigh_beta_s": 3.700695725556393e-05,
+      "damping_by_mode": [
+        {
+          "mode": 1,
+          "frequency_Hz": 3.956115546,
+          "zeta": 0.017512078346926818
+        },
+        {
+          "mode": 2,
+          "frequency_Hz": 7.379070407,
+          "zeta": 0.009999999999999998
+        },
+        {
+          "mode": 3,
+          "frequency_Hz": 10.14125336,
+          "zeta": 0.007831090021041334
+        },
+        {
+          "mode": 4,
+          "frequency_Hz": 27.31785552,
+          "zeta": 0.005645450707596118
+        },
+        {
+          "mode": 5,
+          "frequency_Hz": 28.52377996,
+          "zeta": 0.00568124913534728
+        },
+        {
+          "mode": 6,
+          "frequency_Hz": 33.80508053,
+          "zeta": 0.00592576989717613
+        },
+        {
+          "mode": 7,
+          "frequency_Hz": 36.5239402,
+          "zeta": 0.0060933158613415955
+        },
+        {
+          "mode": 8,
+          "frequency_Hz": 37.60439826,
+          "zeta": 0.006165861943247217
+        },
+        {
+          "mode": 9,
+          "frequency_Hz": 56.72848336,
+          "zeta": 0.007784475320176093
+        },
+        {
+          "mode": 10,
+          "frequency_Hz": 57.06322937,
+          "zeta": 0.007816417166852403
+        },
+        {
+          "mode": 11,
+          "frequency_Hz": 78.6344551,
+          "zeta": 0.009999999999999998
+        },
+        {
+          "mode": 12,
+          "frequency_Hz": 83.58052032,
+          "zeta": 0.010524265469914258
+        },
+        {
+          "mode": 13,
+          "frequency_Hz": 96.10009355,
+          "zeta": 0.011874651086927363
+        },
+        {
+          "mode": 14,
+          "frequency_Hz": 103.550305,
+          "zeta": 0.012690312726012832
+        },
+        {
+          "mode": 15,
+          "frequency_Hz": 105.0728594,
+          "zeta": 0.012857885950677207
+        },
+        {
+          "mode": 16,
+          "frequency_Hz": 133.9550427,
+          "zeta": 0.016077321902093794
+        },
+        {
+          "mode": 17,
+          "frequency_Hz": 138.792037,
+          "zeta": 0.016622123742369814
+        },
+        {
+          "mode": 18,
+          "frequency_Hz": 139.9436172,
+          "zeta": 0.01675200768889369
+        },
+        {
+          "mode": 19,
+          "frequency_Hz": 152.5200819,
+          "zeta": 0.018174408345179485
+        },
+        {
+          "mode": 20,
+          "frequency_Hz": 168.558259,
+          "zeta": 0.01999693456119289
+        },
+        {
+          "mode": 21,
+          "frequency_Hz": 174.7547021,
+          "zeta": 0.0207031469545344
+        },
+        {
+          "mode": 22,
+          "frequency_Hz": 203.36323,
+          "zeta": 0.023974891594748807
+        },
+        {
+          "mode": 23,
+          "frequency_Hz": 204.0795255,
+          "zeta": 0.024057004363202975
+        },
+        {
+          "mode": 24,
+          "frequency_Hz": 206.1696649,
+          "zeta": 0.02429665442234807
+        },
+        {
+          "mode": 25,
+          "frequency_Hz": 208.3310885,
+          "zeta": 0.024544548468840747
+        },
+        {
+          "mode": 26,
+          "frequency_Hz": 221.966518,
+          "zeta": 0.026109922362382156
+        },
+        {
+          "mode": 27,
+          "frequency_Hz": 238.5761304,
+          "zeta": 0.028019810052009878
+        },
+        {
+          "mode": 28,
+          "frequency_Hz": 243.4955749,
+          "zeta": 0.028586035774070782
+        },
+        {
+          "mode": 29,
+          "frequency_Hz": 249.1260765,
+          "zeta": 0.02923438072051069
+        },
+        {
+          "mode": 30,
+          "frequency_Hz": 274.7603204,
+          "zeta": 0.032189374448513865
+        },
+        {
+          "mode": 31,
+          "frequency_Hz": 279.0726946,
+          "zeta": 0.03268694049738239
+        },
+        {
+          "mode": 32,
+          "frequency_Hz": 279.8252865,
+          "zeta": 0.032773787288278323
+        },
+        {
+          "mode": 33,
+          "frequency_Hz": 312.9154153,
+          "zeta": 0.03659537797164146
+        },
+        {
+          "mode": 34,
+          "frequency_Hz": 317.0485976,
+          "zeta": 0.037073094516700225
+        },
+        {
+          "mode": 35,
+          "frequency_Hz": 337.735695,
+          "zeta": 0.03946515969620573
+        },
+        {
+          "mode": 36,
+          "frequency_Hz": 340.4625982,
+          "zeta": 0.0397805917829284
+        },
+        {
+          "mode": 37,
+          "frequency_Hz": 348.1087049,
+          "zeta": 0.04066518200048013
+        },
+        {
+          "mode": 38,
+          "frequency_Hz": 364.5252807,
+          "zeta": 0.042565058531561374
+        },
+        {
+          "mode": 39,
+          "frequency_Hz": 367.4978712,
+          "zeta": 0.0429091573105039
+        },
+        {
+          "mode": 40,
+          "frequency_Hz": 381.4534364,
+          "zeta": 0.04452492645934786
+        }
+      ],
+      "damping_calibration_Hz": [
+        7.379070407,
+        78.6344551
+      ],
+      "force_factor": 0.0,
+      "pressure_increment_applied_as": "compact bend nodal forces only; native surface pressure remains steady",
+      "nominal_stress_scope": "total longitudinal axial+bending stress at element ends; excludes transient hoop/radial increment and elbow ovalisation"
+    },
+    {
+      "model": "D32",
+      "cells": 400,
+      "closure_s": 0.02,
+      "dt_s": 0.0005,
+      "zeta": 0.01,
+      "duration_s": 1.0,
+      "zero": false,
+      "case_id": "B32",
+      "runid": "B32T",
+      "steps": 2000,
+      "bends": [
+        {
+          "bend": 1,
+          "node": 17,
+          "local_arc_s_m": 1.0995574287564276,
+          "network_s_m": 38.70132771373072,
+          "direction": [
+            1.0,
+            -1.0,
+            0.0
+          ]
+        },
+        {
+          "bend": 2,
+          "node": 73,
+          "local_arc_s_m": 9.298672286269284,
+          "network_s_m": 46.90044257124357,
+          "direction": [
+            -1.0,
+            1.0,
+            0.0
+          ]
+        },
+        {
+          "bend": 3,
+          "node": 121,
+          "local_arc_s_m": 15.497787143782137,
+          "network_s_m": 53.09955742875643,
+          "direction": [
+            1.0,
+            1.0,
+            0.0
+          ]
+        },
+        {
+          "bend": 4,
+          "node": 177,
+          "local_arc_s_m": 23.696902001294994,
+          "network_s_m": 61.29867228626929,
+          "direction": [
+            -1.0,
+            -1.0,
+            0.0
+          ]
+        }
+      ],
+      "hydraulics": {
+        "cells": 400,
+        "dx_m": 0.25,
+        "dt_s": 0.00022727272727272727,
+        "courant": 1.0,
+        "closure_s": 0.02,
+        "duration_requested_s": 1.0,
+        "final_sample_s": 1.0,
+        "stations_m": [
+          38.70132771373072,
+          46.90044257124357,
+          53.09955742875643,
+          61.29867228626929
+        ],
+        "minimum_network_absolute_Pa": -50750.0,
+        "first_nonpositive_absolute_s": 0.20136363636363636,
+        "exact_reference_max_error_Pa": 6.2282197177410126e-09,
+        "reference_error_over_Joukowsky": 8.295996960027988e-15,
+        "Joukowsky_scale_Pa": 750750.0,
+        "fundamental_Hz": 2.75,
+        "period_s": 0.36363636363636365,
+        "model_scope": "formal single-phase lossless illustration; positivity alone does not establish LNG phase stability"
+      },
+      "uniform_pressure_balance": {
+        "pressure_increment_Pa": 1.0,
+        "force_N": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "moment_Nm": [
+          0.0,
+          0.0,
+          1.4852030716383524e-10
+        ]
+      },
+      "Rayleigh_alpha_per_s": 0.8477301923279035,
+      "Rayleigh_beta_s": 3.700695725556393e-05,
+      "damping_by_mode": [
+        {
+          "mode": 1,
+          "frequency_Hz": 3.956115546,
+          "zeta": 0.017512078346926818
+        },
+        {
+          "mode": 2,
+          "frequency_Hz": 7.379070407,
+          "zeta": 0.009999999999999998
+        },
+        {
+          "mode": 3,
+          "frequency_Hz": 10.14125336,
+          "zeta": 0.007831090021041334
+        },
+        {
+          "mode": 4,
+          "frequency_Hz": 27.31785552,
+          "zeta": 0.005645450707596118
+        },
+        {
+          "mode": 5,
+          "frequency_Hz": 28.52377996,
+          "zeta": 0.00568124913534728
+        },
+        {
+          "mode": 6,
+          "frequency_Hz": 33.80508053,
+          "zeta": 0.00592576989717613
+        },
+        {
+          "mode": 7,
+          "frequency_Hz": 36.5239402,
+          "zeta": 0.0060933158613415955
+        },
+        {
+          "mode": 8,
+          "frequency_Hz": 37.60439826,
+          "zeta": 0.006165861943247217
+        },
+        {
+          "mode": 9,
+          "frequency_Hz": 56.72848336,
+          "zeta": 0.007784475320176093
+        },
+        {
+          "mode": 10,
+          "frequency_Hz": 57.06322937,
+          "zeta": 0.007816417166852403
+        },
+        {
+          "mode": 11,
+          "frequency_Hz": 78.6344551,
+          "zeta": 0.009999999999999998
+        },
+        {
+          "mode": 12,
+          "frequency_Hz": 83.58052032,
+          "zeta": 0.010524265469914258
+        },
+        {
+          "mode": 13,
+          "frequency_Hz": 96.10009355,
+          "zeta": 0.011874651086927363
+        },
+        {
+          "mode": 14,
+          "frequency_Hz": 103.550305,
+          "zeta": 0.012690312726012832
+        },
+        {
+          "mode": 15,
+          "frequency_Hz": 105.0728594,
+          "zeta": 0.012857885950677207
+        },
+        {
+          "mode": 16,
+          "frequency_Hz": 133.9550427,
+          "zeta": 0.016077321902093794
+        },
+        {
+          "mode": 17,
+          "frequency_Hz": 138.792037,
+          "zeta": 0.016622123742369814
+        },
+        {
+          "mode": 18,
+          "frequency_Hz": 139.9436172,
+          "zeta": 0.01675200768889369
+        },
+        {
+          "mode": 19,
+          "frequency_Hz": 152.5200819,
+          "zeta": 0.018174408345179485
+        },
+        {
+          "mode": 20,
+          "frequency_Hz": 168.558259,
+          "zeta": 0.01999693456119289
+        },
+        {
+          "mode": 21,
+          "frequency_Hz": 174.7547021,
+          "zeta": 0.0207031469545344
+        },
+        {
+          "mode": 22,
+          "frequency_Hz": 203.36323,
+          "zeta": 0.023974891594748807
+        },
+        {
+          "mode": 23,
+          "frequency_Hz": 204.0795255,
+          "zeta": 0.024057004363202975
+        },
+        {
+          "mode": 24,
+          "frequency_Hz": 206.1696649,
+          "zeta": 0.02429665442234807
+        },
+        {
+          "mode": 25,
+          "frequency_Hz": 208.3310885,
+          "zeta": 0.024544548468840747
+        },
+        {
+          "mode": 26,
+          "frequency_Hz": 221.966518,
+          "zeta": 0.026109922362382156
+        },
+        {
+          "mode": 27,
+          "frequency_Hz": 238.5761304,
+          "zeta": 0.028019810052009878
+        },
+        {
+          "mode": 28,
+          "frequency_Hz": 243.4955749,
+          "zeta": 0.028586035774070782
+        },
+        {
+          "mode": 29,
+          "frequency_Hz": 249.1260765,
+          "zeta": 0.02923438072051069
+        },
+        {
+          "mode": 30,
+          "frequency_Hz": 274.7603204,
+          "zeta": 0.032189374448513865
+        },
+        {
+          "mode": 31,
+          "frequency_Hz": 279.0726946,
+          "zeta": 0.03268694049738239
+        },
+        {
+          "mode": 32,
+          "frequency_Hz": 279.8252865,
+          "zeta": 0.032773787288278323
+        },
+        {
+          "mode": 33,
+          "frequency_Hz": 312.9154153,
+          "zeta": 0.03659537797164146
+        },
+        {
+          "mode": 34,
+          "frequency_Hz": 317.0485976,
+          "zeta": 0.037073094516700225
+        },
+        {
+          "mode": 35,
+          "frequency_Hz": 337.735695,
+          "zeta": 0.03946515969620573
+        },
+        {
+          "mode": 36,
+          "frequency_Hz": 340.4625982,
+          "zeta": 0.0397805917829284
+        },
+        {
+          "mode": 37,
+          "frequency_Hz": 348.1087049,
+          "zeta": 0.04066518200048013
+        },
+        {
+          "mode": 38,
+          "frequency_Hz": 364.5252807,
+          "zeta": 0.042565058531561374
+        },
+        {
+          "mode": 39,
+          "frequency_Hz": 367.4978712,
+          "zeta": 0.0429091573105039
+        },
+        {
+          "mode": 40,
+          "frequency_Hz": 381.4534364,
+          "zeta": 0.04452492645934786
+        }
+      ],
+      "damping_calibration_Hz": [
+        7.379070407,
+        78.6344551
+      ],
+      "force_factor": 1.0,
+      "pressure_increment_applied_as": "compact bend nodal forces only; native surface pressure remains steady",
+      "nominal_stress_scope": "total longitudinal axial+bending stress at element ends; excludes transient hoop/radial increment and elbow ovalisation"
+    },
+    {
+      "model": "D64",
+      "cells": 400,
+      "closure_s": 0.02,
+      "dt_s": 0.0005,
+      "zeta": 0.01,
+      "duration_s": 1.0,
+      "zero": false,
+      "case_id": "M64",
+      "runid": "M64T",
+      "steps": 2000,
+      "bends": [
+        {
+          "bend": 1,
+          "node": 33,
+          "local_arc_s_m": 1.0995574287564276,
+          "network_s_m": 38.70132771373072,
+          "direction": [
+            1.0,
+            -1.0,
+            0.0
+          ]
+        },
+        {
+          "bend": 2,
+          "node": 145,
+          "local_arc_s_m": 9.298672286269284,
+          "network_s_m": 46.90044257124357,
+          "direction": [
+            -1.0,
+            1.0,
+            0.0
+          ]
+        },
+        {
+          "bend": 3,
+          "node": 241,
+          "local_arc_s_m": 15.497787143782137,
+          "network_s_m": 53.09955742875643,
+          "direction": [
+            1.0,
+            1.0,
+            0.0
+          ]
+        },
+        {
+          "bend": 4,
+          "node": 353,
+          "local_arc_s_m": 23.696902001294994,
+          "network_s_m": 61.29867228626929,
+          "direction": [
+            -1.0,
+            -1.0,
+            0.0
+          ]
+        }
+      ],
+      "hydraulics": {
+        "cells": 400,
+        "dx_m": 0.25,
+        "dt_s": 0.00022727272727272727,
+        "courant": 1.0,
+        "closure_s": 0.02,
+        "duration_requested_s": 1.0,
+        "final_sample_s": 1.0,
+        "stations_m": [
+          38.70132771373072,
+          46.90044257124357,
+          53.09955742875643,
+          61.29867228626929
+        ],
+        "minimum_network_absolute_Pa": -50750.0,
+        "first_nonpositive_absolute_s": 0.20136363636363636,
+        "exact_reference_max_error_Pa": 6.2282197177410126e-09,
+        "reference_error_over_Joukowsky": 8.295996960027988e-15,
+        "Joukowsky_scale_Pa": 750750.0,
+        "fundamental_Hz": 2.75,
+        "period_s": 0.36363636363636365,
+        "model_scope": "formal single-phase lossless illustration; positivity alone does not establish LNG phase stability"
+      },
+      "uniform_pressure_balance": {
+        "pressure_increment_Pa": 1.0,
+        "force_N": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "moment_Nm": [
+          0.0,
+          0.0,
+          1.4852030716383524e-10
+        ]
+      },
+      "Rayleigh_alpha_per_s": 0.8477301923279035,
+      "Rayleigh_beta_s": 3.700695725556393e-05,
+      "damping_by_mode": [
+        {
+          "mode": 1,
+          "frequency_Hz": 3.955875001,
+          "zeta": 0.017513087270754957
+        },
+        {
+          "mode": 2,
+          "frequency_Hz": 7.378407895,
+          "zeta": 0.010000743851198134
+        },
+        {
+          "mode": 3,
+          "frequency_Hz": 10.14044443,
+          "zeta": 0.007831526626572605
+        },
+        {
+          "mode": 4,
+          "frequency_Hz": 27.31639513,
+          "zeta": 0.005645412943611596
+        },
+        {
+          "mode": 5,
+          "frequency_Hz": 28.5225491,
+          "zeta": 0.005681208095882271
+        },
+        {
+          "mode": 6,
+          "frequency_Hz": 33.80318573,
+          "zeta": 0.005925661465401376
+        },
+        {
+          "mode": 7,
+          "frequency_Hz": 36.52174178,
+          "zeta": 0.006093171451992387
+        },
+        {
+          "mode": 8,
+          "frequency_Hz": 37.60139928,
+          "zeta": 0.006165656359403832
+        },
+        {
+          "mode": 9,
+          "frequency_Hz": 56.72498629,
+          "zeta": 0.007784142060321128
+        },
+        {
+          "mode": 10,
+          "frequency_Hz": 57.05856605,
+          "zeta": 0.007815971625335268
+        },
+        {
+          "mode": 11,
+          "frequency_Hz": 78.6263155,
+          "zeta": 0.009999142495385516
+        },
+        {
+          "mode": 12,
+          "frequency_Hz": 83.5759622,
+          "zeta": 0.010523779559005469
+        },
+        {
+          "mode": 13,
+          "frequency_Hz": 96.08962356,
+          "zeta": 0.01187351032574914
+        },
+        {
+          "mode": 14,
+          "frequency_Hz": 103.5397311,
+          "zeta": 0.012689149927177422
+        },
+        {
+          "mode": 15,
+          "frequency_Hz": 105.0638239,
+          "zeta": 0.012856890691245394
+        },
+        {
+          "mode": 16,
+          "frequency_Hz": 133.9470928,
+          "zeta": 0.016076427529871633
+        },
+        {
+          "mode": 17,
+          "frequency_Hz": 138.7827636,
+          "zeta": 0.016621078087412935
+        },
+        {
+          "mode": 18,
+          "frequency_Hz": 139.9324827,
+          "zeta": 0.016750751540380384
+        },
+        {
+          "mode": 19,
+          "frequency_Hz": 152.5058563,
+          "zeta": 0.018172795723438197
+        },
+        {
+          "mode": 20,
+          "frequency_Hz": 168.5455667,
+          "zeta": 0.019995489082869203
+        },
+        {
+          "mode": 21,
+          "frequency_Hz": 174.7452627,
+          "zeta": 0.02070207037496881
+        },
+        {
+          "mode": 22,
+          "frequency_Hz": 203.3593292,
+          "zeta": 0.023974444447722686
+        },
+        {
+          "mode": 23,
+          "frequency_Hz": 204.0855765,
+          "zeta": 0.024057698056375722
+        },
+        {
+          "mode": 24,
+          "frequency_Hz": 206.1652326,
+          "zeta": 0.024296146154227326
+        },
+        {
+          "mode": 25,
+          "frequency_Hz": 208.3136977,
+          "zeta": 0.024542553633854387
+        },
+        {
+          "mode": 26,
+          "frequency_Hz": 221.9657406,
+          "zeta": 0.02610983304568227
+        },
+        {
+          "mode": 27,
+          "frequency_Hz": 238.5581012,
+          "zeta": 0.028017735332993357
+        },
+        {
+          "mode": 28,
+          "frequency_Hz": 243.4747671,
+          "zeta": 0.028583640320030135
+        },
+        {
+          "mode": 29,
+          "frequency_Hz": 249.120735,
+          "zeta": 0.029233765519593186
+        },
+        {
+          "mode": 30,
+          "frequency_Hz": 274.7615073,
+          "zeta": 0.032189511377838674
+        },
+        {
+          "mode": 31,
+          "frequency_Hz": 279.0506222,
+          "zeta": 0.03268439346323189
+        },
+        {
+          "mode": 32,
+          "frequency_Hz": 279.8052767,
+          "zeta": 0.03277147817363519
+        },
+        {
+          "mode": 33,
+          "frequency_Hz": 312.8939565,
+          "zeta": 0.03659289793997139
+        },
+        {
+          "mode": 34,
+          "frequency_Hz": 317.0262461,
+          "zeta": 0.037070510915219054
+        },
+        {
+          "mode": 35,
+          "frequency_Hz": 337.7383402,
+          "zeta": 0.03946546566483013
+        },
+        {
+          "mode": 36,
+          "frequency_Hz": 340.4501182,
+          "zeta": 0.039779148111722874
+        },
+        {
+          "mode": 37,
+          "frequency_Hz": 348.0785746,
+          "zeta": 0.04066169580301477
+        },
+        {
+          "mode": 38,
+          "frequency_Hz": 364.5170898,
+          "zeta": 0.04256411040956992
+        },
+        {
+          "mode": 39,
+          "frequency_Hz": 367.533426,
+          "zeta": 0.04291327318145158
+        },
+        {
+          "mode": 40,
+          "frequency_Hz": 381.4615789,
+          "zeta": 0.044525869337822564
+        }
+      ],
+      "damping_calibration_Hz": [
+        7.379070407,
+        78.6344551
+      ],
+      "force_factor": 1.0,
+      "pressure_increment_applied_as": "compact bend nodal forces only; native surface pressure remains steady",
+      "nominal_stress_scope": "total longitudinal axial+bending stress at element ends; excludes transient hoop/radial increment and elbow ovalisation"
+    },
+    {
+      "model": "D32",
+      "cells": 800,
+      "closure_s": 0.02,
+      "dt_s": 0.0005,
+      "zeta": 0.01,
+      "duration_s": 1.0,
+      "zero": false,
+      "case_id": "H800",
+      "runid": "H800T",
+      "steps": 2000,
+      "bends": [
+        {
+          "bend": 1,
+          "node": 17,
+          "local_arc_s_m": 1.0995574287564276,
+          "network_s_m": 38.70132771373072,
+          "direction": [
+            1.0,
+            -1.0,
+            0.0
+          ]
+        },
+        {
+          "bend": 2,
+          "node": 73,
+          "local_arc_s_m": 9.298672286269284,
+          "network_s_m": 46.90044257124357,
+          "direction": [
+            -1.0,
+            1.0,
+            0.0
+          ]
+        },
+        {
+          "bend": 3,
+          "node": 121,
+          "local_arc_s_m": 15.497787143782137,
+          "network_s_m": 53.09955742875643,
+          "direction": [
+            1.0,
+            1.0,
+            0.0
+          ]
+        },
+        {
+          "bend": 4,
+          "node": 177,
+          "local_arc_s_m": 23.696902001294994,
+          "network_s_m": 61.29867228626929,
+          "direction": [
+            -1.0,
+            -1.0,
+            0.0
+          ]
+        }
+      ],
+      "hydraulics": {
+        "cells": 800,
+        "dx_m": 0.125,
+        "dt_s": 0.00011363636363636364,
+        "courant": 1.0,
+        "closure_s": 0.02,
+        "duration_requested_s": 1.0,
+        "final_sample_s": 1.0,
+        "stations_m": [
+          38.70132771373072,
+          46.90044257124357,
+          53.09955742875643,
+          61.29867228626929
+        ],
+        "minimum_network_absolute_Pa": -50750.0,
+        "first_nonpositive_absolute_s": 0.20125,
+        "exact_reference_max_error_Pa": 6.257323548197746e-09,
+        "reference_error_over_Joukowsky": 8.334763300962699e-15,
+        "Joukowsky_scale_Pa": 750750.0,
+        "fundamental_Hz": 2.75,
+        "period_s": 0.36363636363636365,
+        "model_scope": "formal single-phase lossless illustration; positivity alone does not establish LNG phase stability"
+      },
+      "uniform_pressure_balance": {
+        "pressure_increment_Pa": 1.0,
+        "force_N": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "moment_Nm": [
+          0.0,
+          0.0,
+          1.4852030716383524e-10
+        ]
+      },
+      "Rayleigh_alpha_per_s": 0.8477301923279035,
+      "Rayleigh_beta_s": 3.700695725556393e-05,
+      "damping_by_mode": [
+        {
+          "mode": 1,
+          "frequency_Hz": 3.956115546,
+          "zeta": 0.017512078346926818
+        },
+        {
+          "mode": 2,
+          "frequency_Hz": 7.379070407,
+          "zeta": 0.009999999999999998
+        },
+        {
+          "mode": 3,
+          "frequency_Hz": 10.14125336,
+          "zeta": 0.007831090021041334
+        },
+        {
+          "mode": 4,
+          "frequency_Hz": 27.31785552,
+          "zeta": 0.005645450707596118
+        },
+        {
+          "mode": 5,
+          "frequency_Hz": 28.52377996,
+          "zeta": 0.00568124913534728
+        },
+        {
+          "mode": 6,
+          "frequency_Hz": 33.80508053,
+          "zeta": 0.00592576989717613
+        },
+        {
+          "mode": 7,
+          "frequency_Hz": 36.5239402,
+          "zeta": 0.0060933158613415955
+        },
+        {
+          "mode": 8,
+          "frequency_Hz": 37.60439826,
+          "zeta": 0.006165861943247217
+        },
+        {
+          "mode": 9,
+          "frequency_Hz": 56.72848336,
+          "zeta": 0.007784475320176093
+        },
+        {
+          "mode": 10,
+          "frequency_Hz": 57.06322937,
+          "zeta": 0.007816417166852403
+        },
+        {
+          "mode": 11,
+          "frequency_Hz": 78.6344551,
+          "zeta": 0.009999999999999998
+        },
+        {
+          "mode": 12,
+          "frequency_Hz": 83.58052032,
+          "zeta": 0.010524265469914258
+        },
+        {
+          "mode": 13,
+          "frequency_Hz": 96.10009355,
+          "zeta": 0.011874651086927363
+        },
+        {
+          "mode": 14,
+          "frequency_Hz": 103.550305,
+          "zeta": 0.012690312726012832
+        },
+        {
+          "mode": 15,
+          "frequency_Hz": 105.0728594,
+          "zeta": 0.012857885950677207
+        },
+        {
+          "mode": 16,
+          "frequency_Hz": 133.9550427,
+          "zeta": 0.016077321902093794
+        },
+        {
+          "mode": 17,
+          "frequency_Hz": 138.792037,
+          "zeta": 0.016622123742369814
+        },
+        {
+          "mode": 18,
+          "frequency_Hz": 139.9436172,
+          "zeta": 0.01675200768889369
+        },
+        {
+          "mode": 19,
+          "frequency_Hz": 152.5200819,
+          "zeta": 0.018174408345179485
+        },
+        {
+          "mode": 20,
+          "frequency_Hz": 168.558259,
+          "zeta": 0.01999693456119289
+        },
+        {
+          "mode": 21,
+          "frequency_Hz": 174.7547021,
+          "zeta": 0.0207031469545344
+        },
+        {
+          "mode": 22,
+          "frequency_Hz": 203.36323,
+          "zeta": 0.023974891594748807
+        },
+        {
+          "mode": 23,
+          "frequency_Hz": 204.0795255,
+          "zeta": 0.024057004363202975
+        },
+        {
+          "mode": 24,
+          "frequency_Hz": 206.1696649,
+          "zeta": 0.02429665442234807
+        },
+        {
+          "mode": 25,
+          "frequency_Hz": 208.3310885,
+          "zeta": 0.024544548468840747
+        },
+        {
+          "mode": 26,
+          "frequency_Hz": 221.966518,
+          "zeta": 0.026109922362382156
+        },
+        {
+          "mode": 27,
+          "frequency_Hz": 238.5761304,
+          "zeta": 0.028019810052009878
+        },
+        {
+          "mode": 28,
+          "frequency_Hz": 243.4955749,
+          "zeta": 0.028586035774070782
+        },
+        {
+          "mode": 29,
+          "frequency_Hz": 249.1260765,
+          "zeta": 0.02923438072051069
+        },
+        {
+          "mode": 30,
+          "frequency_Hz": 274.7603204,
+          "zeta": 0.032189374448513865
+        },
+        {
+          "mode": 31,
+          "frequency_Hz": 279.0726946,
+          "zeta": 0.03268694049738239
+        },
+        {
+          "mode": 32,
+          "frequency_Hz": 279.8252865,
+          "zeta": 0.032773787288278323
+        },
+        {
+          "mode": 33,
+          "frequency_Hz": 312.9154153,
+          "zeta": 0.03659537797164146
+        },
+        {
+          "mode": 34,
+          "frequency_Hz": 317.0485976,
+          "zeta": 0.037073094516700225
+        },
+        {
+          "mode": 35,
+          "frequency_Hz": 337.735695,
+          "zeta": 0.03946515969620573
+        },
+        {
+          "mode": 36,
+          "frequency_Hz": 340.4625982,
+          "zeta": 0.0397805917829284
+        },
+        {
+          "mode": 37,
+          "frequency_Hz": 348.1087049,
+          "zeta": 0.04066518200048013
+        },
+        {
+          "mode": 38,
+          "frequency_Hz": 364.5252807,
+          "zeta": 0.042565058531561374
+        },
+        {
+          "mode": 39,
+          "frequency_Hz": 367.4978712,
+          "zeta": 0.0429091573105039
+        },
+        {
+          "mode": 40,
+          "frequency_Hz": 381.4534364,
+          "zeta": 0.04452492645934786
+        }
+      ],
+      "damping_calibration_Hz": [
+        7.379070407,
+        78.6344551
+      ],
+      "force_factor": 1.0,
+      "pressure_increment_applied_as": "compact bend nodal forces only; native surface pressure remains steady",
+      "nominal_stress_scope": "total longitudinal axial+bending stress at element ends; excludes transient hoop/radial increment and elbow ovalisation"
+    },
+    {
+      "model": "D32",
+      "cells": 400,
+      "closure_s": 0.02,
+      "dt_s": 0.00025,
+      "zeta": 0.01,
+      "duration_s": 1.0,
+      "zero": false,
+      "case_id": "T250",
+      "runid": "T250T",
+      "steps": 4000,
+      "bends": [
+        {
+          "bend": 1,
+          "node": 17,
+          "local_arc_s_m": 1.0995574287564276,
+          "network_s_m": 38.70132771373072,
+          "direction": [
+            1.0,
+            -1.0,
+            0.0
+          ]
+        },
+        {
+          "bend": 2,
+          "node": 73,
+          "local_arc_s_m": 9.298672286269284,
+          "network_s_m": 46.90044257124357,
+          "direction": [
+            -1.0,
+            1.0,
+            0.0
+          ]
+        },
+        {
+          "bend": 3,
+          "node": 121,
+          "local_arc_s_m": 15.497787143782137,
+          "network_s_m": 53.09955742875643,
+          "direction": [
+            1.0,
+            1.0,
+            0.0
+          ]
+        },
+        {
+          "bend": 4,
+          "node": 177,
+          "local_arc_s_m": 23.696902001294994,
+          "network_s_m": 61.29867228626929,
+          "direction": [
+            -1.0,
+            -1.0,
+            0.0
+          ]
+        }
+      ],
+      "hydraulics": {
+        "cells": 400,
+        "dx_m": 0.25,
+        "dt_s": 0.00022727272727272727,
+        "courant": 1.0,
+        "closure_s": 0.02,
+        "duration_requested_s": 1.0,
+        "final_sample_s": 1.0,
+        "stations_m": [
+          38.70132771373072,
+          46.90044257124357,
+          53.09955742875643,
+          61.29867228626929
+        ],
+        "minimum_network_absolute_Pa": -50750.0,
+        "first_nonpositive_absolute_s": 0.20136363636363636,
+        "exact_reference_max_error_Pa": 6.2282197177410126e-09,
+        "reference_error_over_Joukowsky": 8.295996960027988e-15,
+        "Joukowsky_scale_Pa": 750750.0,
+        "fundamental_Hz": 2.75,
+        "period_s": 0.36363636363636365,
+        "model_scope": "formal single-phase lossless illustration; positivity alone does not establish LNG phase stability"
+      },
+      "uniform_pressure_balance": {
+        "pressure_increment_Pa": 1.0,
+        "force_N": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "moment_Nm": [
+          0.0,
+          0.0,
+          1.4852030716383524e-10
+        ]
+      },
+      "Rayleigh_alpha_per_s": 0.8477301923279035,
+      "Rayleigh_beta_s": 3.700695725556393e-05,
+      "damping_by_mode": [
+        {
+          "mode": 1,
+          "frequency_Hz": 3.956115546,
+          "zeta": 0.017512078346926818
+        },
+        {
+          "mode": 2,
+          "frequency_Hz": 7.379070407,
+          "zeta": 0.009999999999999998
+        },
+        {
+          "mode": 3,
+          "frequency_Hz": 10.14125336,
+          "zeta": 0.007831090021041334
+        },
+        {
+          "mode": 4,
+          "frequency_Hz": 27.31785552,
+          "zeta": 0.005645450707596118
+        },
+        {
+          "mode": 5,
+          "frequency_Hz": 28.52377996,
+          "zeta": 0.00568124913534728
+        },
+        {
+          "mode": 6,
+          "frequency_Hz": 33.80508053,
+          "zeta": 0.00592576989717613
+        },
+        {
+          "mode": 7,
+          "frequency_Hz": 36.5239402,
+          "zeta": 0.0060933158613415955
+        },
+        {
+          "mode": 8,
+          "frequency_Hz": 37.60439826,
+          "zeta": 0.006165861943247217
+        },
+        {
+          "mode": 9,
+          "frequency_Hz": 56.72848336,
+          "zeta": 0.007784475320176093
+        },
+        {
+          "mode": 10,
+          "frequency_Hz": 57.06322937,
+          "zeta": 0.007816417166852403
+        },
+        {
+          "mode": 11,
+          "frequency_Hz": 78.6344551,
+          "zeta": 0.009999999999999998
+        },
+        {
+          "mode": 12,
+          "frequency_Hz": 83.58052032,
+          "zeta": 0.010524265469914258
+        },
+        {
+          "mode": 13,
+          "frequency_Hz": 96.10009355,
+          "zeta": 0.011874651086927363
+        },
+        {
+          "mode": 14,
+          "frequency_Hz": 103.550305,
+          "zeta": 0.012690312726012832
+        },
+        {
+          "mode": 15,
+          "frequency_Hz": 105.0728594,
+          "zeta": 0.012857885950677207
+        },
+        {
+          "mode": 16,
+          "frequency_Hz": 133.9550427,
+          "zeta": 0.016077321902093794
+        },
+        {
+          "mode": 17,
+          "frequency_Hz": 138.792037,
+          "zeta": 0.016622123742369814
+        },
+        {
+          "mode": 18,
+          "frequency_Hz": 139.9436172,
+          "zeta": 0.01675200768889369
+        },
+        {
+          "mode": 19,
+          "frequency_Hz": 152.5200819,
+          "zeta": 0.018174408345179485
+        },
+        {
+          "mode": 20,
+          "frequency_Hz": 168.558259,
+          "zeta": 0.01999693456119289
+        },
+        {
+          "mode": 21,
+          "frequency_Hz": 174.7547021,
+          "zeta": 0.0207031469545344
+        },
+        {
+          "mode": 22,
+          "frequency_Hz": 203.36323,
+          "zeta": 0.023974891594748807
+        },
+        {
+          "mode": 23,
+          "frequency_Hz": 204.0795255,
+          "zeta": 0.024057004363202975
+        },
+        {
+          "mode": 24,
+          "frequency_Hz": 206.1696649,
+          "zeta": 0.02429665442234807
+        },
+        {
+          "mode": 25,
+          "frequency_Hz": 208.3310885,
+          "zeta": 0.024544548468840747
+        },
+        {
+          "mode": 26,
+          "frequency_Hz": 221.966518,
+          "zeta": 0.026109922362382156
+        },
+        {
+          "mode": 27,
+          "frequency_Hz": 238.5761304,
+          "zeta": 0.028019810052009878
+        },
+        {
+          "mode": 28,
+          "frequency_Hz": 243.4955749,
+          "zeta": 0.028586035774070782
+        },
+        {
+          "mode": 29,
+          "frequency_Hz": 249.1260765,
+          "zeta": 0.02923438072051069
+        },
+        {
+          "mode": 30,
+          "frequency_Hz": 274.7603204,
+          "zeta": 0.032189374448513865
+        },
+        {
+          "mode": 31,
+          "frequency_Hz": 279.0726946,
+          "zeta": 0.03268694049738239
+        },
+        {
+          "mode": 32,
+          "frequency_Hz": 279.8252865,
+          "zeta": 0.032773787288278323
+        },
+        {
+          "mode": 33,
+          "frequency_Hz": 312.9154153,
+          "zeta": 0.03659537797164146
+        },
+        {
+          "mode": 34,
+          "frequency_Hz": 317.0485976,
+          "zeta": 0.037073094516700225
+        },
+        {
+          "mode": 35,
+          "frequency_Hz": 337.735695,
+          "zeta": 0.03946515969620573
+        },
+        {
+          "mode": 36,
+          "frequency_Hz": 340.4625982,
+          "zeta": 0.0397805917829284
+        },
+        {
+          "mode": 37,
+          "frequency_Hz": 348.1087049,
+          "zeta": 0.04066518200048013
+        },
+        {
+          "mode": 38,
+          "frequency_Hz": 364.5252807,
+          "zeta": 0.042565058531561374
+        },
+        {
+          "mode": 39,
+          "frequency_Hz": 367.4978712,
+          "zeta": 0.0429091573105039
+        },
+        {
+          "mode": 40,
+          "frequency_Hz": 381.4534364,
+          "zeta": 0.04452492645934786
+        }
+      ],
+      "damping_calibration_Hz": [
+        7.379070407,
+        78.6344551
+      ],
+      "force_factor": 1.0,
+      "pressure_increment_applied_as": "compact bend nodal forces only; native surface pressure remains steady",
+      "nominal_stress_scope": "total longitudinal axial+bending stress at element ends; excludes transient hoop/radial increment and elbow ovalisation"
+    },
+    {
+      "model": "D32",
+      "cells": 400,
+      "closure_s": 0.02,
+      "dt_s": 0.0005,
+      "zeta": 0.005,
+      "duration_s": 1.0,
+      "zero": false,
+      "case_id": "D005",
+      "runid": "D005T",
+      "steps": 2000,
+      "bends": [
+        {
+          "bend": 1,
+          "node": 17,
+          "local_arc_s_m": 1.0995574287564276,
+          "network_s_m": 38.70132771373072,
+          "direction": [
+            1.0,
+            -1.0,
+            0.0
+          ]
+        },
+        {
+          "bend": 2,
+          "node": 73,
+          "local_arc_s_m": 9.298672286269284,
+          "network_s_m": 46.90044257124357,
+          "direction": [
+            -1.0,
+            1.0,
+            0.0
+          ]
+        },
+        {
+          "bend": 3,
+          "node": 121,
+          "local_arc_s_m": 15.497787143782137,
+          "network_s_m": 53.09955742875643,
+          "direction": [
+            1.0,
+            1.0,
+            0.0
+          ]
+        },
+        {
+          "bend": 4,
+          "node": 177,
+          "local_arc_s_m": 23.696902001294994,
+          "network_s_m": 61.29867228626929,
+          "direction": [
+            -1.0,
+            -1.0,
+            0.0
+          ]
+        }
+      ],
+      "hydraulics": {
+        "cells": 400,
+        "dx_m": 0.25,
+        "dt_s": 0.00022727272727272727,
+        "courant": 1.0,
+        "closure_s": 0.02,
+        "duration_requested_s": 1.0,
+        "final_sample_s": 1.0,
+        "stations_m": [
+          38.70132771373072,
+          46.90044257124357,
+          53.09955742875643,
+          61.29867228626929
+        ],
+        "minimum_network_absolute_Pa": -50750.0,
+        "first_nonpositive_absolute_s": 0.20136363636363636,
+        "exact_reference_max_error_Pa": 6.2282197177410126e-09,
+        "reference_error_over_Joukowsky": 8.295996960027988e-15,
+        "Joukowsky_scale_Pa": 750750.0,
+        "fundamental_Hz": 2.75,
+        "period_s": 0.36363636363636365,
+        "model_scope": "formal single-phase lossless illustration; positivity alone does not establish LNG phase stability"
+      },
+      "uniform_pressure_balance": {
+        "pressure_increment_Pa": 1.0,
+        "force_N": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "moment_Nm": [
+          0.0,
+          0.0,
+          1.4852030716383524e-10
+        ]
+      },
+      "Rayleigh_alpha_per_s": 0.42386509616395174,
+      "Rayleigh_beta_s": 1.8503478627781965e-05,
+      "damping_by_mode": [
+        {
+          "mode": 1,
+          "frequency_Hz": 3.956115546,
+          "zeta": 0.008756039173463409
+        },
+        {
+          "mode": 2,
+          "frequency_Hz": 7.379070407,
+          "zeta": 0.004999999999999999
+        },
+        {
+          "mode": 3,
+          "frequency_Hz": 10.14125336,
+          "zeta": 0.003915545010520667
+        },
+        {
+          "mode": 4,
+          "frequency_Hz": 27.31785552,
+          "zeta": 0.002822725353798059
+        },
+        {
+          "mode": 5,
+          "frequency_Hz": 28.52377996,
+          "zeta": 0.00284062456767364
+        },
+        {
+          "mode": 6,
+          "frequency_Hz": 33.80508053,
+          "zeta": 0.002962884948588065
+        },
+        {
+          "mode": 7,
+          "frequency_Hz": 36.5239402,
+          "zeta": 0.0030466579306707977
+        },
+        {
+          "mode": 8,
+          "frequency_Hz": 37.60439826,
+          "zeta": 0.0030829309716236086
+        },
+        {
+          "mode": 9,
+          "frequency_Hz": 56.72848336,
+          "zeta": 0.0038922376600880465
+        },
+        {
+          "mode": 10,
+          "frequency_Hz": 57.06322937,
+          "zeta": 0.003908208583426201
+        },
+        {
+          "mode": 11,
+          "frequency_Hz": 78.6344551,
+          "zeta": 0.004999999999999999
+        },
+        {
+          "mode": 12,
+          "frequency_Hz": 83.58052032,
+          "zeta": 0.005262132734957129
+        },
+        {
+          "mode": 13,
+          "frequency_Hz": 96.10009355,
+          "zeta": 0.005937325543463681
+        },
+        {
+          "mode": 14,
+          "frequency_Hz": 103.550305,
+          "zeta": 0.006345156363006416
+        },
+        {
+          "mode": 15,
+          "frequency_Hz": 105.0728594,
+          "zeta": 0.006428942975338603
+        },
+        {
+          "mode": 16,
+          "frequency_Hz": 133.9550427,
+          "zeta": 0.008038660951046897
+        },
+        {
+          "mode": 17,
+          "frequency_Hz": 138.792037,
+          "zeta": 0.008311061871184907
+        },
+        {
+          "mode": 18,
+          "frequency_Hz": 139.9436172,
+          "zeta": 0.008376003844446846
+        },
+        {
+          "mode": 19,
+          "frequency_Hz": 152.5200819,
+          "zeta": 0.009087204172589743
+        },
+        {
+          "mode": 20,
+          "frequency_Hz": 168.558259,
+          "zeta": 0.009998467280596446
+        },
+        {
+          "mode": 21,
+          "frequency_Hz": 174.7547021,
+          "zeta": 0.0103515734772672
+        },
+        {
+          "mode": 22,
+          "frequency_Hz": 203.36323,
+          "zeta": 0.011987445797374404
+        },
+        {
+          "mode": 23,
+          "frequency_Hz": 204.0795255,
+          "zeta": 0.012028502181601487
+        },
+        {
+          "mode": 24,
+          "frequency_Hz": 206.1696649,
+          "zeta": 0.012148327211174035
+        },
+        {
+          "mode": 25,
+          "frequency_Hz": 208.3310885,
+          "zeta": 0.012272274234420373
+        },
+        {
+          "mode": 26,
+          "frequency_Hz": 221.966518,
+          "zeta": 0.013054961181191078
+        },
+        {
+          "mode": 27,
+          "frequency_Hz": 238.5761304,
+          "zeta": 0.014009905026004939
+        },
+        {
+          "mode": 28,
+          "frequency_Hz": 243.4955749,
+          "zeta": 0.014293017887035391
+        },
+        {
+          "mode": 29,
+          "frequency_Hz": 249.1260765,
+          "zeta": 0.014617190360255345
+        },
+        {
+          "mode": 30,
+          "frequency_Hz": 274.7603204,
+          "zeta": 0.016094687224256932
+        },
+        {
+          "mode": 31,
+          "frequency_Hz": 279.0726946,
+          "zeta": 0.016343470248691195
+        },
+        {
+          "mode": 32,
+          "frequency_Hz": 279.8252865,
+          "zeta": 0.016386893644139162
+        },
+        {
+          "mode": 33,
+          "frequency_Hz": 312.9154153,
+          "zeta": 0.01829768898582073
+        },
+        {
+          "mode": 34,
+          "frequency_Hz": 317.0485976,
+          "zeta": 0.018536547258350113
+        },
+        {
+          "mode": 35,
+          "frequency_Hz": 337.735695,
+          "zeta": 0.019732579848102866
+        },
+        {
+          "mode": 36,
+          "frequency_Hz": 340.4625982,
+          "zeta": 0.0198902958914642
+        },
+        {
+          "mode": 37,
+          "frequency_Hz": 348.1087049,
+          "zeta": 0.020332591000240065
+        },
+        {
+          "mode": 38,
+          "frequency_Hz": 364.5252807,
+          "zeta": 0.021282529265780687
+        },
+        {
+          "mode": 39,
+          "frequency_Hz": 367.4978712,
+          "zeta": 0.02145457865525195
+        },
+        {
+          "mode": 40,
+          "frequency_Hz": 381.4534364,
+          "zeta": 0.02226246322967393
+        }
+      ],
+      "damping_calibration_Hz": [
+        7.379070407,
+        78.6344551
+      ],
+      "force_factor": 1.0,
+      "pressure_increment_applied_as": "compact bend nodal forces only; native surface pressure remains steady",
+      "nominal_stress_scope": "total longitudinal axial+bending stress at element ends; excludes transient hoop/radial increment and elbow ovalisation"
+    },
+    {
+      "model": "D32",
+      "cells": 400,
+      "closure_s": 0.02,
+      "dt_s": 0.0005,
+      "zeta": 0.02,
+      "duration_s": 1.0,
+      "zero": false,
+      "case_id": "D020",
+      "runid": "D020T",
+      "steps": 2000,
+      "bends": [
+        {
+          "bend": 1,
+          "node": 17,
+          "local_arc_s_m": 1.0995574287564276,
+          "network_s_m": 38.70132771373072,
+          "direction": [
+            1.0,
+            -1.0,
+            0.0
+          ]
+        },
+        {
+          "bend": 2,
+          "node": 73,
+          "local_arc_s_m": 9.298672286269284,
+          "network_s_m": 46.90044257124357,
+          "direction": [
+            -1.0,
+            1.0,
+            0.0
+          ]
+        },
+        {
+          "bend": 3,
+          "node": 121,
+          "local_arc_s_m": 15.497787143782137,
+          "network_s_m": 53.09955742875643,
+          "direction": [
+            1.0,
+            1.0,
+            0.0
+          ]
+        },
+        {
+          "bend": 4,
+          "node": 177,
+          "local_arc_s_m": 23.696902001294994,
+          "network_s_m": 61.29867228626929,
+          "direction": [
+            -1.0,
+            -1.0,
+            0.0
+          ]
+        }
+      ],
+      "hydraulics": {
+        "cells": 400,
+        "dx_m": 0.25,
+        "dt_s": 0.00022727272727272727,
+        "courant": 1.0,
+        "closure_s": 0.02,
+        "duration_requested_s": 1.0,
+        "final_sample_s": 1.0,
+        "stations_m": [
+          38.70132771373072,
+          46.90044257124357,
+          53.09955742875643,
+          61.29867228626929
+        ],
+        "minimum_network_absolute_Pa": -50750.0,
+        "first_nonpositive_absolute_s": 0.20136363636363636,
+        "exact_reference_max_error_Pa": 6.2282197177410126e-09,
+        "reference_error_over_Joukowsky": 8.295996960027988e-15,
+        "Joukowsky_scale_Pa": 750750.0,
+        "fundamental_Hz": 2.75,
+        "period_s": 0.36363636363636365,
+        "model_scope": "formal single-phase lossless illustration; positivity alone does not establish LNG phase stability"
+      },
+      "uniform_pressure_balance": {
+        "pressure_increment_Pa": 1.0,
+        "force_N": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "moment_Nm": [
+          0.0,
+          0.0,
+          1.4852030716383524e-10
+        ]
+      },
+      "Rayleigh_alpha_per_s": 1.695460384655807,
+      "Rayleigh_beta_s": 7.401391451112786e-05,
+      "damping_by_mode": [
+        {
+          "mode": 1,
+          "frequency_Hz": 3.956115546,
+          "zeta": 0.035024156693853635
+        },
+        {
+          "mode": 2,
+          "frequency_Hz": 7.379070407,
+          "zeta": 0.019999999999999997
+        },
+        {
+          "mode": 3,
+          "frequency_Hz": 10.14125336,
+          "zeta": 0.01566218004208267
+        },
+        {
+          "mode": 4,
+          "frequency_Hz": 27.31785552,
+          "zeta": 0.011290901415192236
+        },
+        {
+          "mode": 5,
+          "frequency_Hz": 28.52377996,
+          "zeta": 0.01136249827069456
+        },
+        {
+          "mode": 6,
+          "frequency_Hz": 33.80508053,
+          "zeta": 0.01185153979435226
+        },
+        {
+          "mode": 7,
+          "frequency_Hz": 36.5239402,
+          "zeta": 0.012186631722683191
+        },
+        {
+          "mode": 8,
+          "frequency_Hz": 37.60439826,
+          "zeta": 0.012331723886494434
+        },
+        {
+          "mode": 9,
+          "frequency_Hz": 56.72848336,
+          "zeta": 0.015568950640352186
+        },
+        {
+          "mode": 10,
+          "frequency_Hz": 57.06322937,
+          "zeta": 0.015632834333704805
+        },
+        {
+          "mode": 11,
+          "frequency_Hz": 78.6344551,
+          "zeta": 0.019999999999999997
+        },
+        {
+          "mode": 12,
+          "frequency_Hz": 83.58052032,
+          "zeta": 0.021048530939828516
+        },
+        {
+          "mode": 13,
+          "frequency_Hz": 96.10009355,
+          "zeta": 0.023749302173854726
+        },
+        {
+          "mode": 14,
+          "frequency_Hz": 103.550305,
+          "zeta": 0.025380625452025664
+        },
+        {
+          "mode": 15,
+          "frequency_Hz": 105.0728594,
+          "zeta": 0.025715771901354413
+        },
+        {
+          "mode": 16,
+          "frequency_Hz": 133.9550427,
+          "zeta": 0.03215464380418759
+        },
+        {
+          "mode": 17,
+          "frequency_Hz": 138.792037,
+          "zeta": 0.03324424748473963
+        },
+        {
+          "mode": 18,
+          "frequency_Hz": 139.9436172,
+          "zeta": 0.03350401537778738
+        },
+        {
+          "mode": 19,
+          "frequency_Hz": 152.5200819,
+          "zeta": 0.03634881669035897
+        },
+        {
+          "mode": 20,
+          "frequency_Hz": 168.558259,
+          "zeta": 0.03999386912238578
+        },
+        {
+          "mode": 21,
+          "frequency_Hz": 174.7547021,
+          "zeta": 0.0414062939090688
+        },
+        {
+          "mode": 22,
+          "frequency_Hz": 203.36323,
+          "zeta": 0.047949783189497615
+        },
+        {
+          "mode": 23,
+          "frequency_Hz": 204.0795255,
+          "zeta": 0.04811400872640595
+        },
+        {
+          "mode": 24,
+          "frequency_Hz": 206.1696649,
+          "zeta": 0.04859330884469614
+        },
+        {
+          "mode": 25,
+          "frequency_Hz": 208.3310885,
+          "zeta": 0.049089096937681494
+        },
+        {
+          "mode": 26,
+          "frequency_Hz": 221.966518,
+          "zeta": 0.05221984472476431
+        },
+        {
+          "mode": 27,
+          "frequency_Hz": 238.5761304,
+          "zeta": 0.056039620104019756
+        },
+        {
+          "mode": 28,
+          "frequency_Hz": 243.4955749,
+          "zeta": 0.057172071548141565
+        },
+        {
+          "mode": 29,
+          "frequency_Hz": 249.1260765,
+          "zeta": 0.05846876144102138
+        },
+        {
+          "mode": 30,
+          "frequency_Hz": 274.7603204,
+          "zeta": 0.06437874889702773
+        },
+        {
+          "mode": 31,
+          "frequency_Hz": 279.0726946,
+          "zeta": 0.06537388099476478
+        },
+        {
+          "mode": 32,
+          "frequency_Hz": 279.8252865,
+          "zeta": 0.06554757457655665
+        },
+        {
+          "mode": 33,
+          "frequency_Hz": 312.9154153,
+          "zeta": 0.07319075594328292
+        },
+        {
+          "mode": 34,
+          "frequency_Hz": 317.0485976,
+          "zeta": 0.07414618903340045
+        },
+        {
+          "mode": 35,
+          "frequency_Hz": 337.735695,
+          "zeta": 0.07893031939241146
+        },
+        {
+          "mode": 36,
+          "frequency_Hz": 340.4625982,
+          "zeta": 0.0795611835658568
+        },
+        {
+          "mode": 37,
+          "frequency_Hz": 348.1087049,
+          "zeta": 0.08133036400096026
+        },
+        {
+          "mode": 38,
+          "frequency_Hz": 364.5252807,
+          "zeta": 0.08513011706312275
+        },
+        {
+          "mode": 39,
+          "frequency_Hz": 367.4978712,
+          "zeta": 0.0858183146210078
+        },
+        {
+          "mode": 40,
+          "frequency_Hz": 381.4534364,
+          "zeta": 0.08904985291869572
+        }
+      ],
+      "damping_calibration_Hz": [
+        7.379070407,
+        78.6344551
+      ],
+      "force_factor": 1.0,
+      "pressure_increment_applied_as": "compact bend nodal forces only; native surface pressure remains steady",
+      "nominal_stress_scope": "total longitudinal axial+bending stress at element ends; excludes transient hoop/radial increment and elbow ovalisation"
+    },
+    {
+      "model": "D32",
+      "cells": 400,
+      "closure_s": 0.2,
+      "dt_s": 0.0005,
+      "zeta": 0.01,
+      "duration_s": 1.0,
+      "zero": false,
+      "case_id": "S200",
+      "runid": "S200T",
+      "steps": 2000,
+      "bends": [
+        {
+          "bend": 1,
+          "node": 17,
+          "local_arc_s_m": 1.0995574287564276,
+          "network_s_m": 38.70132771373072,
+          "direction": [
+            1.0,
+            -1.0,
+            0.0
+          ]
+        },
+        {
+          "bend": 2,
+          "node": 73,
+          "local_arc_s_m": 9.298672286269284,
+          "network_s_m": 46.90044257124357,
+          "direction": [
+            -1.0,
+            1.0,
+            0.0
+          ]
+        },
+        {
+          "bend": 3,
+          "node": 121,
+          "local_arc_s_m": 15.497787143782137,
+          "network_s_m": 53.09955742875643,
+          "direction": [
+            1.0,
+            1.0,
+            0.0
+          ]
+        },
+        {
+          "bend": 4,
+          "node": 177,
+          "local_arc_s_m": 23.696902001294994,
+          "network_s_m": 61.29867228626929,
+          "direction": [
+            -1.0,
+            -1.0,
+            0.0
+          ]
+        }
+      ],
+      "hydraulics": {
+        "cells": 400,
+        "dx_m": 0.25,
+        "dt_s": 0.00022727272727272727,
+        "courant": 1.0,
+        "closure_s": 0.2,
+        "duration_requested_s": 1.0,
+        "final_sample_s": 1.0,
+        "stations_m": [
+          38.70132771373072,
+          46.90044257124357,
+          53.09955742875643,
+          61.29867228626929
+        ],
+        "minimum_network_absolute_Pa": 85749.99999999977,
+        "first_nonpositive_absolute_s": null,
+        "exact_reference_max_error_Pa": 1.1059455573558807e-09,
+        "reference_error_over_Joukowsky": 1.4731209555189886e-15,
+        "Joukowsky_scale_Pa": 750750.0,
+        "fundamental_Hz": 2.75,
+        "period_s": 0.36363636363636365,
+        "model_scope": "formal single-phase lossless illustration; positivity alone does not establish LNG phase stability"
+      },
+      "uniform_pressure_balance": {
+        "pressure_increment_Pa": 1.0,
+        "force_N": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "moment_Nm": [
+          0.0,
+          0.0,
+          1.4852030716383524e-10
+        ]
+      },
+      "Rayleigh_alpha_per_s": 0.8477301923279035,
+      "Rayleigh_beta_s": 3.700695725556393e-05,
+      "damping_by_mode": [
+        {
+          "mode": 1,
+          "frequency_Hz": 3.956115546,
+          "zeta": 0.017512078346926818
+        },
+        {
+          "mode": 2,
+          "frequency_Hz": 7.379070407,
+          "zeta": 0.009999999999999998
+        },
+        {
+          "mode": 3,
+          "frequency_Hz": 10.14125336,
+          "zeta": 0.007831090021041334
+        },
+        {
+          "mode": 4,
+          "frequency_Hz": 27.31785552,
+          "zeta": 0.005645450707596118
+        },
+        {
+          "mode": 5,
+          "frequency_Hz": 28.52377996,
+          "zeta": 0.00568124913534728
+        },
+        {
+          "mode": 6,
+          "frequency_Hz": 33.80508053,
+          "zeta": 0.00592576989717613
+        },
+        {
+          "mode": 7,
+          "frequency_Hz": 36.5239402,
+          "zeta": 0.0060933158613415955
+        },
+        {
+          "mode": 8,
+          "frequency_Hz": 37.60439826,
+          "zeta": 0.006165861943247217
+        },
+        {
+          "mode": 9,
+          "frequency_Hz": 56.72848336,
+          "zeta": 0.007784475320176093
+        },
+        {
+          "mode": 10,
+          "frequency_Hz": 57.06322937,
+          "zeta": 0.007816417166852403
+        },
+        {
+          "mode": 11,
+          "frequency_Hz": 78.6344551,
+          "zeta": 0.009999999999999998
+        },
+        {
+          "mode": 12,
+          "frequency_Hz": 83.58052032,
+          "zeta": 0.010524265469914258
+        },
+        {
+          "mode": 13,
+          "frequency_Hz": 96.10009355,
+          "zeta": 0.011874651086927363
+        },
+        {
+          "mode": 14,
+          "frequency_Hz": 103.550305,
+          "zeta": 0.012690312726012832
+        },
+        {
+          "mode": 15,
+          "frequency_Hz": 105.0728594,
+          "zeta": 0.012857885950677207
+        },
+        {
+          "mode": 16,
+          "frequency_Hz": 133.9550427,
+          "zeta": 0.016077321902093794
+        },
+        {
+          "mode": 17,
+          "frequency_Hz": 138.792037,
+          "zeta": 0.016622123742369814
+        },
+        {
+          "mode": 18,
+          "frequency_Hz": 139.9436172,
+          "zeta": 0.01675200768889369
+        },
+        {
+          "mode": 19,
+          "frequency_Hz": 152.5200819,
+          "zeta": 0.018174408345179485
+        },
+        {
+          "mode": 20,
+          "frequency_Hz": 168.558259,
+          "zeta": 0.01999693456119289
+        },
+        {
+          "mode": 21,
+          "frequency_Hz": 174.7547021,
+          "zeta": 0.0207031469545344
+        },
+        {
+          "mode": 22,
+          "frequency_Hz": 203.36323,
+          "zeta": 0.023974891594748807
+        },
+        {
+          "mode": 23,
+          "frequency_Hz": 204.0795255,
+          "zeta": 0.024057004363202975
+        },
+        {
+          "mode": 24,
+          "frequency_Hz": 206.1696649,
+          "zeta": 0.02429665442234807
+        },
+        {
+          "mode": 25,
+          "frequency_Hz": 208.3310885,
+          "zeta": 0.024544548468840747
+        },
+        {
+          "mode": 26,
+          "frequency_Hz": 221.966518,
+          "zeta": 0.026109922362382156
+        },
+        {
+          "mode": 27,
+          "frequency_Hz": 238.5761304,
+          "zeta": 0.028019810052009878
+        },
+        {
+          "mode": 28,
+          "frequency_Hz": 243.4955749,
+          "zeta": 0.028586035774070782
+        },
+        {
+          "mode": 29,
+          "frequency_Hz": 249.1260765,
+          "zeta": 0.02923438072051069
+        },
+        {
+          "mode": 30,
+          "frequency_Hz": 274.7603204,
+          "zeta": 0.032189374448513865
+        },
+        {
+          "mode": 31,
+          "frequency_Hz": 279.0726946,
+          "zeta": 0.03268694049738239
+        },
+        {
+          "mode": 32,
+          "frequency_Hz": 279.8252865,
+          "zeta": 0.032773787288278323
+        },
+        {
+          "mode": 33,
+          "frequency_Hz": 312.9154153,
+          "zeta": 0.03659537797164146
+        },
+        {
+          "mode": 34,
+          "frequency_Hz": 317.0485976,
+          "zeta": 0.037073094516700225
+        },
+        {
+          "mode": 35,
+          "frequency_Hz": 337.735695,
+          "zeta": 0.03946515969620573
+        },
+        {
+          "mode": 36,
+          "frequency_Hz": 340.4625982,
+          "zeta": 0.0397805917829284
+        },
+        {
+          "mode": 37,
+          "frequency_Hz": 348.1087049,
+          "zeta": 0.04066518200048013
+        },
+        {
+          "mode": 38,
+          "frequency_Hz": 364.5252807,
+          "zeta": 0.042565058531561374
+        },
+        {
+          "mode": 39,
+          "frequency_Hz": 367.4978712,
+          "zeta": 0.0429091573105039
+        },
+        {
+          "mode": 40,
+          "frequency_Hz": 381.4534364,
+          "zeta": 0.04452492645934786
+        }
+      ],
+      "damping_calibration_Hz": [
+        7.379070407,
+        78.6344551
+      ],
+      "force_factor": 1.0,
+      "pressure_increment_applied_as": "compact bend nodal forces only; native surface pressure remains steady",
+      "nominal_stress_scope": "total longitudinal axial+bending stress at element ends; excludes transient hoop/radial increment and elbow ovalisation"
+    },
+    {
+      "model": "L832",
+      "cells": 400,
+      "closure_s": 0.02,
+      "dt_s": 0.0005,
+      "zeta": 0.01,
+      "duration_s": 1.0,
+      "zero": false,
+      "case_id": "L8",
+      "runid": "L8T",
+      "steps": 2000,
+      "bends": [
+        {
+          "bend": 1,
+          "node": 17,
+          "local_arc_s_m": 1.0995574287564276,
+          "network_s_m": 36.70132771373072,
+          "direction": [
+            1.0,
+            -1.0,
+            0.0
+          ]
+        },
+        {
+          "bend": 2,
+          "node": 81,
+          "local_arc_s_m": 11.298672286269284,
+          "network_s_m": 46.90044257124357,
+          "direction": [
+            -1.0,
+            1.0,
+            0.0
+          ]
+        },
+        {
+          "bend": 3,
+          "node": 129,
+          "local_arc_s_m": 17.497787143782137,
+          "network_s_m": 53.09955742875643,
+          "direction": [
+            1.0,
+            1.0,
+            0.0
+          ]
+        },
+        {
+          "bend": 4,
+          "node": 193,
+          "local_arc_s_m": 27.696902001294994,
+          "network_s_m": 63.29867228626929,
+          "direction": [
+            -1.0,
+            -1.0,
+            0.0
+          ]
+        }
+      ],
+      "hydraulics": {
+        "cells": 400,
+        "dx_m": 0.25,
+        "dt_s": 0.00022727272727272727,
+        "courant": 1.0,
+        "closure_s": 0.02,
+        "duration_requested_s": 1.0,
+        "final_sample_s": 1.0,
+        "stations_m": [
+          36.70132771373072,
+          46.90044257124357,
+          53.09955742875643,
+          63.29867228626929
+        ],
+        "minimum_network_absolute_Pa": -50750.0,
+        "first_nonpositive_absolute_s": 0.20136363636363636,
+        "exact_reference_max_error_Pa": 6.2282197177410126e-09,
+        "reference_error_over_Joukowsky": 8.295996960027988e-15,
+        "Joukowsky_scale_Pa": 750750.0,
+        "fundamental_Hz": 2.75,
+        "period_s": 0.36363636363636365,
+        "model_scope": "formal single-phase lossless illustration; positivity alone does not establish LNG phase stability"
+      },
+      "uniform_pressure_balance": {
+        "pressure_increment_Pa": 1.0,
+        "force_N": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "moment_Nm": [
+          0.0,
+          0.0,
+          1.4852030716383524e-10
+        ]
+      },
+      "Rayleigh_alpha_per_s": 0.6090754943489384,
+      "Rayleigh_beta_s": 4.582544262076103e-05,
+      "damping_by_mode": [
+        {
+          "mode": 1,
+          "frequency_Hz": 2.857463269,
+          "zeta": 0.017373512871854666
+        },
+        {
+          "mode": 2,
+          "frequency_Hz": 5.242545995,
+          "zeta": 0.01
+        },
+        {
+          "mode": 3,
+          "frequency_Hz": 7.743560986,
+          "zeta": 0.007374025433163272
+        },
+        {
+          "mode": 4,
+          "frequency_Hz": 19.78302606,
+          "zeta": 0.00529807470072652
+        },
+        {
+          "mode": 5,
+          "frequency_Hz": 20.53180536,
+          "zeta": 0.005316522479610189
+        },
+        {
+          "mode": 6,
+          "frequency_Hz": 25.28771517,
+          "zeta": 0.005557231817006904
+        },
+        {
+          "mode": 7,
+          "frequency_Hz": 27.34122955,
+          "zeta": 0.005708909222822556
+        },
+        {
+          "mode": 8,
+          "frequency_Hz": 32.29464237,
+          "zeta": 0.006150121629867777
+        },
+        {
+          "mode": 9,
+          "frequency_Hz": 46.64653309,
+          "zeta": 0.007754525279382757
+        },
+        {
+          "mode": 10,
+          "frequency_Hz": 46.75331021,
+          "zeta": 0.007767524379407049
+        },
+        {
+          "mode": 11,
+          "frequency_Hz": 63.89024931,
+          "zeta": 0.009956575861697238
+        },
+        {
+          "mode": 12,
+          "frequency_Hz": 64.21884226,
+          "zeta": 0.009999999999999998
+        },
+        {
+          "mode": 13,
+          "frequency_Hz": 75.97095528,
+          "zeta": 0.011575138707028426
+        },
+        {
+          "mode": 14,
+          "frequency_Hz": 76.17874364,
+          "zeta": 0.011603312724376685
+        },
+        {
+          "mode": 15,
+          "frequency_Hz": 77.16109857,
+          "zeta": 0.011736637095508491
+        },
+        {
+          "mode": 16,
+          "frequency_Hz": 106.4005822,
+          "zeta": 0.01577347668539998
+        },
+        {
+          "mode": 17,
+          "frequency_Hz": 108.1428789,
+          "zeta": 0.016016967133069267
+        },
+        {
+          "mode": 18,
+          "frequency_Hz": 114.1743319,
+          "zeta": 0.016861608041630095
+        },
+        {
+          "mode": 19,
+          "frequency_Hz": 123.4186845,
+          "zeta": 0.018160672934892343
+        },
+        {
+          "mode": 20,
+          "frequency_Hz": 130.8715327,
+          "zeta": 0.019211256876563085
+        },
+        {
+          "mode": 21,
+          "frequency_Hz": 146.275953,
+          "zeta": 0.02138995015692558
+        },
+        {
+          "mode": 22,
+          "frequency_Hz": 161.9525407,
+          "zeta": 0.02361475420401986
+        },
+        {
+          "mode": 23,
+          "frequency_Hz": 163.7459258,
+          "zeta": 0.023869660908297542
+        },
+        {
+          "mode": 24,
+          "frequency_Hz": 166.2960808,
+          "zeta": 0.024232254493017247
+        },
+        {
+          "mode": 25,
+          "frequency_Hz": 169.57501,
+          "zeta": 0.024698669401404614
+        },
+        {
+          "mode": 26,
+          "frequency_Hz": 179.168162,
+          "zeta": 0.02606444249750617
+        },
+        {
+          "mode": 27,
+          "frequency_Hz": 189.4173138,
+          "zeta": 0.02752532278423598
+        },
+        {
+          "mode": 28,
+          "frequency_Hz": 191.6331592,
+          "zeta": 0.02784136792338636
+        },
+        {
+          "mode": 29,
+          "frequency_Hz": 209.9652429,
+          "zeta": 0.03045846119621864
+        },
+        {
+          "mode": 30,
+          "frequency_Hz": 226.0980064,
+          "zeta": 0.03276454123436105
+        },
+        {
+          "mode": 31,
+          "frequency_Hz": 239.9136603,
+          "zeta": 0.03474116539270768
+        },
+        {
+          "mode": 32,
+          "frequency_Hz": 240.2084748,
+          "zeta": 0.03478336037348544
+        },
+        {
+          "mode": 33,
+          "frequency_Hz": 249.8316961,
+          "zeta": 0.03616099398020054
+        },
+        {
+          "mode": 34,
+          "frequency_Hz": 267.1941546,
+          "zeta": 0.03864797152788526
+        },
+        {
+          "mode": 35,
+          "frequency_Hz": 274.7918481,
+          "zeta": 0.03973675703753237
+        },
+        {
+          "mode": 36,
+          "frequency_Hz": 276.3514159,
+          "zeta": 0.039960284613795395
+        },
+        {
+          "mode": 37,
+          "frequency_Hz": 286.3914594,
+          "zeta": 0.04139954962621888
+        },
+        {
+          "mode": 38,
+          "frequency_Hz": 300.256536,
+          "zeta": 0.04338781859397878
+        },
+        {
+          "mode": 39,
+          "frequency_Hz": 301.5514087,
+          "zeta": 0.04357354161731537
+        },
+        {
+          "mode": 40,
+          "frequency_Hz": 307.3389863,
+          "zeta": 0.04440372272901991
+        }
+      ],
+      "damping_calibration_Hz": [
+        5.242545995,
+        64.21884226
+      ],
+      "force_factor": 1.0,
+      "pressure_increment_applied_as": "compact bend nodal forces only; native surface pressure remains steady",
+      "nominal_stress_scope": "total longitudinal axial+bending stress at element ends; excludes transient hoop/radial increment and elbow ovalisation"
+    }
+  ],
+  "thermal_cases": [
+    {
+      "case_id": "TH6",
+      "model": "D32",
+      "scope": "thermal-only static control; no gravity or pressure"
+    },
+    {
+      "case_id": "TH8",
+      "model": "L832",
+      "scope": "thermal-only static control; no gravity or pressure"
+    }
+  ],
+  "modal_preflight": "modal_preflight.json",
+  "source_network_sha256": "19de1a8b3bea762e390583e7fc9fe2982f0c62dca2cc46bf0e42c64ec0da0c17",
+  "source_sha256": {
+    "scripts/stage4/prepare_transient_study.py": "9a223c058ecd774c0bb2cfe5ae66bdbadeb73f685efb026dae28bb13ba19cb67",
+    "scripts/stage4/transient_inputs.py": "d8154a6a79cb262e50da1c03ac0ad7bb9309ce9004cbe76ae094a86d075ab315",
+    "scripts/stage4/check_modal_handoff.py": "98d09be1265b983e3f5c94332ec548ae57edecc3ad4971b6e504491f64b3b1b7",
+    "models/ansys/transient/b4_full_transient.mac": "a2a2c9f359b688a4a57fbe332c57153cb78d517aa23f10fac21b6fdffa9af359",
+    "models/ansys/transient/b4_transient_export.mac": "db99548bd8c8e6494fbfa519e0660fb76ef7bfce33b87e192db616a7ae3f2912",
+    "models/ansys/transient/b4_thermal_summary.mac": "5173aebe2f2015cc8e26d3023928b69f65bf0bfcc900ba2b6fa867494c9e6311",
+    "models/ansys/transient/pack_exports.ps1": "2730f64049ea3410c93bc6905e52ffb52d3f00c512ff616152869a78e31eef60"
+  },
+  "input_sha256": {
+    "B32T_B1X.csv": "0d294023ea3ed5b0a26f06da77b9b0b34553d9cd08131d6a47c157887465baac",
+    "B32T_B1Y.csv": "1dab53fb4fadbd4e4e55066f137b1961c9c283fc2b718bc359113b1251ec9079",
+    "B32T_B2X.csv": "14b6f8db57dd5f81d009acad54ee0cea83f195b7f0ebf14eabde9edeb4c53161",
+    "B32T_B2Y.csv": "273c6f7f860a7f2d9c4ba399e68e3ff0baa478198707a6e53f60b1bf4074b8ac",
+    "B32T_B3X.csv": "eb79bf8e025e636a259c11bb00c92a03249eccd7b8c4dc15ed9adcb6968aa64d",
+    "B32T_B3Y.csv": "eb79bf8e025e636a259c11bb00c92a03249eccd7b8c4dc15ed9adcb6968aa64d",
+    "B32T_B4X.csv": "de33e740b02e82fb0dadcc4652718e3a5e72c55ad6a56534ed274d6be18b6d87",
+    "B32T_B4Y.csv": "de33e740b02e82fb0dadcc4652718e3a5e72c55ad6a56534ed274d6be18b6d87",
+    "B32T_ModalForcing.csv": "b7a05833782908339b9d3099dfd91d45c38f3b32463c4558f2596a8d4b970970",
+    "B32T_Pressure.csv": "4d7ef26568d42e78e84920bc702980b1a679905531b89380f6d7828d7669ad8c",
+    "B32T_tables.mac": "ded6bb2eb68306d9198d8cf9edb21bd80b41fa028be4f400e9c48cc1180f68d3",
+    "D005T_B1X.csv": "0d294023ea3ed5b0a26f06da77b9b0b34553d9cd08131d6a47c157887465baac",
+    "D005T_B1Y.csv": "1dab53fb4fadbd4e4e55066f137b1961c9c283fc2b718bc359113b1251ec9079",
+    "D005T_B2X.csv": "14b6f8db57dd5f81d009acad54ee0cea83f195b7f0ebf14eabde9edeb4c53161",
+    "D005T_B2Y.csv": "273c6f7f860a7f2d9c4ba399e68e3ff0baa478198707a6e53f60b1bf4074b8ac",
+    "D005T_B3X.csv": "eb79bf8e025e636a259c11bb00c92a03249eccd7b8c4dc15ed9adcb6968aa64d",
+    "D005T_B3Y.csv": "eb79bf8e025e636a259c11bb00c92a03249eccd7b8c4dc15ed9adcb6968aa64d",
+    "D005T_B4X.csv": "de33e740b02e82fb0dadcc4652718e3a5e72c55ad6a56534ed274d6be18b6d87",
+    "D005T_B4Y.csv": "de33e740b02e82fb0dadcc4652718e3a5e72c55ad6a56534ed274d6be18b6d87",
+    "D005T_ModalForcing.csv": "b7a05833782908339b9d3099dfd91d45c38f3b32463c4558f2596a8d4b970970",
+    "D005T_Pressure.csv": "4d7ef26568d42e78e84920bc702980b1a679905531b89380f6d7828d7669ad8c",
+    "D005T_tables.mac": "dae3d99a58d7935d3e3555c2f34e75b6395db69594d573ef0d29c72e6c9a9082",
+    "D020T_B1X.csv": "0d294023ea3ed5b0a26f06da77b9b0b34553d9cd08131d6a47c157887465baac",
+    "D020T_B1Y.csv": "1dab53fb4fadbd4e4e55066f137b1961c9c283fc2b718bc359113b1251ec9079",
+    "D020T_B2X.csv": "14b6f8db57dd5f81d009acad54ee0cea83f195b7f0ebf14eabde9edeb4c53161",
+    "D020T_B2Y.csv": "273c6f7f860a7f2d9c4ba399e68e3ff0baa478198707a6e53f60b1bf4074b8ac",
+    "D020T_B3X.csv": "eb79bf8e025e636a259c11bb00c92a03249eccd7b8c4dc15ed9adcb6968aa64d",
+    "D020T_B3Y.csv": "eb79bf8e025e636a259c11bb00c92a03249eccd7b8c4dc15ed9adcb6968aa64d",
+    "D020T_B4X.csv": "de33e740b02e82fb0dadcc4652718e3a5e72c55ad6a56534ed274d6be18b6d87",
+    "D020T_B4Y.csv": "de33e740b02e82fb0dadcc4652718e3a5e72c55ad6a56534ed274d6be18b6d87",
+    "D020T_ModalForcing.csv": "b7a05833782908339b9d3099dfd91d45c38f3b32463c4558f2596a8d4b970970",
+    "D020T_Pressure.csv": "4d7ef26568d42e78e84920bc702980b1a679905531b89380f6d7828d7669ad8c",
+    "D020T_tables.mac": "71c059a65c208ae39768ff19cbe94fa1394f7a1a27069962f1c62b1b6f5f28d1",
+    "H800T_B1X.csv": "487a6e422e06546c0ec91edb27afee6386089688a932fb54afb622aabf181787",
+    "H800T_B1Y.csv": "bc28a58af0b29b5d7fa53cfddc95dc5e54fe51ec66f342caee48a8de497e2071",
+    "H800T_B2X.csv": "19f9722c0e487b4ec187c6975d259de5fd13c30d5eef286c6a3b6144b1d8d37f",
+    "H800T_B2Y.csv": "cf1860ccb52dce9d4e78f25bac98c9cae048a6358c329fa7d1d5c74330a9b00e",
+    "H800T_B3X.csv": "6841324677d7c9968d350826626edee45fb77eff6528171edb8d6761481585d7",
+    "H800T_B3Y.csv": "6841324677d7c9968d350826626edee45fb77eff6528171edb8d6761481585d7",
+    "H800T_B4X.csv": "60cd1b6cb44e6881a2d51799ba5737ae0818cbdcd9acd876cb0420d0d7eb3b42",
+    "H800T_B4Y.csv": "60cd1b6cb44e6881a2d51799ba5737ae0818cbdcd9acd876cb0420d0d7eb3b42",
+    "H800T_ModalForcing.csv": "67a1f65579b477c6ab7d3de533a18813c063c51c7c64e23b57a788b159dd8440",
+    "H800T_Pressure.csv": "55dbe5439eb98257f6a453f04ddd29a8a3b39251c216cee171fb6dd15c36f339",
+    "H800T_tables.mac": "b1dc0b3e597f6d3c0bbcd27ecf70d4b514e96848fc0d976a16fc95938ac3353b",
+    "L8T_B1X.csv": "3b545f127d643565dd2907245ef8b1c19b36a1c32302d4c03750f77cd5c74040",
+    "L8T_B1Y.csv": "fab6b42e5ed375030ef5efc371d0664aae59b54aa685f54e6a8139bae09cf327",
+    "L8T_B2X.csv": "14b6f8db57dd5f81d009acad54ee0cea83f195b7f0ebf14eabde9edeb4c53161",
+    "L8T_B2Y.csv": "273c6f7f860a7f2d9c4ba399e68e3ff0baa478198707a6e53f60b1bf4074b8ac",
+    "L8T_B3X.csv": "eb79bf8e025e636a259c11bb00c92a03249eccd7b8c4dc15ed9adcb6968aa64d",
+    "L8T_B3Y.csv": "eb79bf8e025e636a259c11bb00c92a03249eccd7b8c4dc15ed9adcb6968aa64d",
+    "L8T_B4X.csv": "8c1c48033fccb154fdba9f2ed465b5d78904e9d5d16318bdce358c80ff4f93e9",
+    "L8T_B4Y.csv": "8c1c48033fccb154fdba9f2ed465b5d78904e9d5d16318bdce358c80ff4f93e9",
+    "L8T_ModalForcing.csv": "e63ce89cf67e7683a3a8dac6e3b2236c7c97887a7059736f1a8c56dd7b80c627",
+    "L8T_Pressure.csv": "506a26c10ced56991bf12a114a3736fce8ea0f176ddfdedc44ae10b790863974",
+    "L8T_tables.mac": "37071e0d13b2ef002ef39cb79f7d7c4bf869d9d61c17c6c44cb14e076b5ff752",
+    "M64T_B1X.csv": "0d294023ea3ed5b0a26f06da77b9b0b34553d9cd08131d6a47c157887465baac",
+    "M64T_B1Y.csv": "1dab53fb4fadbd4e4e55066f137b1961c9c283fc2b718bc359113b1251ec9079",
+    "M64T_B2X.csv": "14b6f8db57dd5f81d009acad54ee0cea83f195b7f0ebf14eabde9edeb4c53161",
+    "M64T_B2Y.csv": "273c6f7f860a7f2d9c4ba399e68e3ff0baa478198707a6e53f60b1bf4074b8ac",
+    "M64T_B3X.csv": "eb79bf8e025e636a259c11bb00c92a03249eccd7b8c4dc15ed9adcb6968aa64d",
+    "M64T_B3Y.csv": "eb79bf8e025e636a259c11bb00c92a03249eccd7b8c4dc15ed9adcb6968aa64d",
+    "M64T_B4X.csv": "de33e740b02e82fb0dadcc4652718e3a5e72c55ad6a56534ed274d6be18b6d87",
+    "M64T_B4Y.csv": "de33e740b02e82fb0dadcc4652718e3a5e72c55ad6a56534ed274d6be18b6d87",
+    "M64T_ModalForcing.csv": "467385263d95717ff83692051bd8602bfb368c23fe1004c328b8d768af7ec6af",
+    "M64T_Pressure.csv": "4d7ef26568d42e78e84920bc702980b1a679905531b89380f6d7828d7669ad8c",
+    "M64T_tables.mac": "1a676bd1ecb293cfef69e52d0c9ef337efc32cccee9ca48813bbe8ae622fded5",
+    "S200T_B1X.csv": "42303e457331f004e8198f40c627be744e3315d4856763050f24dd1e544696e0",
+    "S200T_B1Y.csv": "d819ad42ba5e5375d1126a3056cff6f666c0965c1b9f7241ceaf6c2636e98643",
+    "S200T_B2X.csv": "6d11143bf6a83c4007500e848ff06bdb69ddf3a17f726a68e3f209e061e672f7",
+    "S200T_B2Y.csv": "2da44f9f814461a9a07ac5d86d0197503675e204718b1da1db06ce0a41eb2f96",
+    "S200T_B3X.csv": "2179544a6a595662f346472c69e6623f21a633d57a2211c0f0b6908f821ac2fc",
+    "S200T_B3Y.csv": "2179544a6a595662f346472c69e6623f21a633d57a2211c0f0b6908f821ac2fc",
+    "S200T_B4X.csv": "cadfced350d53cfd45ed2e47ddefec3252b101e3fea1af7cb0983954322b6172",
+    "S200T_B4Y.csv": "cadfced350d53cfd45ed2e47ddefec3252b101e3fea1af7cb0983954322b6172",
+    "S200T_ModalForcing.csv": "241f87753925908122b14e9e54dd86ff2c0c9bb972bf95e22b37473b436be629",
+    "S200T_Pressure.csv": "2d395d5eeec29a6aa2e40fd0863d58cf21fe31e1faed6d3505e35886c690b560",
+    "S200T_tables.mac": "24a9b379682eef6648df8fddc28d62b27f4c18b5720a2280cc3e0e285e1bb30b",
+    "T250T_B1X.csv": "0d294023ea3ed5b0a26f06da77b9b0b34553d9cd08131d6a47c157887465baac",
+    "T250T_B1Y.csv": "1dab53fb4fadbd4e4e55066f137b1961c9c283fc2b718bc359113b1251ec9079",
+    "T250T_B2X.csv": "14b6f8db57dd5f81d009acad54ee0cea83f195b7f0ebf14eabde9edeb4c53161",
+    "T250T_B2Y.csv": "273c6f7f860a7f2d9c4ba399e68e3ff0baa478198707a6e53f60b1bf4074b8ac",
+    "T250T_B3X.csv": "eb79bf8e025e636a259c11bb00c92a03249eccd7b8c4dc15ed9adcb6968aa64d",
+    "T250T_B3Y.csv": "eb79bf8e025e636a259c11bb00c92a03249eccd7b8c4dc15ed9adcb6968aa64d",
+    "T250T_B4X.csv": "de33e740b02e82fb0dadcc4652718e3a5e72c55ad6a56534ed274d6be18b6d87",
+    "T250T_B4Y.csv": "de33e740b02e82fb0dadcc4652718e3a5e72c55ad6a56534ed274d6be18b6d87",
+    "T250T_ModalForcing.csv": "b7a05833782908339b9d3099dfd91d45c38f3b32463c4558f2596a8d4b970970",
+    "T250T_Pressure.csv": "4d7ef26568d42e78e84920bc702980b1a679905531b89380f6d7828d7669ad8c",
+    "T250T_tables.mac": "8b0ba1f40f90bd0ffca3d3aafe00d393a992b44b1d336bc550315eed89a1a8c0",
+    "Z0T_B1X.csv": "e9e719cb88ac4ea2e1729ea3ecde72c24fe9dc1b76ef37366ece9640ec25dc77",
+    "Z0T_B1Y.csv": "35394e4160b0783b958d98ce49adb9b3af3ae0f84512fa89f29ec62148e50a2b",
+    "Z0T_B2X.csv": "35394e4160b0783b958d98ce49adb9b3af3ae0f84512fa89f29ec62148e50a2b",
+    "Z0T_B2Y.csv": "e9e719cb88ac4ea2e1729ea3ecde72c24fe9dc1b76ef37366ece9640ec25dc77",
+    "Z0T_B3X.csv": "e9e719cb88ac4ea2e1729ea3ecde72c24fe9dc1b76ef37366ece9640ec25dc77",
+    "Z0T_B3Y.csv": "e9e719cb88ac4ea2e1729ea3ecde72c24fe9dc1b76ef37366ece9640ec25dc77",
+    "Z0T_B4X.csv": "35394e4160b0783b958d98ce49adb9b3af3ae0f84512fa89f29ec62148e50a2b",
+    "Z0T_B4Y.csv": "35394e4160b0783b958d98ce49adb9b3af3ae0f84512fa89f29ec62148e50a2b",
+    "Z0T_ModalForcing.csv": "73e4c75add00715abea6a76019403afcd024b9885125bfa4b3b49299999d713e",
+    "Z0T_Pressure.csv": "933331271279d9673c6e5947a5a4bdc73ff2acc85d9b7341264074770d21e327",
+    "Z0T_tables.mac": "8bceb93de7638cd65f3511398acc86b5754070b0dabc2d2d8d80a063b102843d",
+    "b4_dynamic_cold.mac": "e3570fb69717ed303c3d6e72e0e33d0f707e6a598401e3bf9c06fdb4f722d167",
+    "b4_full_transient.mac": "a2a2c9f359b688a4a57fbe332c57153cb78d517aa23f10fac21b6fdffa9af359",
+    "b4_thermal_summary.mac": "5173aebe2f2015cc8e26d3023928b69f65bf0bfcc900ba2b6fa867494c9e6311",
+    "b4_transient_export.mac": "db99548bd8c8e6494fbfa519e0660fb76ef7bfce33b87e192db616a7ae3f2912",
+    "illustrative-network.json": "19de1a8b3bea762e390583e7fc9fe2982f0c62dca2cc46bf0e42c64ec0da0c17",
+    "modal_preflight.json": "9db6c096c3db3342cef488ed648253354594fffd962c4d22f2bfc2a2d64dae54",
+    "pack_exports.ps1": "2730f64049ea3410c93bc6905e52ffb52d3f00c512ff616152869a78e31eef60",
+    "run_B32.mac": "e9f472bfc0987f4dac2da869f4bf877c612a4a1f335fe598ad5b63819fd48736",
+    "run_D005.mac": "d67e5195e837fa9ddbb10dfea33b82b9f18b49fe2169172da693fb762fe9eaae",
+    "run_D020.mac": "e08a271a0d45591eab75d3a17a827f70a54d8539ff815b1bfb52c6a4950bed31",
+    "run_H800.mac": "528f2086207ac22469c860674467e3859d9a4480aef0c1d4fc638be2cbade9ac",
+    "run_L8.mac": "d424e7be488c71929f6caeb6d0d63a976576d4d46f0e8e5a1a7a31e41dc92766",
+    "run_M64.mac": "3164ee509e23cbd2b3ed2d2b570d3070092998fc680433b5747b3ac27dcdecdb",
+    "run_S200.mac": "c547819b98c6c4d2637669f3446bce740d6863a4eda52ea0d28872192b606e2c",
+    "run_T250.mac": "a49dc570296b6e40be2f2853e2c7712fda02b028574848ff657b8d2ff44fe304",
+    "run_TH6.mac": "5b15a247e82d7e1b6600b626da7a883b1bc9e70821566d098e6da60146d39f59",
+    "run_TH8.mac": "7abba0da20a48f2f7425e0bda04e0cf61a56e496e321593ed55225a96bd4de68",
+    "run_Z0.mac": "3b9c239b4df15b5221c83b966657097b17e270af1efc18515ba8eabbd4499aaf",
+    "run_remaining.mac": "ae9e3800278c687a4631f4358e9e611e5ba698acc382b741fb5d0b667d5b5aa4",
+    "run_transient_study.mac": "2e97ca68e306dac4eeb366e8bf885341b9d17af4cc58bf4070aaf4cd519d986d"
+  },
+  "scope": "illustrative lossless single-phase model, unprestressed linear structure; no physical-validity claim after phase breakdown",
+  "comparisons": {
+    "mesh": [
+      "B32",
+      "M64"
+    ],
+    "hydraulic": [
+      "B32",
+      "H800"
+    ],
+    "timestep": [
+      "B32",
+      "T250"
+    ],
+    "damping": [
+      "B32",
+      "D005",
+      "D020"
+    ],
+    "design": [
+      "B32",
+      "S200",
+      "L8"
+    ]
+  },
+  "response_tolerance_relative": 0.01,
+  "zero_surge_displacement_tolerance_m": 1e-07,
+  "physical_phase_threshold_Pa": null,
+  "physical_phase_stability_verified": false
+}

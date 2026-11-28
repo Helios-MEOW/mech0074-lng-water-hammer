@@ -1,0 +1,6 @@
+/BATCH  
+/COM,ANSYS RELEASE 2024 R1           BUILD 24.1      UP20231106       22:28:46
+/CWD,'N:\Desktop\b4modes01' 
+/INPUT,run_modal_handoff,mac
+FINISH  
+! /EXIT,MODEL   

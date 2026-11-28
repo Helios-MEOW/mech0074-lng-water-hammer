@@ -1,0 +1,18 @@
+quantity,value
+outer_diameter_m,  0.81300000000000E+00
+inner_diameter_m,  0.79394000000000E+00
+E_Pa,  0.21323300000000E+12
+poisson_ratio,  0.30000000000000E+00
+length_each_m,  0.60000000000000E+01
+elements_each,     12.
+section_circumferential_cells,     32.
+section_wall_cells,      5.
+explicit_nodes,     52.
+elements,     48.
+analytical_wall_area_m2,  0.24055392032589E-01
+raw_CNVG,      0.
+result_set_number,      1.
+result_load_step,      1.
+result_substep,      1.
+result_time,  0.10000000000000E+01
+saved_result_identity_ok,      1.

@@ -1,0 +1,1062 @@
+
+ PRINTOUT RESUMED BY /GOP
+
+ TITLE= 
+ Stage 4 linear cold operating state and terminal sensitivity                  
+
+
+ PARAMETER DOUT =    0.8130000000    
+
+ PARAMETER DIN =    0.7939400000    
+
+ PARAMETER RHO_ST =     8000.000000    
+
+ PARAMETER RHO_LNG =     455.0000000    
+
+ PARAMETER EXX =    0.2132330000E+12
+
+ PARAMETER POISSON =    0.3000000000    
+
+ PARAMETER ALPHAT =    0.1400000000E-04
+
+ PARAMETER TINSTALL =     293.0000000    
+
+ PARAMETER RBEND =     1.400000000    
+
+ PARAMETER PI =     3.141592654    
+
+ PARAMETER RIN =    0.3969700000    
+
+ PARAMETER ROUT =    0.4065000000    
+
+ PARAMETER AF =    0.4950684466    
+
+ PARAMETER AS =    0.2405539203E-01
+
+ PARAMETER MFLUID =     225.2561432    
+
+ PARAMETER MSTEEL =     192.4431363    
+
+ PARAMETER MTOTAL =     417.6992795    
+
+ PARAMETER NLEG =     48.00000000    
+
+ PARAMETER NTOP =     32.00000000    
+
+ *IF  NLEG                              ( =   48.0000     )  LT  
+      1                                 ( =   1.00000     )  THEN    
+
+ *ENDIF
+
+ *IF  NTOP                              ( =   32.0000     )  LT  
+      1                                 ( =   1.00000     )  THEN    
+
+ *ENDIF
+
+ PARAMETER WALLT =    0.9530000000E-02
+
+ PARAMETER MIDLEG =     24.00000000    
+
+ PARAMETER MIDTOP =     16.00000000    
+
+ PARAMETER LTOTAL =     24.79645943    
+
+ PARAMETER MLOOP =     10357.46324    
+
+ *** MAPDL - ENGINEERING ANALYSIS SYSTEM  RELEASE 2024 R1          24.1     ***
+ Ansys Mechanical Enterprise Academic Research     
+ 00243192  VERSION=WINDOWS x64   14:38:40  NOV 28, 2026 CP=      4.422
+
+ Stage 4 linear cold operating state and terminal sensitivity                  
+
+
+
+          ***** MAPDL ANALYSIS DEFINITION (PREP7) *****
+
+ ENTER  /SHOW,DEVICE-NAME  TO ENABLE GRAPHIC DISPLAY
+ ENTER  FINISH             TO LEAVE PREP7
+ PRINTOUT KEY SET TO /GOPR (USE /NOPR TO SUPPRESS)
+
+ ANGULAR FUNCTION UNITS SET TO DEGREES
+
+ *** NOTE ***                            CP =       4.422   TIME= 14:38:40
+ For element type 1 (PIPE288), KEYOPT(4) has been set equal to 1 (thin   
+ pipe theory).  You can reset it to 2 (thick pipe theory) by issuing     
+ the KEYOPT,1,4,2 command.                                               
+
+ ELEMENT TYPE          1 IS PIPE288      3-D 2-NODE PIPE             
+  KEYOPT( 1- 6)=        0      0      0        1      0      0
+  KEYOPT( 7-12)=        0      0      0        0      0      0
+  KEYOPT(13-18)=        0      0      0        0      0      0
+
+ CURRENT NODAL DOF SET IS  UX    UY    UZ    ROTX  ROTY  ROTZ
+  THREE-DIMENSIONAL MODEL
+
+ ELEMENT TYPE       1 IS PIPE288      3-D 2-NODE PIPE             
+  KEYOPT( 1- 6)=        0      0      3        1      0      0
+  KEYOPT( 7-12)=        0      0      0        0      0      0
+  KEYOPT(13-18)=        0      0      0        0      0      0
+
+ CURRENT NODAL DOF SET IS  UX    UY    UZ    ROTX  ROTY  ROTZ
+  THREE-DIMENSIONAL MODEL
+
+ ELEMENT TYPE       1 IS PIPE288      3-D 2-NODE PIPE             
+  KEYOPT( 1- 6)=        0      0      3        2      0      0
+  KEYOPT( 7-12)=        0      0      0        0      0      0
+  KEYOPT(13-18)=        0      0      0        0      0      0
+
+ CURRENT NODAL DOF SET IS  UX    UY    UZ    ROTX  ROTY  ROTZ
+  THREE-DIMENSIONAL MODEL
+
+ ELEMENT TYPE       1 IS PIPE288      3-D 2-NODE PIPE             
+  KEYOPT( 1- 6)=        0      0      3        2      0      0
+  KEYOPT( 7-12)=        0      0      0        0      0      0
+  KEYOPT(13-18)=        0      0      0        0      0      0
+
+ CURRENT NODAL DOF SET IS  UX    UY    UZ    ROTX  ROTY  ROTZ
+  THREE-DIMENSIONAL MODEL
+
+ ELEMENT TYPE       1 IS PIPE288      3-D 2-NODE PIPE             
+  KEYOPT( 1- 6)=        0      0      3        2      0      0
+  KEYOPT( 7-12)=        0      0      0        0      0      0
+  KEYOPT(13-18)=        0      0      0        0      0      0
+
+ CURRENT NODAL DOF SET IS  UX    UY    UZ    ROTX  ROTY  ROTZ
+  THREE-DIMENSIONAL MODEL
+
+ ELEMENT TYPE       1 IS PIPE288      3-D 2-NODE PIPE             
+  KEYOPT( 1- 6)=        0      0      3        2      0      0
+  KEYOPT( 7-12)=        0      0      0        0      0      0
+  KEYOPT(13-18)=        0      0      0        0      0      0
+
+ CURRENT NODAL DOF SET IS  UX    UY    UZ    ROTX  ROTY  ROTZ
+  THREE-DIMENSIONAL MODEL
+
+ MATERIAL          1     EX   =  0.2132330E+12  
+
+ MATERIAL          1     PRXY =  0.3000000      
+
+ MATERIAL          1     DENS =   8000.000      
+
+ MATERIAL          1     ALPX =  0.1400000E-04  
+
+ MATERIAL          1     REFT =   293.0000      
+
+ MATERIAL          2     DENS =   455.0000      
+                                      
+   INPUT SECTION ID NUMBER               1
+   INPUT SECTION TYPE                 PIPE
+   INPUT PIPE SECTION NAME                    
+                     
+   SECTION ID NUMBER:             1
+   PIPE SECTION NAME IS:             
+   PIPE SECTION DATA SUMMARY:
+    Outside Diameter     = 0.81300    
+    Thickness            = 0.95300E-02
+    Area                 = 0.24055E-01
+    Iyy                  = 0.19414E-02
+    Torsion Constant     = 0.38828E-02
+    Shear Correction-yy  = 0.50012    
+    Num of Circum Cells  =  32
+    Num of Radial Cells  =   5
+    Mater of Int Fluid   =   2
+
+ *GET  AFE       FROM SECTION 1    PROP AREA   VALUE=  0.240553176E-01
+
+ *GET  IYYFE     FROM SECTION 1    PROP IYY    VALUE=  0.194141909E-02
+
+ *GET  IZZFE     FROM SECTION 1    PROP IZZ    VALUE=  0.194141909E-02
+
+ ELEMENT TYPE SET TO         1
+
+ MATERIAL NUMBER SET TO         1
+
+ SECTION ID NUMBER=        1
+
+ PARAMETER NID =     1.000000000    
+
+ NODE          1  KCS=      0  X,Y,Z=  0.0000       0.0000       0.0000     
+
+ PARAMETER NSTART =     1.000000000    
+
+ *DO LOOP ON PARAMETER= II FROM  1.0000     TO  64.000     BY  1.0000    
+
+ PARAMETER THETA =    -88.59375000    
+
+ PARAMETER XX =    0.3435771993E-01
+
+ PARAMETER YY =    0.4216538253E-03
+
+ PARAMETER NID =     2.000000000    
+
+ NODE          2  KCS=      0  X,Y,Z= 0.34358E-001 0.42165E-003  0.0000     
+
+ ELEMENT      1       1      2      0
+
+ *ENDDO  INDEX= II                              
+
+ PARAMETER G1 =     0.000000000    
+
+ *DO LOOP ON PARAMETER= II FROM  1.0000     TO  48.000     BY  1.0000    
+
+ PARAMETER XX =     1.400000000    
+
+ PARAMETER YY =     1.525000000    
+
+ PARAMETER NID =     66.00000000    
+
+ NODE         66  KCS=      0  X,Y,Z=  1.4000       1.5250       0.0000     
+
+ ELEMENT     65      65     66      0
+
+ *IF  II                                ( =   1.00000     )  EQ  
+      MIDLEG                            ( =   24.0000     )  THEN    
+
+ *ENDIF
+
+ *ENDDO  INDEX= II                              
+
+ *DO LOOP ON PARAMETER= II FROM  1.0000     TO  64.000     BY  1.0000    
+
+ PARAMETER THETA =     178.5937500    
+
+ PARAMETER XX =     1.400421654    
+
+ PARAMETER YY =     7.434357720    
+
+ PARAMETER NID =     114.0000000    
+
+ NODE        114  KCS=      0  X,Y,Z=  1.4004       7.4344       0.0000     
+
+ ELEMENT    113     113    114      0
+
+ *ENDDO  INDEX= II                              
+
+ PARAMETER GTOP =     0.000000000    
+
+ *DO LOOP ON PARAMETER= II FROM  1.0000     TO  32.000     BY  1.0000    
+
+ PARAMETER XX =     2.925000000    
+
+ PARAMETER YY =     8.800000000    
+
+ PARAMETER NID =     178.0000000    
+
+ NODE        178  KCS=      0  X,Y,Z=  2.9250       8.8000       0.0000     
+
+ ELEMENT    177     177    178      0
+
+ *IF  II                                ( =   1.00000     )  EQ  
+      MIDTOP                            ( =   16.0000     )  THEN    
+
+ *ENDIF
+
+ *ENDDO  INDEX= II                              
+
+ *DO LOOP ON PARAMETER= II FROM  1.0000     TO  64.000     BY  1.0000    
+
+ PARAMETER THETA =     88.59375000    
+
+ PARAMETER XX =     6.834357720    
+
+ PARAMETER YY =     8.799578346    
+
+ PARAMETER NID =     210.0000000    
+
+ NODE        210  KCS=      0  X,Y,Z=  6.8344       8.7996       0.0000     
+
+ ELEMENT    209     209    210      0
+
+ *ENDDO  INDEX= II                              
+
+ PARAMETER G2 =     0.000000000    
+
+ *DO LOOP ON PARAMETER= II FROM  1.0000     TO  48.000     BY  1.0000    
+
+ PARAMETER XX =     8.200000000    
+
+ PARAMETER YY =     7.275000000    
+
+ PARAMETER NID =     274.0000000    
+
+ NODE        274  KCS=      0  X,Y,Z=  8.2000       7.2750       0.0000     
+
+ ELEMENT    273     273    274      0
+
+ *IF  II                                ( =   1.00000     )  EQ  
+      MIDLEG                            ( =   24.0000     )  THEN    
+
+ *ENDIF
+
+ *ENDDO  INDEX= II                              
+
+ *DO LOOP ON PARAMETER= II FROM  1.0000     TO  64.000     BY  1.0000    
+
+ PARAMETER THETA =     181.4062500    
+
+ PARAMETER XX =     8.200421654    
+
+ PARAMETER YY =     1.365642280    
+
+ PARAMETER NID =     322.0000000    
+
+ NODE        322  KCS=      0  X,Y,Z=  8.2004       1.3656       0.0000     
+
+ ELEMENT    321     321    322      0
+
+ *ENDDO  INDEX= II                              
+
+ PARAMETER NEND =     385.0000000    
+
+ SELECT ALL ENTITIES OF TYPE= ALL  AND BELOW
+
+ SPECIFIED CONSTRAINT UX   FOR SELECTED NODES            1 TO           1 BY           1
+ REAL=  0.00000000       IMAG=  0.00000000    
+ ADDITIONAL DOFS=  UY    UZ    ROTX  ROTY  ROTZ
+
+ SPECIFIED CONSTRAINT UX   FOR SELECTED NODES          385 TO         385 BY           1
+ REAL=  0.00000000       IMAG=  0.00000000    
+ ADDITIONAL DOFS=  UY    UZ    ROTX  ROTY  ROTZ
+
+ PARAMETER NANCH =     2.000000000    
+
+ PARAMETER PHEAD =     4463.550000    
+
+ PARAMETER PINPUT =     695536.4500    
+
+ ACEL=    0.0000      0.0000      9.8100    
+
+ SPECIFIED SURFACE LOAD PRES FOR ALL SELECTED ELEMENTS  LKEY =  1   KVAL = 1
+     VALUES =    0.69554E+06    0.69554E+06    0.69554E+06    0.69554E+06
+
+ SPECIFIED SURFACE LOAD PRES FOR ALL SELECTED ELEMENTS  LKEY =  2   KVAL = 1
+     VALUES =    0.10132E+06    0.10132E+06    0.10132E+06    0.10132E+06
+
+ SPECIFIED SURFACE LOAD PRES FOR ALL SELECTED ELEMENTS  LKEY =  3   KVAL = 1
+     VALUES =     1.0000         1.0000         1.0000         1.0000    
+
+ PARAMETER AOUT =    0.5191238387    
+
+ PARAMETER THRUST =     293947.6897    
+
+ PARAMETER LAMEA =     12219617.51    
+
+ PARAMETER EPSP =    0.2292256360E-04
+
+ PARAMETER ETHREF =   -0.2548000000E-02
+
+ PARAMETER KAPPA =   -0.8996296546E-02
+
+ *GET  NDI       FROM  ELEM         1  ITEM=NODE 1         VALUE=  1.00000000    
+
+ *GET  NDJ       FROM  ELEM         1  ITEM=NODE 2         VALUE=  2.00000000    
+
+ *GET  XI        FROM  NODE         1  ITEM=LOC  X     VALUE=  0.00000000     
+
+ *GET  YI        FROM  NODE         1  ITEM=LOC  Y     VALUE=  0.00000000     
+
+ *GET  ZI        FROM  NODE         1  ITEM=LOC  Z     VALUE=  0.00000000     
+
+ *GET  XJ        FROM  NODE         2  ITEM=LOC  X     VALUE= 0.343577199E-001
+
+ *GET  YJ        FROM  NODE         2  ITEM=LOC  Y     VALUE= 0.421653825E-003
+
+ *GET  ZJ        FROM  NODE         2  ITEM=LOC  Z     VALUE=  0.00000000     
+
+ PARAMETER ELLEN =    0.3436030720E-01
+
+ PARAMETER T1X =    0.9999247018    
+
+ PARAMETER T1Y =    0.1227153829E-01
+
+ PARAMETER T1Z =     0.000000000    
+
+ *GET  NELEMS    FROM  ELEM  ITEM=COUN           VALUE=  384.000000    
+
+ *GET  NDI       FROM  ELEM       384  ITEM=NODE 1         VALUE=  384.000000    
+
+ *GET  NDJ       FROM  ELEM       384  ITEM=NODE 2         VALUE=  385.000000    
+
+ *GET  XI        FROM  NODE       384  ITEM=LOC  X     VALUE=  9.56564228     
+
+ *GET  YI        FROM  NODE       384  ITEM=LOC  Y     VALUE= 0.421653825E-003
+
+ *GET  ZI        FROM  NODE       384  ITEM=LOC  Z     VALUE=  0.00000000     
+
+ *GET  XJ        FROM  NODE       385  ITEM=LOC  X     VALUE=  9.60000000     
+
+ *GET  YJ        FROM  NODE       385  ITEM=LOC  Y     VALUE=  0.00000000     
+
+ *GET  ZJ        FROM  NODE       385  ITEM=LOC  Z     VALUE=  0.00000000     
+
+ PARAMETER ELLEN =    0.3436030720E-01
+
+ PARAMETER T2X =    0.9999247018    
+
+ PARAMETER T2Y =   -0.1227153829E-01
+
+ PARAMETER T2Z =     0.000000000    
+
+ PARAMETER C1X =     0.000000000    
+
+ PARAMETER C1Y =     0.000000000    
+
+ PARAMETER C1Z =     0.000000000    
+
+ PARAMETER C2X =     0.000000000    
+
+ PARAMETER C2Y =     0.000000000    
+
+ PARAMETER C2Z =     0.000000000    
+
+ *IF  CUTMODE                           ( =   0.00000     )  EQ  
+      1                                 ( =   1.00000     )  THEN    
+
+ *ENDIF
+
+ PARAMETER CFX =     0.000000000    
+
+ PARAMETER CFY =     0.000000000    
+
+ PARAMETER CFZ =     0.000000000    
+
+ *GET  AX        FROM  NODE         1  ITEM=LOC  X     VALUE=  0.00000000     
+
+ *GET  AY        FROM  NODE         1  ITEM=LOC  Y     VALUE=  0.00000000     
+
+ *GET  AZ        FROM  NODE         1  ITEM=LOC  Z     VALUE=  0.00000000     
+
+ *GET  BX        FROM  NODE       385  ITEM=LOC  X     VALUE=  9.60000000     
+
+ *GET  BY        FROM  NODE       385  ITEM=LOC  Y     VALUE=  0.00000000     
+
+ *GET  BZ        FROM  NODE       385  ITEM=LOC  Z     VALUE=  0.00000000     
+
+ PARAMETER CMX =     0.000000000    
+
+ PARAMETER CMY =     0.000000000    
+
+ PARAMETER CMZ =     0.000000000    
+
+ OPENED FILE= M64C_TerminalForces.csv FOR COMMAND FILE DATA 
+
+
+  COMMAND FILE CLOSED 
+
+
+ PARAMETER MLINEFE =     417.6986843    
+
+ PARAMETER LCHORD =     0.000000000    
+
+ PARAMETER MFETOT =     0.000000000    
+
+ PARAMETER XMASS =     0.000000000    
+
+ PARAMETER YMASS =     0.000000000    
+
+ PARAMETER ZMASS =     0.000000000    
+
+ *GET  NELEMS    FROM  ELEM  ITEM=COUN           VALUE=  384.000000    
+
+ OPENED FILE= M64C_ElementMass.csv FOR COMMAND FILE DATA 
+
+
+ *DO LOOP ON PARAMETER= IELEM FROM  1.0000     TO  384.00     BY  1.0000    
+
+ *GET  NDI       FROM  ELEM         1  ITEM=NODE 1         VALUE=  1.00000000    
+
+ *GET  NDJ       FROM  ELEM         1  ITEM=NODE 2         VALUE=  2.00000000    
+
+ *GET  XI        FROM  NODE         1  ITEM=LOC  X     VALUE=  0.00000000     
+
+ *GET  YI        FROM  NODE         1  ITEM=LOC  Y     VALUE=  0.00000000     
+
+ *GET  ZI        FROM  NODE         1  ITEM=LOC  Z     VALUE=  0.00000000     
+
+ *GET  XJ        FROM  NODE         2  ITEM=LOC  X     VALUE= 0.343577199E-001
+
+ *GET  YJ        FROM  NODE         2  ITEM=LOC  Y     VALUE= 0.421653825E-003
+
+ *GET  ZJ        FROM  NODE         2  ITEM=LOC  Z     VALUE=  0.00000000     
+
+ PARAMETER ELLEN =    0.3436030720E-01
+
+ PARAMETER ELMASS =     14.35225511    
+
+ PARAMETER ELCX =    0.1717885997E-01
+
+ PARAMETER ELCY =    0.2108269127E-03
+
+ PARAMETER ELCZ =     0.000000000    
+
+ PARAMETER LCHORD =    0.3436030720E-01
+
+ PARAMETER MFETOT =     14.35225511    
+
+ PARAMETER XMASS =    0.2465553807    
+
+ PARAMETER YMASS =    0.3025841634E-02
+
+ PARAMETER ZMASS =     0.000000000    
+
+ *ENDDO  INDEX= IELEM                           
+
+  COMMAND FILE CLOSED 
+
+
+ PARAMETER CGX =     4.800000000    
+
+ PARAMETER CGY =     5.109785071    
+
+ PARAMETER CGZ =     0.000000000    
+
+ PARAMETER WGHT =     101605.6649    
+
+ PARAMETER GMX =    -519183.1094    
+
+ PARAMETER GMY =     487707.1914    
+
+ PARAMETER LCHECK =     24.79623864    
+
+ PARAMETER IROUND =    0.1941435102E-02
+
+ PARAMETER ETHFREE =   -0.2548000000E-02
+
+ *GET  NNODES    FROM  NODE  ITEM=COUN       VALUE=  385.000000     
+
+ *GET  NELEMS    FROM  ELEM  ITEM=COUN           VALUE=  384.000000    
+
+ REFERENCE TEMPERATURE= 293.000  (TUNIF= 293.000)
+
+ SPECIFIED BODY FORCE TEMP FOR ALL SELECTED NODES SET TO   111.000000 
+
+ *** MAPDL GLOBAL STATUS *** 
+
+ TITLE = Stage 4 linear cold operating state and terminal sensitivity          
+         1 ELEM TYPES DEFINED    MAX ELEM TYPE NUMBER =             1
+       384 ELEMENTS DEFINED      MAX ELEMENT NUMBER =             384
+       385 NODES DEFINED         MAX NODE NUMBER =                385
+
+ WRITE ANSYS DATABASE AS AN ANSYS INPUT FILE: M64C_Model.cdb                                                                                                                                                                                                                                                      
+
+
+ ***** ROUTINE COMPLETED *****  CP =         4.594
+
+
+
+ *****  MAPDL SOLUTION ROUTINE  *****
+
+
+ PERFORM A STATIC ANALYSIS
+  THIS WILL BE A NEW ANALYSIS
+
+ SMALL DEFORMATION ANALYSIS
+
+
+ DO NOT INCLUDE PRESTRESS EFFECTS
+ REMOVE PRESSURE LOAD STIFFNESS MATRIX
+
+ USE DEFAULT MASS MATRIX FORMULATION
+
+ TIME=  1.0000    
+
+ USE     1 SUBSTEP(S) THIS LOAD STEP FOR ALL  DEGREES OF FREEDOM
+
+ WRITE ALL  ITEMS TO THE DATABASE WITH A FREQUENCY OF ALL 
+   FOR ALL APPLICABLE ENTITIES
+
+ *****  MAPDL SOLVE    COMMAND  *****
+
+ *** SELECTION OF ELEMENT TECHNOLOGIES FOR APPLICABLE ELEMENTS ***
+                ---GIVE SUGGESTIONS ONLY---
+
+ ELEMENT TYPE         1 IS PIPE288 . KEYOPT(3)=2 IS ALWAYS SUGGESTED.
+
+ ELEMENT TYPE         1 IS PIPE288 . KEYOPT(4) IS ALREADY SET AS SUGGESTED FOR THICK-WALLED PIPES.
+
+ ELEMENT TYPE         1 IS PIPE288 . KEYOPT(15) IS ALREADY SET AS SUGGESTED.
+
+
+
+                       S O L U T I O N   O P T I O N S
+
+   PROBLEM DIMENSIONALITY. . . . . . . . . . . . .3-D                  
+   DEGREES OF FREEDOM. . . . . . UX   UY   UZ   ROTX ROTY ROTZ
+   ANALYSIS TYPE . . . . . . . . . . . . . . . . .STATIC (STEADY-STATE)
+   GLOBALLY ASSEMBLED MATRIX . . . . . . . . . . .SYMMETRIC  
+
+ *** NOTE ***                            CP =       4.609   TIME= 14:38:40
+ The conditions for direct assembly have been met.  No .emat or .erot    
+ files will be produced.                                                 
+
+ *** NOTE ***                            CP =       4.609   TIME= 14:38:40
+ Internal nodes from 386 to 1153 are created.                            
+ 768 internal nodes are used for quadratic and/or cubic options of       
+ BEAM188, PIPE288, and/or SHELL208.                                      
+
+                      L O A D   S T E P   O P T I O N S
+
+   LOAD STEP NUMBER. . . . . . . . . . . . . . . .     1
+   TIME AT END OF THE LOAD STEP. . . . . . . . . .  1.0000    
+   NUMBER OF SUBSTEPS. . . . . . . . . . . . . . .     1
+   STEP CHANGE BOUNDARY CONDITIONS . . . . . . . .    NO
+   PRESSURE LOAD STIFFNESS . . . . . . . . . . . .NEVER USED
+   INERTIA LOADS                        X           Y           Z 
+      ACEL . . . . . . . . . . . .  0.0000      0.0000      9.8100    
+   PRINT OUTPUT CONTROLS . . . . . . . . . . . . .NO PRINTOUT
+   DATABASE OUTPUT CONTROLS
+      ITEM     FREQUENCY   COMPONENT
+       ALL        ALL               
+
+
+ SOLUTION MONITORING INFO IS WRITTEN TO FILE= M64C.mntr                                                                                                                                                                                                                                                           
+
+ *** NOTE ***                            CP =       4.719   TIME= 14:38:40
+ Predictor is ON by default for structural elements with rotational      
+ degrees of freedom.  Use the PRED,OFF command to turn the predictor     
+ OFF if it adversely affects the convergence.                            
+
+
+
+                         ***********  PRECISE MASS SUMMARY  ***********
+
+   TOTAL RIGID BODY MASS MATRIX ABOUT ORIGIN
+               Translational mass               |   Coupled translational/rotational mass
+         10357.        0.0000        0.0000     |     0.0000      -0.23105E-11   -52924.    
+         0.0000        10357.        0.0000     |    0.23105E-11    0.0000        49715.    
+         0.0000        0.0000        10357.     |     52924.       -49715.        0.0000    
+     ------------------------------------------ | ------------------------------------------
+                                                |         Rotational mass (inertia)
+                                                |    0.36943E+06  -0.25403E+06   0.11091E-10
+                                                |   -0.25403E+06   0.34355E+06   0.11814E-10
+                                                |    0.11091E-10   0.11814E-10   0.71221E+06
+
+   TOTAL MASS =  10357.    
+     The mass principal axes coincide with the global Cartesian axes
+
+   CENTER OF MASS (X,Y,Z)=    4.8000        5.1098      -0.22308E-15
+
+   TOTAL INERTIA ABOUT CENTER OF MASS
+         98996.       0.43647E-09  -0.40943E-25
+        0.43647E-09   0.10492E+06   0.72676E-14
+       -0.40943E-25   0.72676E-14   0.20314E+06
+     The inertia principal axes coincide with the global Cartesian axes
+
+
+  *** MASS SUMMARY BY ELEMENT TYPE ***
+
+  TYPE      MASS
+     1   10357.4    
+
+ Range of element maximum matrix coefficients in global coordinates
+ Maximum = 1.612058321E+12 at element 272.                               
+ Minimum = 4.431804546E+11 at element 100.                               
+
+   *** ELEMENT MATRIX FORMULATION TIMES
+     TYPE    NUMBER   ENAME      TOTAL CP  AVE CP
+
+        1       384  PIPE288       1.453   0.003784
+ Time at end of element matrix formulation CP = 6.171875.                
+
+ SPARSE MATRIX DIRECT SOLVER.
+  Number of equations =        6906,    Maximum wavefront =     36
+  Memory allocated for solver              =     8.330 MB
+  Memory required for in-core solution     =     8.048 MB
+  Memory required for out-of-core solution =     6.314 MB
+
+ *** NOTE ***                            CP =       6.188   TIME= 14:38:41
+ The Sparse Matrix Solver is currently running in the in-core memory     
+ mode.  This memory mode uses the most amount of memory in order to      
+ avoid using the hard drive as much as possible, which most often        
+ results in the fastest solution time.  This mode is recommended if      
+ enough physical memory is present to accommodate all of the solver      
+ data.                                                                   
+ Sparse solver maximum pivot= 2.983841229E+11 at node 384 UX.            
+ Sparse solver minimum pivot= 5384337.6 at node 193 UZ.                  
+ Sparse solver minimum pivot in absolute value= 5384337.6 at node 193    
+ UZ.                                                                     
+
+   *** ELEMENT RESULT CALCULATION TIMES
+     TYPE    NUMBER   ENAME      TOTAL CP  AVE CP
+
+        1       384  PIPE288       2.062   0.005371
+
+   *** NODAL LOAD CALCULATION TIMES
+     TYPE    NUMBER   ENAME      TOTAL CP  AVE CP
+
+        1       384  PIPE288       0.016   0.000041
+ *** LOAD STEP     1   SUBSTEP     1  COMPLETED.    CUM ITER =      1
+ *** TIME =   1.00000         TIME INC =   1.00000      NEW TRIANG MATRIX
+
+ *** NOTE ***                            CP =       8.297   TIME= 14:38:44
+ Solution is done!                                                       
+
+
+ *** MAPDL BINARY FILE STATISTICS
+  BUFFER SIZE USED= 16384
+      153.750 MB WRITTEN ON ELEMENT SAVED DATA FILE: M64C.esav
+        0.938 MB WRITTEN ON ASSEMBLED MATRIX FILE: M64C.full
+       13.750 MB WRITTEN ON RESULTS FILE: M64C.rst
+
+ *GET  CNVGRAW   FROM  ACTI  ITEM=SOLU CNVG  VALUE=  0.00000000    
+
+ FINISH SOLUTION PROCESSING
+
+
+ ***** ROUTINE COMPLETED *****  CP =         8.484
+
+
+
+          ***** MAPDL RESULTS INTERPRETATION (POST1) *****
+
+ ENTER  /SHOW,DEVICE-NAME  TO ENABLE GRAPHIC DISPLAY
+ ENTER  FINISH             TO LEAVE POST1
+
+ *** NOTE ***                            CP =       8.562   TIME= 14:38:44
+ Reading results into the database (SET command) will update the current 
+ displacement and force boundary conditions in the database with the     
+ values from the results file for that load set.  Note that any          
+ subsequent solutions will use these values unless action is taken to    
+ either SAVE the current values or not overwrite them (/EXIT,NOSAVE).    
+
+ DATA FILE CHANGED TO FILE= M64C.rst
+
+
+ USE LAST SUBSTEP ON RESULT FILE  FOR LOAD CASE 0 
+
+ SET COMMAND GOT LOAD STEP=     1  SUBSTEP=     1  CUMULATIVE ITERATION=     1
+   TIME/FREQUENCY=  1.0000    
+ TITLE= Stage 4 linear cold operating state and terminal sensitivity            
+
+ *GET  NSETS     FROM  ACTI  ITEM=SET  NSET  VALUE=  1.00000000    
+
+ *GET  RLOAD     FROM  ACTI  ITEM=SET  LSTP  VALUE=  1.00000000    
+
+ *GET  RSUB      FROM  ACTI  ITEM=SET  SBST  VALUE=  1.00000000    
+
+ *GET  RTIME     FROM  ACTI  ITEM=SET  TIME  VALUE=  1.00000000    
+
+ PARAMETER RESOK =     1.000000000    
+
+ *IF  NSETS                             ( =   1.00000     )  NE  
+      1                                 ( =   1.00000     )  THEN    
+
+ *ENDIF
+
+ *IF  RLOAD                             ( =   1.00000     )  NE  
+      1                                 ( =   1.00000     )  THEN    
+
+ *ENDIF
+
+ *IF  RSUB                              ( =   1.00000     )  NE  
+      1                                 ( =   1.00000     )  THEN    
+
+ *ENDIF
+
+ PARAMETER TERROR =     0.000000000    
+
+ *IF  TERROR                            ( =   0.00000     )  GT  
+      1E-12                             ( =  0.100000E-11 )  THEN    
+
+ *ENDIF
+
+ *IF  RESOK                             ( =   1.00000     )  EQ  
+      1                                 ( =   1.00000     )  THEN    
+
+ SELECT ALL ENTITIES OF TYPE= ALL  AND BELOW
+
+ RSYS KEY SET TO   0
+
+ USE THE GLOBAL COORDINATE SYSTEM FOR SOLUTION RESULTS
+
+ ACTIVE COORDINATE SYSTEM SET TO          0  (CARTESIAN)  
+
+ OPENED FILE= M64C_NodeDisplacements.csv FOR COMMAND FILE DATA 
+
+
+ *DO LOOP ON PARAMETER= INODE FROM  1.0000     TO  385.00     BY  1.0000    
+
+ *GET  XC        FROM  NODE         1  ITEM=LOC  X     VALUE=  0.00000000     
+
+ *GET  YC        FROM  NODE         1  ITEM=LOC  Y     VALUE=  0.00000000     
+
+ *GET  ZC        FROM  NODE         1  ITEM=LOC  Z     VALUE=  0.00000000     
+
+ *GET  UXC       FROM  NODE      1  ITEM=U    X     VALUE=  0.00000000    
+
+ *GET  UYC       FROM  NODE      1  ITEM=U    Y     VALUE=  0.00000000    
+
+ *GET  UZC       FROM  NODE      1  ITEM=U    Z     VALUE=  0.00000000    
+
+ *ENDDO  INDEX= INODE                           
+
+  COMMAND FILE CLOSED 
+
+
+ OPENED FILE= M64C_NodalRotations.csv FOR COMMAND FILE DATA 
+
+
+ *DO LOOP ON PARAMETER= INODE FROM  1.0000     TO  385.00     BY  1.0000    
+
+ *GET  RXC       FROM  NODE      1  ITEM=ROT  X     VALUE=  0.00000000    
+
+ *GET  RYC       FROM  NODE      1  ITEM=ROT  Y     VALUE=  0.00000000    
+
+ *GET  RZC       FROM  NODE      1  ITEM=ROT  Z     VALUE=  0.00000000    
+
+ *ENDDO  INDEX= INODE                           
+
+  COMMAND FILE CLOSED 
+
+
+ PARAMETER RFXSUM =     0.000000000    
+
+ PARAMETER RFYSUM =     0.000000000    
+
+ PARAMETER RFZSUM =     0.000000000    
+
+ PARAMETER RMXSUM =     0.000000000    
+
+ PARAMETER RMYSUM =     0.000000000    
+
+ PARAMETER RMZSUM =     0.000000000    
+
+ OPENED FILE= M64C_AnchorReactions.csv FOR COMMAND FILE DATA 
+
+
+ *DO LOOP ON PARAMETER= IEND FROM  1.0000     TO  2.0000     BY  1.0000    
+
+ PARAMETER ANODE =     1.000000000    
+
+ *IF  IEND                              ( =   1.00000     )  EQ  
+      2                                 ( =   2.00000     )  THEN    
+
+ *ENDIF
+
+ *GET  RFX       FROM  NODE         1  ITEM=RF   FX    VALUE= -41241.1889     
+
+ *GET  RFY       FROM  NODE         1  ITEM=RF   FY    VALUE= 0.224868947E-001
+
+ *GET  RFZ       FROM  NODE         1  ITEM=RF   FZ    VALUE=  50802.9050     
+
+ *GET  RMX       FROM  NODE         1  ITEM=RF   MX    VALUE=  259591.928     
+
+ *GET  RMY       FROM  NODE         1  ITEM=RF   MY    VALUE= -70229.6698     
+
+ *GET  RMZ       FROM  NODE         1  ITEM=RF   MZ    VALUE=  210733.655     
+
+ *GET  AX        FROM  NODE         1  ITEM=LOC  X     VALUE=  0.00000000     
+
+ *GET  AY        FROM  NODE         1  ITEM=LOC  Y     VALUE=  0.00000000     
+
+ *GET  AZ        FROM  NODE         1  ITEM=LOC  Z     VALUE=  0.00000000     
+
+ PARAMETER RFXSUM =    -41241.18888    
+
+ PARAMETER RFYSUM =    0.2248689468E-01
+
+ PARAMETER RFZSUM =     50802.90498    
+
+ PARAMETER RMXSUM =     259591.9277    
+
+ PARAMETER RMYSUM =    -70229.66979    
+
+ PARAMETER RMZSUM =     210733.6550    
+
+ *ENDDO  INDEX= IEND                            
+
+  COMMAND FILE CLOSED 
+
+
+ OPENED FILE= M64C_PipeEndResults.csv FOR COMMAND FILE DATA 
+
+
+ *DO LOOP ON PARAMETER= IEND FROM  1.0000     TO  2.0000     BY  1.0000    
+
+ PARAMETER SEQN =     1.000000000    
+
+ PARAMETER SEQY =     2.000000000    
+
+ PARAMETER SEQZ =     3.000000000    
+
+ ALL ELEMENT TABLE ITEMS ERASED
+
+ STORE THNF     FROM ITEM=SMIS COMP=   1  FOR ALL SELECTED ELEMENTS
+
+ STORE THMY     FROM ITEM=SMIS COMP=   2  FOR ALL SELECTED ELEMENTS
+
+ STORE THMZ     FROM ITEM=SMIS COMP=   3  FOR ALL SELECTED ELEMENTS
+
+ *DO LOOP ON PARAMETER= IELEM FROM  1.0000     TO  384.00     BY  1.0000    
+
+ *GET  ENODE     FROM  ELEM         1  ITEM=NODE IEND      VALUE=  1.00000000    
+
+ *GET  AXF       FROM  ELEM         1  ITEM=ETAB THNF      VALUE=  335185.781    
+
+ *GET  BMY       FROM  ELEM         1  ITEM=ETAB THMY      VALUE=  73409.9766    
+
+ *GET  BMZ       FROM  ELEM         1  ITEM=ETAB THMZ      VALUE= -210733.656    
+
+ PARAMETER BAMP =     46724246.68    
+
+ PARAMETER NOMLO =    -32790331.96    
+
+ PARAMETER NOMHI =     60658161.41    
+
+ *ENDDO  INDEX= IELEM                           
+
+ *ENDDO  INDEX= IEND                            
+
+  COMMAND FILE CLOSED 
+
+
+ OPENED FILE= M64C_PipeShearTorsion.csv FOR COMMAND FILE DATA 
+
+
+ *DO LOOP ON PARAMETER= IEND FROM  1.0000     TO  2.0000     BY  1.0000    
+
+ PARAMETER SEQT =     4.000000000    
+
+ PARAMETER SEQSY =     6.000000000    
+
+ PARAMETER SEQSZ =     5.000000000    
+
+ ALL ELEMENT TABLE ITEMS ERASED
+
+ STORE GTORQ    FROM ITEM=SMIS COMP=   4  FOR ALL SELECTED ELEMENTS
+
+ STORE GSFY     FROM ITEM=SMIS COMP=   6  FOR ALL SELECTED ELEMENTS
+
+ STORE GSFZ     FROM ITEM=SMIS COMP=   5  FOR ALL SELECTED ELEMENTS
+
+ *DO LOOP ON PARAMETER= IELEM FROM  1.0000     TO  384.00     BY  1.0000    
+
+ *GET  ENODE     FROM  ELEM         1  ITEM=NODE IEND      VALUE=  1.00000000    
+
+ *GET  TORQ      FROM  ELEM         1  ITEM=ETAB GTORQ     VALUE= -258710.562    
+
+ *GET  SFY       FROM  ELEM         1  ITEM=ETAB GSFY      VALUE= -506.115326    
+
+ *GET  SFZ       FROM  ELEM         1  ITEM=ETAB GSFZ      VALUE= -50802.9062    
+
+ *ENDDO  INDEX= IELEM                           
+
+ *ENDDO  INDEX= IEND                            
+
+  COMMAND FILE CLOSED 
+
+
+ OPENED FILE= M64C_SectionStress.csv FOR COMMAND FILE DATA 
+
+
+ *DO LOOP ON PARAMETER= IELEM FROM  1.0000     TO  384.00     BY  1.0000    
+
+ *GET  SLO       FROM ELEMENT      1 S    X    MIN    VALUE=  -32712970.0    
+
+   AT ELEMENT NODE I
+
+ *GET  SHI       FROM ELEMENT      1 S    X    MAX    VALUE=   60581092.0    
+
+   AT ELEMENT NODE I
+
+ *GET  SLO       FROM ELEMENT      1 S    Y    MIN    VALUE=   24540708.0    
+
+   AT ELEMENT NODE I
+
+ *GET  SHI       FROM ELEMENT      1 S    Y    MAX    VALUE=   25139430.0    
+
+   AT ELEMENT NODE I
+
+ *GET  SLO       FROM ELEMENT      1 S    Z    MIN    VALUE=  -699547.000    
+
+   AT ELEMENT NODE I
+
+ *GET  SHI       FROM ELEMENT      1 S    Z    MAX    VALUE=  -100982.219    
+
+   AT ELEMENT NODE I
+
+ *GET  SLO       FROM ELEMENT      1 S    EQV  MIN    VALUE=   48229797.4    
+
+   AT ELEMENT NODE I
+
+ *GET  SHI       FROM ELEMENT      1 S    EQV  MAX    VALUE=   75367955.6    
+
+   AT ELEMENT NODE I
+
+ *ENDDO  INDEX= IELEM                           
+
+  COMMAND FILE CLOSED 
+
+
+ PARAMETER FRESX =    0.9773409358E-02
+
+ PARAMETER FRESY =    0.3615291554E-01
+
+ PARAMETER FRESZ =    0.1452800300    
+
+ PARAMETER MRESX =    0.7469648682    
+
+ PARAMETER MRESY =   -0.6989355580    
+
+ PARAMETER MRESZ =    0.9747177527E-01
+
+ PARAMETER FNORM =    0.1500294636    
+
+ PARAMETER MNORM =     1.027603122    
+
+ PARAMETER LREF =     9.600000000    
+
+ PARAMETER FSCALE =     689501.0442    
+
+ PARAMETER FTOL =     1.689501044    
+
+ PARAMETER MTOL =     7.619210025    
+
+ PARAMETER FPASS =     0.000000000    
+
+ PARAMETER MPASS =     0.000000000    
+
+ *IF  FNORM                             ( =  0.150029     )  LE  
+      FTOL                              ( =   1.68950     )  THEN    
+
+ PARAMETER FPASS =     1.000000000    
+
+ *ENDIF
+
+ *IF  MNORM                             ( =   1.02760     )  LE  
+      MTOL                              ( =   7.61921     )  THEN    
+
+ PARAMETER MPASS =     1.000000000    
+
+ *ENDIF
+
+ *GET  UZTOP     FROM  NODE    193  ITEM=U    Z     VALUE=-0.200740216E-01
+
+ OPENED FILE= M64C_LoadBalance.csv FOR COMMAND FILE DATA 
+
+
+  COMMAND FILE CLOSED 
+
+
+ OPENED FILE= M64C_Metadata.csv FOR COMMAND FILE DATA 
+
+
+  COMMAND FILE CLOSED 
+
+
+ PRINTOUT RESUMED BY /GOP
+
+ ALL CURRENT MAPDL DATA WRITTEN TO FILE NAME= M64C.db
+  FOR POSSIBLE RESUME FROM THIS POINT
+
+ EXIT THE MAPDL POST1 DATABASE PROCESSOR
+
+
+ ***** ROUTINE COMPLETED *****  CP =         9.125
+
+
+ B4_COLD_CASE_EXPORTS_COMPLETE_REVIEW_CHECKS
+
+ *ELSE
+
+ *ENDIF

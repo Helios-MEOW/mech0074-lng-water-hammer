@@ -1,0 +1,585 @@
+! Owner-run G32 gravity diagnostic; prepared, not runtime-verified.
+! Standalone copy of verified-source geometry/export conventions:
+! verification/b4_verify_case.mac sha256
+! b7477209d4664cdfcd5447f3b95506b10df4c6a8e3f7393f54e64cd859af924e
+! Run only in a fresh, empty directory and a disposable MAPDL session.
+! Clears the active database. Keep the thermal run unchanged.
+! Horizontal XY loop adopted by owner on 2026-11-27.
+FINISH
+/CLEAR,NOSTART
+CASEID = 'G32'
+MODEL = 0
+KORDER = 3
+NARC = 32
+MAXEL = 0.25
+TCOLD = 293             ! Component case: zero thermal strain, constant cold E
+GRAV = 9.81             ! Adopted gravity magnitude, m/s^2
+/FILNAME,%CASEID%,1
+/OUTPUT,%CASEID%_solver,out
+/GOPR
+/TITLE,Stage 4 G32 gravity and contained-liquid weight diagnostic
+DOUT = 0.813
+DIN = 0.79394
+RHO_ST = 8000
+RHO_LNG = 455
+EXX = 213.233E9       ! Coursework value; modal reproduction used 213.33E9
+POISSON = 0.30        ! Retained source assumption
+ALPHAT = 1.4E-5       ! Constant teaching thermal expansivity, 1/K
+TINSTALL = 293       ! Assumed stress-free installation geometry, K
+RBEND = 1.4
+LVERT = 6.0           ! Source geometry, tangent-to-tangent straight length
+WTOP = 4.0            ! Renamed from LTOP to avoid predefined-label warning
+
+PI       = 3.141592653589793
+RIN      = DIN/2
+ROUT     = DOUT/2
+AF       = PI*DIN**2/4
+AS       = PI*(DOUT**2-DIN**2)/4
+MFLUID   = RHO_LNG*AF       ! LNG added mass per unit length (kg/m)
+MSTEEL   = RHO_ST*AS        ! Steel mass per unit length (kg/m)
+MTOTAL   = MFLUID+MSTEEL
+
+NLEG     = NINT(LVERT/MAXEL)
+NTOP     = NINT(WTOP/MAXEL)
+*IF,NLEG,LT,1,THEN
+  NLEG = 1
+*ENDIF
+*IF,NTOP,LT,1,THEN
+  NTOP = 1
+*ENDIF
+
+! Exact centreline length for this four-quarter-bend geometry
+WALLT  = (DOUT-DIN)/2
+MIDLEG = NINT(NLEG/2)
+MIDTOP = NINT(NTOP/2)
+LTOTAL = 2*LVERT + WTOP + 2*PI*RBEND
+MLOOP  = LTOTAL*MTOTAL
+
+! ---------------------- ELEMENT AND MATERIAL -------------------------
+/PREP7
+*AFUN,DEG
+
+ET,1,BEAM188
+KEYOPT,1,3,KORDER        ! Cubic interpolation on straight chords
+KEYOPT,1,5,0             ! Full 3D beam; gravity is out of the XY plane
+
+MP,EX,1,EXX
+MP,PRXY,1,POISSON
+MP,DENS,1,RHO_ST
+MP,ALPX,1,ALPHAT
+MP,REFT,1,TINSTALL
+
+SECTYPE,1,BEAM,CTUBE
+SECDATA,RIN,ROUT,16       ! Inner radius, outer radius, circumferential cells
+SECCONTROL,,,,MFLUID      ! LNG added mass per unit length (kg/m); retain default shear stiffness
+
+*GET,AFE,SECP,1,PROP,AREA
+*GET,IYYFE,SECP,1,PROP,IYY
+*GET,IZZFE,SECP,1,PROP,IZZ
+
+TYPE,1
+MAT,1
+SECNUM,1
+
+! --------------------------- GEOMETRY --------------------------------
+! Plan-view centreline path; inlet and outlet tangents are parallel (+X).
+! Start: (0,0,0)
+! Arc 1: +X to +Y, centre (0,RBEND)
+! Leg 1: +Y
+! Arc 2: +Y to +X
+! Top straight: +X
+! Arc 3: +X to -Y
+! Leg 2: -Y
+! Arc 4: -Y to +X
+! End: (4*RBEND+WTOP, 0, 0)
+
+NID = 1
+N,NID,0,0,0
+NSTART = NID
+
+! Arc 1: angle -90 to 0 degrees, centre (0,RBEND)
+*DO,II,1,NARC
+  THETA = -90 + 90*II/NARC
+  XX = RBEND*COS(THETA)
+  YY = RBEND + RBEND*SIN(THETA)
+  NID = NID+1
+  N,NID,XX,YY,0
+  E,NID-1,NID
+*ENDDO
+
+! First long leg: vertical in the loop plan
+G1 = 0
+*DO,II,1,NLEG
+  XX = RBEND
+  YY = RBEND + LVERT*II/NLEG
+  NID = NID+1
+  N,NID,XX,YY,0
+  E,NID-1,NID
+  *IF,II,EQ,MIDLEG,THEN
+    G1 = NID
+  *ENDIF
+*ENDDO
+
+! Arc 2: angle 180 to 90 degrees, clockwise; +Y to +X
+*DO,II,1,NARC
+  THETA = 180 - 90*II/NARC
+  XX = 2*RBEND + RBEND*COS(THETA)
+  YY = RBEND + LVERT + RBEND*SIN(THETA)
+  NID = NID+1
+  N,NID,XX,YY,0
+  E,NID-1,NID
+*ENDDO
+
+! Upper horizontal straight
+GTOP = 0
+*DO,II,1,NTOP
+  XX = 2*RBEND + WTOP*II/NTOP
+  YY = LVERT + 2*RBEND
+  NID = NID+1
+  N,NID,XX,YY,0
+  E,NID-1,NID
+  *IF,II,EQ,MIDTOP,THEN
+    GTOP = NID
+  *ENDIF
+*ENDDO
+
+! Arc 3: angle 90 to 0 degrees, clockwise; +X to -Y
+*DO,II,1,NARC
+  THETA = 90 - 90*II/NARC
+  XX = 2*RBEND + WTOP + RBEND*COS(THETA)
+  YY = RBEND + LVERT + RBEND*SIN(THETA)
+  NID = NID+1
+  N,NID,XX,YY,0
+  E,NID-1,NID
+*ENDDO
+
+! Second long leg: vertical in the loop plan, travelling -Y
+G2 = 0
+*DO,II,1,NLEG
+  XX = 3*RBEND + WTOP
+  YY = RBEND + LVERT - LVERT*II/NLEG
+  NID = NID+1
+  N,NID,XX,YY,0
+  E,NID-1,NID
+  *IF,II,EQ,MIDLEG,THEN
+    G2 = NID
+  *ENDIF
+*ENDDO
+
+! Arc 4: angle 180 to 270 degrees, counter-clockwise; -Y to +X
+*DO,II,1,NARC
+  THETA = 180 + 90*II/NARC
+  XX = 4*RBEND + WTOP + RBEND*COS(THETA)
+  YY = RBEND + RBEND*SIN(THETA)
+  NID = NID+1
+  N,NID,XX,YY,0
+  E,NID-1,NID
+*ENDDO
+
+
+NEND = NID
+ALLSEL,ALL
+
+! ----------------------- BOUNDARY CONDITIONS -------------------------
+! Fixed terminal anchors (all translations and rotations)
+D,NSTART,ALL,0
+D,NEND,ALL,0
+NANCH = 2
+
+! ---------------- GRAVITY-ONLY STATIC CALCULATION --------------------
+! Same constant cold modulus as the thermal component, but T = Tref.
+! Pressure and thermal strain are absent. No manual weight forces are added.
+! Physical gravity (0,0,-GRAV) uses opposite reference-frame acceleration.
+ACEL,0,0,GRAV
+
+! Independent scalar weight prediction from section area and actual chords.
+! This checks translational weight, not the complete dynamic mass matrix.
+MLINEFE = RHO_ST*AFE+MFLUID
+LCHORD = 0
+MFETOT = 0
+XMASS = 0
+YMASS = 0
+ZMASS = 0
+*GET,NELEMS,ELEM,0,COUNT
+*CFOPEN,%CASEID%_ElementMass,csv
+*VWRITE
+('Element,NodeI,NodeJ,Length_m,Mass_kg,Xc_m,Yc_m,Zc_m')
+*DO,IELEM,1,NELEMS
+  *GET,NDI,ELEM,IELEM,NODE,1
+  *GET,NDJ,ELEM,IELEM,NODE,2
+  *GET,XI,NODE,NDI,LOC,X
+  *GET,YI,NODE,NDI,LOC,Y
+  *GET,ZI,NODE,NDI,LOC,Z
+  *GET,XJ,NODE,NDJ,LOC,X
+  *GET,YJ,NODE,NDJ,LOC,Y
+  *GET,ZJ,NODE,NDJ,LOC,Z
+  ELLEN = SQRT((XJ-XI)**2+(YJ-YI)**2+(ZJ-ZI)**2)
+  ELMASS = MLINEFE*ELLEN
+  ELCX = (XI+XJ)/2
+  ELCY = (YI+YJ)/2
+  ELCZ = (ZI+ZJ)/2
+  LCHORD = LCHORD+ELLEN
+  MFETOT = MFETOT+ELMASS
+  XMASS = XMASS+ELMASS*ELCX
+  YMASS = YMASS+ELMASS*ELCY
+  ZMASS = ZMASS+ELMASS*ELCZ
+  *VWRITE,IELEM,NDI,NDJ,ELLEN,ELMASS,ELCX,ELCY,ELCZ
+  (3(F8.0,','),4(E18.10,','),E18.10)
+*ENDDO
+*CFCLOS
+CGX = XMASS/MFETOT
+CGY = YMASS/MFETOT
+CGZ = ZMASS/MFETOT
+WGHT = GRAV*MFETOT
+GMX = -GRAV*YMASS
+GMY = GRAV*XMASS
+! Closed-form chord length for the fixed four-bend geometry (degrees).
+LCHECK = 2*LVERT+WTOP+8*NARC*RBEND*SIN(45/NARC)
+
+IROUND = PI*(DOUT**4-DIN**4)/64
+ETHFREE = ALPHAT*(TCOLD-TINSTALL)
+*GET,NNODES,NODE,0,COUNT
+*GET,NELEMS,ELEM,0,COUNT
+TREF,TINSTALL
+BF,ALL,TEMP,TCOLD
+CDWRITE,DB,%CASEID%_Model,cdb
+FINISH
+/SOLU
+ANTYPE,STATIC
+NLGEOM,OFF
+LUMPM,OFF              ! Retain consistent mass formulation
+TIME,1                 ! Static load-step coordinate, not physical elapsed time
+NSUBST,1
+OUTRES,ALL,ALL
+SOLVE
+! Retain the raw flag for diagnosis only. The owner 2024 R1 DMP run
+! completed its static load step but returned CNVG=0 here.
+*GET,CNVGRAW,ACTIVE,0,SOLU,CNVG
+FINISH
+
+! ----------------------- RESULT-SET IDENTITY ------------------------
+! FINISH allows default DMP result-file combination. POST1/SET reads results.
+! A completed readable set is necessary, not sufficient, for acceptance:
+! review also requires a completed-step log, no solver errors,
+! complete exports and the independent numerical/analytical checks.
+/POST1
+FILE,%CASEID%,rst
+SET,LAST
+*GET,NSETS,ACTIVE,0,SET,NSET
+*GET,RLOAD,ACTIVE,0,SET,LSTP
+*GET,RSUB,ACTIVE,0,SET,SBST
+*GET,RTIME,ACTIVE,0,SET,TIME
+RESOK = 1
+*IF,NSETS,NE,1,THEN
+  RESOK = 0
+*ENDIF
+*IF,RLOAD,NE,1,THEN
+  RESOK = 0
+*ENDIF
+*IF,RSUB,NE,1,THEN
+  RESOK = 0
+*ENDIF
+TERROR = ABS(RTIME-1)
+*IF,TERROR,GT,1E-12,THEN
+  RESOK = 0
+*ENDIF
+
+! ----------------------- PHYSICAL OUTPUTS ---------------------------
+! No *RETURN: an invalid saved set skips the response exports.
+*IF,RESOK,EQ,1,THEN
+ALLSEL,ALL
+RSYS,0
+CSYS,0
+*CFOPEN,%CASEID%_NodeDisplacements,csv
+*VWRITE
+('Node,X_m,Y_m,Z_m,UX_m,UY_m,UZ_m')
+*DO,INODE,1,NNODES
+  *GET,XC,NODE,INODE,LOC,X
+  *GET,YC,NODE,INODE,LOC,Y
+  *GET,ZC,NODE,INODE,LOC,Z
+  *GET,UXC,NODE,INODE,U,X
+  *GET,UYC,NODE,INODE,U,Y
+  *GET,UZC,NODE,INODE,U,Z
+  *VWRITE,INODE,XC,YC,ZC,UXC,UYC,UZC
+  (F8.0,6(',',E18.10))
+*ENDDO
+*CFCLOS
+
+*CFOPEN,%CASEID%_NodalRotations,csv
+*VWRITE
+('Node,ROTX_rad,ROTY_rad,ROTZ_rad')
+*DO,INODE,1,NNODES
+  *GET,RXC,NODE,INODE,ROT,X
+  *GET,RYC,NODE,INODE,ROT,Y
+  *GET,RZC,NODE,INODE,ROT,Z
+  *VWRITE,INODE,RXC,RYC,RZC
+  (F8.0,3(',',E18.10))
+*ENDDO
+*CFCLOS
+
+! Reactions exerted by the supports on the model, in global axes.
+! Forces transmitted to the supports have the opposite sign.
+RFXSUM = 0
+RFYSUM = 0
+RFZSUM = 0
+RMXSUM = 0
+RMYSUM = 0
+RMZSUM = 0
+*CFOPEN,%CASEID%_AnchorReactions,csv
+*VWRITE
+('Node,FX_N,FY_N,FZ_N,MX_Nm,MY_Nm,MZ_Nm')
+*DO,IEND,1,NANCH
+  ANODE = NSTART
+  *IF,IEND,EQ,2,THEN
+    ANODE = NEND
+  *ENDIF
+  *GET,RFX,NODE,ANODE,RF,FX
+  *GET,RFY,NODE,ANODE,RF,FY
+  *GET,RFZ,NODE,ANODE,RF,FZ
+  *GET,RMX,NODE,ANODE,RF,MX
+  *GET,RMY,NODE,ANODE,RF,MY
+  *GET,RMZ,NODE,ANODE,RF,MZ
+  *GET,AX,NODE,ANODE,LOC,X
+  *GET,AY,NODE,ANODE,LOC,Y
+  *GET,AZ,NODE,ANODE,LOC,Z
+  RFXSUM = RFXSUM+RFX
+  RFYSUM = RFYSUM+RFY
+  RFZSUM = RFZSUM+RFZ
+  RMXSUM = RMXSUM+RMX+AY*RFZ-AZ*RFY
+  RMYSUM = RMYSUM+RMY+AZ*RFX-AX*RFZ
+  RMZSUM = RMZSUM+RMZ+AX*RFY-AY*RFX
+  *VWRITE,ANODE,RFX,RFY,RFZ,RMX,RMY,RMZ
+  (F8.0,6(',',E18.10))
+*ENDDO
+*CFCLOS
+
+! BEAM188 section resultants in element-local axes, not global nodal reactions.
+! SMISC 1/14 = axial force; 2/15 = My; 3/16 = Mz (ends I/J).
+! Nominal circular-section axial+bending extrema use analytical A and I.
+! These normal-stress extrema omit torsional/transverse shear, pressure,
+! local elbow ovalisation and stress factors; they are NOT von Mises stress.
+*CFOPEN,%CASEID%_BeamEndResults,csv
+*VWRITE
+('Element,End,Node,N_N,My_Nm,Mz_Nm,Sigma_min_Pa,Sigma_max_Pa')
+*DO,IEND,1,2
+  SEQN = 1+13*(IEND-1)
+  SEQY = 2+13*(IEND-1)
+  SEQZ = 3+13*(IEND-1)
+  ETABLE,ERAS
+  ETABLE,THNF,SMISC,SEQN
+  ETABLE,THMY,SMISC,SEQY
+  ETABLE,THMZ,SMISC,SEQZ
+  *DO,IELEM,1,NELEMS
+    *GET,ENODE,ELEM,IELEM,NODE,IEND
+    *GET,AXF,ELEM,IELEM,ETAB,THNF
+    *GET,BMY,ELEM,IELEM,ETAB,THMY
+    *GET,BMZ,ELEM,IELEM,ETAB,THMZ
+    BAMP = ROUT*SQRT(BMY**2+BMZ**2)/IROUND
+    NOMLO = AXF/AS-BAMP
+    NOMHI = AXF/AS+BAMP
+    *VWRITE,IELEM,IEND,ENODE,AXF,BMY,BMZ,NOMLO,NOMHI
+    (3(F8.0,','),4(E18.10,','),E18.10)
+  *ENDDO
+*ENDDO
+*CFCLOS
+
+
+
+! Torsion and shear are exported separately to keep CSV records below 128 chars.
+! Local axes: TQ SMISC 4/17; SFy 6/19; SFz 5/18. Signs are retained.
+*CFOPEN,%CASEID%_BeamShearTorsion,csv
+*VWRITE
+('Element,End,Node,Torque_Nm,SFy_N,SFz_N')
+*DO,IEND,1,2
+  SEQT = 4+13*(IEND-1)
+  SEQSY = 6+13*(IEND-1)
+  SEQSZ = 5+13*(IEND-1)
+  ETABLE,ERAS
+  ETABLE,GTORQ,SMISC,SEQT
+  ETABLE,GSFY,SMISC,SEQSY
+  ETABLE,GSFZ,SMISC,SEQSZ
+  *DO,IELEM,1,NELEMS
+    *GET,ENODE,ELEM,IELEM,NODE,IEND
+    *GET,TORQ,ELEM,IELEM,ETAB,GTORQ
+    *GET,SFY,ELEM,IELEM,ETAB,GSFY
+    *GET,SFZ,ELEM,IELEM,ETAB,GSFZ
+    *VWRITE,IELEM,IEND,ENODE,TORQ,SFY,SFZ
+    (3(F8.0,','),2(E18.10,','),E18.10)
+  *ENDDO
+*ENDDO
+*CFCLOS
+
+! Global balance about the original global origin, including r cross R.
+FRESX = RFXSUM
+FRESY = RFYSUM
+FRESZ = RFZSUM-WGHT
+MRESX = RMXSUM+GMX
+MRESY = RMYSUM+GMY
+MRESZ = RMZSUM
+FNORM = SQRT(FRESX**2+FRESY**2+FRESZ**2)
+MNORM = SQRT(MRESX**2+MRESY**2+MRESZ**2)
+LREF = 4*RBEND+WTOP
+FTOL = 1E-3+1E-6*WGHT
+MTOL = 1E-3+1E-6*WGHT*LREF
+FPASS = 0
+MPASS = 0
+*IF,FNORM,LE,FTOL,THEN
+  FPASS = 1
+*ENDIF
+*IF,MNORM,LE,MTOL,THEN
+  MPASS = 1
+*ENDIF
+*GET,UZTOP,NODE,GTOP,U,Z
+*CFOPEN,%CASEID%_GravityBalance,csv
+*VWRITE
+('Metric,Value')
+*VWRITE,RHO_ST
+('rho_steel_kg_m3,',E22.14)
+*VWRITE,RHO_LNG
+('rho_LNG_kg_m3,',E22.14)
+*VWRITE,GRAV
+('g_m_s2,',E22.14)
+*VWRITE,-GRAV
+('gravity_Z_m_s2,',E22.14)
+*VWRITE,GRAV
+('reference_acceleration_Z_m_s2,',E22.14)
+*VWRITE,RHO_ST*AFE
+('steel_line_mass_FE_kg_m,',E22.14)
+*VWRITE,MFLUID
+('LNG_line_mass_kg_m,',E22.14)
+*VWRITE,MLINEFE
+('total_line_mass_FE_kg_m,',E22.14)
+*VWRITE,LCHORD
+('chord_length_sum_m,',E22.14)
+*VWRITE,LCHECK
+('chord_length_formula_m,',E22.14)
+*VWRITE,LTOTAL
+('ideal_arc_length_m,',E22.14)
+*VWRITE,MFETOT
+('predicted_mass_FE_kg,',E22.14)
+*VWRITE,MLOOP
+('ideal_arc_mass_kg,',E22.14)
+*VWRITE,CGX
+('cg_X_m,',E22.14)
+*VWRITE,CGY
+('cg_Y_m,',E22.14)
+*VWRITE,CGZ
+('cg_Z_m,',E22.14)
+*VWRITE,WGHT
+('weight_magnitude_N,',E22.14)
+*VWRITE,GMX
+('gravity_MX_about_origin_Nm,',E22.14)
+*VWRITE,GMY
+('gravity_MY_about_origin_Nm,',E22.14)
+*VWRITE,RFXSUM
+('reaction_sum_FX_N,',E22.14)
+*VWRITE,RFYSUM
+('reaction_sum_FY_N,',E22.14)
+*VWRITE,RFZSUM
+('reaction_sum_FZ_N,',E22.14)
+*VWRITE,RMXSUM
+('reaction_MX_about_origin_Nm,',E22.14)
+*VWRITE,RMYSUM
+('reaction_MY_about_origin_Nm,',E22.14)
+*VWRITE,RMZSUM
+('reaction_MZ_about_origin_Nm,',E22.14)
+*VWRITE,FRESX
+('force_residual_X_N,',E22.14)
+*VWRITE,FRESY
+('force_residual_Y_N,',E22.14)
+*VWRITE,FRESZ
+('force_residual_Z_N,',E22.14)
+*VWRITE,MRESX
+('moment_residual_X_Nm,',E22.14)
+*VWRITE,MRESY
+('moment_residual_Y_Nm,',E22.14)
+*VWRITE,MRESZ
+('moment_residual_Z_Nm,',E22.14)
+*VWRITE,FNORM
+('force_residual_norm_N,',E22.14)
+*VWRITE,MNORM
+('moment_residual_norm_Nm,',E22.14)
+*VWRITE,FTOL
+('force_tolerance_N,',E22.14)
+*VWRITE,MTOL
+('moment_tolerance_Nm,',E22.14)
+*VWRITE,FPASS
+('force_balance_screen,',E22.14)
+*VWRITE,MPASS
+('moment_balance_screen,',E22.14)
+*VWRITE,UZTOP
+('top_node_UZ_m,',E22.14)
+*CFCLOS
+
+*CFOPEN,%CASEID%_Metadata,csv
+*VWRITE
+('Metric,Value')
+*VWRITE,MODEL
+('model,',E22.14)
+*VWRITE,KORDER
+('keyopt3,',E22.14)
+*VWRITE,NARC
+('narc,',E22.14)
+*VWRITE,MAXEL
+('maxel_m,',E22.14)
+*VWRITE,NNODES
+('nodes,',E22.14)
+*VWRITE,NELEMS
+('elements,',E22.14)
+*VWRITE,NSTART
+('anchor1,',E22.14)
+*VWRITE,NEND
+('anchor2,',E22.14)
+*VWRITE,NANCH
+('anchors,',E22.14)
+*VWRITE,GTOP
+('tracking_node,',E22.14)
+*VWRITE,TINSTALL
+('Tref_K,',E22.14)
+*VWRITE,TCOLD
+('T_K,',E22.14)
+*VWRITE,ALPHAT
+('alpha_per_K,',E22.14)
+*VWRITE,EXX
+('E_Pa,',E22.14)
+*VWRITE,DOUT
+('Dout_m,',E22.14)
+*VWRITE,DIN
+('Din_m,',E22.14)
+*VWRITE,LVERT
+('bar_length_m,',E22.14)
+*VWRITE,16
+('section_cells,',E22.14)
+*VWRITE,AS
+('area_analytic_m2,',E22.14)
+*VWRITE,IROUND
+('I_analytic_m4,',E22.14)
+*VWRITE,AFE
+('area_FE_m2,',E22.14)
+*VWRITE,IYYFE
+('Iyy_FE_m4,',E22.14)
+*VWRITE,IZZFE
+('Izz_FE_m4,',E22.14)
+*VWRITE,CNVGRAW
+('solver_cnvg_raw,',E22.14)
+*VWRITE,NSETS
+('result_sets,',E22.14)
+*VWRITE,RLOAD
+('result_load_step,',E22.14)
+*VWRITE,RSUB
+('result_substep,',E22.14)
+*VWRITE,RTIME
+('result_time,',E22.14)
+*VWRITE,RESOK
+('result_set_verified,',E22.14)
+*CFCLOS
+/GOPR
+SAVE
+FINISH
+/COM,B4_GRAVITY_EXPORTS_COMPLETE_REVIEW_CHECKS
+*ELSE
+/GOPR
+FINISH
+/COM,B4_GRAVITY_RESULT_SET_INVALID
+*ENDIF
+/OUTPUT

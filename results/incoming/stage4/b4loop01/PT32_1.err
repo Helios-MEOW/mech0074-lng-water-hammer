@@ -1,0 +1,6 @@
+/COM,ANSYS RELEASE 2024 R1           BUILD 24.1      UP20231106       20:45:10
+
+ *** WARNING ***                         CP =       1.891   TIME= 20:45:11
+ Element 1 has interior material number 2 and an interior free surface   
+ specified, but no vertical acceleration input.  Checking for this       
+ discontinues.                                                           

@@ -1,0 +1,14 @@
+{
+  "created_utc": "2026-11-27T22:00:00.499307+00:00",
+  "source_commit": "6f20c28a9b6ff05d1cd3ffc29d0ead7901742722",
+  "git_status": "",
+  "python": "3.14.8",
+  "input_sha256": {
+    "run_cold_baseline.mac": "e2795a2b3b99949e02055cb4749679e0bd2ab676a2901e40cd8a5e97b64a7965",
+    "b4_cold_case.mac": "de06093105baff1856d485d0a1704df430e0a101f32d5ceef3577f720d35f7ed",
+    "cases.json": "e8adad10a224d8ccfc8ee5ff5bb96b43390450b476bc54c0afd3b58526575188"
+  },
+  "status": "prepared_not_executed",
+  "solver_version": null,
+  "route": "owner native /INPUT"
+}

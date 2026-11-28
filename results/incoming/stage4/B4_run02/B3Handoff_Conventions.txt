@@ -1,0 +1,10 @@
+Unprestressed modal reproduction; not a cooled equilibrium calculation.
+Mode normalization requested: mass matrix; MODOPT Nrmkey OFF.
+Eigenvector amplitudes are not physical displacements.
+Coordinates: global XYZ. Stations: local to first bend inlet.
+No hydraulic network length or reservoir-to-loop offset is assigned.
+Node and mode IDs use real format with zero fractional digits.
+EXX_Pa,GUIDECASE,NARC,NLEG,NTOP,NNODES
+  0.2133300000E+12,      0.,     16.,     12.,      8.,     97.
+NSTART,NEND,G1,G2,GTOP
+      1.,     97.,     23.,     75.,     49.

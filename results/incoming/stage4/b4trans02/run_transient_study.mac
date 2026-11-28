@@ -1,0 +1,8 @@
+! Fresh disposable MAPDL session. Preserve the whole completed run folder.
+/INPUT,run_Z0,mac
+*IF,ZERO_OK,EQ,1,THEN
+  /INPUT,run_remaining,mac
+  /COM,B4_TRANSIENT_STUDY_SEQUENCE_FINISHED_REVIEW_LOGS
+*ELSE
+  /COM,B4_ZERO_SURGE_CONTROL_FAILED_STUDY_NOT_STARTED
+*ENDIF

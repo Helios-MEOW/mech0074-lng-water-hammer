@@ -1,0 +1,15 @@
+/BATCH  
+/COM,ANSYS RELEASE 2024 R1           BUILD 24.1      UP20231106       14:46:35
+/input,menust,tmp,''
+/GRA,POWER
+/GST,ON
+/PLO,INFO,3
+/GRO,CURL,ON
+/CPLANE,1   
+/REPLOT,RESIZE  
+WPSTYLE,,,,,,,,0
+/REPLOT,RESIZE  
+/REPLOT,RESIZE  
+/INQUIRE,mac_exists,EXIST,'N:/Desktop/stage3_handoff',mac   
+*STATUS,mac_exists  
+/INPUT,'N:/Desktop/stage3_handoff',mac  

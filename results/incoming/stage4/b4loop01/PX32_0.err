@@ -1,0 +1,25 @@
+/COM,ANSYS RELEASE 2024 R1           BUILD 24.1      UP20231106       20:45:27
+
+ *** WARNING ***                         CP =      73.297   TIME= 20:45:28
+ Element 49 has interior material number 2 and an interior free surface  
+ specified, but no vertical acceleration input.  Checking for this       
+ discontinues.                                                           
+
+ *** WARNING ***                         CP =      73.469   TIME= 20:45:28
+ Element 1 has interior material number 2 and an interior free surface   
+ specified, but no vertical acceleration input.  Checking for this       
+ discontinues.                                                           
+
+ *** WARNING ***                         CP =      73.469   TIME= 20:45:28
+ Element 192 has interior material number 2 and an interior free surface 
+ specified, but no vertical acceleration input.  Checking for this       
+ discontinues.                                                           
+
+ *** WARNING ***                         CP =      73.469   TIME= 20:45:28
+ Element 144 has interior material number 2 and an interior free surface 
+ specified, but no vertical acceleration input.  Checking for this       
+ discontinues.                                                           
+
+ *** WARNING ***                         CP =     116.422   TIME= 22:01:24
+ File run_cold_baseline.mac does not exist.                              
+  The /INPUT command is ignored.                                         

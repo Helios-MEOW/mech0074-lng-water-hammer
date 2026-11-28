@@ -1,0 +1,8 @@
+/BATCH  
+/COM,ANSYS RELEASE 2024 R1           BUILD 24.1      UP20231106       16:17:03
+/INPUT,run_verification,mac 
+/BATCH  
+/COM,ANSYS RELEASE 2024 R1           BUILD 24.1      UP20231106       16:30:16
+FINISH  
+/CWD,'N:\Desktop\b4verify02'
+/INPUT,run_verification,mac 

@@ -1,0 +1,6 @@
+/BATCH  
+/COM,ANSYS RELEASE 2024 R1           BUILD 24.1      UP20231106       22:01:24
+/CWD,'N:\Desktop\b4cold01'  
+/INPUT,run_cold_baseline,mac
+/CWD,'N:\Desktop\b4cold01'  
+/INPUT,run_cold_baseline,mac

@@ -1,0 +1,21 @@
+/COM,ANSYS RELEASE 2024 R1           BUILD 24.1      UP20231106       22:02:08
+
+ *** WARNING ***                         CP =     118.484   TIME= 22:02:09
+ Element 49 has interior material number 2 and an interior free surface  
+ specified, but no vertical acceleration input.  Checking for this       
+ discontinues.                                                           
+
+ *** WARNING ***                         CP =     118.719   TIME= 22:02:10
+ Element 1 has interior material number 2 and an interior free surface   
+ specified, but no vertical acceleration input.  Checking for this       
+ discontinues.                                                           
+
+ *** WARNING ***                         CP =     118.719   TIME= 22:02:10
+ Element 192 has interior material number 2 and an interior free surface 
+ specified, but no vertical acceleration input.  Checking for this       
+ discontinues.                                                           
+
+ *** WARNING ***                         CP =     118.719   TIME= 22:02:10
+ Element 144 has interior material number 2 and an interior free surface 
+ specified, but no vertical acceleration input.  Checking for this       
+ discontinues.                                                           

@@ -1,0 +1,886 @@
+{
+  "status": "pass",
+  "mesh_comparison": [
+    {
+      "coarse_mode": 2,
+      "fine_mode": 2,
+      "coarse_Hz": 7.379070407,
+      "fine_Hz": 7.378407895,
+      "MAC": 0.9999999994216533,
+      "MAC_gap": 0.9999983039307284,
+      "relative_frequency_change": 8.978258282673425e-05,
+      "passed": true
+    },
+    {
+      "coarse_mode": 5,
+      "fine_mode": 5,
+      "coarse_Hz": 28.52377996,
+      "fine_Hz": 28.5225491,
+      "MAC": 0.9999999969293201,
+      "MAC_gap": 0.9999907715518219,
+      "relative_frequency_change": 4.315206475880144e-05,
+      "passed": true
+    },
+    {
+      "coarse_mode": 6,
+      "fine_mode": 6,
+      "coarse_Hz": 33.80508053,
+      "fine_Hz": 33.80318573,
+      "MAC": 0.9999999967047128,
+      "MAC_gap": 0.999995646298023,
+      "relative_frequency_change": 5.605074652354926e-05,
+      "passed": true
+    },
+    {
+      "coarse_mode": 7,
+      "fine_mode": 7,
+      "coarse_Hz": 36.5239402,
+      "fine_Hz": 36.52174178,
+      "MAC": 0.9999999982719034,
+      "MAC_gap": 0.9999909814490319,
+      "relative_frequency_change": 6.019120576698201e-05,
+      "passed": true
+    },
+    {
+      "coarse_mode": 10,
+      "fine_mode": 10,
+      "coarse_Hz": 57.06322937,
+      "fine_Hz": 57.05856605,
+      "MAC": 0.9999999935937496,
+      "MAC_gap": 0.9999892291083297,
+      "relative_frequency_change": 8.172197843486342e-05,
+      "passed": true
+    },
+    {
+      "coarse_mode": 11,
+      "fine_mode": 11,
+      "coarse_Hz": 78.6344551,
+      "fine_Hz": 78.6263155,
+      "MAC": 0.999999986196898,
+      "MAC_gap": 0.9999866767333526,
+      "relative_frequency_change": 0.00010351187643688138,
+      "passed": true
+    }
+  ],
+  "models": {
+    "D32": {
+      "first_six_in_plane": [
+        {
+          "mode": 2,
+          "frequency_Hz": 7.379070407,
+          "xy_fraction": 1.0
+        },
+        {
+          "mode": 5,
+          "frequency_Hz": 28.52377996,
+          "xy_fraction": 1.0
+        },
+        {
+          "mode": 6,
+          "frequency_Hz": 33.80508053,
+          "xy_fraction": 1.0
+        },
+        {
+          "mode": 7,
+          "frequency_Hz": 36.5239402,
+          "xy_fraction": 1.0
+        },
+        {
+          "mode": 10,
+          "frequency_Hz": 57.06322937,
+          "xy_fraction": 0.9999999999999998
+        },
+        {
+          "mode": 11,
+          "frequency_Hz": 78.6344551,
+          "xy_fraction": 1.0
+        }
+      ],
+      "classification": [
+        {
+          "mode": 1,
+          "frequency_Hz": 3.956115546,
+          "xy_fraction": 5.4932624440510215e-31
+        },
+        {
+          "mode": 2,
+          "frequency_Hz": 7.379070407,
+          "xy_fraction": 1.0
+        },
+        {
+          "mode": 3,
+          "frequency_Hz": 10.14125336,
+          "xy_fraction": 2.6965813969797295e-30
+        },
+        {
+          "mode": 4,
+          "frequency_Hz": 27.31785552,
+          "xy_fraction": 7.847887613328858e-28
+        },
+        {
+          "mode": 5,
+          "frequency_Hz": 28.52377996,
+          "xy_fraction": 1.0
+        },
+        {
+          "mode": 6,
+          "frequency_Hz": 33.80508053,
+          "xy_fraction": 1.0
+        },
+        {
+          "mode": 7,
+          "frequency_Hz": 36.5239402,
+          "xy_fraction": 1.0
+        },
+        {
+          "mode": 8,
+          "frequency_Hz": 37.60439826,
+          "xy_fraction": 2.8581220672130602e-27
+        },
+        {
+          "mode": 9,
+          "frequency_Hz": 56.72848336,
+          "xy_fraction": 3.9901360156711006e-27
+        },
+        {
+          "mode": 10,
+          "frequency_Hz": 57.06322937,
+          "xy_fraction": 0.9999999999999998
+        },
+        {
+          "mode": 11,
+          "frequency_Hz": 78.6344551,
+          "xy_fraction": 1.0
+        },
+        {
+          "mode": 12,
+          "frequency_Hz": 83.58052032,
+          "xy_fraction": 7.889775951677046e-28
+        },
+        {
+          "mode": 13,
+          "frequency_Hz": 96.10009355,
+          "xy_fraction": 2.3146569943453402e-28
+        },
+        {
+          "mode": 14,
+          "frequency_Hz": 103.550305,
+          "xy_fraction": 1.0
+        },
+        {
+          "mode": 15,
+          "frequency_Hz": 105.0728594,
+          "xy_fraction": 1.0
+        },
+        {
+          "mode": 16,
+          "frequency_Hz": 133.9550427,
+          "xy_fraction": 1.2177981726323766e-28
+        },
+        {
+          "mode": 17,
+          "frequency_Hz": 138.792037,
+          "xy_fraction": 0.9999999999999998
+        },
+        {
+          "mode": 18,
+          "frequency_Hz": 139.9436172,
+          "xy_fraction": 2.380481310099299e-25
+        },
+        {
+          "mode": 19,
+          "frequency_Hz": 152.5200819,
+          "xy_fraction": 1.9432377981496533e-28
+        },
+        {
+          "mode": 20,
+          "frequency_Hz": 168.558259,
+          "xy_fraction": 1.0
+        },
+        {
+          "mode": 21,
+          "frequency_Hz": 174.7547021,
+          "xy_fraction": 1.4581643017277282e-25
+        },
+        {
+          "mode": 22,
+          "frequency_Hz": 203.36323,
+          "xy_fraction": 2.599585153085623e-22
+        },
+        {
+          "mode": 23,
+          "frequency_Hz": 204.0795255,
+          "xy_fraction": 1.0
+        },
+        {
+          "mode": 24,
+          "frequency_Hz": 206.1696649,
+          "xy_fraction": 4.0319298519958215e-24
+        },
+        {
+          "mode": 25,
+          "frequency_Hz": 208.3310885,
+          "xy_fraction": 1.0
+        },
+        {
+          "mode": 26,
+          "frequency_Hz": 221.966518,
+          "xy_fraction": 1.0
+        },
+        {
+          "mode": 27,
+          "frequency_Hz": 238.5761304,
+          "xy_fraction": 1.0
+        },
+        {
+          "mode": 28,
+          "frequency_Hz": 243.4955749,
+          "xy_fraction": 4.6117413594466335e-26
+        },
+        {
+          "mode": 29,
+          "frequency_Hz": 249.1260765,
+          "xy_fraction": 3.3227966791831405e-25
+        },
+        {
+          "mode": 30,
+          "frequency_Hz": 274.7603204,
+          "xy_fraction": 0.9999999999999998
+        },
+        {
+          "mode": 31,
+          "frequency_Hz": 279.0726946,
+          "xy_fraction": 2.0527162160729607e-24
+        },
+        {
+          "mode": 32,
+          "frequency_Hz": 279.8252865,
+          "xy_fraction": 1.0
+        },
+        {
+          "mode": 33,
+          "frequency_Hz": 312.9154153,
+          "xy_fraction": 9.593885650040564e-26
+        },
+        {
+          "mode": 34,
+          "frequency_Hz": 317.0485976,
+          "xy_fraction": 1.0
+        },
+        {
+          "mode": 35,
+          "frequency_Hz": 337.735695,
+          "xy_fraction": 1.2453570866695977e-23
+        },
+        {
+          "mode": 36,
+          "frequency_Hz": 340.4625982,
+          "xy_fraction": 4.047533972481148e-24
+        },
+        {
+          "mode": 37,
+          "frequency_Hz": 348.1087049,
+          "xy_fraction": 1.0
+        },
+        {
+          "mode": 38,
+          "frequency_Hz": 364.5252807,
+          "xy_fraction": 2.34378955921475e-20
+        },
+        {
+          "mode": 39,
+          "frequency_Hz": 367.4978712,
+          "xy_fraction": 1.0
+        },
+        {
+          "mode": 40,
+          "frequency_Hz": 381.4534364,
+          "xy_fraction": 1.0
+        }
+      ]
+    },
+    "D64": {
+      "first_six_in_plane": [
+        {
+          "mode": 2,
+          "frequency_Hz": 7.378407895,
+          "xy_fraction": 1.0
+        },
+        {
+          "mode": 5,
+          "frequency_Hz": 28.5225491,
+          "xy_fraction": 1.0
+        },
+        {
+          "mode": 6,
+          "frequency_Hz": 33.80318573,
+          "xy_fraction": 1.0
+        },
+        {
+          "mode": 7,
+          "frequency_Hz": 36.52174178,
+          "xy_fraction": 1.0
+        },
+        {
+          "mode": 10,
+          "frequency_Hz": 57.05856605,
+          "xy_fraction": 1.0
+        },
+        {
+          "mode": 11,
+          "frequency_Hz": 78.6263155,
+          "xy_fraction": 1.0
+        }
+      ],
+      "classification": [
+        {
+          "mode": 1,
+          "frequency_Hz": 3.955875001,
+          "xy_fraction": 2.4435616838827377e-30
+        },
+        {
+          "mode": 2,
+          "frequency_Hz": 7.378407895,
+          "xy_fraction": 1.0
+        },
+        {
+          "mode": 3,
+          "frequency_Hz": 10.14044443,
+          "xy_fraction": 1.0046992904659252e-29
+        },
+        {
+          "mode": 4,
+          "frequency_Hz": 27.31639513,
+          "xy_fraction": 2.5822546329629104e-27
+        },
+        {
+          "mode": 5,
+          "frequency_Hz": 28.5225491,
+          "xy_fraction": 1.0
+        },
+        {
+          "mode": 6,
+          "frequency_Hz": 33.80318573,
+          "xy_fraction": 1.0
+        },
+        {
+          "mode": 7,
+          "frequency_Hz": 36.52174178,
+          "xy_fraction": 1.0
+        },
+        {
+          "mode": 8,
+          "frequency_Hz": 37.60139928,
+          "xy_fraction": 4.074214439754287e-28
+        },
+        {
+          "mode": 9,
+          "frequency_Hz": 56.72498629,
+          "xy_fraction": 2.019283150875683e-26
+        },
+        {
+          "mode": 10,
+          "frequency_Hz": 57.05856605,
+          "xy_fraction": 1.0
+        },
+        {
+          "mode": 11,
+          "frequency_Hz": 78.6263155,
+          "xy_fraction": 1.0
+        },
+        {
+          "mode": 12,
+          "frequency_Hz": 83.5759622,
+          "xy_fraction": 6.12156430369448e-27
+        },
+        {
+          "mode": 13,
+          "frequency_Hz": 96.08962356,
+          "xy_fraction": 6.0626497324113046e-27
+        },
+        {
+          "mode": 14,
+          "frequency_Hz": 103.5397311,
+          "xy_fraction": 1.0
+        },
+        {
+          "mode": 15,
+          "frequency_Hz": 105.0638239,
+          "xy_fraction": 1.0
+        },
+        {
+          "mode": 16,
+          "frequency_Hz": 133.9470928,
+          "xy_fraction": 2.9908897431720834e-26
+        },
+        {
+          "mode": 17,
+          "frequency_Hz": 138.7827636,
+          "xy_fraction": 0.9999999999999998
+        },
+        {
+          "mode": 18,
+          "frequency_Hz": 139.9324827,
+          "xy_fraction": 7.778438291376055e-24
+        },
+        {
+          "mode": 19,
+          "frequency_Hz": 152.5058563,
+          "xy_fraction": 2.314940635950413e-26
+        },
+        {
+          "mode": 20,
+          "frequency_Hz": 168.5455667,
+          "xy_fraction": 1.0
+        },
+        {
+          "mode": 21,
+          "frequency_Hz": 174.7452627,
+          "xy_fraction": 5.395017057020673e-26
+        },
+        {
+          "mode": 22,
+          "frequency_Hz": 203.3593292,
+          "xy_fraction": 7.277439106055872e-23
+        },
+        {
+          "mode": 23,
+          "frequency_Hz": 204.0855765,
+          "xy_fraction": 1.0
+        },
+        {
+          "mode": 24,
+          "frequency_Hz": 206.1652326,
+          "xy_fraction": 1.81775307043091e-23
+        },
+        {
+          "mode": 25,
+          "frequency_Hz": 208.3136977,
+          "xy_fraction": 1.0
+        },
+        {
+          "mode": 26,
+          "frequency_Hz": 221.9657406,
+          "xy_fraction": 1.0
+        },
+        {
+          "mode": 27,
+          "frequency_Hz": 238.5581012,
+          "xy_fraction": 1.0
+        },
+        {
+          "mode": 28,
+          "frequency_Hz": 243.4747671,
+          "xy_fraction": 6.589890260529704e-24
+        },
+        {
+          "mode": 29,
+          "frequency_Hz": 249.120735,
+          "xy_fraction": 3.6973269754817524e-25
+        },
+        {
+          "mode": 30,
+          "frequency_Hz": 274.7615073,
+          "xy_fraction": 0.9999999999999998
+        },
+        {
+          "mode": 31,
+          "frequency_Hz": 279.0506222,
+          "xy_fraction": 5.805907848974655e-24
+        },
+        {
+          "mode": 32,
+          "frequency_Hz": 279.8052767,
+          "xy_fraction": 0.9999999999999998
+        },
+        {
+          "mode": 33,
+          "frequency_Hz": 312.8939565,
+          "xy_fraction": 2.1535664010805382e-24
+        },
+        {
+          "mode": 34,
+          "frequency_Hz": 317.0262461,
+          "xy_fraction": 1.0
+        },
+        {
+          "mode": 35,
+          "frequency_Hz": 337.7383402,
+          "xy_fraction": 2.4002543356868415e-23
+        },
+        {
+          "mode": 36,
+          "frequency_Hz": 340.4501182,
+          "xy_fraction": 1.2515526524647653e-23
+        },
+        {
+          "mode": 37,
+          "frequency_Hz": 348.0785746,
+          "xy_fraction": 1.0
+        },
+        {
+          "mode": 38,
+          "frequency_Hz": 364.5170898,
+          "xy_fraction": 5.934720036117962e-22
+        },
+        {
+          "mode": 39,
+          "frequency_Hz": 367.533426,
+          "xy_fraction": 1.0
+        },
+        {
+          "mode": 40,
+          "frequency_Hz": 381.4615789,
+          "xy_fraction": 1.0
+        }
+      ]
+    },
+    "L832": {
+      "first_six_in_plane": [
+        {
+          "mode": 2,
+          "frequency_Hz": 5.242545995,
+          "xy_fraction": 1.0
+        },
+        {
+          "mode": 5,
+          "frequency_Hz": 20.53180536,
+          "xy_fraction": 1.0
+        },
+        {
+          "mode": 6,
+          "frequency_Hz": 25.28771517,
+          "xy_fraction": 1.0
+        },
+        {
+          "mode": 8,
+          "frequency_Hz": 32.29464237,
+          "xy_fraction": 1.0
+        },
+        {
+          "mode": 10,
+          "frequency_Hz": 46.75331021,
+          "xy_fraction": 1.0
+        },
+        {
+          "mode": 12,
+          "frequency_Hz": 64.21884226,
+          "xy_fraction": 0.9999999999999998
+        }
+      ],
+      "classification": [
+        {
+          "mode": 1,
+          "frequency_Hz": 2.857463269,
+          "xy_fraction": 1.9697383711658217e-31
+        },
+        {
+          "mode": 2,
+          "frequency_Hz": 5.242545995,
+          "xy_fraction": 1.0
+        },
+        {
+          "mode": 3,
+          "frequency_Hz": 7.743560986,
+          "xy_fraction": 1.4212745739924438e-30
+        },
+        {
+          "mode": 4,
+          "frequency_Hz": 19.78302606,
+          "xy_fraction": 6.3870891764453705e-27
+        },
+        {
+          "mode": 5,
+          "frequency_Hz": 20.53180536,
+          "xy_fraction": 1.0
+        },
+        {
+          "mode": 6,
+          "frequency_Hz": 25.28771517,
+          "xy_fraction": 1.0
+        },
+        {
+          "mode": 7,
+          "frequency_Hz": 27.34122955,
+          "xy_fraction": 5.399521861884154e-28
+        },
+        {
+          "mode": 8,
+          "frequency_Hz": 32.29464237,
+          "xy_fraction": 1.0
+        },
+        {
+          "mode": 9,
+          "frequency_Hz": 46.64653309,
+          "xy_fraction": 1.3151892049605288e-24
+        },
+        {
+          "mode": 10,
+          "frequency_Hz": 46.75331021,
+          "xy_fraction": 1.0
+        },
+        {
+          "mode": 11,
+          "frequency_Hz": 63.89024931,
+          "xy_fraction": 2.3868498787621572e-24
+        },
+        {
+          "mode": 12,
+          "frequency_Hz": 64.21884226,
+          "xy_fraction": 0.9999999999999998
+        },
+        {
+          "mode": 13,
+          "frequency_Hz": 75.97095528,
+          "xy_fraction": 1.0
+        },
+        {
+          "mode": 14,
+          "frequency_Hz": 76.17874364,
+          "xy_fraction": 2.874822531529876e-23
+        },
+        {
+          "mode": 15,
+          "frequency_Hz": 77.16109857,
+          "xy_fraction": 1.0
+        },
+        {
+          "mode": 16,
+          "frequency_Hz": 106.4005822,
+          "xy_fraction": 5.498445124247781e-26
+        },
+        {
+          "mode": 17,
+          "frequency_Hz": 108.1428789,
+          "xy_fraction": 6.611299915118832e-26
+        },
+        {
+          "mode": 18,
+          "frequency_Hz": 114.1743319,
+          "xy_fraction": 1.0
+        },
+        {
+          "mode": 19,
+          "frequency_Hz": 123.4186845,
+          "xy_fraction": 1.7272136735788327e-24
+        },
+        {
+          "mode": 20,
+          "frequency_Hz": 130.8715327,
+          "xy_fraction": 1.0
+        },
+        {
+          "mode": 21,
+          "frequency_Hz": 146.275953,
+          "xy_fraction": 6.567898416696788e-25
+        },
+        {
+          "mode": 22,
+          "frequency_Hz": 161.9525407,
+          "xy_fraction": 1.0
+        },
+        {
+          "mode": 23,
+          "frequency_Hz": 163.7459258,
+          "xy_fraction": 1.5361894281565642e-23
+        },
+        {
+          "mode": 24,
+          "frequency_Hz": 166.2960808,
+          "xy_fraction": 8.267528332871441e-24
+        },
+        {
+          "mode": 25,
+          "frequency_Hz": 169.57501,
+          "xy_fraction": 1.0
+        },
+        {
+          "mode": 26,
+          "frequency_Hz": 179.168162,
+          "xy_fraction": 1.0
+        },
+        {
+          "mode": 27,
+          "frequency_Hz": 189.4173138,
+          "xy_fraction": 1.0
+        },
+        {
+          "mode": 28,
+          "frequency_Hz": 191.6331592,
+          "xy_fraction": 1.135125244612147e-22
+        },
+        {
+          "mode": 29,
+          "frequency_Hz": 209.9652429,
+          "xy_fraction": 5.072004906988144e-25
+        },
+        {
+          "mode": 30,
+          "frequency_Hz": 226.0980064,
+          "xy_fraction": 1.0
+        },
+        {
+          "mode": 31,
+          "frequency_Hz": 239.9136603,
+          "xy_fraction": 1.0
+        },
+        {
+          "mode": 32,
+          "frequency_Hz": 240.2084748,
+          "xy_fraction": 1.2756296709597304e-19
+        },
+        {
+          "mode": 33,
+          "frequency_Hz": 249.8316961,
+          "xy_fraction": 6.470695935211122e-24
+        },
+        {
+          "mode": 34,
+          "frequency_Hz": 267.1941546,
+          "xy_fraction": 1.0
+        },
+        {
+          "mode": 35,
+          "frequency_Hz": 274.7918481,
+          "xy_fraction": 1.5981824658460706e-21
+        },
+        {
+          "mode": 36,
+          "frequency_Hz": 276.3514159,
+          "xy_fraction": 1.0
+        },
+        {
+          "mode": 37,
+          "frequency_Hz": 286.3914594,
+          "xy_fraction": 6.856798005986164e-21
+        },
+        {
+          "mode": 38,
+          "frequency_Hz": 300.256536,
+          "xy_fraction": 1.0
+        },
+        {
+          "mode": 39,
+          "frequency_Hz": 301.5514087,
+          "xy_fraction": 6.97443293094782e-20
+        },
+        {
+          "mode": 40,
+          "frequency_Hz": 307.3389863,
+          "xy_fraction": 2.1644102937176455e-21
+        }
+      ]
+    }
+  },
+  "input_sha256": {
+    "/home/helios/Desktop/b4modal_input01/cases.json": "57b029df8caad40cdafbe39191811c51033236e8916c0174b3654936d5d746f5",
+    "/home/helios/Desktop/b4modal_input01/run_modal_handoff.mac": "53e0b61a06b515816424a6e98a14ac43ef9e66fad4a90355f8956e2d02b81acc",
+    "/home/helios/Desktop/b4modal_input01/b4_dynamic_cold.mac": "e3570fb69717ed303c3d6e72e0e33d0f707e6a598401e3bf9c06fdb4f722d167",
+    "/home/helios/Desktop/b4modal_input01/b4_modal_export.mac": "1c87b32b60b904ffe4936bc924ef8d1bb22f0e760ea72306bda287d84e45acc8",
+    "/home/helios/Desktop/b4modal_input01/D32M_Nodes.csv": "63a86c342efe207ff1239e16e99085262fb4fd98116901a42f4f2a69f1fbc386",
+    "/home/helios/Desktop/b4modal_input01/D32M_Frequencies.csv": "a2c1363aaf52e47c72f077e17cc995945e597b4fd116811aeb836402abd55364",
+    "/home/helios/Desktop/b4modal_input01/D32M_ModeTranslations.csv": "c6b1888d092d85dd99daa53f506189cc6a53af144b7e1b0e6aee0cbc858d6bc0",
+    "/home/helios/Desktop/b4modal_input01/D32M_ModeRotations.csv": "7eca0c16a5bc1faed3a9f15539fb8a3112d431fa05ae756b9598c7a028eb1e76",
+    "/home/helios/Desktop/b4modal_input01/D32M_Bends.csv": "d0f780f23edf5e4897b7ff840b83aee488d7b4d1be38647f5a9d51706ff6cf02",
+    "/home/helios/Desktop/b4modal_input01/D32M_Metadata.csv": "da19e357531a83503215e1d57876159917b14e91c57e9d473d27b4c588da4699",
+    "/home/helios/Desktop/b4modal_input01/D32C_LoadBalance.csv": "90193dd664430c05a854a2700c7dcfac2cbb0a65b237c91bf53c5538a7e0181e",
+    "/home/helios/Desktop/b4modal_input01/D32C_solver.out": "6c7bd62f20bfdee6d44aa0c4ed5ac10ea73d2e43f8d6103a2fa8d340878a0e82",
+    "/home/helios/Desktop/b4modal_input01/D32M_solver.out": "6a6340bafc7e920ea23893875e62304443b1f3940b1dfc68fe3974f409bfbed0",
+    "/home/helios/Desktop/b4modal_input01/D64M_Nodes.csv": "3974bb9a66be7a8c04977435efce4eaef16a9a3733639c9202461e5d9c54667b",
+    "/home/helios/Desktop/b4modal_input01/D64M_Frequencies.csv": "4eef466b0808422a8f44e1bf553b7c92296d465058208295d32bd934d396dc8d",
+    "/home/helios/Desktop/b4modal_input01/D64M_ModeTranslations.csv": "13cb1649b5ff1d495f98d8c4bb12e459e751b98aed1d9b9ccff75393f0b618ae",
+    "/home/helios/Desktop/b4modal_input01/D64M_ModeRotations.csv": "08e959453e4c711697af5ebf7f85db27799216c694642be2423ff89ccf100595",
+    "/home/helios/Desktop/b4modal_input01/D64M_Bends.csv": "faf63237fe70de46be102f82f4698869c1cca72656b3794d47543e0ebb2e8f39",
+    "/home/helios/Desktop/b4modal_input01/D64M_Metadata.csv": "afcdc31f66204dc241482a54919c3ab0f332130e499f2c0d8ccfba220d394d00",
+    "/home/helios/Desktop/b4modal_input01/D64C_LoadBalance.csv": "a9381ef15383f6786189e3913c6b651ec2b887a859e1f2b553e4aaf7018371af",
+    "/home/helios/Desktop/b4modal_input01/D64C_solver.out": "8f9382fb60475f56ec69b731f7338a53196feb90a6a5e563a502ad4669c5b218",
+    "/home/helios/Desktop/b4modal_input01/D64M_solver.out": "c03d3cb9e90936556f01e271dbbc2e5bc8a10390d79d360008afffc983baa1bf",
+    "/home/helios/Desktop/b4modal_input01/L832M_Nodes.csv": "7c7ab3ca97e26e885cd1e915ded1ff704205aa73df4574a532dfdde88ebe4051",
+    "/home/helios/Desktop/b4modal_input01/L832M_Frequencies.csv": "1f5b23ce090d405190339e368f3577ac06244d2b2c87a68754d25d594141282e",
+    "/home/helios/Desktop/b4modal_input01/L832M_ModeTranslations.csv": "0ae3de140de107c8f6f60003b7a94439a8d1c65d4fb136ced95c7f477537d2b8",
+    "/home/helios/Desktop/b4modal_input01/L832M_ModeRotations.csv": "c35e6e86cff1e33582be8739b80433a0527201752ae0c32191a490ec01677ba2",
+    "/home/helios/Desktop/b4modal_input01/L832M_Bends.csv": "76b16da27d16363a4a8497eb6ae2b9add3360f747159da8246b312aae1ba246f",
+    "/home/helios/Desktop/b4modal_input01/L832M_Metadata.csv": "96919e6f39b1e8425ed1b64e9e3927b20970f88bde36f805857747de892c0658",
+    "/home/helios/Desktop/b4modal_input01/L832C_LoadBalance.csv": "e5d1ea83462729d18a141201cf1c9eddd7494a4ac03f0028e8fd3f9332c5b9ab",
+    "/home/helios/Desktop/b4modal_input01/L832C_solver.out": "ca427664d6978e19356b1fd81aa147088e7d307552ec6e7f1b0958df9c550d1b",
+    "/home/helios/Desktop/b4modal_input01/L832M_solver.out": "c6032c17b8e7ad948feaae0d33dda9e5ed9df115bb470b36f832c5581c5d2342"
+  },
+  "documented_export_recoveries": [
+    {
+      "file": "/home/helios/Desktop/b4modal_input01/D32M_Bends.csv",
+      "original_sha256": "d0f780f23edf5e4897b7ff840b83aee488d7b4d1be38647f5a9d51706ff6cf02",
+      "action": "read only known legacy array-tail pattern; source file unchanged",
+      "retained_data_rows_1_based": [
+        1,
+        5,
+        8,
+        10
+      ],
+      "output_rows": 4
+    },
+    {
+      "file": "/home/helios/Desktop/b4modal_input01/D64M_Bends.csv",
+      "original_sha256": "faf63237fe70de46be102f82f4698869c1cca72656b3794d47543e0ebb2e8f39",
+      "action": "read only known legacy array-tail pattern; source file unchanged",
+      "retained_data_rows_1_based": [
+        1,
+        5,
+        8,
+        10
+      ],
+      "output_rows": 4
+    },
+    {
+      "file": "/home/helios/Desktop/b4modal_input01/L832M_Bends.csv",
+      "original_sha256": "76b16da27d16363a4a8497eb6ae2b9add3360f747159da8246b312aae1ba246f",
+      "action": "read only known legacy array-tail pattern; source file unchanged",
+      "retained_data_rows_1_based": [
+        1,
+        5,
+        8,
+        10
+      ],
+      "output_rows": 4
+    }
+  ],
+  "solver_logs": {
+    "D32C": {
+      "completion": true,
+      "errors": [],
+      "warnings": [],
+      "missing": false
+    },
+    "D32M": {
+      "completion": true,
+      "errors": [],
+      "warnings": [],
+      "missing": false
+    },
+    "D64C": {
+      "completion": true,
+      "errors": [],
+      "warnings": [],
+      "missing": false
+    },
+    "D64M": {
+      "completion": true,
+      "errors": [],
+      "warnings": [],
+      "missing": false
+    },
+    "L832C": {
+      "completion": true,
+      "errors": [],
+      "warnings": [],
+      "missing": false
+    },
+    "L832M": {
+      "completion": true,
+      "errors": [],
+      "warnings": [],
+      "missing": false
+    }
+  },
+  "cold_balance_scope": "exported flags read, not an independent balance reconstruction",
+  "normalization_scope": "solver-requested mass normalization; full mass matrix not independently audited"
+}

@@ -1,0 +1,17 @@
+FINISH
+/CLEAR,NOSTART
+CASEID = 'TH6'
+CASENUM = 30
+NARC = 32
+MAXEL = 0.25
+LVERT = 6
+WTOP = 4
+TCOLD = 111
+GRAV = 0
+PTARG = 0
+POUT = 0
+CUTMODE = 0
+/INPUT,b4_dynamic_cold,mac
+*IF,RESOK,EQ,1,THEN
+/INPUT,b4_thermal_summary,mac
+*ENDIF

@@ -1,0 +1,565 @@
+
+ PRINTOUT RESUMED BY /GOP
+
+ TITLE= 
+ Stage 4 thermal numerical verification                                        
+
+
+ PARAMETER DOUT =    0.8130000000    
+
+ PARAMETER DIN =    0.7939400000    
+
+ PARAMETER RHO_ST =     8000.000000    
+
+ PARAMETER RHO_LNG =     455.0000000    
+
+ PARAMETER EXX =    0.2132330000E+12
+
+ PARAMETER POISSON =    0.3000000000    
+
+ PARAMETER ALPHAT =    0.1400000000E-04
+
+ PARAMETER TINSTALL =     293.0000000    
+
+ PARAMETER RBEND =     1.400000000    
+
+ PARAMETER LVERT =     6.000000000    
+
+ PARAMETER WTOP =     4.000000000    
+
+ PARAMETER PI =     3.141592654    
+
+ PARAMETER RIN =    0.3969700000    
+
+ PARAMETER ROUT =    0.4065000000    
+
+ PARAMETER AF =    0.4950684466    
+
+ PARAMETER AS =    0.2405539203E-01
+
+ PARAMETER MFLUID =     225.2561432    
+
+ PARAMETER MSTEEL =     192.4431363    
+
+ PARAMETER MTOTAL =     417.6992795    
+
+ PARAMETER NLEG =     12.00000000    
+
+ PARAMETER NTOP =     8.000000000    
+
+ *IF  NLEG                              ( =   12.0000     )  LT  
+      1                                 ( =   1.00000     )  THEN    
+
+ *ENDIF
+
+ *IF  NTOP                              ( =   8.00000     )  LT  
+      1                                 ( =   1.00000     )  THEN    
+
+ *ENDIF
+
+ PARAMETER WALLT =    0.9530000000E-02
+
+ PARAMETER MIDLEG =     6.000000000    
+
+ PARAMETER MIDTOP =     4.000000000    
+
+ PARAMETER LTOTAL =     24.79645943    
+
+ PARAMETER MLOOP =     10357.46324    
+
+          ***** MAPDL ANALYSIS DEFINITION (PREP7) *****
+
+ ENTER  /SHOW,DEVICE-NAME  TO ENABLE GRAPHIC DISPLAY
+ ENTER  FINISH             TO LEAVE PREP7
+ PRINTOUT KEY SET TO /GOPR (USE /NOPR TO SUPPRESS)
+
+ ANGULAR FUNCTION UNITS SET TO DEGREES
+
+ ELEMENT TYPE          1 IS BEAM188      3-D 2-NODE BEAM             
+  KEYOPT( 1- 6)=        0      0      0        0      0      0
+  KEYOPT( 7-12)=        0      0      0        0      0      0
+  KEYOPT(13-18)=        0      0      0        0      0      0
+
+ CURRENT NODAL DOF SET IS  UX    UY    UZ    ROTX  ROTY  ROTZ
+  THREE-DIMENSIONAL MODEL
+
+ ELEMENT TYPE       1 IS BEAM188      3-D 2-NODE BEAM             
+  KEYOPT( 1- 6)=        0      0      3        0      0      0
+  KEYOPT( 7-12)=        0      0      0        0      0      0
+  KEYOPT(13-18)=        0      0      0        0      0      0
+
+ CURRENT NODAL DOF SET IS  UX    UY    UZ    ROTX  ROTY  ROTZ
+  THREE-DIMENSIONAL MODEL
+
+ MATERIAL          1     EX   =  0.2132330E+12  
+
+ MATERIAL          1     PRXY =  0.3000000      
+
+ MATERIAL          1     DENS =   8000.000      
+
+ MATERIAL          1     ALPX =  0.1400000E-04  
+
+ MATERIAL          1     REFT =   293.0000      
+                                   
+   INPUT SECTION ID NUMBER                  1
+   INPUT SECTION TYPE                 BEAM
+   INPUT BEAM SECTION SUBTYPE         Circular Tube   
+   INPUT BEAM SECTION NAME                    
+                     
+   SECTION ID NUMBER IS:            1
+   BEAM SECTION TYPE IS:     Circular Tube   
+   BEAM SECTION NAME IS:             
+   COMPUTED BEAM SECTION DATA SUMMARY:
+    Area                 = 0.24054E-01
+    Iyy                  = 0.19412E-02
+    Iyz                  = 0.12570E-17
+    Izz                  = 0.19412E-02
+    Warping Constant     = 0.14761E-32
+    Torsion Constant     = 0.38824E-02
+    Centroid Y           =-0.10818E-15
+    Centroid Z           =-0.64793E-16
+    Shear Center Y       = 0.21364E-15
+    Shear Center Z       =-0.13807E-16
+    Shear Correction-xy  = 0.50008    
+    Shear Correction-yz  = 0.42990E-12
+    Shear Correction-xz  = 0.50008    
+                 
+    Beam Section is offset to CENTROID of cross section
+                     
+   SECTION ID NUMBER IS:            1
+    Added Mass Input              =  225.26    
+
+ *GET  AFE       FROM SECTION 1    PROP AREA   VALUE=  0.240542057E-01
+
+ *GET  IYYFE     FROM SECTION 1    PROP IYY    VALUE=  0.194118008E-02
+
+ *GET  IZZFE     FROM SECTION 1    PROP IZZ    VALUE=  0.194118008E-02
+
+ ELEMENT TYPE SET TO         1
+
+ MATERIAL NUMBER SET TO         1
+
+ SECTION ID NUMBER=        1
+
+ *IF  MODEL                             ( =   1.00000     )  EQ  
+      0                                 ( =   0.00000     )  THEN    
+
+ *ELSE
+
+ PARAMETER NSTART =     1.000000000    
+
+ PARAMETER NID =     1.000000000    
+
+ NODE          1  KCS=      0  X,Y,Z=  0.0000       0.0000       0.0000     
+
+ *DO LOOP ON PARAMETER= II FROM  1.0000     TO  12.000     BY  1.0000    
+
+ PARAMETER NID =     2.000000000    
+
+ NODE          2  KCS=      0  X,Y,Z= 0.50000       0.0000       0.0000     
+
+ ELEMENT      1       1      2      0
+
+ *ENDDO  INDEX= II                              
+
+ PARAMETER GTOP =     13.00000000    
+
+ *ENDIF
+
+ PARAMETER NEND =     13.00000000    
+
+ SELECT ALL ENTITIES OF TYPE= ALL  AND BELOW
+
+ SPECIFIED CONSTRAINT UX   FOR SELECTED NODES            1 TO           1 BY           1
+ REAL=  0.00000000       IMAG=  0.00000000    
+ ADDITIONAL DOFS=  UY    UZ    ROTX  ROTY  ROTZ
+
+ PARAMETER NANCH =     1.000000000    
+
+ *IF  MODEL                             ( =   1.00000     )  NE  
+      1                                 ( =   1.00000     )  THEN    
+
+ *ENDIF
+
+ PARAMETER IROUND =    0.1941435102E-02
+
+ PARAMETER ETHFREE =   -0.2548000000E-02
+
+ *GET  NNODES    FROM  NODE  ITEM=COUN       VALUE=  13.0000000     
+
+ *GET  NELEMS    FROM  ELEM  ITEM=COUN           VALUE=  12.0000000    
+
+ REFERENCE TEMPERATURE= 293.000  (TUNIF= 293.000)
+
+ SPECIFIED BODY FORCE TEMP FOR ALL SELECTED NODES SET TO   111.000000 
+
+ *** MAPDL GLOBAL STATUS *** 
+
+ TITLE = Stage 4 thermal numerical verification                                
+         1 ELEM TYPES DEFINED    MAX ELEM TYPE NUMBER =             1
+        12 ELEMENTS DEFINED      MAX ELEMENT NUMBER =              12
+        13 NODES DEFINED         MAX NODE NUMBER =                 13
+
+ WRITE ANSYS DATABASE AS AN ANSYS INPUT FILE: BFree_Model.cdb                                                                                                                                                                                                                                                     
+
+
+ ***** ROUTINE COMPLETED *****  CP =        61.031
+
+
+
+ *****  MAPDL SOLUTION ROUTINE  *****
+
+
+ PERFORM A STATIC ANALYSIS
+  THIS WILL BE A NEW ANALYSIS
+
+ SMALL DEFORMATION ANALYSIS
+
+ TIME=  1.0000    
+
+ USE     1 SUBSTEP(S) THIS LOAD STEP FOR ALL  DEGREES OF FREEDOM
+
+ WRITE ALL  ITEMS TO THE DATABASE WITH A FREQUENCY OF ALL 
+   FOR ALL APPLICABLE ENTITIES
+
+ *** NOTE ***                            CP =      61.156   TIME= 16:30:19
+ The automatic domain decomposition logic has selected the MESH domain   
+ decomposition method with 4 processes per solution.                     
+
+ *****  MAPDL SOLVE    COMMAND  *****
+
+ *** SELECTION OF ELEMENT TECHNOLOGIES FOR APPLICABLE ELEMENTS ***
+                ---GIVE SUGGESTIONS ONLY---
+
+ ELEMENT TYPE         1 IS BEAM188 . KEYOPT(3)=2 IS ALWAYS SUGGESTED.
+
+ ELEMENT TYPE         1 IS BEAM188 . KEYOPT(15) IS ALREADY SET AS SUGGESTED.
+
+
+
+                       S O L U T I O N   O P T I O N S
+
+   PROBLEM DIMENSIONALITY. . . . . . . . . . . . .3-D                  
+   DEGREES OF FREEDOM. . . . . . UX   UY   UZ   ROTX ROTY ROTZ
+   ANALYSIS TYPE . . . . . . . . . . . . . . . . .STATIC (STEADY-STATE)
+   GLOBALLY ASSEMBLED MATRIX . . . . . . . . . . .SYMMETRIC  
+
+ *** NOTE ***                            CP =      61.203   TIME= 16:30:19
+ The conditions for direct assembly have been met.  No .emat or .erot    
+ files will be produced.                                                 
+
+ *** NOTE ***                            CP =      61.203   TIME= 16:30:19
+ Internal nodes from 14 to 37 are created.                               
+ 24 internal nodes are used for quadratic and/or cubic options of        
+ BEAM188, PIPE288, and/or SHELL208.                                      
+
+  
+  
+     D I S T R I B U T E D   D O M A I N   D E C O M P O S E R
+  
+  ...Number of elements: 12
+  ...Number of nodes:    37
+  ...Decompose to 4 CPU domains
+  ...Element load balance ratio =     1.000
+
+
+                      L O A D   S T E P   O P T I O N S
+
+   LOAD STEP NUMBER. . . . . . . . . . . . . . . .     1
+   TIME AT END OF THE LOAD STEP. . . . . . . . . .  1.0000    
+   NUMBER OF SUBSTEPS. . . . . . . . . . . . . . .     1
+   STEP CHANGE BOUNDARY CONDITIONS . . . . . . . .    NO
+   PRINT OUTPUT CONTROLS . . . . . . . . . . . . .NO PRINTOUT
+   DATABASE OUTPUT CONTROLS
+      ITEM     FREQUENCY   COMPONENT
+       ALL        ALL               
+
+
+ SOLUTION MONITORING INFO IS WRITTEN TO FILE= BFree.mntr                                                                                                                                                                                                                                                          
+
+ *** NOTE ***                            CP =      61.500   TIME= 16:30:20
+ Predictor is ON by default for structural elements with rotational      
+ degrees of freedom.  Use the PRED,OFF command to turn the predictor     
+ OFF if it adversely affects the convergence.                            
+
+
+
+                         ***********  PRECISE MASS SUMMARY  ***********
+
+   TOTAL RIGID BODY MASS MATRIX ABOUT ORIGIN
+               Translational mass               |   Coupled translational/rotational mass
+         2506.1        0.0000        0.0000     |     0.0000        0.0000        0.0000    
+         0.0000        2506.1        0.0000     |     0.0000        0.0000        7518.4    
+         0.0000        0.0000        2506.1     |     0.0000       -7518.4        0.0000    
+     ------------------------------------------ | ------------------------------------------
+                                                |         Rotational mass (inertia)
+                                                |     186.35        0.0000        0.0000    
+                                                |     0.0000        30167.      -0.60336E-13
+                                                |     0.0000      -0.60336E-13    30167.    
+
+   TOTAL MASS =  2506.1    
+     The mass principal axes coincide with the global Cartesian axes
+
+   CENTER OF MASS (X,Y,Z)=    3.0000        0.0000        0.0000    
+
+   TOTAL INERTIA ABOUT CENTER OF MASS
+         186.35        0.0000        0.0000    
+         0.0000        7611.6      -0.60336E-13
+         0.0000      -0.60336E-13    7611.6    
+     The inertia principal axes coincide with the global Cartesian axes
+
+
+  *** MASS SUMMARY BY ELEMENT TYPE ***
+
+  TYPE      MASS
+     1   2506.14    
+
+ Range of element maximum matrix coefficients in global coordinates
+ Maximum = 1.107896495E+11 at element 12.                                
+ Minimum = 1.107896495E+11 at element 1.                                 
+
+   *** ELEMENT MATRIX FORMULATION TIMES
+     TYPE    NUMBER   ENAME      TOTAL CP  AVE CP
+
+        1        12  BEAM188       0.000   0.000000
+ Time at end of element matrix formulation CP = 61.5.                    
+
+ DISTRIBUTED SPARSE MATRIX DIRECT SOLVER.
+  Number of equations =         216,    Maximum wavefront =     36
+
+  Process memory allocated for solver              =     0.326 MB
+  Process memory required for in-core solution     =     0.311 MB
+  Process memory required for out-of-core solution =     0.311 MB
+
+  Total memory allocated for solver                =     1.251 MB
+  Total memory required for in-core solution       =     1.196 MB
+  Total memory required for out-of-core solution   =     1.196 MB
+
+ *** NOTE ***                            CP =      61.516   TIME= 16:30:20
+ The Distributed Sparse Matrix Solver is currently running in the        
+ in-core memory mode.  This memory mode uses the most amount of memory   
+ in order to avoid using the hard drive as much as possible, which most  
+ often results in the fastest solution time.  This mode is recommended   
+ if enough physical memory is present to accommodate all of the solver   
+ data.                                                                   
+ Distributed sparse solver maximum pivot= 3.795571324E+10 at node 13 UX. 
+ Distributed sparse solver minimum pivot= 106134270 at node 7 ROTX.      
+ Distributed sparse solver minimum pivot in absolute value= 106134270 at 
+ node 7 ROTX.                                                            
+
+   *** ELEMENT RESULT CALCULATION TIMES
+     TYPE    NUMBER   ENAME      TOTAL CP  AVE CP
+
+        1        12  BEAM188       0.000   0.000000
+
+   *** NODAL LOAD CALCULATION TIMES
+     TYPE    NUMBER   ENAME      TOTAL CP  AVE CP
+
+        1        12  BEAM188       0.000   0.000000
+ *** LOAD STEP     1   SUBSTEP     1  COMPLETED.    CUM ITER =      1
+ *** TIME =   1.00000         TIME INC =   1.00000      NEW TRIANG MATRIX
+
+ *** NOTE ***                            CP =      61.531   TIME= 16:30:20
+ Solution is done!                                                       
+
+
+ *** MAPDL BINARY FILE STATISTICS
+  BUFFER SIZE USED= 16384
+        0.062 MB WRITTEN ON ASSEMBLED MATRIX FILE: BFree0.full
+        0.312 MB WRITTEN ON RESULTS FILE: BFree0.rst
+
+ *GET  CNVGRAW   FROM  ACTI  ITEM=SOLU CNVG  VALUE=  0.00000000    
+
+ FINISH SOLUTION PROCESSING
+
+
+ ***** ROUTINE COMPLETED *****  CP =        61.766
+
+
+
+          ***** MAPDL RESULTS INTERPRETATION (POST1) *****
+
+ ENTER  /SHOW,DEVICE-NAME  TO ENABLE GRAPHIC DISPLAY
+ ENTER  FINISH             TO LEAVE POST1
+
+ DATA FILE CHANGED TO FILE= BFree.rst
+
+
+ USE LAST SUBSTEP ON RESULT FILE  FOR LOAD CASE 0 
+
+ SET COMMAND GOT LOAD STEP=     1  SUBSTEP=     1  CUMULATIVE ITERATION=     1
+   TIME/FREQUENCY=  1.0000    
+ TITLE= Stage 4 thermal numerical verification                                  
+
+ *GET  NSETS     FROM  ACTI  ITEM=SET  NSET  VALUE=  1.00000000    
+
+ *GET  RLOAD     FROM  ACTI  ITEM=SET  LSTP  VALUE=  1.00000000    
+
+ *GET  RSUB      FROM  ACTI  ITEM=SET  SBST  VALUE=  1.00000000    
+
+ *GET  RTIME     FROM  ACTI  ITEM=SET  TIME  VALUE=  1.00000000    
+
+ PARAMETER RESOK =     1.000000000    
+
+ *IF  NSETS                             ( =   1.00000     )  NE  
+      1                                 ( =   1.00000     )  THEN    
+
+ *ENDIF
+
+ *IF  RLOAD                             ( =   1.00000     )  NE  
+      1                                 ( =   1.00000     )  THEN    
+
+ *ENDIF
+
+ *IF  RSUB                              ( =   1.00000     )  NE  
+      1                                 ( =   1.00000     )  THEN    
+
+ *ENDIF
+
+ PARAMETER TERROR =     0.000000000    
+
+ *IF  TERROR                            ( =   0.00000     )  GT  
+      1E-12                             ( =  0.100000E-11 )  THEN    
+
+ *ENDIF
+
+ *IF  RESOK                             ( =   1.00000     )  EQ  
+      1                                 ( =   1.00000     )  THEN    
+
+ SELECT ALL ENTITIES OF TYPE= ALL  AND BELOW
+
+ RSYS KEY SET TO   0
+
+ USE THE GLOBAL COORDINATE SYSTEM FOR SOLUTION RESULTS
+
+ OPENED FILE= BFree_NodeDisplacements.csv FOR COMMAND FILE DATA 
+
+
+ *DO LOOP ON PARAMETER= INODE FROM  1.0000     TO  13.000     BY  1.0000    
+
+ *GET  XC        FROM  NODE         1  ITEM=LOC  X     VALUE=  0.00000000     
+
+ *GET  YC        FROM  NODE         1  ITEM=LOC  Y     VALUE=  0.00000000     
+
+ *GET  ZC        FROM  NODE         1  ITEM=LOC  Z     VALUE=  0.00000000     
+
+ *GET  UXC       FROM  NODE      1  ITEM=U    X     VALUE=  0.00000000    
+
+ *GET  UYC       FROM  NODE      1  ITEM=U    Y     VALUE=  0.00000000    
+
+ *GET  UZC       FROM  NODE      1  ITEM=U    Z     VALUE=  0.00000000    
+
+ *ENDDO  INDEX= INODE                           
+
+  COMMAND FILE CLOSED 
+
+
+ OPENED FILE= BFree_NodalRotations.csv FOR COMMAND FILE DATA 
+
+
+ *DO LOOP ON PARAMETER= INODE FROM  1.0000     TO  13.000     BY  1.0000    
+
+ *GET  RXC       FROM  NODE      1  ITEM=ROT  X     VALUE=  0.00000000    
+
+ *GET  RYC       FROM  NODE      1  ITEM=ROT  Y     VALUE=  0.00000000    
+
+ *GET  RZC       FROM  NODE      1  ITEM=ROT  Z     VALUE=  0.00000000    
+
+ *ENDDO  INDEX= INODE                           
+
+  COMMAND FILE CLOSED 
+
+
+ OPENED FILE= BFree_AnchorReactions.csv FOR COMMAND FILE DATA 
+
+
+ *DO LOOP ON PARAMETER= IEND FROM  1.0000     TO  1.0000     BY  1.0000    
+
+ PARAMETER ANODE =     1.000000000    
+
+ *IF  IEND                              ( =   1.00000     )  EQ  
+      2                                 ( =   2.00000     )  THEN    
+
+ *ENDIF
+
+ *GET  RFX       FROM  NODE         1  ITEM=RF   FX    VALUE=-0.867362791E-006
+
+ *GET  RFY       FROM  NODE         1  ITEM=RF   FY    VALUE=  0.00000000     
+
+ *GET  RFZ       FROM  NODE         1  ITEM=RF   FZ    VALUE=  0.00000000     
+
+ *GET  RMX       FROM  NODE         1  ITEM=RF   MX    VALUE=  0.00000000     
+
+ *GET  RMY       FROM  NODE         1  ITEM=RF   MY    VALUE=  0.00000000     
+
+ *GET  RMZ       FROM  NODE         1  ITEM=RF   MZ    VALUE=  0.00000000     
+
+ *ENDDO  INDEX= IEND                            
+
+  COMMAND FILE CLOSED 
+
+
+ OPENED FILE= BFree_BeamEndResults.csv FOR COMMAND FILE DATA 
+
+
+ *DO LOOP ON PARAMETER= IEND FROM  1.0000     TO  2.0000     BY  1.0000    
+
+ PARAMETER SEQN =     1.000000000    
+
+ PARAMETER SEQY =     2.000000000    
+
+ PARAMETER SEQZ =     3.000000000    
+
+ ALL ELEMENT TABLE ITEMS ERASED
+
+ STORE THNF     FROM ITEM=SMIS COMP=   1  FOR ALL SELECTED ELEMENTS
+
+ STORE THMY     FROM ITEM=SMIS COMP=   2  FOR ALL SELECTED ELEMENTS
+
+ STORE THMZ     FROM ITEM=SMIS COMP=   3  FOR ALL SELECTED ELEMENTS
+
+ *DO LOOP ON PARAMETER= IELEM FROM  1.0000     TO  12.000     BY  1.0000    
+
+ *GET  ENODE     FROM  ELEM         1  ITEM=NODE IEND      VALUE=  1.00000000    
+
+ *GET  AXF       FROM  ELEM         1  ITEM=ETAB THNF      VALUE= 0.861130900E-06
+
+ *GET  BMY       FROM  ELEM         1  ITEM=ETAB THMY      VALUE=  0.00000000    
+
+ *GET  BMZ       FROM  ELEM         1  ITEM=ETAB THMZ      VALUE=  0.00000000    
+
+ PARAMETER BAMP =     0.000000000    
+
+ PARAMETER NOMLO =    0.3579783272E-04
+
+ PARAMETER NOMHI =    0.3579783272E-04
+
+ *ENDDO  INDEX= IELEM                           
+
+ *ENDDO  INDEX= IEND                            
+
+  COMMAND FILE CLOSED 
+
+
+ OPENED FILE= BFree_Metadata.csv FOR COMMAND FILE DATA 
+
+
+  COMMAND FILE CLOSED 
+
+
+ PRINTOUT RESUMED BY /GOP
+
+ ALL CURRENT MAPDL DATA WRITTEN TO FILE NAME= BFree.db
+  FOR POSSIBLE RESUME FROM THIS POINT
+
+ EXIT THE MAPDL POST1 DATABASE PROCESSOR
+
+
+ ***** ROUTINE COMPLETED *****  CP =        62.375
+
+
+ B4_VERIFY_CASE_EXPORTS_COMPLETE
+
+ *ELSE
+
+ *ENDIF

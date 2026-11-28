@@ -1,0 +1,98 @@
+! Owner-run only. Copy BOTH .mac files and cases.json to a NEW run folder.
+! Set MAPDL working directory to that folder before /INPUT,run_verification,mac.
+! This clears the active database nine times; retain prior work before launch.
+! No /CLEAR inside a DO/IF block; each case gets a distinct jobname and log.
+! A sequence-finished marker is NOT a numerical-verification pass.
+FINISH
+
+! ---- BFree ----
+/CLEAR,NOSTART
+CASEID = 'BFree'
+MODEL = 1
+KORDER = 3
+NARC = 0
+MAXEL = 0.5
+TCOLD = 111
+/INPUT,b4_verify_case,mac
+
+! ---- BFixed ----
+/CLEAR,NOSTART
+CASEID = 'BFixed'
+MODEL = 2
+KORDER = 3
+NARC = 0
+MAXEL = 0.5
+TCOLD = 111
+/INPUT,b4_verify_case,mac
+
+! ---- Zero ----
+/CLEAR,NOSTART
+CASEID = 'Zero'
+MODEL = 0
+KORDER = 0
+NARC = 16
+MAXEL = 0.5
+TCOLD = 293
+/INPUT,b4_verify_case,mac
+
+! ---- L16 ----
+/CLEAR,NOSTART
+CASEID = 'L16'
+MODEL = 0
+KORDER = 0
+NARC = 16
+MAXEL = 0.5
+TCOLD = 111
+/INPUT,b4_verify_case,mac
+
+! ---- L32 ----
+/CLEAR,NOSTART
+CASEID = 'L32'
+MODEL = 0
+KORDER = 0
+NARC = 32
+MAXEL = 0.25
+TCOLD = 111
+/INPUT,b4_verify_case,mac
+
+! ---- L64 ----
+/CLEAR,NOSTART
+CASEID = 'L64'
+MODEL = 0
+KORDER = 0
+NARC = 64
+MAXEL = 0.125
+TCOLD = 111
+/INPUT,b4_verify_case,mac
+
+! ---- C16 ----
+/CLEAR,NOSTART
+CASEID = 'C16'
+MODEL = 0
+KORDER = 3
+NARC = 16
+MAXEL = 0.5
+TCOLD = 111
+/INPUT,b4_verify_case,mac
+
+! ---- C32 ----
+/CLEAR,NOSTART
+CASEID = 'C32'
+MODEL = 0
+KORDER = 3
+NARC = 32
+MAXEL = 0.25
+TCOLD = 111
+/INPUT,b4_verify_case,mac
+
+! ---- C64 ----
+/CLEAR,NOSTART
+CASEID = 'C64'
+MODEL = 0
+KORDER = 3
+NARC = 64
+MAXEL = 0.125
+TCOLD = 111
+/INPUT,b4_verify_case,mac
+
+/COM,B4_VERIFICATION_SEQUENCE_FINISHED_REVIEW_LOGS
