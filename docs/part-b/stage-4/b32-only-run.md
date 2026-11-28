@@ -1,5 +1,7 @@
 # B32-only owner run after the accepted Z06 control
 
+**Completed checkpoint, 28 November:** the owner has supplied the complete B32 response and main solver logs. [The evidence record](../../../results/selected/stage4/transient-b32-01/README.md) supports proceeding to [M64, H800 and T250](refinement-run.md). This page retains the reproduction instructions; do not rerun completed B32 for the current increment.
+
 The received Z06 control completes all 200 transient steps, exports its histories and passes its three declared native zero-surge screens. [The evidence record](../../../results/selected/stage4/transient-z06-pass/README.md) states the remaining provenance limits. No repeat zero-control solve is needed before B32.
 
 B32 is already prepared in the owner's `b4trans03` folder. Reuse those inputs: the earlier received archive matched all 119 prepared hashes and its modal preflight passed. This increment does not regenerate pressure histories or rerun modal preparation. The additional [run_b32_only.mac](../../../models/ansys/transient/run_b32_only.mac) checks required files and pre-existing outputs, calls the original `run_B32.mac`, and reports whether all four response CSVs exist. It does not change the physical model or run the other study cases.

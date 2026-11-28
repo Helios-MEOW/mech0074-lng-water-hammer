@@ -1,0 +1,69 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=25mm]{geometry}
+\usepackage{amsmath,booktabs,hyperref}
+\title{Stage 4: completed B32 reference response}
+\author{MECH0074 working evidence record}
+\date{28 November 2026}
+\begin{document}
+\maketitle
+
+\section{Question and status}
+The B32 run asks how the cold, supported expansion loop responds to the prescribed illustrative bend-force histories. The received native transcript completes all 2000 transient steps and the response exports. It is accepted as the completed reference for numerical refinement, not as evidence of converged response or physical LNG validity. No numerical calculation, solver job, test, plot or document build was executed by the assistant for this review.
+
+\section{Model and derivation context}
+The formulation is specified in \texttt{transient-study.tex}. The loop is horizontal in the $XY$ plane, with gravity $-9.81\,\mathrm{m\,s^{-2}}$ in $Z$. The cold state is $111\,\mathrm{K}$ relative to stress-free $293\,\mathrm{K}$, with internal absolute pressure $700000\,\mathrm{Pa}$ and external pressure $101325\,\mathrm{Pa}$. Cubic PIPE288 elements use 32 chords per bend and straight-element target $0.25\,\mathrm{m}$; both terminals have all six degrees of freedom fixed. Fluid mass is included once. The illustrative reservoir--valve network is $100\,\mathrm{m}$ long, with 400 cells, initial velocity $1.5\,\mathrm{m\,s^{-1}}$, closure time $0.02\,\mathrm{s}$, and prescribed bulk-reference wave speed $1100\,\mathrm{m\,s^{-1}}$.
+
+Writing the total displacement as $\mathbf u=\mathbf u_c+\mathbf q$, the linear constant-stiffness model has
+\begin{align}
+ \mathbf K\mathbf u_c&=\mathbf f_c,\\
+ \mathbf M\ddot{\mathbf u}+\mathbf C\dot{\mathbf u}+\mathbf K\mathbf u
+ &=\mathbf f_c+\Delta\mathbf f(t).
+\end{align}
+Subtracting the static equilibrium gives
+\begin{equation}
+ \mathbf M\ddot{\mathbf q}+\mathbf C\dot{\mathbf q}+\mathbf K\mathbf q
+ =\Delta\mathbf f(t),\qquad \mathbf q(0)=\dot{\mathbf q}(0)=\mathbf0.
+\end{equation}
+The initialization retains cold loads but uses unprestressed, constant stiffness; thermal and pressure initial stresses do not add geometric stiffness in this model. With bore area $A_i$, each compact bend force is
+\begin{equation}
+ \Delta\mathbf F_j=A_i\Delta p_j(t)
+ (\hat{\mathbf t}_{\mathrm{in},j}-\hat{\mathbf t}_{\mathrm{out},j}).
+\end{equation}
+Native surface pressure remains steady. No additional surge cap thrust is superposed. Rayleigh damping is $\mathbf C=a\mathbf M+b\mathbf K$, with native reported $a=0.84773019232790\,\mathrm{s^{-1}}$ and $b=3.7006957255564\times10^{-5}\,\mathrm{s}$. These target 1\% damping at the two selected calibration modes, not at every mode. Full direct integration uses $\Delta t=0.0005\,\mathrm{s}$ over $1\,\mathrm{s}$.
+
+\section{Received native evidence}
+The cold balance record reports force residual $0.14492648615154\,\mathrm{N}$ below limit $1.6894983302221\,\mathrm{N}$ and moment residual $1.0172087663105\,\mathrm{N\,m}$ below limit $7.6191839701319\,\mathrm{N\,m}$. Both native flags are one. These are readings of reported metrics, not independently recomputed balances.
+
+The transient log reads all eight force tables and passes its sampled time, force-value and interpolation guards. It verifies 2002 result sets, load step 2, substep 2000 and final solver time $1.001\,\mathrm{s}$. Physical time subtracts the $0.001\,\mathrm{s}$ initialization offset. The export marker is reached and the database is saved. The two received main transcripts contain no error, warning or fatal markers. Selected supplied error files identify ANSYS 2024 R1. The transient error file and full startup banner remain outstanding.
+
+Table~\ref{tab:native} transcribes rounded values from the native RunStatus export. No independent maxima search was executed. The time labels quoted below were located by matching the native values in the supplied history.
+\begin{table}[h]
+\centering
+\begin{tabular}{lr}
+\toprule
+Native reported quantity & Value \\
+\midrule
+Maximum incremental displacement & $0.020230237318078\,\mathrm{m}$ \\
+Maximum total displacement & $0.041208205146637\,\mathrm{m}$ \\
+Minimum nominal longitudinal stress & $-181.77702500448\,\mathrm{MPa}$ \\
+Maximum nominal longitudinal stress & $231.55871733265\,\mathrm{MPa}$ \\
+Peak total anchor force & $615169.22148944\,\mathrm{N}$ \\
+Peak incremental anchor force & $605829.24871360\,\mathrm{N}$ \\
+Peak total anchor moment & $1020039.4548904\,\mathrm{N\,m}$ \\
+\bottomrule
+\end{tabular}
+\caption{Reported full-record B32 responses; formal single-phase continuation.}
+\label{tab:native}
+\end{table}
+
+The history contains the maximum incremental displacement at $t=0.647\,\mathrm{s}$ and the reported tensile maximum and compressive minimum at $t=0.774\,\mathrm{s}$. Stress extrema may occur at different elements or section points. Their difference is not a fatigue stress range at one material point. Nominal longitudinal axial-plus-bending stress excludes the transient hoop/radial increment and elbow ovalisation; no yield or code-compliance conclusion is inferred.
+
+\section{Numerical and physical acceptance boundaries}
+The prepared hydraulic record first reports nonpositive network absolute pressure at approximately $0.201364\,\mathrm{s}$. The quoted full-record peaks occur later. Their interpretation is therefore restricted to the formal single-phase mathematical model. Positive absolute pressure at earlier times does not establish phase stability without the appropriate LNG saturation threshold. Refining the calculation cannot validate the omitted phase physics.
+
+The next comparisons isolate structural mesh (M64), hydraulic cells (H800) and structural time step (T250), each against B32. The existing specification uses at most 1\% relative change in materially nonzero response maxima as an initial screen, together with history and peak-time inspection. Near-zero values require a documented absolute scale. A pairwise pass is not proof of asymptotic convergence. Damping and geometry/closure modifications are separate studies.
+
+The received files and hashes are indexed in
+\texttt{results/selected/stage4/transient-b32-01/review-receipt.json}.
+Missing executed-copy identities and native-result identities remain explicitly unconfirmed pending the owner's final ZIP. They do not require repeating the completed B32 solve. The selected evidence permits progress to refinement; it does not close those provenance items.
+\end{document}

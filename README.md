@@ -8,7 +8,7 @@ Part B is being developed stage by stage. Read the [branch map and local-executi
 
 The owner runs all simulations, tests and document builds locally. Presentation preparation remains deferred until results exist.
 
-Current B4 preparation: [reading guide](docs/part-b/stage-4/README.md), [LaTeX formulation](docs/part-b/stage-4/formulation.tex), and [input contract](docs/part-b/stage-4/input-contract.md). These define pressure-to-force transfer and the physical handoff following the supplied Stage 3 report. The preparation manifest is not runnable; no new numerical or compiled results accompany this increment.
+Current B4 checkpoint: [the owner-run B32 reference is complete](results/selected/stage4/transient-b32-01/README.md), following the scoped Z06 zero-control acceptance. Next are [separate mesh, hydraulic-grid and structural-time-step comparisons](docs/part-b/stage-4/refinement-run.md). Numerical response convergence and physical LNG validity are not established. Read the [current guide](docs/part-b/stage-4/README.md), [LaTeX formulation](docs/part-b/stage-4/formulation.tex) and [input contract](docs/part-b/stage-4/input-contract.md) for scope. All reported numerical results are owner-generated; no assistant-hosted computation accompanies this increment.
 
 ## Layout
 

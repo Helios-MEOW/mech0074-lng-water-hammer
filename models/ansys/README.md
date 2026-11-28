@@ -1,5 +1,7 @@
 # Native Stage 3 model handoff
 
+**Current Stage 4 action:** [M64, H800 and T250 numerical refinements](../../docs/part-b/stage-4/refinement-run.md), following the completed B32 reference and accepted scoped Z06 control. The component sections below retain earlier handoff and verification history.
+
 For the current Stage 4 increment, [stage4_pressure_checks.mac](stage4_pressure_checks.mac) provides four standalone PIPE288 pressure controls. All eight owner CSVs and the 2024 R1 solver transcript are received. [The review](../../docs/part-b/stage-4/pressure-result-review.tex) accepts the scoped response screen and confirms completed solution and exports, with no error or warning messages found in that transcript. Exact executed-input/native identity remains unconfirmed; no repeat solve is required. [The run guide](../../docs/part-b/stage-4/pressure-check.md) and [derivation](../../docs/part-b/stage-4/pressure-check.tex) remain available. This does not replace the loop formulation; the macro candidate and existing completed macro inputs remain unchanged.
 
 The original Stage_3_ansys.zip contains a Mechanical APDL macro and usage notes. The owner subsequently supplied modal CSV exports on 27 November 2026; see the received-output record below. Native result files were not included in that upload.

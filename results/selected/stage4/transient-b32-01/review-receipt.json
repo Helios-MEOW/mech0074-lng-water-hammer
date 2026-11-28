@@ -1,0 +1,278 @@
+{
+  "schema_version": 1,
+  "review_date": "2026-11-28",
+  "status": "completed_reference_for_refinement",
+  "method": "Read owner-generated native metrics and logs; inspect CSV structure; hash files. No numerical response checker, solver, test, plot or document build run by assistant.",
+  "prepared_source_commit": "22ec6d6d9f0adbd4e2433eebea3214669b4b34ce",
+  "b32_wrapper_source_commit": "a0ab4bcae530d24bc29e8706464ff632c1b45871",
+  "executed_input_identity_confirmed": false,
+  "launcher_configuration_independently_confirmed": false,
+  "solver_release_from_received_error_banners": "ANSYS 2024 R1, BUILD 24.1, UP20231106",
+  "native_status_strings": {
+    "result_sets": "0.20020000000000E+04",
+    "transient_steps": "0.20000000000000E+04",
+    "structural_dt_s": "0.50000000000000E-03",
+    "duration_s": "0.10000000000000E+01",
+    "initialization_offset_s": "0.10000000000000E-02",
+    "Rayleigh_alpha_per_s": "0.84773019232790E+00",
+    "Rayleigh_beta_s": "0.37006957255564E-04",
+    "maximum_incremental_displacement_m": "0.20230237318078E-01",
+    "maximum_total_displacement_m": "0.41208205146637E-01",
+    "minimum_nominal_longitudinal_stress_Pa": "-0.18177702500448E+09",
+    "maximum_nominal_longitudinal_stress_Pa": "0.23155871733265E+09",
+    "peak_total_anchor_force_N": "0.61516922148944E+06",
+    "peak_incremental_anchor_force_N": "0.60582924871360E+06",
+    "peak_total_anchor_moment_Nm": "0.10200394548904E+07",
+    "maximum_stress_extrema_change_from_initial_Pa": "0.16104232712342E+09",
+    "zero_surge_control_pass": "0.00000000000000E+00"
+  },
+  "csv_structure": {
+    "B32C_AnchorReactions.csv": {
+      "data_rows": 2,
+      "columns": 7,
+      "row_widths": [
+        7
+      ],
+      "blank_fields": 0
+    },
+    "B32C_ElementMass.csv": {
+      "data_rows": 192,
+      "columns": 8,
+      "row_widths": [
+        8
+      ],
+      "blank_fields": 0
+    },
+    "B32C_LoadBalance.csv": {
+      "data_rows": 45,
+      "columns": 2,
+      "row_widths": [
+        2
+      ],
+      "blank_fields": 0
+    },
+    "B32C_Metadata.csv": {
+      "data_rows": 57,
+      "columns": 2,
+      "row_widths": [
+        2
+      ],
+      "blank_fields": 0
+    },
+    "B32C_NodalRotations.csv": {
+      "data_rows": 193,
+      "columns": 4,
+      "row_widths": [
+        4
+      ],
+      "blank_fields": 0
+    },
+    "B32C_NodeDisplacements.csv": {
+      "data_rows": 193,
+      "columns": 7,
+      "row_widths": [
+        7
+      ],
+      "blank_fields": 0
+    },
+    "B32C_PipeEndResults.csv": {
+      "data_rows": 384,
+      "columns": 8,
+      "row_widths": [
+        8
+      ],
+      "blank_fields": 0
+    },
+    "B32C_PipeShearTorsion.csv": {
+      "data_rows": 384,
+      "columns": 6,
+      "row_widths": [
+        6
+      ],
+      "blank_fields": 0
+    },
+    "B32C_SectionStress.csv": {
+      "data_rows": 768,
+      "columns": 4,
+      "row_widths": [
+        4
+      ],
+      "blank_fields": 0
+    },
+    "B32C_TerminalForces.csv": {
+      "data_rows": 4,
+      "columns": 5,
+      "row_widths": [
+        5
+      ],
+      "blank_fields": 0
+    },
+    "B32T_Anchors.csv": {
+      "data_rows": 4002,
+      "columns": 8,
+      "row_widths": [
+        8
+      ],
+      "blank_fields": 0
+    },
+    "B32T_BendMotion.csv": {
+      "data_rows": 8004,
+      "columns": 8,
+      "row_widths": [
+        8
+      ],
+      "blank_fields": 0
+    },
+    "B32T_History.csv": {
+      "data_rows": 2001,
+      "columns": 5,
+      "row_widths": [
+        5
+      ],
+      "blank_fields": 0
+    },
+    "B32T_RunStatus.csv": {
+      "data_rows": 16,
+      "columns": 2,
+      "row_widths": [
+        2
+      ],
+      "blank_fields": 0
+    }
+  },
+  "received_files": {
+    "B32C(1).err": {
+      "sha256": "e238834aba7b5215084873c423c93b46bbacb57d24dc00e78fbbd707b20a52de",
+      "bytes": 80,
+      "retained_as": null
+    },
+    "B32C.err": {
+      "sha256": "e238834aba7b5215084873c423c93b46bbacb57d24dc00e78fbbd707b20a52de",
+      "bytes": 80,
+      "retained_as": "B32C.err"
+    },
+    "B32C_AnchorReactions.csv": {
+      "sha256": "d0b1e5a2ef074d19e54c7cc123023013c112be6a0fe765eff3f2aaed9a202d10",
+      "bytes": 287,
+      "retained_as": null
+    },
+    "B32C_ElementMass.csv": {
+      "sha256": "036f5ae0d421fe3194e854c8df5921754989418901aceb49febf1a154686aebc",
+      "bytes": 23669,
+      "retained_as": null
+    },
+    "B32C_LoadBalance.csv": {
+      "sha256": "519a94eb77f5cb7fca89d64600ea669354661e322014bf7470d09f6238643cdd",
+      "bytes": 2022,
+      "retained_as": "B32C_LoadBalance.csv"
+    },
+    "B32C_Metadata.csv": {
+      "sha256": "1188a4d65c136db2b26f4a9b42959e8adc775c57da27e29ad1a2cca70df7d6bf",
+      "bytes": 2311,
+      "retained_as": "B32C_Metadata.csv"
+    },
+    "B32C_NodalRotations.csv": {
+      "sha256": "4e9560885d907ab9c0ed0fe34d9ddefa15e1a67404976bb00fbbf16da25d6718",
+      "bytes": 12964,
+      "retained_as": null
+    },
+    "B32C_NodeDisplacements.csv": {
+      "sha256": "af65c57e155722beb5805fcb4602d7c52f37d236544dfc858daf227be12e6042",
+      "bytes": 23965,
+      "retained_as": null
+    },
+    "B32C_PipeEndResults.csv": {
+      "sha256": "38a1f70b7083c021628682ddf97e0ba5b1d8dfddb62aab2d536fea86d5dadc87",
+      "bytes": 47292,
+      "retained_as": null
+    },
+    "B32C_PipeShearTorsion.csv": {
+      "sha256": "eb890a62258d7cd6c0652bb1c1eef6ef57baa094ab1757b90b481dfeb4c33ef0",
+      "bytes": 32680,
+      "retained_as": null
+    },
+    "B32C_SectionStress.csv": {
+      "sha256": "463b8a444f0ab7dc90904483e6d6bcb0bdb489c9401817fc02518d9bce340a12",
+      "bytes": 44577,
+      "retained_as": null
+    },
+    "B32C_TerminalForces.csv": {
+      "sha256": "430a3c328f4a33c7dd0cf35ecd3679ff30802eaa5ff16673f4a579a87a14eb6f",
+      "bytes": 302,
+      "retained_as": null
+    },
+    "B32C_solver.out": {
+      "sha256": "5311af1cea715b895f6a29ca6838617016cdef2afd536d1d280c1b8baa130655",
+      "bytes": 33384,
+      "retained_as": "B32C_solver.out"
+    },
+    "B32T_Anchors.csv": {
+      "sha256": "3264b6cd0cc1e9ef148f63674139c7957210cdafb2704536da7216e81a7432b0",
+      "bytes": 516304,
+      "retained_as": null
+    },
+    "B32T_BendMotion.csv": {
+      "sha256": "3df6ee6321539a1c8ce92bb0ec790fb264fa0411601ba171081e6a66f92a1f26",
+      "bytes": 1032562,
+      "retained_as": null
+    },
+    "B32T_History.csv": {
+      "sha256": "a4361d2fc074e16c2cf17e167b9ca819a4394036d3329933ee85ab92ace67d27",
+      "bytes": 192162,
+      "retained_as": "B32T_History.csv"
+    },
+    "B32T_RunStatus.csv": {
+      "sha256": "50f1f222e4c0b1b89a32dd42b9f3c98245976e08311c456cd6d8163e4b3a25c6",
+      "bytes": 812,
+      "retained_as": "B32T_RunStatus.csv"
+    },
+    "B32T_solver.out": {
+      "sha256": "d49fd654bdd2b7ba026b1d645d02850e846837e93e1987d015929f588fcde6e7",
+      "bytes": 494699,
+      "retained_as": "B32T_solver.out"
+    },
+    "B32_progress.txt": {
+      "sha256": "aefda677f59dc4d676895b0c0f7c6fb97af6199b8cd9ee3f99bb23cd710e4cef",
+      "bytes": 68,
+      "retained_as": "B32_progress.txt"
+    },
+    "B4z007(1).err": {
+      "sha256": "8540e01363a2bfa20e0f3b018119497551aebb86735d5cf1a2b4a17136ee4898",
+      "bytes": 80,
+      "retained_as": "B4z007.err"
+    },
+    "B4z007(2).err": {
+      "sha256": "8540e01363a2bfa20e0f3b018119497551aebb86735d5cf1a2b4a17136ee4898",
+      "bytes": 80,
+      "retained_as": null
+    }
+  },
+  "log_review": {
+    "B32C_solver.out": {
+      "cold_export_marker": true,
+      "error_warning_fatal_markers_found": false
+    },
+    "B32T_solver.out": {
+      "eight_force_tables_read": true,
+      "sampled_table_guards_pass": true,
+      "final_result_set_guard_pass": true,
+      "full_transient_export_marker": true,
+      "database_save_recorded": true,
+      "error_warning_fatal_markers_found": false
+    }
+  },
+  "limitations": [
+    "Mesh, hydraulic-grid and structural-time-step response comparisons remain pending.",
+    "Sampled table guards do not check every table value or full executed-file identity.",
+    "Full-record peaks are formal single-phase responses after the prepared pressure record becomes nonpositive; LNG phase stability is not established.",
+    "No yield, fatigue or code-compliance pass is inferred.",
+    "zero_surge_control_pass=0 is expected for forced B32, not a failed zero control."
+  ],
+  "outstanding_secondary_evidence": [
+    "B32T.err and any further worker error files",
+    "Full startup banner identifying actual working directory and parallel mode/core count",
+    "Executed input copies and complete force-file identities",
+    "Native database/result-file identities"
+  ],
+  "next_owner_action": "Run unchanged prepared M64, H800 and T250 inputs using run_refinements.mac in a fresh folder."
+}
