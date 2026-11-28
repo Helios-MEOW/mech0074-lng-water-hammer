@@ -11,8 +11,11 @@ does not solve again. It avoids transferring or committing native result files.
 the owner subsequently reported three completed local movies after the
 renderer cross-checks. The first stills revealed overlapping colour-bar labels,
 small axes, a hidden anchor label and seams between separate display tubes.
-The revised source addresses these and adds camera controls; local rendering
-and visual review of this revision remain pending. Regression-test results
+The owner subsequently rendered the upright isometric view; that still showed
+the coordinate frame crossing the colour bar and captions, with small axis
+text. The current revision reserves separate header, pipe and footer viewports
+and enlarges the coordinate text. Local rendering and visual review of this
+layout revision remain pending. Regression-test results
 remain pending. Mesh and hydraulic comparisons met the declared screens, while 30 of
 56 timestep channels require review. Animations remain provisional.
 
@@ -206,9 +209,16 @@ out-of-plane motion is added to make it more visible.
 
 The grey outline is the reference tube silhouette. Its visible portions depend
 on occlusion and the actual displacement. Offset labels with leader lines
-identify both anchors. The colour-bar title and ticks occupy separate bands;
-text margins and coordinate label sizes are explicit. Camera position and the
-fact that all three motion components are included are stored in provenance.
+identify both anchors. A single pipe scene occupies the middle 65% of the frame;
+the top 14% holds the heading, clock and motion description, and the bottom 21%
+holds the colour bar and captions. These are separate non-overlapping rendering
+viewports, so fitting the upright model cannot push its coordinate frame across
+the colour bar. The footer separates its title, tick labels, reference caption
+and provisional note. Axis titles use font size 28 and ticks size 22, with an
+explicit VTK-version-aware screen-size setting; the orientation triad is larger
+too. The colour bar uses the pipe actor's mapper, preserving its physical scale.
+Camera position, layout and the inclusion of all three motion components are
+stored in provenance.
 
 PyVista uses the local graphics stack; ImageIO/FFmpeg writes the movies. No
 browser, cloud service or solver connection is used. If off-screen rendering
@@ -278,5 +288,6 @@ LNG phase stability. The provisional timestep label remains throughout.
 - Ansys, [PIPE288 element reference](https://ansyshelp.ansys.com/public/Views/Secured/corp/v242/en/ans_elem/Hlp_E_PIPE288.html): linearised longitudinal stress and SMISC definitions. Online 2024 R2 reference consulted; production solves used 2024 R1 and the mappings agree with the existing exporter.
 - Ansys, [RESUME](https://ansyshelp.ansys.com/public/Views/Secured/corp/v252/en/ans_cmd/Hlp_C_RESUME.html), [*VGET](https://ansyshelp.ansys.com/public/Views/Secured/corp/v252/en/ans_cmd/Hlp_C_VGET_st.html), and [*VLEN](https://ansyshelp.ansys.com/public/Views/Secured/corp/v252/en/ans_cmd/Hlp_C_VLEN.html): database/result extraction and vector row controls. These online pages are 2025 R2; local 2024 R1 execution remains the compatibility check.
 - PyVista, [tube filter](https://docs.pyvista.org/api/core/_autosummary/pyvista.PolyDataFilters.tube.html) and [movie writer](https://docs.pyvista.org/api/plotting/_autosummary/pyvista.Plotter.open_movie.html): display geometry and local video encoding.
+- PyVista, [Plotter](https://docs.pyvista.org/api/plotting/_autosummary/pyvista.Plotter.html), [scalar bar](https://docs.pyvista.org/api/plotting/_autosummary/pyvista.Plotter.add_scalar_bar.html), and [cube axes source](https://github.com/pyvista/pyvista/blob/main/pyvista/plotting/cube_axes_actor.py): separate viewport sizes, explicit mapper association and VTK-dependent text sizing. These document software behaviour, not a visual acceptance check of the local render.
 
 These are primary software references, not evidence of physical validation.

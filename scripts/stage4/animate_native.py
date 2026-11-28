@@ -209,16 +209,16 @@ def render(data, field, args, output):
         return skin
 
     mesh = surface(0)
-    plot = pv.Plotter(off_screen=True, window_size=(1920, 1080))
+    # Separate viewports keep the camera-fitted scene out of the text bands.
+    # There is still only one pipe scene; the other rows hold annotations.
+    row_weights = [0.14, 0.65, 0.21]
+    plot = pv.Plotter(off_screen=True, window_size=(1920, 1080),
+                      shape=(3, 1), row_weights=row_weights, border=False)
     plot.set_background("white")
-    plot.add_mesh(mesh, scalars="value", preference="cell" if cell_field else "point",
-                  cmap=cmap, clim=clim, smooth_shading=False, lighting=False,
-                  scalar_bar_args={"title": "", "vertical": False,
-                                   "position_x": 0.25, "position_y": 0.105,
-                                   "width": 0.50, "height": 0.045,
-                                   "label_font_size": 18, "n_labels": 5,
-                                   "font_family": "times", "bold": False,
-                                   "color": "black", "fmt": "%.3g"})
+    plot.subplot(1, 0)
+    pipe_actor = plot.add_mesh(mesh, scalars="value", preference="cell" if cell_field else "point",
+                               cmap=cmap, clim=clim, smooth_shading=False, lighting=False,
+                               show_scalar_bar=False)
     rv, rf = tube_geometry(reference, data["radius"], sides)
     plot.add_silhouette(pv.PolyData(rv, faces=rf), color="#64748b",
                         line_width=2, opacity=0.8)
@@ -238,26 +238,44 @@ def render(data, field, args, output):
         actor.prop.justification_vertical = "center"
         return actor
 
-    text_at(clean_label(f"{data['case']}: {title}"), 0.5, 0.963, 23, "center")
+    plot.subplot(0, 0)
+    text_at(clean_label(f"{data['case']}: {title}"), 0.5, 0.76, 23, "center")
     text_at(f"Combined x, y, z motion | amplification x{args.scale:g}",
-            0.96, 0.911, 16, "right")
-    # Separate label from VTK's tick layout to prevent title/tick collisions.
-    text_at(label, 0.5, 0.18, 18, "center")
+            0.96, 0.40, 16, "right")
+    plot.subplot(2, 0)
+    # Explicitly reuse the pipe mapper so colours and physical limits agree.
+    plot.add_scalar_bar(title="", mapper=pipe_actor.mapper, vertical=False,
+                         position_x=0.25, position_y=0.48, width=0.50, height=0.20,
+                         label_font_size=22, n_labels=5, font_family="times",
+                         bold=False, color="black", fmt="%.3g", interactive=False)
+    # Footer-local coordinates leave separate bands for the title, ticks and notes.
+    text_at(label, 0.5, 0.84, 20, "center")
     detail = "Element-end envelope; uniform around each display section" if cell_field else "Nodal values; colours use unamplified displacement"
-    text_at(f"Grey outline: {reference_label} | {detail}", 0.5, 0.075, 14, "center")
+    text_at(f"Grey outline: {reference_label} | {detail}", 0.5, 0.30, 16, "center")
     text_at("PROVISIONAL: timestep review pending | Illustrative network; phase stability unverified",
-            0.5, 0.027, 14, "center", "#7a2525")
+            0.5, 0.10, 16, "center", "#7a2525")
+    plot.subplot(1, 0)
     plot.add_axes(xlabel="x", ylabel="y", zlabel="z", color="black",
-                  viewport=(0.025, 0.06, 0.15, 0.25))
+                  label_size=(0.32, 0.14), viewport=(0.025, 0.04, 0.16, 0.36))
     lower = np.minimum(positions.min(axis=(0, 1)),
                        np.minimum(reference.min(axis=0), label_points.min(axis=0))) - data["radius"]
     upper = np.maximum(positions.max(axis=(0, 1)),
                        np.maximum(reference.max(axis=0), label_points.max(axis=0))) + data["radius"]
     bounds = np.column_stack([lower, upper]).ravel()
-    plot.show_bounds(bounds=bounds, xtitle="x (m)", ytitle="y (m)", ztitle="z (m)",
-                     color="#475569", font_size=18, font_family="times", bold=False,
-                     location="outer", all_edges=False, use_3d_text=False,
-                     n_xlabels=3, n_ylabels=3, n_zlabels=2, fmt="%.1f")
+    axis_title_size, axis_tick_size = 28, 22
+    bounds_actor = plot.show_bounds(
+        bounds=bounds, xtitle="x (m)", ytitle="y (m)", ztitle="z (m)",
+        color="#334155", font_size=axis_tick_size, font_family="times", bold=False,
+        location="outer", all_edges=False, use_3d_text=False, use_2d=False,
+        n_xlabels=3, n_ylabels=3, n_zlabels=2, fmt="%.1f")
+    for axis in range(3):
+        bounds_actor.GetTitleTextProperty(axis).SetFontSize(axis_title_size)
+        bounds_actor.GetLabelTextProperty(axis).SetFontSize(axis_tick_size)
+    # Older VTK also scales 2D text through ScreenSize; 9.6 uses FontSize
+    # directly. Set both explicitly rather than relying on PyVista's version-
+    # dependent defaults. Keep 3D axes: use_2d=True would hide the z axis.
+    axis_screen_size = axis_tick_size / 12.0 * 10.0 if pv.vtk_version_info < (9, 6, 0) else 10.0
+    bounds_actor.SetScreenSize(axis_screen_size)
     centre = (lower + upper) / 2
     if args.azimuth is not None or args.elevation is not None or args.view == "iso":
         azimuth = args.azimuth if args.azimuth is not None else -60.0
@@ -278,7 +296,7 @@ def render(data, field, args, output):
     plot.camera_position = [centre + 2 * np.linalg.norm(upper - lower) * direction, centre, up]
     plot.enable_parallel_projection()
     plot.reset_camera(bounds=bounds)
-    plot.camera.zoom(0.96)
+    plot.camera.zoom(0.90)
     camera_position = [list(v) for v in plot.camera_position]
     peak_frame = int(np.argmax(np.max(np.abs(values), axis=1)))
     movie = output / (field + ".mp4")
@@ -294,10 +312,12 @@ def render(data, field, args, output):
             mesh.copy_from(surface(frame))
             cutoff = data["spec"]["nonpositive_pressure_time_s"]
             beyond = cutoff is not None and time >= cutoff
+            plot.subplot(0, 0)
             text_at(f"Physical time: {time:.4f} s | Playback slowed {slowdown:.3g}x",
-                    0.04, 0.911, 16, name="clock")
+                    0.04, 0.40, 16, name="clock")
             text_at("Beyond nonpositive-pressure event: formal continuation" if beyond else "",
-                    0.5, 0.866, 14, "center", "#7a2525", name="phase")
+                    0.5, 0.10, 14, "center", "#7a2525", name="phase")
+            plot.subplot(1, 0)
             plot.write_frame()
             if frame == peak_frame:
                 plot.screenshot(str(output / (field + "_sampled_peak.png")), scale=2)
@@ -312,6 +332,10 @@ def render(data, field, args, output):
             "camera_position": camera_position,
             "camera_controls": {"view": args.view, "azimuth_deg": args.azimuth,
                                 "elevation_deg": args.elevation},
+            "layout": {"rows": ["header", "pipe", "colour_bar_and_captions"],
+                       "row_weights": row_weights, "axis_title_font_size": axis_title_size,
+                       "axis_tick_font_size": axis_tick_size,
+                       "axis_screen_size": axis_screen_size},
             "motion_components": ["x", "y", "z"], "field_controls_colour_only": True,
             "display_surface": "Shared rings at native nodes; 48 quads per element; lighting off",
             "range_basis": "All exported frames, not all native result sets",
