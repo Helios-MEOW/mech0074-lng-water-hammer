@@ -1,0 +1,2166 @@
+
+ PRINTOUT RESUMED BY /GOP
+
+ TITLE= 
+ Stage 4 full linear transient - illustrative bend loads                       
+
+
+          ***** MAPDL ANALYSIS DEFINITION (PREP7) *****
+
+ ENTER  /SHOW,DEVICE-NAME  TO ENABLE GRAPHIC DISPLAY
+ ENTER  FINISH             TO LEAVE PREP7
+ PRINTOUT KEY SET TO /GOPR (USE /NOPR TO SUPPRESS)
+
+ SELECT ALL ENTITIES OF TYPE= ALL  AND BELOW
+
+ DELETE ALL SPECIFIED NODAL LOADS FROM NODE         1 TO       577 BY       1
+
+ NUMBER OF NODAL LOADS DELETED=       0
+
+ PARAMETER TINIT =    0.1000000000E-02
+
+ SET PARAMETER DIMENSIONS ON  BNODE TYPE=ARRA  DIMENSIONS=     4     1     1
+
+ PARAMETER BNODE(1) =     17.00000000    
+
+ PARAMETER BNODE(2) =     73.00000000    
+
+ PARAMETER BNODE(3) =     121.0000000    
+
+ PARAMETER BNODE(4) =     177.0000000    
+
+ SET PARAMETER DIMENSIONS ON  TCHK TYPE=ARRA  DIMENSIONS=   441     1     1
+
+ SET PARAMETER DIMENSIONS ON  FCHK TYPE=ARRA  DIMENSIONS=   441     1     1
+
+ PARAMETER TABLE_OK =     1.000000000    
+
+ SET PARAMETER DIMENSIONS ON  F1X TYPE=TABL  DIMENSIONS=   441     1     1
+  TIME                        
+
+ *DO LOOP ON PARAMETER= ITAB FROM  1.0000     TO  441.00     BY  1.0000    
+
+ PARAMETER F1X(ITAB,0) =    0.1000000000E-02
+
+ PARAMETER F1X(ITAB,1) =     0.000000000    
+
+ *ENDDO  INDEX= ITAB                            
+
+ MAXIMUM TERM IN RESULT VECTOR=     441
+
+ STRIDE IN VECTOR OPERATION=     1
+
+ VECTOR PARAMETER OPERATION *VFUN   
+  TCHK(1) = COPY  F1X(1,0)
+ VECTOR LENGTH=     441
+
+ MAXIMUM TERM IN RESULT VECTOR=     441
+
+ STRIDE IN VECTOR OPERATION=     1
+
+ VECTOR PARAMETER OPERATION *VFUN   
+  FCHK(1) = COPY  F1X(1,1)
+ VECTOR LENGTH=     441
+
+ *IF  ABS(TCHK(1)-TINIT)                ( =   0.00000     )  GT  
+      1E-10                             ( =  0.100000E-09 )  THEN    
+
+ *ENDIF
+
+ *IF  ABS(TCHK(NHYD)-TINIT-TEND)        ( =   0.00000     )  GT  
+      1E-10                             ( =  0.100000E-09 )  THEN    
+
+ *ENDIF
+
+ MAXIMUM TERM IN RESULT VECTOR=     441
+
+ STRIDE IN VECTOR OPERATION=     1
+
+ VECTOR PARAMETER OPERATION *VSCFUN 
+  FZMIN    = MIN  FCHK(1)         
+ VECTOR LENGTH=     441
+ RESULT=  0.0000    
+
+ MAXIMUM TERM IN RESULT VECTOR=     441
+
+ STRIDE IN VECTOR OPERATION=     1
+
+ VECTOR PARAMETER OPERATION *VSCFUN 
+  FZMAX    = MAX  FCHK(1)         
+ VECTOR LENGTH=     441
+ RESULT=  0.0000    
+
+ *IF  ABS(FZMIN)+ABS(FZMAX)             ( =   0.00000     )  GT  
+      1E-12                             ( =  0.100000E-11 )  THEN    
+
+ *ENDIF
+
+ SPECIFIED NODAL LOAD FX   FOR SELECTED NODES        17 TO       17 BY        1
+  SET ACCORDING TO TABLE PARAMETER = F1X     
+
+ SET PARAMETER DIMENSIONS ON  F1Y TYPE=TABL  DIMENSIONS=   441     1     1
+  TIME                        
+
+ *DO LOOP ON PARAMETER= ITAB FROM  1.0000     TO  441.00     BY  1.0000    
+
+ PARAMETER F1Y(ITAB,0) =    0.1000000000E-02
+
+ PARAMETER F1Y(ITAB,1) =     0.000000000    
+
+ *ENDDO  INDEX= ITAB                            
+
+ MAXIMUM TERM IN RESULT VECTOR=     441
+
+ STRIDE IN VECTOR OPERATION=     1
+
+ VECTOR PARAMETER OPERATION *VFUN   
+  TCHK(1) = COPY  F1Y(1,0)
+ VECTOR LENGTH=     441
+
+ MAXIMUM TERM IN RESULT VECTOR=     441
+
+ STRIDE IN VECTOR OPERATION=     1
+
+ VECTOR PARAMETER OPERATION *VFUN   
+  FCHK(1) = COPY  F1Y(1,1)
+ VECTOR LENGTH=     441
+
+ *IF  ABS(TCHK(1)-TINIT)                ( =   0.00000     )  GT  
+      1E-10                             ( =  0.100000E-09 )  THEN    
+
+ *ENDIF
+
+ *IF  ABS(TCHK(NHYD)-TINIT-TEND)        ( =   0.00000     )  GT  
+      1E-10                             ( =  0.100000E-09 )  THEN    
+
+ *ENDIF
+
+ MAXIMUM TERM IN RESULT VECTOR=     441
+
+ STRIDE IN VECTOR OPERATION=     1
+
+ VECTOR PARAMETER OPERATION *VSCFUN 
+  FZMIN    = MIN  FCHK(1)         
+ VECTOR LENGTH=     441
+ RESULT=  0.0000    
+
+ MAXIMUM TERM IN RESULT VECTOR=     441
+
+ STRIDE IN VECTOR OPERATION=     1
+
+ VECTOR PARAMETER OPERATION *VSCFUN 
+  FZMAX    = MAX  FCHK(1)         
+ VECTOR LENGTH=     441
+ RESULT=  0.0000    
+
+ *IF  ABS(FZMIN)+ABS(FZMAX)             ( =   0.00000     )  GT  
+      1E-12                             ( =  0.100000E-11 )  THEN    
+
+ *ENDIF
+
+ SPECIFIED NODAL LOAD FY   FOR SELECTED NODES        17 TO       17 BY        1
+  SET ACCORDING TO TABLE PARAMETER = F1Y     
+
+ SET PARAMETER DIMENSIONS ON  F2X TYPE=TABL  DIMENSIONS=   441     1     1
+  TIME                        
+
+ *DO LOOP ON PARAMETER= ITAB FROM  1.0000     TO  441.00     BY  1.0000    
+
+ PARAMETER F2X(ITAB,0) =    0.1000000000E-02
+
+ PARAMETER F2X(ITAB,1) =     0.000000000    
+
+ *ENDDO  INDEX= ITAB                            
+
+ MAXIMUM TERM IN RESULT VECTOR=     441
+
+ STRIDE IN VECTOR OPERATION=     1
+
+ VECTOR PARAMETER OPERATION *VFUN   
+  TCHK(1) = COPY  F2X(1,0)
+ VECTOR LENGTH=     441
+
+ MAXIMUM TERM IN RESULT VECTOR=     441
+
+ STRIDE IN VECTOR OPERATION=     1
+
+ VECTOR PARAMETER OPERATION *VFUN   
+  FCHK(1) = COPY  F2X(1,1)
+ VECTOR LENGTH=     441
+
+ *IF  ABS(TCHK(1)-TINIT)                ( =   0.00000     )  GT  
+      1E-10                             ( =  0.100000E-09 )  THEN    
+
+ *ENDIF
+
+ *IF  ABS(TCHK(NHYD)-TINIT-TEND)        ( =   0.00000     )  GT  
+      1E-10                             ( =  0.100000E-09 )  THEN    
+
+ *ENDIF
+
+ MAXIMUM TERM IN RESULT VECTOR=     441
+
+ STRIDE IN VECTOR OPERATION=     1
+
+ VECTOR PARAMETER OPERATION *VSCFUN 
+  FZMIN    = MIN  FCHK(1)         
+ VECTOR LENGTH=     441
+ RESULT=  0.0000    
+
+ MAXIMUM TERM IN RESULT VECTOR=     441
+
+ STRIDE IN VECTOR OPERATION=     1
+
+ VECTOR PARAMETER OPERATION *VSCFUN 
+  FZMAX    = MAX  FCHK(1)         
+ VECTOR LENGTH=     441
+ RESULT=  0.0000    
+
+ *IF  ABS(FZMIN)+ABS(FZMAX)             ( =   0.00000     )  GT  
+      1E-12                             ( =  0.100000E-11 )  THEN    
+
+ *ENDIF
+
+ SPECIFIED NODAL LOAD FX   FOR SELECTED NODES        73 TO       73 BY        1
+  SET ACCORDING TO TABLE PARAMETER = F2X     
+
+ SET PARAMETER DIMENSIONS ON  F2Y TYPE=TABL  DIMENSIONS=   441     1     1
+  TIME                        
+
+ *DO LOOP ON PARAMETER= ITAB FROM  1.0000     TO  441.00     BY  1.0000    
+
+ PARAMETER F2Y(ITAB,0) =    0.1000000000E-02
+
+ PARAMETER F2Y(ITAB,1) =     0.000000000    
+
+ *ENDDO  INDEX= ITAB                            
+
+ MAXIMUM TERM IN RESULT VECTOR=     441
+
+ STRIDE IN VECTOR OPERATION=     1
+
+ VECTOR PARAMETER OPERATION *VFUN   
+  TCHK(1) = COPY  F2Y(1,0)
+ VECTOR LENGTH=     441
+
+ MAXIMUM TERM IN RESULT VECTOR=     441
+
+ STRIDE IN VECTOR OPERATION=     1
+
+ VECTOR PARAMETER OPERATION *VFUN   
+  FCHK(1) = COPY  F2Y(1,1)
+ VECTOR LENGTH=     441
+
+ *IF  ABS(TCHK(1)-TINIT)                ( =   0.00000     )  GT  
+      1E-10                             ( =  0.100000E-09 )  THEN    
+
+ *ENDIF
+
+ *IF  ABS(TCHK(NHYD)-TINIT-TEND)        ( =   0.00000     )  GT  
+      1E-10                             ( =  0.100000E-09 )  THEN    
+
+ *ENDIF
+
+ MAXIMUM TERM IN RESULT VECTOR=     441
+
+ STRIDE IN VECTOR OPERATION=     1
+
+ VECTOR PARAMETER OPERATION *VSCFUN 
+  FZMIN    = MIN  FCHK(1)         
+ VECTOR LENGTH=     441
+ RESULT=  0.0000    
+
+ MAXIMUM TERM IN RESULT VECTOR=     441
+
+ STRIDE IN VECTOR OPERATION=     1
+
+ VECTOR PARAMETER OPERATION *VSCFUN 
+  FZMAX    = MAX  FCHK(1)         
+ VECTOR LENGTH=     441
+ RESULT=  0.0000    
+
+ *IF  ABS(FZMIN)+ABS(FZMAX)             ( =   0.00000     )  GT  
+      1E-12                             ( =  0.100000E-11 )  THEN    
+
+ *ENDIF
+
+ SPECIFIED NODAL LOAD FY   FOR SELECTED NODES        73 TO       73 BY        1
+  SET ACCORDING TO TABLE PARAMETER = F2Y     
+
+ SET PARAMETER DIMENSIONS ON  F3X TYPE=TABL  DIMENSIONS=   441     1     1
+  TIME                        
+
+ *DO LOOP ON PARAMETER= ITAB FROM  1.0000     TO  441.00     BY  1.0000    
+
+ PARAMETER F3X(ITAB,0) =    0.1000000000E-02
+
+ PARAMETER F3X(ITAB,1) =     0.000000000    
+
+ *ENDDO  INDEX= ITAB                            
+
+ MAXIMUM TERM IN RESULT VECTOR=     441
+
+ STRIDE IN VECTOR OPERATION=     1
+
+ VECTOR PARAMETER OPERATION *VFUN   
+  TCHK(1) = COPY  F3X(1,0)
+ VECTOR LENGTH=     441
+
+ MAXIMUM TERM IN RESULT VECTOR=     441
+
+ STRIDE IN VECTOR OPERATION=     1
+
+ VECTOR PARAMETER OPERATION *VFUN   
+  FCHK(1) = COPY  F3X(1,1)
+ VECTOR LENGTH=     441
+
+ *IF  ABS(TCHK(1)-TINIT)                ( =   0.00000     )  GT  
+      1E-10                             ( =  0.100000E-09 )  THEN    
+
+ *ENDIF
+
+ *IF  ABS(TCHK(NHYD)-TINIT-TEND)        ( =   0.00000     )  GT  
+      1E-10                             ( =  0.100000E-09 )  THEN    
+
+ *ENDIF
+
+ MAXIMUM TERM IN RESULT VECTOR=     441
+
+ STRIDE IN VECTOR OPERATION=     1
+
+ VECTOR PARAMETER OPERATION *VSCFUN 
+  FZMIN    = MIN  FCHK(1)         
+ VECTOR LENGTH=     441
+ RESULT=  0.0000    
+
+ MAXIMUM TERM IN RESULT VECTOR=     441
+
+ STRIDE IN VECTOR OPERATION=     1
+
+ VECTOR PARAMETER OPERATION *VSCFUN 
+  FZMAX    = MAX  FCHK(1)         
+ VECTOR LENGTH=     441
+ RESULT=  0.0000    
+
+ *IF  ABS(FZMIN)+ABS(FZMAX)             ( =   0.00000     )  GT  
+      1E-12                             ( =  0.100000E-11 )  THEN    
+
+ *ENDIF
+
+ SPECIFIED NODAL LOAD FX   FOR SELECTED NODES       121 TO      121 BY        1
+  SET ACCORDING TO TABLE PARAMETER = F3X     
+
+ SET PARAMETER DIMENSIONS ON  F3Y TYPE=TABL  DIMENSIONS=   441     1     1
+  TIME                        
+
+ *DO LOOP ON PARAMETER= ITAB FROM  1.0000     TO  441.00     BY  1.0000    
+
+ PARAMETER F3Y(ITAB,0) =    0.1000000000E-02
+
+ PARAMETER F3Y(ITAB,1) =     0.000000000    
+
+ *ENDDO  INDEX= ITAB                            
+
+ MAXIMUM TERM IN RESULT VECTOR=     441
+
+ STRIDE IN VECTOR OPERATION=     1
+
+ VECTOR PARAMETER OPERATION *VFUN   
+  TCHK(1) = COPY  F3Y(1,0)
+ VECTOR LENGTH=     441
+
+ MAXIMUM TERM IN RESULT VECTOR=     441
+
+ STRIDE IN VECTOR OPERATION=     1
+
+ VECTOR PARAMETER OPERATION *VFUN   
+  FCHK(1) = COPY  F3Y(1,1)
+ VECTOR LENGTH=     441
+
+ *IF  ABS(TCHK(1)-TINIT)                ( =   0.00000     )  GT  
+      1E-10                             ( =  0.100000E-09 )  THEN    
+
+ *ENDIF
+
+ *IF  ABS(TCHK(NHYD)-TINIT-TEND)        ( =   0.00000     )  GT  
+      1E-10                             ( =  0.100000E-09 )  THEN    
+
+ *ENDIF
+
+ MAXIMUM TERM IN RESULT VECTOR=     441
+
+ STRIDE IN VECTOR OPERATION=     1
+
+ VECTOR PARAMETER OPERATION *VSCFUN 
+  FZMIN    = MIN  FCHK(1)         
+ VECTOR LENGTH=     441
+ RESULT=  0.0000    
+
+ MAXIMUM TERM IN RESULT VECTOR=     441
+
+ STRIDE IN VECTOR OPERATION=     1
+
+ VECTOR PARAMETER OPERATION *VSCFUN 
+  FZMAX    = MAX  FCHK(1)         
+ VECTOR LENGTH=     441
+ RESULT=  0.0000    
+
+ *IF  ABS(FZMIN)+ABS(FZMAX)             ( =   0.00000     )  GT  
+      1E-12                             ( =  0.100000E-11 )  THEN    
+
+ *ENDIF
+
+ SPECIFIED NODAL LOAD FY   FOR SELECTED NODES       121 TO      121 BY        1
+  SET ACCORDING TO TABLE PARAMETER = F3Y     
+
+ SET PARAMETER DIMENSIONS ON  F4X TYPE=TABL  DIMENSIONS=   441     1     1
+  TIME                        
+
+ *DO LOOP ON PARAMETER= ITAB FROM  1.0000     TO  441.00     BY  1.0000    
+
+ PARAMETER F4X(ITAB,0) =    0.1000000000E-02
+
+ PARAMETER F4X(ITAB,1) =     0.000000000    
+
+ *ENDDO  INDEX= ITAB                            
+
+ MAXIMUM TERM IN RESULT VECTOR=     441
+
+ STRIDE IN VECTOR OPERATION=     1
+
+ VECTOR PARAMETER OPERATION *VFUN   
+  TCHK(1) = COPY  F4X(1,0)
+ VECTOR LENGTH=     441
+
+ MAXIMUM TERM IN RESULT VECTOR=     441
+
+ STRIDE IN VECTOR OPERATION=     1
+
+ VECTOR PARAMETER OPERATION *VFUN   
+  FCHK(1) = COPY  F4X(1,1)
+ VECTOR LENGTH=     441
+
+ *IF  ABS(TCHK(1)-TINIT)                ( =   0.00000     )  GT  
+      1E-10                             ( =  0.100000E-09 )  THEN    
+
+ *ENDIF
+
+ *IF  ABS(TCHK(NHYD)-TINIT-TEND)        ( =   0.00000     )  GT  
+      1E-10                             ( =  0.100000E-09 )  THEN    
+
+ *ENDIF
+
+ MAXIMUM TERM IN RESULT VECTOR=     441
+
+ STRIDE IN VECTOR OPERATION=     1
+
+ VECTOR PARAMETER OPERATION *VSCFUN 
+  FZMIN    = MIN  FCHK(1)         
+ VECTOR LENGTH=     441
+ RESULT=  0.0000    
+
+ MAXIMUM TERM IN RESULT VECTOR=     441
+
+ STRIDE IN VECTOR OPERATION=     1
+
+ VECTOR PARAMETER OPERATION *VSCFUN 
+  FZMAX    = MAX  FCHK(1)         
+ VECTOR LENGTH=     441
+ RESULT=  0.0000    
+
+ *IF  ABS(FZMIN)+ABS(FZMAX)             ( =   0.00000     )  GT  
+      1E-12                             ( =  0.100000E-11 )  THEN    
+
+ *ENDIF
+
+ SPECIFIED NODAL LOAD FX   FOR SELECTED NODES       177 TO      177 BY        1
+  SET ACCORDING TO TABLE PARAMETER = F4X     
+
+ SET PARAMETER DIMENSIONS ON  F4Y TYPE=TABL  DIMENSIONS=   441     1     1
+  TIME                        
+
+ *DO LOOP ON PARAMETER= ITAB FROM  1.0000     TO  441.00     BY  1.0000    
+
+ PARAMETER F4Y(ITAB,0) =    0.1000000000E-02
+
+ PARAMETER F4Y(ITAB,1) =     0.000000000    
+
+ *ENDDO  INDEX= ITAB                            
+
+ MAXIMUM TERM IN RESULT VECTOR=     441
+
+ STRIDE IN VECTOR OPERATION=     1
+
+ VECTOR PARAMETER OPERATION *VFUN   
+  TCHK(1) = COPY  F4Y(1,0)
+ VECTOR LENGTH=     441
+
+ MAXIMUM TERM IN RESULT VECTOR=     441
+
+ STRIDE IN VECTOR OPERATION=     1
+
+ VECTOR PARAMETER OPERATION *VFUN   
+  FCHK(1) = COPY  F4Y(1,1)
+ VECTOR LENGTH=     441
+
+ *IF  ABS(TCHK(1)-TINIT)                ( =   0.00000     )  GT  
+      1E-10                             ( =  0.100000E-09 )  THEN    
+
+ *ENDIF
+
+ *IF  ABS(TCHK(NHYD)-TINIT-TEND)        ( =   0.00000     )  GT  
+      1E-10                             ( =  0.100000E-09 )  THEN    
+
+ *ENDIF
+
+ MAXIMUM TERM IN RESULT VECTOR=     441
+
+ STRIDE IN VECTOR OPERATION=     1
+
+ VECTOR PARAMETER OPERATION *VSCFUN 
+  FZMIN    = MIN  FCHK(1)         
+ VECTOR LENGTH=     441
+ RESULT=  0.0000    
+
+ MAXIMUM TERM IN RESULT VECTOR=     441
+
+ STRIDE IN VECTOR OPERATION=     1
+
+ VECTOR PARAMETER OPERATION *VSCFUN 
+  FZMAX    = MAX  FCHK(1)         
+ VECTOR LENGTH=     441
+ RESULT=  0.0000    
+
+ *IF  ABS(FZMIN)+ABS(FZMAX)             ( =   0.00000     )  GT  
+      1E-12                             ( =  0.100000E-11 )  THEN    
+
+ *ENDIF
+
+ SPECIFIED NODAL LOAD FY   FOR SELECTED NODES       177 TO      177 BY        1
+  SET ACCORDING TO TABLE PARAMETER = F4Y     
+
+ *IF  TABLE_OK                          ( =   1.00000     )  EQ  
+      1                                 ( =   1.00000     )  THEN    
+
+
+ ***** ROUTINE COMPLETED *****  CP =         7.109
+
+
+
+ *****  MAPDL SOLUTION ROUTINE  *****
+
+
+ PERFORM A TRANSIENT ANALYSIS
+  THIS WILL BE A NEW ANALYSIS
+
+ *** NOTE ***                            CP =       7.109   TIME= 12:48:45
+ Some analysis options have been reset to their defaults.  Please verify 
+ current settings or respecify as required.                              
+
+ PERFORM A FULL TRANSIENT ANALYSIS
+  USING NEWMARK ALGORITHM
+
+ SMALL DEFORMATION ANALYSIS
+
+
+ DO NOT INCLUDE PRESTRESS EFFECTS
+ REMOVE PRESSURE LOAD STIFFNESS MATRIX
+
+ USE DEFAULT MASS MATRIX FORMULATION
+
+ MASS MATRIX DAMPING MULTIPLIER= 0.84773    
+
+ STIFFNESS MATRIX DAMPING MULTIPLIER= 0.37007E-04
+
+ TURN OFF AVSMOOTH 
+
+ USE SECOND ORDER TRANSIENT INTEGRATION PARAMETERS ALPHA= 0.2500      DELTA= 0.5000    
+
+ DO NOT USE AUTOMATIC TIME STEPPING THIS LOAD STEP
+
+ PRINT ALL  ITEMS WITH A FREQUENCY OF NONE
+   FOR ALL APPLICABLE ENTITIES
+
+ WRITE ALL  ITEMS TO THE DATABASE WITH A FREQUENCY OF NONE
+   FOR ALL APPLICABLE ENTITIES
+
+ WRITE NSOL ITEMS TO THE DATABASE WITH A FREQUENCY OF ALL 
+   FOR ALL APPLICABLE ENTITIES
+
+ WRITE RSOL ITEMS TO THE DATABASE WITH A FREQUENCY OF ALL 
+   FOR ALL APPLICABLE ENTITIES
+
+ WRITE NLOA ITEMS TO THE DATABASE WITH A FREQUENCY OF ALL 
+   FOR ALL APPLICABLE ENTITIES
+
+ WRITE MISC ITEMS TO THE DATABASE WITH A FREQUENCY OF ALL 
+   FOR ALL APPLICABLE ENTITIES
+
+ WRITE V    ITEMS TO THE DATABASE WITH A FREQUENCY OF ALL 
+   FOR ALL APPLICABLE ENTITIES
+
+ WRITE A    ITEMS TO THE DATABASE WITH A FREQUENCY OF ALL 
+   FOR ALL APPLICABLE ENTITIES
+
+ DO NOT INCLUDE TRANSIENT EFFECTS FOR  ALL DEGREES OF FREEDOM THIS LOAD STEP
+
+ STEP BOUNDARY CONDITION KEY= 1
+
+ TIME= 0.10000E-02
+
+ USE       2 SUBSTEPS INITIALLY THIS LOAD STEP FOR ALL  DEGREES OF FREEDOM
+ FOR AUTOMATIC TIME STEPPING:
+   USE      2 SUBSTEPS AS A MAXIMUM
+   USE      2 SUBSTEPS AS A MINIMUM
+
+ *****  MAPDL SOLVE    COMMAND  *****
+
+ *** SELECTION OF ELEMENT TECHNOLOGIES FOR APPLICABLE ELEMENTS ***
+                ---GIVE SUGGESTIONS ONLY---
+
+ ELEMENT TYPE         1 IS PIPE288 . KEYOPT(3)=2 IS ALWAYS SUGGESTED.
+
+ ELEMENT TYPE         1 IS PIPE288 . KEYOPT(4) IS ALREADY SET AS SUGGESTED FOR THICK-WALLED PIPES.
+
+ ELEMENT TYPE         1 IS PIPE288 . KEYOPT(15) IS ALREADY SET AS SUGGESTED.
+
+
+
+                       S O L U T I O N   O P T I O N S
+
+   PROBLEM DIMENSIONALITY. . . . . . . . . . . . .3-D                  
+   DEGREES OF FREEDOM. . . . . . UX   UY   UZ   ROTX ROTY ROTZ
+   ANALYSIS TYPE . . . . . . . . . . . . . . . . .TRANSIENT            
+      SOLUTION METHOD. . . . . . . . . . . . . . .FULL                 
+   GLOBALLY ASSEMBLED MATRIX . . . . . . . . . . .SYMMETRIC  
+
+ *** NOTE ***                            CP =       7.109   TIME= 12:48:45
+ This load step will be a static (steady-state) step.                    
+
+ *** NOTE ***                            CP =       7.109   TIME= 12:48:45
+ The conditions for direct assembly have been met.  No .emat or .erot    
+ files will be produced.                                                 
+
+ *** NOTE ***                            CP =       7.109   TIME= 12:48:45
+ Internal nodes from 194 to 577 are created.                             
+ 384 internal nodes are used for quadratic and/or cubic options of       
+ BEAM188, PIPE288, and/or SHELL208.                                      
+
+                      L O A D   S T E P   O P T I O N S
+
+   LOAD STEP NUMBER. . . . . . . . . . . . . . . .     1
+   TIME AT END OF THE LOAD STEP. . . . . . . . . . 0.10000E-02
+   NUMBER OF SUBSTEPS. . . . . . . . . . . . . . .     2
+   STEP CHANGE BOUNDARY CONDITIONS . . . . . . . .   YES
+   TRANSIENT (INERTIA) EFFECTS . . . . . . . . . .   OFF
+   PRESSURE LOAD STIFFNESS . . . . . . . . . . . .NEVER USED
+   INERTIA LOADS                        X           Y           Z 
+      ACEL . . . . . . . . . . . .  0.0000      0.0000      9.8100    
+   PRINT OUTPUT CONTROLS
+      ITEM     FREQUENCY   COMPONENT
+      ALL        NONE               
+   DATABASE OUTPUT CONTROLS
+      ITEM     FREQUENCY   COMPONENT
+       ALL        ALL               
+       ALL       NONE               
+      NSOL        ALL               
+      RSOL        ALL               
+      NLOA        ALL               
+      MISC        ALL               
+      V           ALL               
+      A           ALL               
+
+
+ SOLUTION MONITORING INFO IS WRITTEN TO FILE= Z06T.mntr                                                                                                                                                                                                                                                           
+
+
+
+                         ***********  PRECISE MASS SUMMARY  ***********
+
+   TOTAL RIGID BODY MASS MATRIX ABOUT ORIGIN
+               Translational mass               |   Coupled translational/rotational mass
+         10357.        0.0000        0.0000     |     0.0000      -0.23105E-11   -52923.    
+         0.0000        10357.        0.0000     |    0.23105E-11    0.0000        49714.    
+         0.0000        0.0000        10357.     |     52923.       -49714.        0.0000    
+     ------------------------------------------ | ------------------------------------------
+                                                |         Rotational mass (inertia)
+                                                |    0.36941E+06  -0.25403E+06   0.11090E-10
+                                                |   -0.25403E+06   0.34354E+06   0.11813E-10
+                                                |    0.11090E-10   0.11813E-10   0.71218E+06
+
+   TOTAL MASS =  10357.    
+     The mass principal axes coincide with the global Cartesian axes
+
+   CENTER OF MASS (X,Y,Z)=    4.8000        5.1098      -0.22308E-15
+
+   TOTAL INERTIA ABOUT CENTER OF MASS
+         98988.       0.11618E-09  -0.13955E-25
+        0.11618E-09   0.10491E+06   0.72676E-14
+       -0.13955E-25   0.72676E-14   0.20313E+06
+     The inertia principal axes coincide with the global Cartesian axes
+
+
+  *** MASS SUMMARY BY ELEMENT TYPE ***
+
+  TYPE      MASS
+     1   10357.1    
+
+ Range of element maximum matrix coefficients in global coordinates
+ Maximum = 8.057957607E+11 at element 88.                                
+ Minimum = 2.215902273E+11 at element 41.                                
+
+   *** ELEMENT MATRIX FORMULATION TIMES
+     TYPE    NUMBER   ENAME      TOTAL CP  AVE CP
+
+        1       192  PIPE288       0.828   0.004313
+ Time at end of element matrix formulation CP = 8.8125.                  
+
+ ALL CURRENT MAPDL DATA WRITTEN TO FILE NAME= Z06T.rdb
+  FOR POSSIBLE RESUME FROM THIS POINT
+
+ SPARSE MATRIX DIRECT SOLVER.
+  Number of equations =        3450,    Maximum wavefront =     36
+  Memory allocated for solver              =     4.160 MB
+  Memory required for in-core solution     =     4.019 MB
+  Memory required for out-of-core solution =     3.155 MB
+
+ *** NOTE ***                            CP =       8.938   TIME= 12:48:47
+ The Sparse Matrix Solver is currently running in the in-core memory     
+ mode.  This memory mode uses the most amount of memory in order to      
+ avoid using the hard drive as much as possible, which most often        
+ results in the fastest solution time.  This mode is recommended if      
+ enough physical memory is present to accommodate all of the solver      
+ data.                                                                   
+ Sparse solver maximum pivot= 1.489314002E+11 at node 106 UX.            
+ Sparse solver minimum pivot= 5384820.02 at node 97 UZ.                  
+ Sparse solver minimum pivot in absolute value= 5384820.02 at node 97    
+ UZ.                                                                     
+
+   *** ELEMENT RESULT CALCULATION TIMES
+     TYPE    NUMBER   ENAME      TOTAL CP  AVE CP
+
+        1       192  PIPE288       0.844   0.004395
+
+   *** NODAL LOAD CALCULATION TIMES
+     TYPE    NUMBER   ENAME      TOTAL CP  AVE CP
+
+        1       192  PIPE288       0.000   0.000000
+ *** LOAD STEP     1   SUBSTEP     1  COMPLETED.    CUM ITER =      1
+ *** TIME =  0.500000E-03     TIME INC =  0.500000E-03  NEW TRIANG MATRIX
+
+ *** LOAD STEP     1   SUBSTEP     2  COMPLETED.    CUM ITER =      2
+ *** TIME =  0.100000E-02     TIME INC =  0.500000E-03  OLD TRIANG MATRIX
+
+ *** NOTE ***                            CP =      11.547   TIME= 12:48:49
+ Solution is done!                                                       
+
+
+ *** MAPDL BINARY FILE STATISTICS
+  BUFFER SIZE USED= 16384
+       76.875 MB WRITTEN ON ELEMENT SAVED DATA FILE: Z06T.esav
+        0.500 MB WRITTEN ON ASSEMBLED MATRIX FILE: Z06T.full
+        4.125 MB WRITTEN ON RESULTS FILE: Z06T.rst
+
+ INCLUDE TRANSIENT EFFECTS FOR  ALL DEGREES OF FREEDOM THIS LOAD STEP
+
+ STEP BOUNDARY CONDITION KEY= 0
+
+ TIME= 0.10100    
+
+ USE     200 SUBSTEPS INITIALLY THIS LOAD STEP FOR ALL  DEGREES OF FREEDOM
+ FOR AUTOMATIC TIME STEPPING:
+   USE    200 SUBSTEPS AS A MAXIMUM
+   USE    200 SUBSTEPS AS A MINIMUM
+
+ *****  MAPDL SOLVE    COMMAND  *****
+
+                      L O A D   S T E P   O P T I O N S
+
+   LOAD STEP NUMBER. . . . . . . . . . . . . . . .     2
+   TIME AT END OF THE LOAD STEP. . . . . . . . . . 0.10100    
+   NUMBER OF SUBSTEPS. . . . . . . . . . . . . . .   200
+   STEP CHANGE BOUNDARY CONDITIONS . . . . . . . .    NO
+   TRANSIENT (INERTIA) EFFECTS
+      STRUCTURAL DOFS. . . . . . . . . . . . . . .    ON
+   TRANSIENT INTEGRATION PARAMETERS
+      GAMMA. . . . . . . . . . . . . . . . . . . .  0.0000    
+      ALPHA. . . . . . . . . . . . . . . . . . . . 0.25000    
+      DELTA. . . . . . . . . . . . . . . . . . . . 0.50000    
+   RAYLEIGH DAMPING MULTIPLIERS
+      ALPHA (MASS) . . . . . . . . . . . . . . . . 0.84773    
+      BETA (STIFFNESS) . . . . . . . . . . . . . . 0.37007E-04
+   PRESSURE LOAD STIFFNESS . . . . . . . . . . . .NEVER USED
+   INERTIA LOADS                        X           Y           Z 
+      ACEL . . . . . . . . . . . .  0.0000      0.0000      9.8100    
+   PRINT OUTPUT CONTROLS
+      ITEM     FREQUENCY   COMPONENT
+      ALL        NONE               
+   DATABASE OUTPUT CONTROLS
+      ITEM     FREQUENCY   COMPONENT
+       ALL        ALL               
+       ALL       NONE               
+      NSOL        ALL               
+      RSOL        ALL               
+      NLOA        ALL               
+      MISC        ALL               
+      V           ALL               
+      A           ALL               
+
+
+ SOLUTION MONITORING INFO IS WRITTEN TO FILE= Z06T.mntr                                                                                                                                                                                                                                                           
+
+ *** LOAD STEP     2   SUBSTEP     1  COMPLETED.    CUM ITER =      3
+ *** TIME =  0.150000E-02     TIME INC =  0.500000E-03  NEW TRIANG MATRIX
+ *** RESPONSE FREQ =  603.2       PERIOD=  0.1658E-02  PTS/CYC =  3.3    
+
+ *** LOAD STEP     2   SUBSTEP     2  COMPLETED.    CUM ITER =      4
+ *** TIME =  0.200000E-02     TIME INC =  0.500000E-03  OLD TRIANG MATRIX
+ *** RESPONSE FREQ =  338.9       PERIOD=  0.2951E-02  PTS/CYC =  5.9    
+
+ *** LOAD STEP     2   SUBSTEP     3  COMPLETED.    CUM ITER =      5
+ *** TIME =  0.250000E-02     TIME INC =  0.500000E-03  OLD TRIANG MATRIX
+ *** RESPONSE FREQ =  207.7       PERIOD=  0.4814E-02  PTS/CYC =  9.6    
+
+ *** LOAD STEP     2   SUBSTEP     4  COMPLETED.    CUM ITER =      6
+ *** TIME =  0.300000E-02     TIME INC =  0.500000E-03  OLD TRIANG MATRIX
+ *** RESPONSE FREQ =  170.6       PERIOD=  0.5863E-02  PTS/CYC =  12.    
+
+ *** LOAD STEP     2   SUBSTEP     5  COMPLETED.    CUM ITER =      7
+ *** TIME =  0.350000E-02     TIME INC =  0.500000E-03  OLD TRIANG MATRIX
+ *** RESPONSE FREQ =  141.9       PERIOD=  0.7046E-02  PTS/CYC =  14.    
+
+ *** LOAD STEP     2   SUBSTEP     6  COMPLETED.    CUM ITER =      8
+ *** TIME =  0.400000E-02     TIME INC =  0.500000E-03  OLD TRIANG MATRIX
+ *** RESPONSE FREQ =  116.8       PERIOD=  0.8561E-02  PTS/CYC =  17.    
+
+ *** LOAD STEP     2   SUBSTEP     7  COMPLETED.    CUM ITER =      9
+ *** TIME =  0.450000E-02     TIME INC =  0.500000E-03  OLD TRIANG MATRIX
+ *** RESPONSE FREQ =  107.0       PERIOD=  0.9346E-02  PTS/CYC =  19.    
+
+ *** LOAD STEP     2   SUBSTEP     8  COMPLETED.    CUM ITER =     10
+ *** TIME =  0.500000E-02     TIME INC =  0.500000E-03  OLD TRIANG MATRIX
+ *** RESPONSE FREQ =  112.3       PERIOD=  0.8908E-02  PTS/CYC =  18.    
+
+ *** LOAD STEP     2   SUBSTEP     9  COMPLETED.    CUM ITER =     11
+ *** TIME =  0.550000E-02     TIME INC =  0.500000E-03  OLD TRIANG MATRIX
+ *** RESPONSE FREQ =  99.25       PERIOD=  0.1008E-01  PTS/CYC =  20.    
+
+ *** LOAD STEP     2   SUBSTEP    10  COMPLETED.    CUM ITER =     12
+ *** TIME =  0.600000E-02     TIME INC =  0.500000E-03  OLD TRIANG MATRIX
+ *** RESPONSE FREQ =  79.91       PERIOD=  0.1251E-01  PTS/CYC =  25.    
+
+ *** LOAD STEP     2   SUBSTEP    11  COMPLETED.    CUM ITER =     13
+ *** TIME =  0.650000E-02     TIME INC =  0.500000E-03  OLD TRIANG MATRIX
+ *** RESPONSE FREQ =  82.90       PERIOD=  0.1206E-01  PTS/CYC =  24.    
+
+ *** LOAD STEP     2   SUBSTEP    12  COMPLETED.    CUM ITER =     14
+ *** TIME =  0.700000E-02     TIME INC =  0.500000E-03  OLD TRIANG MATRIX
+ *** RESPONSE FREQ =  85.78       PERIOD=  0.1166E-01  PTS/CYC =  23.    
+
+ *** LOAD STEP     2   SUBSTEP    13  COMPLETED.    CUM ITER =     15
+ *** TIME =  0.750000E-02     TIME INC =  0.500000E-03  OLD TRIANG MATRIX
+ *** RESPONSE FREQ =  87.86       PERIOD=  0.1138E-01  PTS/CYC =  23.    
+
+ *** LOAD STEP     2   SUBSTEP    14  COMPLETED.    CUM ITER =     16
+ *** TIME =  0.800000E-02     TIME INC =  0.500000E-03  OLD TRIANG MATRIX
+ *** RESPONSE FREQ =  77.67       PERIOD=  0.1288E-01  PTS/CYC =  26.    
+
+ *** LOAD STEP     2   SUBSTEP    15  COMPLETED.    CUM ITER =     17
+ *** TIME =  0.850000E-02     TIME INC =  0.500000E-03  OLD TRIANG MATRIX
+ *** RESPONSE FREQ =  72.93       PERIOD=  0.1371E-01  PTS/CYC =  27.    
+
+ *** LOAD STEP     2   SUBSTEP    16  COMPLETED.    CUM ITER =     18
+ *** TIME =  0.900000E-02     TIME INC =  0.500000E-03  OLD TRIANG MATRIX
+ *** RESPONSE FREQ =  74.79       PERIOD=  0.1337E-01  PTS/CYC =  27.    
+
+ *** LOAD STEP     2   SUBSTEP    17  COMPLETED.    CUM ITER =     19
+ *** TIME =  0.950000E-02     TIME INC =  0.500000E-03  OLD TRIANG MATRIX
+ *** RESPONSE FREQ =  81.69       PERIOD=  0.1224E-01  PTS/CYC =  24.    
+
+ *** LOAD STEP     2   SUBSTEP    18  COMPLETED.    CUM ITER =     20
+ *** TIME =  0.100000E-01     TIME INC =  0.500000E-03  OLD TRIANG MATRIX
+ *** RESPONSE FREQ =  79.41       PERIOD=  0.1259E-01  PTS/CYC =  25.    
+
+ *** LOAD STEP     2   SUBSTEP    19  COMPLETED.    CUM ITER =     21
+ *** TIME =  0.105000E-01     TIME INC =  0.500000E-03  OLD TRIANG MATRIX
+ *** RESPONSE FREQ =  67.29       PERIOD=  0.1486E-01  PTS/CYC =  30.    
+
+ *** LOAD STEP     2   SUBSTEP    20  COMPLETED.    CUM ITER =     22
+ *** TIME =  0.110000E-01     TIME INC =  0.500000E-03  OLD TRIANG MATRIX
+ *** RESPONSE FREQ =  61.42       PERIOD=  0.1628E-01  PTS/CYC =  33.    
+
+ *** LOAD STEP     2   SUBSTEP    21  COMPLETED.    CUM ITER =     23
+ *** TIME =  0.115000E-01     TIME INC =  0.500000E-03  OLD TRIANG MATRIX
+ *** RESPONSE FREQ =  66.83       PERIOD=  0.1496E-01  PTS/CYC =  30.    
+
+ *** LOAD STEP     2   SUBSTEP    22  COMPLETED.    CUM ITER =     24
+ *** TIME =  0.120000E-01     TIME INC =  0.500000E-03  OLD TRIANG MATRIX
+ *** RESPONSE FREQ =  67.16       PERIOD=  0.1489E-01  PTS/CYC =  30.    
+
+ *** LOAD STEP     2   SUBSTEP    23  COMPLETED.    CUM ITER =     25
+ *** TIME =  0.125000E-01     TIME INC =  0.500000E-03  OLD TRIANG MATRIX
+ *** RESPONSE FREQ =  66.11       PERIOD=  0.1513E-01  PTS/CYC =  30.    
+
+ *** LOAD STEP     2   SUBSTEP    24  COMPLETED.    CUM ITER =     26
+ *** TIME =  0.130000E-01     TIME INC =  0.500000E-03  OLD TRIANG MATRIX
+ *** RESPONSE FREQ =  61.31       PERIOD=  0.1631E-01  PTS/CYC =  33.    
+
+ *** LOAD STEP     2   SUBSTEP    25  COMPLETED.    CUM ITER =     27
+ *** TIME =  0.135000E-01     TIME INC =  0.500000E-03  OLD TRIANG MATRIX
+ *** RESPONSE FREQ =  57.74       PERIOD=  0.1732E-01  PTS/CYC =  35.    
+
+ *** LOAD STEP     2   SUBSTEP    26  COMPLETED.    CUM ITER =     28
+ *** TIME =  0.140000E-01     TIME INC =  0.500000E-03  OLD TRIANG MATRIX
+ *** RESPONSE FREQ =  61.34       PERIOD=  0.1630E-01  PTS/CYC =  33.    
+
+ *** LOAD STEP     2   SUBSTEP    27  COMPLETED.    CUM ITER =     29
+ *** TIME =  0.145000E-01     TIME INC =  0.500000E-03  OLD TRIANG MATRIX
+ *** RESPONSE FREQ =  62.10       PERIOD=  0.1610E-01  PTS/CYC =  32.    
+
+ *** LOAD STEP     2   SUBSTEP    28  COMPLETED.    CUM ITER =     30
+ *** TIME =  0.150000E-01     TIME INC =  0.500000E-03  OLD TRIANG MATRIX
+ *** RESPONSE FREQ =  57.40       PERIOD=  0.1742E-01  PTS/CYC =  35.    
+
+ *** LOAD STEP     2   SUBSTEP    29  COMPLETED.    CUM ITER =     31
+ *** TIME =  0.155000E-01     TIME INC =  0.500000E-03  OLD TRIANG MATRIX
+ *** RESPONSE FREQ =  55.08       PERIOD=  0.1815E-01  PTS/CYC =  36.    
+
+ *** LOAD STEP     2   SUBSTEP    30  COMPLETED.    CUM ITER =     32
+ *** TIME =  0.160000E-01     TIME INC =  0.500000E-03  OLD TRIANG MATRIX
+ *** RESPONSE FREQ =  52.14       PERIOD=  0.1918E-01  PTS/CYC =  38.    
+
+ *** LOAD STEP     2   SUBSTEP    31  COMPLETED.    CUM ITER =     33
+ *** TIME =  0.165000E-01     TIME INC =  0.500000E-03  OLD TRIANG MATRIX
+ *** RESPONSE FREQ =  48.86       PERIOD=  0.2047E-01  PTS/CYC =  41.    
+
+ *** LOAD STEP     2   SUBSTEP    32  COMPLETED.    CUM ITER =     34
+ *** TIME =  0.170000E-01     TIME INC =  0.500000E-03  OLD TRIANG MATRIX
+ *** RESPONSE FREQ =  49.06       PERIOD=  0.2038E-01  PTS/CYC =  41.    
+
+ *** LOAD STEP     2   SUBSTEP    33  COMPLETED.    CUM ITER =     35
+ *** TIME =  0.175000E-01     TIME INC =  0.500000E-03  OLD TRIANG MATRIX
+ *** RESPONSE FREQ =  49.26       PERIOD=  0.2030E-01  PTS/CYC =  41.    
+
+ *** LOAD STEP     2   SUBSTEP    34  COMPLETED.    CUM ITER =     36
+ *** TIME =  0.180000E-01     TIME INC =  0.500000E-03  OLD TRIANG MATRIX
+ *** RESPONSE FREQ =  48.41       PERIOD=  0.2066E-01  PTS/CYC =  41.    
+
+ *** LOAD STEP     2   SUBSTEP    35  COMPLETED.    CUM ITER =     37
+ *** TIME =  0.185000E-01     TIME INC =  0.500000E-03  OLD TRIANG MATRIX
+ *** RESPONSE FREQ =  47.67       PERIOD=  0.2098E-01  PTS/CYC =  42.    
+
+ *** LOAD STEP     2   SUBSTEP    36  COMPLETED.    CUM ITER =     38
+ *** TIME =  0.190000E-01     TIME INC =  0.500000E-03  OLD TRIANG MATRIX
+ *** RESPONSE FREQ =  44.11       PERIOD=  0.2267E-01  PTS/CYC =  45.    
+
+ *** LOAD STEP     2   SUBSTEP    37  COMPLETED.    CUM ITER =     39
+ *** TIME =  0.195000E-01     TIME INC =  0.500000E-03  OLD TRIANG MATRIX
+ *** RESPONSE FREQ =  39.48       PERIOD=  0.2533E-01  PTS/CYC =  51.    
+
+ *** LOAD STEP     2   SUBSTEP    38  COMPLETED.    CUM ITER =     40
+ *** TIME =  0.200000E-01     TIME INC =  0.500000E-03  OLD TRIANG MATRIX
+ *** RESPONSE FREQ =  36.39       PERIOD=  0.2748E-01  PTS/CYC =  55.    
+
+ *** LOAD STEP     2   SUBSTEP    39  COMPLETED.    CUM ITER =     41
+ *** TIME =  0.205000E-01     TIME INC =  0.500000E-03  OLD TRIANG MATRIX
+ *** RESPONSE FREQ =  38.04       PERIOD=  0.2628E-01  PTS/CYC =  53.    
+
+ *** LOAD STEP     2   SUBSTEP    40  COMPLETED.    CUM ITER =     42
+ *** TIME =  0.210000E-01     TIME INC =  0.500000E-03  OLD TRIANG MATRIX
+ *** RESPONSE FREQ =  41.61       PERIOD=  0.2403E-01  PTS/CYC =  48.    
+
+ *** LOAD STEP     2   SUBSTEP    41  COMPLETED.    CUM ITER =     43
+ *** TIME =  0.215000E-01     TIME INC =  0.500000E-03  OLD TRIANG MATRIX
+ *** RESPONSE FREQ =  41.48       PERIOD=  0.2411E-01  PTS/CYC =  48.    
+
+ *** LOAD STEP     2   SUBSTEP    42  COMPLETED.    CUM ITER =     44
+ *** TIME =  0.220000E-01     TIME INC =  0.500000E-03  OLD TRIANG MATRIX
+ *** RESPONSE FREQ =  38.98       PERIOD=  0.2566E-01  PTS/CYC =  51.    
+
+ *** LOAD STEP     2   SUBSTEP    43  COMPLETED.    CUM ITER =     45
+ *** TIME =  0.225000E-01     TIME INC =  0.500000E-03  OLD TRIANG MATRIX
+ *** RESPONSE FREQ =  37.18       PERIOD=  0.2689E-01  PTS/CYC =  54.    
+
+ *** LOAD STEP     2   SUBSTEP    44  COMPLETED.    CUM ITER =     46
+ *** TIME =  0.230000E-01     TIME INC =  0.500000E-03  OLD TRIANG MATRIX
+ *** RESPONSE FREQ =  39.09       PERIOD=  0.2558E-01  PTS/CYC =  51.    
+
+ *** LOAD STEP     2   SUBSTEP    45  COMPLETED.    CUM ITER =     47
+ *** TIME =  0.235000E-01     TIME INC =  0.500000E-03  OLD TRIANG MATRIX
+ *** RESPONSE FREQ =  41.14       PERIOD=  0.2431E-01  PTS/CYC =  49.    
+
+ *** LOAD STEP     2   SUBSTEP    46  COMPLETED.    CUM ITER =     48
+ *** TIME =  0.240000E-01     TIME INC =  0.500000E-03  OLD TRIANG MATRIX
+ *** RESPONSE FREQ =  40.04       PERIOD=  0.2498E-01  PTS/CYC =  50.    
+
+ *** LOAD STEP     2   SUBSTEP    47  COMPLETED.    CUM ITER =     49
+ *** TIME =  0.245000E-01     TIME INC =  0.500000E-03  OLD TRIANG MATRIX
+ *** RESPONSE FREQ =  37.06       PERIOD=  0.2698E-01  PTS/CYC =  54.    
+
+ *** LOAD STEP     2   SUBSTEP    48  COMPLETED.    CUM ITER =     50
+ *** TIME =  0.250000E-01     TIME INC =  0.500000E-03  OLD TRIANG MATRIX
+ *** RESPONSE FREQ =  34.29       PERIOD=  0.2917E-01  PTS/CYC =  58.    
+
+ *** LOAD STEP     2   SUBSTEP    49  COMPLETED.    CUM ITER =     51
+ *** TIME =  0.255000E-01     TIME INC =  0.500000E-03  OLD TRIANG MATRIX
+ *** RESPONSE FREQ =  33.77       PERIOD=  0.2961E-01  PTS/CYC =  59.    
+
+ *** LOAD STEP     2   SUBSTEP    50  COMPLETED.    CUM ITER =     52
+ *** TIME =  0.260000E-01     TIME INC =  0.500000E-03  OLD TRIANG MATRIX
+ *** RESPONSE FREQ =  34.12       PERIOD=  0.2931E-01  PTS/CYC =  59.    
+
+ *** LOAD STEP     2   SUBSTEP    51  COMPLETED.    CUM ITER =     53
+ *** TIME =  0.265000E-01     TIME INC =  0.500000E-03  OLD TRIANG MATRIX
+ *** RESPONSE FREQ =  30.61       PERIOD=  0.3267E-01  PTS/CYC =  65.    
+
+ *** LOAD STEP     2   SUBSTEP    52  COMPLETED.    CUM ITER =     54
+ *** TIME =  0.270000E-01     TIME INC =  0.500000E-03  OLD TRIANG MATRIX
+ *** RESPONSE FREQ =  25.42       PERIOD=  0.3933E-01  PTS/CYC =  79.    
+
+ *** LOAD STEP     2   SUBSTEP    53  COMPLETED.    CUM ITER =     55
+ *** TIME =  0.275000E-01     TIME INC =  0.500000E-03  OLD TRIANG MATRIX
+ *** RESPONSE FREQ =  26.72       PERIOD=  0.3743E-01  PTS/CYC =  75.    
+
+ *** LOAD STEP     2   SUBSTEP    54  COMPLETED.    CUM ITER =     56
+ *** TIME =  0.280000E-01     TIME INC =  0.500000E-03  OLD TRIANG MATRIX
+ *** RESPONSE FREQ =  30.53       PERIOD=  0.3275E-01  PTS/CYC =  66.    
+
+ *** LOAD STEP     2   SUBSTEP    55  COMPLETED.    CUM ITER =     57
+ *** TIME =  0.285000E-01     TIME INC =  0.500000E-03  OLD TRIANG MATRIX
+ *** RESPONSE FREQ =  30.88       PERIOD=  0.3239E-01  PTS/CYC =  65.    
+
+ *** LOAD STEP     2   SUBSTEP    56  COMPLETED.    CUM ITER =     58
+ *** TIME =  0.290000E-01     TIME INC =  0.500000E-03  OLD TRIANG MATRIX
+ *** RESPONSE FREQ =  27.76       PERIOD=  0.3603E-01  PTS/CYC =  72.    
+
+ *** LOAD STEP     2   SUBSTEP    57  COMPLETED.    CUM ITER =     59
+ *** TIME =  0.295000E-01     TIME INC =  0.500000E-03  OLD TRIANG MATRIX
+ *** RESPONSE FREQ =  25.14       PERIOD=  0.3978E-01  PTS/CYC =  80.    
+
+ *** LOAD STEP     2   SUBSTEP    58  COMPLETED.    CUM ITER =     60
+ *** TIME =  0.300000E-01     TIME INC =  0.500000E-03  OLD TRIANG MATRIX
+ *** RESPONSE FREQ =  28.05       PERIOD=  0.3565E-01  PTS/CYC =  71.    
+
+ *** LOAD STEP     2   SUBSTEP    59  COMPLETED.    CUM ITER =     61
+ *** TIME =  0.305000E-01     TIME INC =  0.500000E-03  OLD TRIANG MATRIX
+ *** RESPONSE FREQ =  32.68       PERIOD=  0.3060E-01  PTS/CYC =  61.    
+
+ *** LOAD STEP     2   SUBSTEP    60  COMPLETED.    CUM ITER =     62
+ *** TIME =  0.310000E-01     TIME INC =  0.500000E-03  OLD TRIANG MATRIX
+ *** RESPONSE FREQ =  33.26       PERIOD=  0.3007E-01  PTS/CYC =  60.    
+
+ *** LOAD STEP     2   SUBSTEP    61  COMPLETED.    CUM ITER =     63
+ *** TIME =  0.315000E-01     TIME INC =  0.500000E-03  OLD TRIANG MATRIX
+ *** RESPONSE FREQ =  30.46       PERIOD=  0.3283E-01  PTS/CYC =  66.    
+
+ *** LOAD STEP     2   SUBSTEP    62  COMPLETED.    CUM ITER =     64
+ *** TIME =  0.320000E-01     TIME INC =  0.500000E-03  OLD TRIANG MATRIX
+ *** RESPONSE FREQ =  29.57       PERIOD=  0.3382E-01  PTS/CYC =  68.    
+
+ *** LOAD STEP     2   SUBSTEP    63  COMPLETED.    CUM ITER =     65
+ *** TIME =  0.325000E-01     TIME INC =  0.500000E-03  OLD TRIANG MATRIX
+ *** RESPONSE FREQ =  32.51       PERIOD=  0.3076E-01  PTS/CYC =  62.    
+
+ *** LOAD STEP     2   SUBSTEP    64  COMPLETED.    CUM ITER =     66
+ *** TIME =  0.330000E-01     TIME INC =  0.500000E-03  OLD TRIANG MATRIX
+ *** RESPONSE FREQ =  34.84       PERIOD=  0.2870E-01  PTS/CYC =  57.    
+
+ *** LOAD STEP     2   SUBSTEP    65  COMPLETED.    CUM ITER =     67
+ *** TIME =  0.335000E-01     TIME INC =  0.500000E-03  OLD TRIANG MATRIX
+ *** RESPONSE FREQ =  32.92       PERIOD=  0.3038E-01  PTS/CYC =  61.    
+
+ *** LOAD STEP     2   SUBSTEP    66  COMPLETED.    CUM ITER =     68
+ *** TIME =  0.340000E-01     TIME INC =  0.500000E-03  OLD TRIANG MATRIX
+ *** RESPONSE FREQ =  27.50       PERIOD=  0.3636E-01  PTS/CYC =  73.    
+
+ *** LOAD STEP     2   SUBSTEP    67  COMPLETED.    CUM ITER =     69
+ *** TIME =  0.345000E-01     TIME INC =  0.500000E-03  OLD TRIANG MATRIX
+ *** RESPONSE FREQ =  23.83       PERIOD=  0.4196E-01  PTS/CYC =  84.    
+
+ *** LOAD STEP     2   SUBSTEP    68  COMPLETED.    CUM ITER =     70
+ *** TIME =  0.350000E-01     TIME INC =  0.500000E-03  OLD TRIANG MATRIX
+ *** RESPONSE FREQ =  25.41       PERIOD=  0.3935E-01  PTS/CYC =  79.    
+
+ *** LOAD STEP     2   SUBSTEP    69  COMPLETED.    CUM ITER =     71
+ *** TIME =  0.355000E-01     TIME INC =  0.500000E-03  OLD TRIANG MATRIX
+ *** RESPONSE FREQ =  27.49       PERIOD=  0.3638E-01  PTS/CYC =  73.    
+
+ *** LOAD STEP     2   SUBSTEP    70  COMPLETED.    CUM ITER =     72
+ *** TIME =  0.360000E-01     TIME INC =  0.500000E-03  OLD TRIANG MATRIX
+ *** RESPONSE FREQ =  26.25       PERIOD=  0.3810E-01  PTS/CYC =  76.    
+
+ *** LOAD STEP     2   SUBSTEP    71  COMPLETED.    CUM ITER =     73
+ *** TIME =  0.365000E-01     TIME INC =  0.500000E-03  OLD TRIANG MATRIX
+ *** RESPONSE FREQ =  23.28       PERIOD=  0.4295E-01  PTS/CYC =  86.    
+
+ *** LOAD STEP     2   SUBSTEP    72  COMPLETED.    CUM ITER =     74
+ *** TIME =  0.370000E-01     TIME INC =  0.500000E-03  OLD TRIANG MATRIX
+ *** RESPONSE FREQ =  22.73       PERIOD=  0.4399E-01  PTS/CYC =  88.    
+
+ *** LOAD STEP     2   SUBSTEP    73  COMPLETED.    CUM ITER =     75
+ *** TIME =  0.375000E-01     TIME INC =  0.500000E-03  OLD TRIANG MATRIX
+ *** RESPONSE FREQ =  24.92       PERIOD=  0.4013E-01  PTS/CYC =  80.    
+
+ *** LOAD STEP     2   SUBSTEP    74  COMPLETED.    CUM ITER =     76
+ *** TIME =  0.380000E-01     TIME INC =  0.500000E-03  OLD TRIANG MATRIX
+ *** RESPONSE FREQ =  26.41       PERIOD=  0.3786E-01  PTS/CYC =  76.    
+
+ *** LOAD STEP     2   SUBSTEP    75  COMPLETED.    CUM ITER =     77
+ *** TIME =  0.385000E-01     TIME INC =  0.500000E-03  OLD TRIANG MATRIX
+ *** RESPONSE FREQ =  26.02       PERIOD=  0.3843E-01  PTS/CYC =  77.    
+
+ *** LOAD STEP     2   SUBSTEP    76  COMPLETED.    CUM ITER =     78
+ *** TIME =  0.390000E-01     TIME INC =  0.500000E-03  OLD TRIANG MATRIX
+ *** RESPONSE FREQ =  26.08       PERIOD=  0.3835E-01  PTS/CYC =  77.    
+
+ *** LOAD STEP     2   SUBSTEP    77  COMPLETED.    CUM ITER =     79
+ *** TIME =  0.395000E-01     TIME INC =  0.500000E-03  OLD TRIANG MATRIX
+ *** RESPONSE FREQ =  28.21       PERIOD=  0.3545E-01  PTS/CYC =  71.    
+
+ *** LOAD STEP     2   SUBSTEP    78  COMPLETED.    CUM ITER =     80
+ *** TIME =  0.400000E-01     TIME INC =  0.500000E-03  OLD TRIANG MATRIX
+ *** RESPONSE FREQ =  30.26       PERIOD=  0.3305E-01  PTS/CYC =  66.    
+
+ *** LOAD STEP     2   SUBSTEP    79  COMPLETED.    CUM ITER =     81
+ *** TIME =  0.405000E-01     TIME INC =  0.500000E-03  OLD TRIANG MATRIX
+ *** RESPONSE FREQ =  30.31       PERIOD=  0.3299E-01  PTS/CYC =  66.    
+
+ *** LOAD STEP     2   SUBSTEP    80  COMPLETED.    CUM ITER =     82
+ *** TIME =  0.410000E-01     TIME INC =  0.500000E-03  OLD TRIANG MATRIX
+ *** RESPONSE FREQ =  29.25       PERIOD=  0.3418E-01  PTS/CYC =  68.    
+
+ *** LOAD STEP     2   SUBSTEP    81  COMPLETED.    CUM ITER =     83
+ *** TIME =  0.415000E-01     TIME INC =  0.500000E-03  OLD TRIANG MATRIX
+ *** RESPONSE FREQ =  29.09       PERIOD=  0.3438E-01  PTS/CYC =  69.    
+
+ *** LOAD STEP     2   SUBSTEP    82  COMPLETED.    CUM ITER =     84
+ *** TIME =  0.420000E-01     TIME INC =  0.500000E-03  OLD TRIANG MATRIX
+ *** RESPONSE FREQ =  30.13       PERIOD=  0.3319E-01  PTS/CYC =  66.    
+
+ *** LOAD STEP     2   SUBSTEP    83  COMPLETED.    CUM ITER =     85
+ *** TIME =  0.425000E-01     TIME INC =  0.500000E-03  OLD TRIANG MATRIX
+ *** RESPONSE FREQ =  30.52       PERIOD=  0.3277E-01  PTS/CYC =  66.    
+
+ *** LOAD STEP     2   SUBSTEP    84  COMPLETED.    CUM ITER =     86
+ *** TIME =  0.430000E-01     TIME INC =  0.500000E-03  OLD TRIANG MATRIX
+ *** RESPONSE FREQ =  28.58       PERIOD=  0.3499E-01  PTS/CYC =  70.    
+
+ *** LOAD STEP     2   SUBSTEP    85  COMPLETED.    CUM ITER =     87
+ *** TIME =  0.435000E-01     TIME INC =  0.500000E-03  OLD TRIANG MATRIX
+ *** RESPONSE FREQ =  24.66       PERIOD=  0.4056E-01  PTS/CYC =  81.    
+
+ *** LOAD STEP     2   SUBSTEP    86  COMPLETED.    CUM ITER =     88
+ *** TIME =  0.440000E-01     TIME INC =  0.500000E-03  OLD TRIANG MATRIX
+ *** RESPONSE FREQ =  21.08       PERIOD=  0.4744E-01  PTS/CYC =  95.    
+
+ *** LOAD STEP     2   SUBSTEP    87  COMPLETED.    CUM ITER =     89
+ *** TIME =  0.445000E-01     TIME INC =  0.500000E-03  OLD TRIANG MATRIX
+ *** RESPONSE FREQ =  19.72       PERIOD=  0.5071E-01  PTS/CYC = 0.10E+03
+
+ *** LOAD STEP     2   SUBSTEP    88  COMPLETED.    CUM ITER =     90
+ *** TIME =  0.450000E-01     TIME INC =  0.500000E-03  OLD TRIANG MATRIX
+ *** RESPONSE FREQ =  19.96       PERIOD=  0.5010E-01  PTS/CYC = 0.10E+03
+
+ *** LOAD STEP     2   SUBSTEP    89  COMPLETED.    CUM ITER =     91
+ *** TIME =  0.455000E-01     TIME INC =  0.500000E-03  OLD TRIANG MATRIX
+ *** RESPONSE FREQ =  20.80       PERIOD=  0.4808E-01  PTS/CYC =  96.    
+
+ *** LOAD STEP     2   SUBSTEP    90  COMPLETED.    CUM ITER =     92
+ *** TIME =  0.460000E-01     TIME INC =  0.500000E-03  OLD TRIANG MATRIX
+ *** RESPONSE FREQ =  22.45       PERIOD=  0.4455E-01  PTS/CYC =  89.    
+
+ *** LOAD STEP     2   SUBSTEP    91  COMPLETED.    CUM ITER =     93
+ *** TIME =  0.465000E-01     TIME INC =  0.500000E-03  OLD TRIANG MATRIX
+ *** RESPONSE FREQ =  24.76       PERIOD=  0.4039E-01  PTS/CYC =  81.    
+
+ *** LOAD STEP     2   SUBSTEP    92  COMPLETED.    CUM ITER =     94
+ *** TIME =  0.470000E-01     TIME INC =  0.500000E-03  OLD TRIANG MATRIX
+ *** RESPONSE FREQ =  26.80       PERIOD=  0.3731E-01  PTS/CYC =  75.    
+
+ *** LOAD STEP     2   SUBSTEP    93  COMPLETED.    CUM ITER =     95
+ *** TIME =  0.475000E-01     TIME INC =  0.500000E-03  OLD TRIANG MATRIX
+ *** RESPONSE FREQ =  28.14       PERIOD=  0.3554E-01  PTS/CYC =  71.    
+
+ *** LOAD STEP     2   SUBSTEP    94  COMPLETED.    CUM ITER =     96
+ *** TIME =  0.480000E-01     TIME INC =  0.500000E-03  OLD TRIANG MATRIX
+ *** RESPONSE FREQ =  29.06       PERIOD=  0.3441E-01  PTS/CYC =  69.    
+
+ *** LOAD STEP     2   SUBSTEP    95  COMPLETED.    CUM ITER =     97
+ *** TIME =  0.485000E-01     TIME INC =  0.500000E-03  OLD TRIANG MATRIX
+ *** RESPONSE FREQ =  29.90       PERIOD=  0.3345E-01  PTS/CYC =  67.    
+
+ *** LOAD STEP     2   SUBSTEP    96  COMPLETED.    CUM ITER =     98
+ *** TIME =  0.490000E-01     TIME INC =  0.500000E-03  OLD TRIANG MATRIX
+ *** RESPONSE FREQ =  30.52       PERIOD=  0.3276E-01  PTS/CYC =  66.    
+
+ *** LOAD STEP     2   SUBSTEP    97  COMPLETED.    CUM ITER =     99
+ *** TIME =  0.495000E-01     TIME INC =  0.500000E-03  OLD TRIANG MATRIX
+ *** RESPONSE FREQ =  30.83       PERIOD=  0.3244E-01  PTS/CYC =  65.    
+
+ *** LOAD STEP     2   SUBSTEP    98  COMPLETED.    CUM ITER =    100
+ *** TIME =  0.500000E-01     TIME INC =  0.500000E-03  OLD TRIANG MATRIX
+ *** RESPONSE FREQ =  31.19       PERIOD=  0.3206E-01  PTS/CYC =  64.    
+
+ *** LOAD STEP     2   SUBSTEP    99  COMPLETED.    CUM ITER =    101
+ *** TIME =  0.505000E-01     TIME INC =  0.500000E-03  OLD TRIANG MATRIX
+ *** RESPONSE FREQ =  31.94       PERIOD=  0.3131E-01  PTS/CYC =  63.    
+
+ *** LOAD STEP     2   SUBSTEP   100  COMPLETED.    CUM ITER =    102
+ *** TIME =  0.510000E-01     TIME INC =  0.500000E-03  OLD TRIANG MATRIX
+ *** RESPONSE FREQ =  32.72       PERIOD=  0.3056E-01  PTS/CYC =  61.    
+
+ *** LOAD STEP     2   SUBSTEP   101  COMPLETED.    CUM ITER =    103
+ *** TIME =  0.515000E-01     TIME INC =  0.500000E-03  OLD TRIANG MATRIX
+ *** RESPONSE FREQ =  32.63       PERIOD=  0.3065E-01  PTS/CYC =  61.    
+
+ *** LOAD STEP     2   SUBSTEP   102  COMPLETED.    CUM ITER =    104
+ *** TIME =  0.520000E-01     TIME INC =  0.500000E-03  OLD TRIANG MATRIX
+ *** RESPONSE FREQ =  30.88       PERIOD=  0.3238E-01  PTS/CYC =  65.    
+
+ *** LOAD STEP     2   SUBSTEP   103  COMPLETED.    CUM ITER =    105
+ *** TIME =  0.525000E-01     TIME INC =  0.500000E-03  OLD TRIANG MATRIX
+ *** RESPONSE FREQ =  27.81       PERIOD=  0.3596E-01  PTS/CYC =  72.    
+
+ *** LOAD STEP     2   SUBSTEP   104  COMPLETED.    CUM ITER =    106
+ *** TIME =  0.530000E-01     TIME INC =  0.500000E-03  OLD TRIANG MATRIX
+ *** RESPONSE FREQ =  24.90       PERIOD=  0.4016E-01  PTS/CYC =  80.    
+
+ *** LOAD STEP     2   SUBSTEP   105  COMPLETED.    CUM ITER =    107
+ *** TIME =  0.535000E-01     TIME INC =  0.500000E-03  OLD TRIANG MATRIX
+ *** RESPONSE FREQ =  23.32       PERIOD=  0.4289E-01  PTS/CYC =  86.    
+
+ *** LOAD STEP     2   SUBSTEP   106  COMPLETED.    CUM ITER =    108
+ *** TIME =  0.540000E-01     TIME INC =  0.500000E-03  OLD TRIANG MATRIX
+ *** RESPONSE FREQ =  22.58       PERIOD=  0.4428E-01  PTS/CYC =  89.    
+
+ *** LOAD STEP     2   SUBSTEP   107  COMPLETED.    CUM ITER =    109
+ *** TIME =  0.545000E-01     TIME INC =  0.500000E-03  OLD TRIANG MATRIX
+ *** RESPONSE FREQ =  21.94       PERIOD=  0.4557E-01  PTS/CYC =  91.    
+
+ *** LOAD STEP     2   SUBSTEP   108  COMPLETED.    CUM ITER =    110
+ *** TIME =  0.550000E-01     TIME INC =  0.500000E-03  OLD TRIANG MATRIX
+ *** RESPONSE FREQ =  22.33       PERIOD=  0.4478E-01  PTS/CYC =  90.    
+
+ *** LOAD STEP     2   SUBSTEP   109  COMPLETED.    CUM ITER =    111
+ *** TIME =  0.555000E-01     TIME INC =  0.500000E-03  OLD TRIANG MATRIX
+ *** RESPONSE FREQ =  25.17       PERIOD=  0.3973E-01  PTS/CYC =  79.    
+
+ *** LOAD STEP     2   SUBSTEP   110  COMPLETED.    CUM ITER =    112
+ *** TIME =  0.560000E-01     TIME INC =  0.500000E-03  OLD TRIANG MATRIX
+ *** RESPONSE FREQ =  29.54       PERIOD=  0.3385E-01  PTS/CYC =  68.    
+
+ *** LOAD STEP     2   SUBSTEP   111  COMPLETED.    CUM ITER =    113
+ *** TIME =  0.565000E-01     TIME INC =  0.500000E-03  OLD TRIANG MATRIX
+ *** RESPONSE FREQ =  33.32       PERIOD=  0.3001E-01  PTS/CYC =  60.    
+
+ *** LOAD STEP     2   SUBSTEP   112  COMPLETED.    CUM ITER =    114
+ *** TIME =  0.570000E-01     TIME INC =  0.500000E-03  OLD TRIANG MATRIX
+ *** RESPONSE FREQ =  35.51       PERIOD=  0.2816E-01  PTS/CYC =  56.    
+
+ *** LOAD STEP     2   SUBSTEP   113  COMPLETED.    CUM ITER =    115
+ *** TIME =  0.575000E-01     TIME INC =  0.500000E-03  OLD TRIANG MATRIX
+ *** RESPONSE FREQ =  36.48       PERIOD=  0.2741E-01  PTS/CYC =  55.    
+
+ *** LOAD STEP     2   SUBSTEP   114  COMPLETED.    CUM ITER =    116
+ *** TIME =  0.580000E-01     TIME INC =  0.500000E-03  OLD TRIANG MATRIX
+ *** RESPONSE FREQ =  36.86       PERIOD=  0.2713E-01  PTS/CYC =  54.    
+
+ *** LOAD STEP     2   SUBSTEP   115  COMPLETED.    CUM ITER =    117
+ *** TIME =  0.585000E-01     TIME INC =  0.500000E-03  OLD TRIANG MATRIX
+ *** RESPONSE FREQ =  36.69       PERIOD=  0.2725E-01  PTS/CYC =  55.    
+
+ *** LOAD STEP     2   SUBSTEP   116  COMPLETED.    CUM ITER =    118
+ *** TIME =  0.590000E-01     TIME INC =  0.500000E-03  OLD TRIANG MATRIX
+ *** RESPONSE FREQ =  35.73       PERIOD=  0.2799E-01  PTS/CYC =  56.    
+
+ *** LOAD STEP     2   SUBSTEP   117  COMPLETED.    CUM ITER =    119
+ *** TIME =  0.595000E-01     TIME INC =  0.500000E-03  OLD TRIANG MATRIX
+ *** RESPONSE FREQ =  34.49       PERIOD=  0.2899E-01  PTS/CYC =  58.    
+
+ *** LOAD STEP     2   SUBSTEP   118  COMPLETED.    CUM ITER =    120
+ *** TIME =  0.600000E-01     TIME INC =  0.500000E-03  OLD TRIANG MATRIX
+ *** RESPONSE FREQ =  34.27       PERIOD=  0.2918E-01  PTS/CYC =  58.    
+
+ *** LOAD STEP     2   SUBSTEP   119  COMPLETED.    CUM ITER =    121
+ *** TIME =  0.605000E-01     TIME INC =  0.500000E-03  OLD TRIANG MATRIX
+ *** RESPONSE FREQ =  35.40       PERIOD=  0.2825E-01  PTS/CYC =  56.    
+
+ *** LOAD STEP     2   SUBSTEP   120  COMPLETED.    CUM ITER =    122
+ *** TIME =  0.610000E-01     TIME INC =  0.500000E-03  OLD TRIANG MATRIX
+ *** RESPONSE FREQ =  36.31       PERIOD=  0.2754E-01  PTS/CYC =  55.    
+
+ *** LOAD STEP     2   SUBSTEP   121  COMPLETED.    CUM ITER =    123
+ *** TIME =  0.615000E-01     TIME INC =  0.500000E-03  OLD TRIANG MATRIX
+ *** RESPONSE FREQ =  35.15       PERIOD=  0.2845E-01  PTS/CYC =  57.    
+
+ *** LOAD STEP     2   SUBSTEP   122  COMPLETED.    CUM ITER =    124
+ *** TIME =  0.620000E-01     TIME INC =  0.500000E-03  OLD TRIANG MATRIX
+ *** RESPONSE FREQ =  31.90       PERIOD=  0.3135E-01  PTS/CYC =  63.    
+
+ *** LOAD STEP     2   SUBSTEP   123  COMPLETED.    CUM ITER =    125
+ *** TIME =  0.625000E-01     TIME INC =  0.500000E-03  OLD TRIANG MATRIX
+ *** RESPONSE FREQ =  28.82       PERIOD=  0.3470E-01  PTS/CYC =  69.    
+
+ *** LOAD STEP     2   SUBSTEP   124  COMPLETED.    CUM ITER =    126
+ *** TIME =  0.630000E-01     TIME INC =  0.500000E-03  OLD TRIANG MATRIX
+ *** RESPONSE FREQ =  28.20       PERIOD=  0.3545E-01  PTS/CYC =  71.    
+
+ *** LOAD STEP     2   SUBSTEP   125  COMPLETED.    CUM ITER =    127
+ *** TIME =  0.635000E-01     TIME INC =  0.500000E-03  OLD TRIANG MATRIX
+ *** RESPONSE FREQ =  29.13       PERIOD=  0.3433E-01  PTS/CYC =  69.    
+
+ *** LOAD STEP     2   SUBSTEP   126  COMPLETED.    CUM ITER =    128
+ *** TIME =  0.640000E-01     TIME INC =  0.500000E-03  OLD TRIANG MATRIX
+ *** RESPONSE FREQ =  29.77       PERIOD=  0.3359E-01  PTS/CYC =  67.    
+
+ *** LOAD STEP     2   SUBSTEP   127  COMPLETED.    CUM ITER =    129
+ *** TIME =  0.645000E-01     TIME INC =  0.500000E-03  OLD TRIANG MATRIX
+ *** RESPONSE FREQ =  30.75       PERIOD=  0.3252E-01  PTS/CYC =  65.    
+
+ *** LOAD STEP     2   SUBSTEP   128  COMPLETED.    CUM ITER =    130
+ *** TIME =  0.650000E-01     TIME INC =  0.500000E-03  OLD TRIANG MATRIX
+ *** RESPONSE FREQ =  33.63       PERIOD=  0.2974E-01  PTS/CYC =  59.    
+
+ *** LOAD STEP     2   SUBSTEP   129  COMPLETED.    CUM ITER =    131
+ *** TIME =  0.655000E-01     TIME INC =  0.500000E-03  OLD TRIANG MATRIX
+ *** RESPONSE FREQ =  37.60       PERIOD=  0.2660E-01  PTS/CYC =  53.    
+
+ *** LOAD STEP     2   SUBSTEP   130  COMPLETED.    CUM ITER =    132
+ *** TIME =  0.660000E-01     TIME INC =  0.500000E-03  OLD TRIANG MATRIX
+ *** RESPONSE FREQ =  40.66       PERIOD=  0.2459E-01  PTS/CYC =  49.    
+
+ *** LOAD STEP     2   SUBSTEP   131  COMPLETED.    CUM ITER =    133
+ *** TIME =  0.665000E-01     TIME INC =  0.500000E-03  OLD TRIANG MATRIX
+ *** RESPONSE FREQ =  41.94       PERIOD=  0.2384E-01  PTS/CYC =  48.    
+
+ *** LOAD STEP     2   SUBSTEP   132  COMPLETED.    CUM ITER =    134
+ *** TIME =  0.670000E-01     TIME INC =  0.500000E-03  OLD TRIANG MATRIX
+ *** RESPONSE FREQ =  41.98       PERIOD=  0.2382E-01  PTS/CYC =  48.    
+
+ *** LOAD STEP     2   SUBSTEP   133  COMPLETED.    CUM ITER =    135
+ *** TIME =  0.675000E-01     TIME INC =  0.500000E-03  OLD TRIANG MATRIX
+ *** RESPONSE FREQ =  41.73       PERIOD=  0.2397E-01  PTS/CYC =  48.    
+
+ *** LOAD STEP     2   SUBSTEP   134  COMPLETED.    CUM ITER =    136
+ *** TIME =  0.680000E-01     TIME INC =  0.500000E-03  OLD TRIANG MATRIX
+ *** RESPONSE FREQ =  41.37       PERIOD=  0.2417E-01  PTS/CYC =  48.    
+
+ *** LOAD STEP     2   SUBSTEP   135  COMPLETED.    CUM ITER =    137
+ *** TIME =  0.685000E-01     TIME INC =  0.500000E-03  OLD TRIANG MATRIX
+ *** RESPONSE FREQ =  40.38       PERIOD=  0.2477E-01  PTS/CYC =  50.    
+
+ *** LOAD STEP     2   SUBSTEP   136  COMPLETED.    CUM ITER =    138
+ *** TIME =  0.690000E-01     TIME INC =  0.500000E-03  OLD TRIANG MATRIX
+ *** RESPONSE FREQ =  38.45       PERIOD=  0.2601E-01  PTS/CYC =  52.    
+
+ *** LOAD STEP     2   SUBSTEP   137  COMPLETED.    CUM ITER =    139
+ *** TIME =  0.695000E-01     TIME INC =  0.500000E-03  OLD TRIANG MATRIX
+ *** RESPONSE FREQ =  36.19       PERIOD=  0.2763E-01  PTS/CYC =  55.    
+
+ *** LOAD STEP     2   SUBSTEP   138  COMPLETED.    CUM ITER =    140
+ *** TIME =  0.700000E-01     TIME INC =  0.500000E-03  OLD TRIANG MATRIX
+ *** RESPONSE FREQ =  34.42       PERIOD=  0.2905E-01  PTS/CYC =  58.    
+
+ *** LOAD STEP     2   SUBSTEP   139  COMPLETED.    CUM ITER =    141
+ *** TIME =  0.705000E-01     TIME INC =  0.500000E-03  OLD TRIANG MATRIX
+ *** RESPONSE FREQ =  33.05       PERIOD=  0.3026E-01  PTS/CYC =  61.    
+
+ *** LOAD STEP     2   SUBSTEP   140  COMPLETED.    CUM ITER =    142
+ *** TIME =  0.710000E-01     TIME INC =  0.500000E-03  OLD TRIANG MATRIX
+ *** RESPONSE FREQ =  31.55       PERIOD=  0.3170E-01  PTS/CYC =  63.    
+
+ *** LOAD STEP     2   SUBSTEP   141  COMPLETED.    CUM ITER =    143
+ *** TIME =  0.715000E-01     TIME INC =  0.500000E-03  OLD TRIANG MATRIX
+ *** RESPONSE FREQ =  30.28       PERIOD=  0.3302E-01  PTS/CYC =  66.    
+
+ *** LOAD STEP     2   SUBSTEP   142  COMPLETED.    CUM ITER =    144
+ *** TIME =  0.720000E-01     TIME INC =  0.500000E-03  OLD TRIANG MATRIX
+ *** RESPONSE FREQ =  30.41       PERIOD=  0.3288E-01  PTS/CYC =  66.    
+
+ *** LOAD STEP     2   SUBSTEP   143  COMPLETED.    CUM ITER =    145
+ *** TIME =  0.725000E-01     TIME INC =  0.500000E-03  OLD TRIANG MATRIX
+ *** RESPONSE FREQ =  31.57       PERIOD=  0.3168E-01  PTS/CYC =  63.    
+
+ *** LOAD STEP     2   SUBSTEP   144  COMPLETED.    CUM ITER =    146
+ *** TIME =  0.730000E-01     TIME INC =  0.500000E-03  OLD TRIANG MATRIX
+ *** RESPONSE FREQ =  32.26       PERIOD=  0.3100E-01  PTS/CYC =  62.    
+
+ *** LOAD STEP     2   SUBSTEP   145  COMPLETED.    CUM ITER =    147
+ *** TIME =  0.735000E-01     TIME INC =  0.500000E-03  OLD TRIANG MATRIX
+ *** RESPONSE FREQ =  32.40       PERIOD=  0.3087E-01  PTS/CYC =  62.    
+
+ *** LOAD STEP     2   SUBSTEP   146  COMPLETED.    CUM ITER =    148
+ *** TIME =  0.740000E-01     TIME INC =  0.500000E-03  OLD TRIANG MATRIX
+ *** RESPONSE FREQ =  33.20       PERIOD=  0.3012E-01  PTS/CYC =  60.    
+
+ *** LOAD STEP     2   SUBSTEP   147  COMPLETED.    CUM ITER =    149
+ *** TIME =  0.745000E-01     TIME INC =  0.500000E-03  OLD TRIANG MATRIX
+ *** RESPONSE FREQ =  35.25       PERIOD=  0.2837E-01  PTS/CYC =  57.    
+
+ *** LOAD STEP     2   SUBSTEP   148  COMPLETED.    CUM ITER =    150
+ *** TIME =  0.750000E-01     TIME INC =  0.500000E-03  OLD TRIANG MATRIX
+ *** RESPONSE FREQ =  37.65       PERIOD=  0.2656E-01  PTS/CYC =  53.    
+
+ *** LOAD STEP     2   SUBSTEP   149  COMPLETED.    CUM ITER =    151
+ *** TIME =  0.755000E-01     TIME INC =  0.500000E-03  OLD TRIANG MATRIX
+ *** RESPONSE FREQ =  39.29       PERIOD=  0.2545E-01  PTS/CYC =  51.    
+
+ *** LOAD STEP     2   SUBSTEP   150  COMPLETED.    CUM ITER =    152
+ *** TIME =  0.760000E-01     TIME INC =  0.500000E-03  OLD TRIANG MATRIX
+ *** RESPONSE FREQ =  39.71       PERIOD=  0.2518E-01  PTS/CYC =  50.    
+
+ *** LOAD STEP     2   SUBSTEP   151  COMPLETED.    CUM ITER =    153
+ *** TIME =  0.765000E-01     TIME INC =  0.500000E-03  OLD TRIANG MATRIX
+ *** RESPONSE FREQ =  39.01       PERIOD=  0.2563E-01  PTS/CYC =  51.    
+
+ *** LOAD STEP     2   SUBSTEP   152  COMPLETED.    CUM ITER =    154
+ *** TIME =  0.770000E-01     TIME INC =  0.500000E-03  OLD TRIANG MATRIX
+ *** RESPONSE FREQ =  37.51       PERIOD=  0.2666E-01  PTS/CYC =  53.    
+
+ *** LOAD STEP     2   SUBSTEP   153  COMPLETED.    CUM ITER =    155
+ *** TIME =  0.775000E-01     TIME INC =  0.500000E-03  OLD TRIANG MATRIX
+ *** RESPONSE FREQ =  35.45       PERIOD=  0.2821E-01  PTS/CYC =  56.    
+
+ *** LOAD STEP     2   SUBSTEP   154  COMPLETED.    CUM ITER =    156
+ *** TIME =  0.780000E-01     TIME INC =  0.500000E-03  OLD TRIANG MATRIX
+ *** RESPONSE FREQ =  33.03       PERIOD=  0.3027E-01  PTS/CYC =  61.    
+
+ *** LOAD STEP     2   SUBSTEP   155  COMPLETED.    CUM ITER =    157
+ *** TIME =  0.785000E-01     TIME INC =  0.500000E-03  OLD TRIANG MATRIX
+ *** RESPONSE FREQ =  30.48       PERIOD=  0.3281E-01  PTS/CYC =  66.    
+
+ *** LOAD STEP     2   SUBSTEP   156  COMPLETED.    CUM ITER =    158
+ *** TIME =  0.790000E-01     TIME INC =  0.500000E-03  OLD TRIANG MATRIX
+ *** RESPONSE FREQ =  27.97       PERIOD=  0.3576E-01  PTS/CYC =  72.    
+
+ *** LOAD STEP     2   SUBSTEP   157  COMPLETED.    CUM ITER =    159
+ *** TIME =  0.795000E-01     TIME INC =  0.500000E-03  OLD TRIANG MATRIX
+ *** RESPONSE FREQ =  25.57       PERIOD=  0.3911E-01  PTS/CYC =  78.    
+
+ *** LOAD STEP     2   SUBSTEP   158  COMPLETED.    CUM ITER =    160
+ *** TIME =  0.800000E-01     TIME INC =  0.500000E-03  OLD TRIANG MATRIX
+ *** RESPONSE FREQ =  23.51       PERIOD=  0.4253E-01  PTS/CYC =  85.    
+
+ *** LOAD STEP     2   SUBSTEP   159  COMPLETED.    CUM ITER =    161
+ *** TIME =  0.805000E-01     TIME INC =  0.500000E-03  OLD TRIANG MATRIX
+ *** RESPONSE FREQ =  22.41       PERIOD=  0.4462E-01  PTS/CYC =  89.    
+
+ *** LOAD STEP     2   SUBSTEP   160  COMPLETED.    CUM ITER =    162
+ *** TIME =  0.810000E-01     TIME INC =  0.500000E-03  OLD TRIANG MATRIX
+ *** RESPONSE FREQ =  22.80       PERIOD=  0.4385E-01  PTS/CYC =  88.    
+
+ *** LOAD STEP     2   SUBSTEP   161  COMPLETED.    CUM ITER =    163
+ *** TIME =  0.815000E-01     TIME INC =  0.500000E-03  OLD TRIANG MATRIX
+ *** RESPONSE FREQ =  24.27       PERIOD=  0.4120E-01  PTS/CYC =  82.    
+
+ *** LOAD STEP     2   SUBSTEP   162  COMPLETED.    CUM ITER =    164
+ *** TIME =  0.820000E-01     TIME INC =  0.500000E-03  OLD TRIANG MATRIX
+ *** RESPONSE FREQ =  25.90       PERIOD=  0.3861E-01  PTS/CYC =  77.    
+
+ *** LOAD STEP     2   SUBSTEP   163  COMPLETED.    CUM ITER =    165
+ *** TIME =  0.825000E-01     TIME INC =  0.500000E-03  OLD TRIANG MATRIX
+ *** RESPONSE FREQ =  27.19       PERIOD=  0.3678E-01  PTS/CYC =  74.    
+
+ *** LOAD STEP     2   SUBSTEP   164  COMPLETED.    CUM ITER =    166
+ *** TIME =  0.830000E-01     TIME INC =  0.500000E-03  OLD TRIANG MATRIX
+ *** RESPONSE FREQ =  28.21       PERIOD=  0.3544E-01  PTS/CYC =  71.    
+
+ *** LOAD STEP     2   SUBSTEP   165  COMPLETED.    CUM ITER =    167
+ *** TIME =  0.835000E-01     TIME INC =  0.500000E-03  OLD TRIANG MATRIX
+ *** RESPONSE FREQ =  29.15       PERIOD=  0.3430E-01  PTS/CYC =  69.    
+
+ *** LOAD STEP     2   SUBSTEP   166  COMPLETED.    CUM ITER =    168
+ *** TIME =  0.840000E-01     TIME INC =  0.500000E-03  OLD TRIANG MATRIX
+ *** RESPONSE FREQ =  30.00       PERIOD=  0.3333E-01  PTS/CYC =  67.    
+
+ *** LOAD STEP     2   SUBSTEP   167  COMPLETED.    CUM ITER =    169
+ *** TIME =  0.845000E-01     TIME INC =  0.500000E-03  OLD TRIANG MATRIX
+ *** RESPONSE FREQ =  30.50       PERIOD=  0.3279E-01  PTS/CYC =  66.    
+
+ *** LOAD STEP     2   SUBSTEP   168  COMPLETED.    CUM ITER =    170
+ *** TIME =  0.850000E-01     TIME INC =  0.500000E-03  OLD TRIANG MATRIX
+ *** RESPONSE FREQ =  30.49       PERIOD=  0.3279E-01  PTS/CYC =  66.    
+
+ *** LOAD STEP     2   SUBSTEP   169  COMPLETED.    CUM ITER =    171
+ *** TIME =  0.855000E-01     TIME INC =  0.500000E-03  OLD TRIANG MATRIX
+ *** RESPONSE FREQ =  30.01       PERIOD=  0.3333E-01  PTS/CYC =  67.    
+
+ *** LOAD STEP     2   SUBSTEP   170  COMPLETED.    CUM ITER =    172
+ *** TIME =  0.860000E-01     TIME INC =  0.500000E-03  OLD TRIANG MATRIX
+ *** RESPONSE FREQ =  29.12       PERIOD=  0.3434E-01  PTS/CYC =  69.    
+
+ *** LOAD STEP     2   SUBSTEP   171  COMPLETED.    CUM ITER =    173
+ *** TIME =  0.865000E-01     TIME INC =  0.500000E-03  OLD TRIANG MATRIX
+ *** RESPONSE FREQ =  27.80       PERIOD=  0.3597E-01  PTS/CYC =  72.    
+
+ *** LOAD STEP     2   SUBSTEP   172  COMPLETED.    CUM ITER =    174
+ *** TIME =  0.870000E-01     TIME INC =  0.500000E-03  OLD TRIANG MATRIX
+ *** RESPONSE FREQ =  25.90       PERIOD=  0.3861E-01  PTS/CYC =  77.    
+
+ *** LOAD STEP     2   SUBSTEP   173  COMPLETED.    CUM ITER =    175
+ *** TIME =  0.875000E-01     TIME INC =  0.500000E-03  OLD TRIANG MATRIX
+ *** RESPONSE FREQ =  23.41       PERIOD=  0.4271E-01  PTS/CYC =  85.    
+
+ *** LOAD STEP     2   SUBSTEP   174  COMPLETED.    CUM ITER =    176
+ *** TIME =  0.880000E-01     TIME INC =  0.500000E-03  OLD TRIANG MATRIX
+ *** RESPONSE FREQ =  20.66       PERIOD=  0.4841E-01  PTS/CYC =  97.    
+
+ *** LOAD STEP     2   SUBSTEP   175  COMPLETED.    CUM ITER =    177
+ *** TIME =  0.885000E-01     TIME INC =  0.500000E-03  OLD TRIANG MATRIX
+ *** RESPONSE FREQ =  18.29       PERIOD=  0.5469E-01  PTS/CYC = 0.11E+03
+
+ *** LOAD STEP     2   SUBSTEP   176  COMPLETED.    CUM ITER =    178
+ *** TIME =  0.890000E-01     TIME INC =  0.500000E-03  OLD TRIANG MATRIX
+ *** RESPONSE FREQ =  16.93       PERIOD=  0.5906E-01  PTS/CYC = 0.12E+03
+
+ *** LOAD STEP     2   SUBSTEP   177  COMPLETED.    CUM ITER =    179
+ *** TIME =  0.895000E-01     TIME INC =  0.500000E-03  OLD TRIANG MATRIX
+ *** RESPONSE FREQ =  16.88       PERIOD=  0.5926E-01  PTS/CYC = 0.12E+03
+
+ *** LOAD STEP     2   SUBSTEP   178  COMPLETED.    CUM ITER =    180
+ *** TIME =  0.900000E-01     TIME INC =  0.500000E-03  OLD TRIANG MATRIX
+ *** RESPONSE FREQ =  17.95       PERIOD=  0.5572E-01  PTS/CYC = 0.11E+03
+
+ *** LOAD STEP     2   SUBSTEP   179  COMPLETED.    CUM ITER =    181
+ *** TIME =  0.905000E-01     TIME INC =  0.500000E-03  OLD TRIANG MATRIX
+ *** RESPONSE FREQ =  19.65       PERIOD=  0.5089E-01  PTS/CYC = 0.10E+03
+
+ *** LOAD STEP     2   SUBSTEP   180  COMPLETED.    CUM ITER =    182
+ *** TIME =  0.910000E-01     TIME INC =  0.500000E-03  OLD TRIANG MATRIX
+ *** RESPONSE FREQ =  21.42       PERIOD=  0.4669E-01  PTS/CYC =  93.    
+
+ *** LOAD STEP     2   SUBSTEP   181  COMPLETED.    CUM ITER =    183
+ *** TIME =  0.915000E-01     TIME INC =  0.500000E-03  OLD TRIANG MATRIX
+ *** RESPONSE FREQ =  22.89       PERIOD=  0.4370E-01  PTS/CYC =  87.    
+
+ *** LOAD STEP     2   SUBSTEP   182  COMPLETED.    CUM ITER =    184
+ *** TIME =  0.920000E-01     TIME INC =  0.500000E-03  OLD TRIANG MATRIX
+ *** RESPONSE FREQ =  23.99       PERIOD=  0.4169E-01  PTS/CYC =  83.    
+
+ *** LOAD STEP     2   SUBSTEP   183  COMPLETED.    CUM ITER =    185
+ *** TIME =  0.925000E-01     TIME INC =  0.500000E-03  OLD TRIANG MATRIX
+ *** RESPONSE FREQ =  24.90       PERIOD=  0.4016E-01  PTS/CYC =  80.    
+
+ *** LOAD STEP     2   SUBSTEP   184  COMPLETED.    CUM ITER =    186
+ *** TIME =  0.930000E-01     TIME INC =  0.500000E-03  OLD TRIANG MATRIX
+ *** RESPONSE FREQ =  25.75       PERIOD=  0.3883E-01  PTS/CYC =  78.    
+
+ *** LOAD STEP     2   SUBSTEP   185  COMPLETED.    CUM ITER =    187
+ *** TIME =  0.935000E-01     TIME INC =  0.500000E-03  OLD TRIANG MATRIX
+ *** RESPONSE FREQ =  26.37       PERIOD=  0.3792E-01  PTS/CYC =  76.    
+
+ *** LOAD STEP     2   SUBSTEP   186  COMPLETED.    CUM ITER =    188
+ *** TIME =  0.940000E-01     TIME INC =  0.500000E-03  OLD TRIANG MATRIX
+ *** RESPONSE FREQ =  26.45       PERIOD=  0.3781E-01  PTS/CYC =  76.    
+
+ *** LOAD STEP     2   SUBSTEP   187  COMPLETED.    CUM ITER =    189
+ *** TIME =  0.945000E-01     TIME INC =  0.500000E-03  OLD TRIANG MATRIX
+ *** RESPONSE FREQ =  25.80       PERIOD=  0.3875E-01  PTS/CYC =  78.    
+
+ *** LOAD STEP     2   SUBSTEP   188  COMPLETED.    CUM ITER =    190
+ *** TIME =  0.950000E-01     TIME INC =  0.500000E-03  OLD TRIANG MATRIX
+ *** RESPONSE FREQ =  24.50       PERIOD=  0.4081E-01  PTS/CYC =  82.    
+
+ *** LOAD STEP     2   SUBSTEP   189  COMPLETED.    CUM ITER =    191
+ *** TIME =  0.955000E-01     TIME INC =  0.500000E-03  OLD TRIANG MATRIX
+ *** RESPONSE FREQ =  22.80       PERIOD=  0.4385E-01  PTS/CYC =  88.    
+
+ *** LOAD STEP     2   SUBSTEP   190  COMPLETED.    CUM ITER =    192
+ *** TIME =  0.960000E-01     TIME INC =  0.500000E-03  OLD TRIANG MATRIX
+ *** RESPONSE FREQ =  20.92       PERIOD=  0.4779E-01  PTS/CYC =  96.    
+
+ *** LOAD STEP     2   SUBSTEP   191  COMPLETED.    CUM ITER =    193
+ *** TIME =  0.965000E-01     TIME INC =  0.500000E-03  OLD TRIANG MATRIX
+ *** RESPONSE FREQ =  18.96       PERIOD=  0.5274E-01  PTS/CYC = 0.11E+03
+
+ *** LOAD STEP     2   SUBSTEP   192  COMPLETED.    CUM ITER =    194
+ *** TIME =  0.970000E-01     TIME INC =  0.500000E-03  OLD TRIANG MATRIX
+ *** RESPONSE FREQ =  17.06       PERIOD=  0.5863E-01  PTS/CYC = 0.12E+03
+
+ *** LOAD STEP     2   SUBSTEP   193  COMPLETED.    CUM ITER =    195
+ *** TIME =  0.975000E-01     TIME INC =  0.500000E-03  OLD TRIANG MATRIX
+ *** RESPONSE FREQ =  15.54       PERIOD=  0.6435E-01  PTS/CYC = 0.13E+03
+
+ *** LOAD STEP     2   SUBSTEP   194  COMPLETED.    CUM ITER =    196
+ *** TIME =  0.980000E-01     TIME INC =  0.500000E-03  OLD TRIANG MATRIX
+ *** RESPONSE FREQ =  14.88       PERIOD=  0.6722E-01  PTS/CYC = 0.13E+03
+
+ *** LOAD STEP     2   SUBSTEP   195  COMPLETED.    CUM ITER =    197
+ *** TIME =  0.985000E-01     TIME INC =  0.500000E-03  OLD TRIANG MATRIX
+ *** RESPONSE FREQ =  15.31       PERIOD=  0.6533E-01  PTS/CYC = 0.13E+03
+
+ *** LOAD STEP     2   SUBSTEP   196  COMPLETED.    CUM ITER =    198
+ *** TIME =  0.990000E-01     TIME INC =  0.500000E-03  OLD TRIANG MATRIX
+ *** RESPONSE FREQ =  16.60       PERIOD=  0.6026E-01  PTS/CYC = 0.12E+03
+
+ *** LOAD STEP     2   SUBSTEP   197  COMPLETED.    CUM ITER =    199
+ *** TIME =  0.995000E-01     TIME INC =  0.500000E-03  OLD TRIANG MATRIX
+ *** RESPONSE FREQ =  18.31       PERIOD=  0.5462E-01  PTS/CYC = 0.11E+03
+
+ *** LOAD STEP     2   SUBSTEP   198  COMPLETED.    CUM ITER =    200
+ *** TIME =  0.100000         TIME INC =  0.500000E-03  OLD TRIANG MATRIX
+ *** RESPONSE FREQ =  20.08       PERIOD=  0.4979E-01  PTS/CYC = 100.    
+
+ *** LOAD STEP     2   SUBSTEP   199  COMPLETED.    CUM ITER =    201
+ *** TIME =  0.100500         TIME INC =  0.500000E-03  OLD TRIANG MATRIX
+ *** RESPONSE FREQ =  21.64       PERIOD=  0.4621E-01  PTS/CYC =  92.    
+
+ *** LOAD STEP     2   SUBSTEP   200  COMPLETED.    CUM ITER =    202
+ *** TIME =  0.101000         TIME INC =  0.500000E-03  OLD TRIANG MATRIX
+ *** RESPONSE FREQ =  22.83       PERIOD=  0.4380E-01  PTS/CYC =  88.    
+
+ *** NOTE ***                            CP =     344.094   TIME= 12:54:23
+ Solution is done!                                                       
+
+ FINISH SOLUTION PROCESSING
+
+
+ ***** ROUTINE COMPLETED *****  CP =       344.156
+
+
+
+          ***** MAPDL RESULTS INTERPRETATION (POST1) *****
+
+ ENTER  /SHOW,DEVICE-NAME  TO ENABLE GRAPHIC DISPLAY
+ ENTER  FINISH             TO LEAVE POST1
+
+ DATA FILE CHANGED TO FILE= Z06T.rst
+
+
+ USE LAST SUBSTEP ON RESULT FILE  FOR LOAD CASE 0 
+
+ SET COMMAND GOT LOAD STEP=     2  SUBSTEP=   200  CUMULATIVE ITERATION=   202
+   TIME/FREQUENCY= 0.10100    
+ TITLE= Stage 4 full linear transient - illustrative bend loads                 
+
+ *GET  DSETS     FROM  ACTI  ITEM=SET  NSET  VALUE=  202.000000    
+
+ *GET  DTLAST    FROM  ACTI  ITEM=SET  TIME  VALUE= 0.101000000    
+
+ *GET  DLAST     FROM  ACTI  ITEM=SET  LSTP  VALUE=  2.00000000    
+
+ *GET  DSLAST    FROM  ACTI  ITEM=SET  SBST  VALUE=  200.000000    
+
+ PARAMETER DYNOK =     1.000000000    
+
+ *IF  DSETS                             ( =   202.000     )  NE  
+      NSTEPS+2                          ( =   202.000     )  THEN    
+
+ *ENDIF
+
+ *IF  ABS(DTLAST-TINIT-TEND)            ( =   0.00000     )  GT  
+      1E-8                              ( =  0.100000E-07 )  THEN    
+
+ *ENDIF
+
+ *IF  DLAST                             ( =   2.00000     )  NE  
+      2                                 ( =   2.00000     )  THEN    
+
+ *ENDIF
+
+ *IF  DSLAST                            ( =   200.000     )  NE  
+      NSTEPS                            ( =   200.000     )  THEN    
+
+ *ENDIF
+
+ *IF  DYNOK                             ( =   1.00000     )  EQ  
+      1                                 ( =   1.00000     )  THEN    
+
+ SELECT ALL ENTITIES OF TYPE= ALL  AND BELOW
+
+ RSYS KEY SET TO   0
+
+ USE THE GLOBAL COORDINATE SYSTEM FOR SOLUTION RESULTS
+
+ ACTIVE COORDINATE SYSTEM SET TO          0  (CARTESIAN)  
+
+
+ USE LOAD STEP     1  SUBSTEP     2  FOR LOAD CASE 0 
+
+ SET COMMAND GOT LOAD STEP=     1  SUBSTEP=     2  CUMULATIVE ITERATION=     2
+   TIME/FREQUENCY= 0.10000E-02
+ TITLE= Stage 4 full linear transient - illustrative bend loads                 
+
+ SET PARAMETER DIMENSIONS ON  U0X TYPE=ARRA  DIMENSIONS=   193     1     1
+
+ SET PARAMETER DIMENSIONS ON  U0Y TYPE=ARRA  DIMENSIONS=   193     1     1
+
+ SET PARAMETER DIMENSIONS ON  U0Z TYPE=ARRA  DIMENSIONS=   193     1     1
+
+ SET PARAMETER DIMENSIONS ON  UXA TYPE=ARRA  DIMENSIONS=   193     1     1
+
+ SET PARAMETER DIMENSIONS ON  UYA TYPE=ARRA  DIMENSIONS=   193     1     1
+
+ SET PARAMETER DIMENSIONS ON  UZA TYPE=ARRA  DIMENSIONS=   193     1     1
+
+ SET PARAMETER DIMENSIONS ON  DXA TYPE=ARRA  DIMENSIONS=   193     1     1
+
+ SET PARAMETER DIMENSIONS ON  DYA TYPE=ARRA  DIMENSIONS=   193     1     1
+
+ SET PARAMETER DIMENSIONS ON  DZA TYPE=ARRA  DIMENSIONS=   193     1     1
+
+ SET PARAMETER DIMENSIONS ON  V1 TYPE=ARRA  DIMENSIONS=   193     1     1
+
+ SET PARAMETER DIMENSIONS ON  V2 TYPE=ARRA  DIMENSIONS=   193     1     1
+
+ SET PARAMETER DIMENSIONS ON  V3 TYPE=ARRA  DIMENSIONS=   193     1     1
+
+ VECTOR GET OPERATION  U0X(1)  VECTOR LENGTH=     193
+ NAME= NODE         1  U     X   
+
+ VECTOR GET OPERATION  U0Y(1)  VECTOR LENGTH=     193
+ NAME= NODE         1  U     Y   
+
+ VECTOR GET OPERATION  U0Z(1)  VECTOR LENGTH=     193
+ NAME= NODE         1  U     Z   
+
+ SET PARAMETER DIMENSIONS ON  NVAL TYPE=ARRA  DIMENSIONS=   192     1     1
+
+ SET PARAMETER DIMENSIONS ON  MYVAL TYPE=ARRA  DIMENSIONS=   192     1     1
+
+ SET PARAMETER DIMENSIONS ON  MZVAL TYPE=ARRA  DIMENSIONS=   192     1     1
+
+ SET PARAMETER DIMENSIONS ON  EA TYPE=ARRA  DIMENSIONS=   192     1     1
+
+ SET PARAMETER DIMENSIONS ON  EB TYPE=ARRA  DIMENSIONS=   192     1     1
+
+ SET PARAMETER DIMENSIONS ON  SMID TYPE=ARRA  DIMENSIONS=   192     1     1
+
+ SET PARAMETER DIMENSIONS ON  SLOW TYPE=ARRA  DIMENSIONS=   192     1     1
+
+ SET PARAMETER DIMENSIONS ON  SHIGH TYPE=ARRA  DIMENSIONS=   192     1     1
+
+ ALL ELEMENT TABLE ITEMS ERASED
+
+ STORE NI       FROM ITEM=SMIS COMP=   1  FOR ALL SELECTED ELEMENTS
+
+ STORE MIY      FROM ITEM=SMIS COMP=   2  FOR ALL SELECTED ELEMENTS
+
+ STORE MIZ      FROM ITEM=SMIS COMP=   3  FOR ALL SELECTED ELEMENTS
+
+ STORE NJ       FROM ITEM=SMIS COMP=  14  FOR ALL SELECTED ELEMENTS
+
+ STORE MJY      FROM ITEM=SMIS COMP=  15  FOR ALL SELECTED ELEMENTS
+
+ STORE MJZ      FROM ITEM=SMIS COMP=  16  FOR ALL SELECTED ELEMENTS
+
+ PARAMETER NHIST =     201.0000000    
+
+ SET PARAMETER DIMENSIONS ON  HIST TYPE=ARRA  DIMENSIONS=   201     5     1
+
+ SET PARAMETER DIMENSIONS ON  ANCH TYPE=ARRA  DIMENSIONS=   402     8     1
+
+ SET PARAMETER DIMENSIONS ON  BEND TYPE=ARRA  DIMENSIONS=   804     8     1
+
+ SET PARAMETER DIMENSIONS ON  RBASE TYPE=ARRA  DIMENSIONS=     2     3     1
+
+ PARAMETER RPEAK =     0.000000000    
+
+ PARAMETER DRPEAK =     0.000000000    
+
+ PARAMETER MPEAK =     0.000000000    
+
+ PARAMETER STDRIFT =     0.000000000    
+
+ *DO LOOP ON PARAMETER= ISTEP FROM  0.0000     TO  200.00     BY  1.0000    
+
+ *IF  ISTEP                             ( =   0.00000     )  EQ  
+      0                                 ( =   0.00000     )  THEN    
+
+
+ USE LOAD STEP     1  SUBSTEP     2  FOR LOAD CASE 0 
+
+ SET COMMAND GOT LOAD STEP=     1  SUBSTEP=     2  CUMULATIVE ITERATION=     2
+   TIME/FREQUENCY= 0.10000E-02
+ TITLE= Stage 4 full linear transient - illustrative bend loads                 
+
+ *ELSE
+
+ *ENDIF
+
+ *GET  STIME     FROM  ACTI  ITEM=SET  TIME  VALUE= 0.100000000E-02
+
+ PARAMETER PTIME =     0.000000000    
+
+ PARAMETER IH =     1.000000000    
+
+ VECTOR GET OPERATION  UXA(1)  VECTOR LENGTH=     193
+ NAME= NODE         1  U     X   
+
+ VECTOR GET OPERATION  UYA(1)  VECTOR LENGTH=     193
+ NAME= NODE         1  U     Y   
+
+ VECTOR GET OPERATION  UZA(1)  VECTOR LENGTH=     193
+ NAME= NODE         1  U     Z   
+
+ VECTOR PARAMETER OPERATION *VOPER  
+  DXA(1)           = UXA(1)           SUB  U0X(1)          
+  VECTOR LENGTH=     193
+
+ VECTOR PARAMETER OPERATION *VOPER  
+  DYA(1)           = UYA(1)           SUB  U0Y(1)          
+  VECTOR LENGTH=     193
+
+ VECTOR PARAMETER OPERATION *VOPER  
+  DZA(1)           = UZA(1)           SUB  U0Z(1)          
+  VECTOR LENGTH=     193
+
+ VECTOR PARAMETER OPERATION *VOPER  
+  V1(1)            = DXA(1)           MULT DXA(1)          
+  VECTOR LENGTH=     193
+
+ VECTOR PARAMETER OPERATION *VOPER  
+  V2(1)            = DYA(1)           MULT DYA(1)          
+  VECTOR LENGTH=     193
+
+ VECTOR PARAMETER OPERATION *VOPER  
+  V3(1)            = DZA(1)           MULT DZA(1)          
+  VECTOR LENGTH=     193
+
+ VECTOR PARAMETER OPERATION *VOPER  
+  V1(1)            = V1(1)            ADD  V2(1)           
+  VECTOR LENGTH=     193
+
+ VECTOR PARAMETER OPERATION *VOPER  
+  V1(1)            = V1(1)            ADD  V3(1)           
+  VECTOR LENGTH=     193
+
+ VECTOR PARAMETER OPERATION *VSCFUN 
+  DUSQ     = MAX  V1(1)           
+ VECTOR LENGTH=     193
+ RESULT=  0.0000    
+
+ VECTOR PARAMETER OPERATION *VOPER  
+  V1(1)            = UXA(1)           MULT UXA(1)          
+  VECTOR LENGTH=     193
+
+ VECTOR PARAMETER OPERATION *VOPER  
+  V2(1)            = UYA(1)           MULT UYA(1)          
+  VECTOR LENGTH=     193
+
+ VECTOR PARAMETER OPERATION *VOPER  
+  V3(1)            = UZA(1)           MULT UZA(1)          
+  VECTOR LENGTH=     193
+
+ VECTOR PARAMETER OPERATION *VOPER  
+  V1(1)            = V1(1)            ADD  V2(1)           
+  VECTOR LENGTH=     193
+
+ VECTOR PARAMETER OPERATION *VOPER  
+  V1(1)            = V1(1)            ADD  V3(1)           
+  VECTOR LENGTH=     193
+
+ VECTOR PARAMETER OPERATION *VSCFUN 
+  UTSQ     = MAX  V1(1)           
+ VECTOR LENGTH=     193
+ RESULT= 0.10266E-02
+
+ PARAMETER HIST(IH,1) =     0.000000000    
+
+ PARAMETER HIST(IH,2) =     0.000000000    
+
+ PARAMETER HIST(IH,3) =    0.3204103075E-01
+
+ REFILL ELEMENT TABLE WITH PREVIOUS TABLE DEFINITIONS
+
+ STORE NI       FROM ITEM=SMIS COMP=   1  FOR ALL SELECTED ELEMENTS
+
+ STORE MIY      FROM ITEM=SMIS COMP=   2  FOR ALL SELECTED ELEMENTS
+
+ STORE MIZ      FROM ITEM=SMIS COMP=   3  FOR ALL SELECTED ELEMENTS
+
+ STORE NJ       FROM ITEM=SMIS COMP=  14  FOR ALL SELECTED ELEMENTS
+
+ STORE MJY      FROM ITEM=SMIS COMP=  15  FOR ALL SELECTED ELEMENTS
+
+ STORE MJZ      FROM ITEM=SMIS COMP=  16  FOR ALL SELECTED ELEMENTS
+
+ PARAMETER SIGLO =    0.1000000000E+31
+
+ PARAMETER SIGHI =   -0.1000000000E+31
+
+ *DO LOOP ON PARAMETER= IEND FROM  1.0000     TO  2.0000     BY  1.0000    
+
+ *IF  IEND                              ( =   1.00000     )  EQ  
+      1                                 ( =   1.00000     )  THEN    
+
+ VECTOR GET OPERATION  NVAL(1)  VECTOR LENGTH=     192
+ NAME= ELEM         1  ETAB  NI      
+
+ VECTOR GET OPERATION  MYVAL(1)  VECTOR LENGTH=     192
+ NAME= ELEM         1  ETAB  MIY     
+
+ VECTOR GET OPERATION  MZVAL(1)  VECTOR LENGTH=     192
+ NAME= ELEM         1  ETAB  MIZ     
+
+ *ELSE
+
+ *ENDIF
+
+ VECTOR PARAMETER OPERATION *VOPER  
+  EA(1)            = MYVAL(1)         MULT MYVAL(1)        
+  VECTOR LENGTH=     192
+
+ VECTOR PARAMETER OPERATION *VOPER  
+  EB(1)            = MZVAL(1)         MULT MZVAL(1)        
+  VECTOR LENGTH=     192
+
+ VECTOR PARAMETER OPERATION *VOPER  
+  EA(1)            = EA(1)            ADD  EB(1)           
+  VECTOR LENGTH=     192
+
+ VECTOR PARAMETER OPERATION *VFUN   
+  EA(1) = SQRT  EA(1)
+ VECTOR LENGTH=     192
+
+ VECTOR PARAMETER OPERATION *VOPER  
+  EA(1)            = EA(1)            MULT ROUT/IROUND     
+  VECTOR LENGTH=     192
+
+ VECTOR PARAMETER OPERATION *VOPER  
+  SMID(1)          = NVAL(1)          DIV  AS              
+  VECTOR LENGTH=     192
+
+ VECTOR PARAMETER OPERATION *VOPER  
+  SLOW(1)          = SMID(1)          SUB  EA(1)           
+  VECTOR LENGTH=     192
+
+ VECTOR PARAMETER OPERATION *VOPER  
+  SHIGH(1)         = SMID(1)          ADD  EA(1)           
+  VECTOR LENGTH=     192
+
+ VECTOR PARAMETER OPERATION *VSCFUN 
+  STLO     = MIN  SLOW(1)         
+ VECTOR LENGTH=     192
+ RESULT=-0.44306E+08
+
+ VECTOR PARAMETER OPERATION *VSCFUN 
+  STHI     = MAX  SHIGH(1)        
+ VECTOR LENGTH=     192
+ RESULT= 0.70516E+08
+
+ PARAMETER SIGLO =    -44306359.50    
+
+ PARAMETER SIGHI =     70516387.97    
+
+ *ENDDO  INDEX= IEND                            
+
+ PARAMETER HIST(IH,4) =    -44306359.50    
+
+ PARAMETER HIST(IH,5) =     70516390.21    
+
+ *IF  ISTEP                             ( =   0.00000     )  EQ  
+      0                                 ( =   0.00000     )  THEN    
+
+ PARAMETER S0LO =    -44306359.50    
+
+ PARAMETER S0HI =     70516390.21    
+
+ *ENDIF
+
+ PARAMETER STDRIFT =     0.000000000    
+
+ *DO LOOP ON PARAMETER= IEND FROM  1.0000     TO  2.0000     BY  1.0000    
+
+ PARAMETER ANODE =     1.000000000    
+
+ *IF  IEND                              ( =   1.00000     )  EQ  
+      2                                 ( =   2.00000     )  THEN    
+
+ *ENDIF
+
+ PARAMETER IA =     1.000000000    
+
+ PARAMETER ANCH(IA,1) =     0.000000000    
+
+ PARAMETER ANCH(IA,2) =     1.000000000    
+
+ *GET  RFX       FROM  NODE         1  ITEM=RF   FX    VALUE= -41244.6419     
+
+ *GET  RFY       FROM  NODE         1  ITEM=RF   FY    VALUE=-0.435973725E-003
+
+ *GET  RFZ       FROM  NODE         1  ITEM=RF   FZ    VALUE=  50801.5479     
+
+ *GET  RMX       FROM  NODE         1  ITEM=RF   MX    VALUE=  259585.955     
+
+ *GET  RMY       FROM  NODE         1  ITEM=RF   MY    VALUE= -70227.3719     
+
+ *GET  RMZ       FROM  NODE         1  ITEM=RF   MZ    VALUE=  210752.042     
+
+ PARAMETER ANCH(IA,3) =    -41244.64186    
+
+ PARAMETER ANCH(IA,4) =   -0.4359737254E-03
+
+ PARAMETER ANCH(IA,5) =     50801.54785    
+
+ PARAMETER ANCH(IA,6) =     259585.9546    
+
+ PARAMETER ANCH(IA,7) =    -70227.37194    
+
+ PARAMETER ANCH(IA,8) =     210752.0422    
+
+ *IF  ISTEP                             ( =   0.00000     )  EQ  
+      0                                 ( =   0.00000     )  THEN    
+
+ PARAMETER RBASE(IEND,1) =    -41244.64186    
+
+ PARAMETER RBASE(IEND,2) =   -0.4359737254E-03
+
+ PARAMETER RBASE(IEND,3) =     50801.54785    
+
+ *ENDIF
+
+ PARAMETER DRX =     0.000000000    
+
+ PARAMETER DRY =     0.000000000    
+
+ PARAMETER DRZ =     0.000000000    
+
+ PARAMETER RPEAK =     65436.36410    
+
+ PARAMETER DRPEAK =     0.000000000    
+
+ PARAMETER MPEAK =     341662.3697    
+
+ *ENDDO  INDEX= IEND                            
+
+ *DO LOOP ON PARAMETER= IB FROM  1.0000     TO  4.0000     BY  1.0000    
+
+ PARAMETER INODE =     17.00000000    
+
+ PARAMETER IR =     1.000000000    
+
+ PARAMETER BEND(IR,1) =     0.000000000    
+
+ PARAMETER BEND(IR,2) =     17.00000000    
+
+ PARAMETER BEND(IR,3) =   -0.2335338469E-02
+
+ PARAMETER BEND(IR,4) =   -0.1305731795E-02
+
+ PARAMETER BEND(IR,5) =   -0.3301011086E-03
+
+ PARAMETER BEND(IR,6) =     0.000000000    
+
+ PARAMETER BEND(IR,7) =     0.000000000    
+
+ PARAMETER BEND(IR,8) =     0.000000000    
+
+ *ENDDO  INDEX= IB                              
+
+ *ENDDO  INDEX= ISTEP                           
+
+ OPENED FILE= Z06T_History.csv FOR COMMAND FILE DATA 
+
+
+ MAXIMUM TERM IN RESULT VECTOR=     201
+
+ STRIDE IN VECTOR OPERATION=     1
+
+  COMMAND FILE CLOSED 
+
+
+ OPENED FILE= Z06T_Anchors.csv FOR COMMAND FILE DATA 
+
+
+ MAXIMUM TERM IN RESULT VECTOR=     402
+
+ STRIDE IN VECTOR OPERATION=     1
+
+  COMMAND FILE CLOSED 
+
+
+ OPENED FILE= Z06T_BendMotion.csv FOR COMMAND FILE DATA 
+
+
+ MAXIMUM TERM IN RESULT VECTOR=     804
+
+ STRIDE IN VECTOR OPERATION=     1
+
+  COMMAND FILE CLOSED 
+
+
+ MAXIMUM TERM IN RESULT VECTOR=     201
+
+ STRIDE IN VECTOR OPERATION=     1
+
+ VECTOR PARAMETER OPERATION *VSCFUN 
+  MAXDU    = MAX  HIST(1,2)       
+ VECTOR LENGTH=     201
+ RESULT= 0.24097E-10
+
+ MAXIMUM TERM IN RESULT VECTOR=     201
+
+ STRIDE IN VECTOR OPERATION=     1
+
+ VECTOR PARAMETER OPERATION *VSCFUN 
+  MAXUT    = MAX  HIST(1,3)       
+ VECTOR LENGTH=     201
+ RESULT= 0.32041E-01
+
+ MAXIMUM TERM IN RESULT VECTOR=     201
+
+ STRIDE IN VECTOR OPERATION=     1
+
+ VECTOR PARAMETER OPERATION *VSCFUN 
+  MINST    = MIN  HIST(1,4)       
+ VECTOR LENGTH=     201
+ RESULT=-0.44306E+08
+
+ MAXIMUM TERM IN RESULT VECTOR=     201
+
+ STRIDE IN VECTOR OPERATION=     1
+
+ VECTOR PARAMETER OPERATION *VSCFUN 
+  MAXST    = MAX  HIST(1,5)       
+ VECTOR LENGTH=     201
+ RESULT= 0.70516E+08
+
+ PARAMETER ZERO_OK =     0.000000000    
+
+ *IF  ZERORUN                           ( =   1.00000     )  EQ  
+      1                                 ( =   1.00000     )  THEN    
+
+ *IF  MAXDU                             ( =  0.240974E-10 )  LE  
+      1E-7                              ( =  0.100000E-06 )  THEN    
+
+ *IF  DRPEAK                            ( =  0.713353E-03 )  LE  
+      1                                 ( =   1.00000     )  THEN    
+
+ *IF  STDRIFT                           ( =   0.00000     )  LE  
+      100                               ( =   100.000     )  THEN    
+
+ PARAMETER ZERO_OK =     1.000000000    
+
+ *ENDIF
+
+ *ENDIF
+
+ *ENDIF
+
+ *ENDIF
+
+ OPENED FILE= Z06T_RunStatus.csv FOR COMMAND FILE DATA 
+
+
+  COMMAND FILE CLOSED 
+
+ B4_FULL_TRANSIENT_EXPORTS_COMPLETE_REVIEW_CHECKS
+
+ *ELSE
+
+ *ENDIF
+
+ EXIT THE MAPDL POST1 DATABASE PROCESSOR
+
+
+ ***** ROUTINE COMPLETED *****  CP =       349.500
+
+
+
+ ALL CURRENT MAPDL DATA WRITTEN TO FILE NAME= Z06T.db
+  FOR POSSIBLE RESUME FROM THIS POINT
+
+ *ELSE
+
+ *ENDIF

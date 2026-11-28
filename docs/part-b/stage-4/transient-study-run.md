@@ -1,6 +1,6 @@
 # Combined owner-run Stage 4 transient study
 
-**Current owner checkpoint:** `b4trans03` has verified preparation inputs and a passing modal preflight, but its Z0 solve was interrupted at transient substep 166/200. Use the [Z0-only retry guide](transient-retry-run.md) next. It reuses the existing inputs without rerunning the preparation below. The full response batch remains pending.
+**Current owner checkpoint:** [Z06 has passed the declared zero-surge screens](../../../results/selected/stage4/transient-z06-pass/README.md), with completed solve/export logs. Proceed through the [B32-only guide](b32-only-run.md), reusing the already prepared `b4trans03` inputs. Do not rerun preparation or the full batch for this next case. The sections below retain the original study preparation and full-batch instructions for reference.
 
 This package reuses the completed `b4modes01` exports. It handles the precisely identified old bend-CSV defect read-only; it neither edits the original exports nor repeats the modal solves. Preparation performs mode matching, checks the pressure calculation against an independent delayed-wave solution and generates one native batch.
 

@@ -1,0 +1,1 @@
+B4_Z06_PASS: inspect Z06T_RunStatus.csv and the solver logs.

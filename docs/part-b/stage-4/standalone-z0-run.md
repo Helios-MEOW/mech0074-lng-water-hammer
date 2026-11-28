@@ -1,5 +1,7 @@
 # Standalone Z0 rerun
 
+**Completed owner checkpoint — 28 November 2026:** [the received Z06 run](../../../results/selected/stage4/transient-z06-pass/README.md) completes its solve/export sequence and passes the declared native zero-surge screens. Continue to [B32 only](b32-only-run.md); no repeat Z06 solve is required. The instructions below describe the completed control.
+
 The owner requested a fresh solve in the existing Citrix/MAPDL workflow, using one macro rather than a PowerShell launcher. [run_z0_fresh.mac](../../../models/ansys/transient/run_z0_fresh.mac) contains the cold-state builder, full transient solve and response exporter.
 
 Save the macro to the Citrix desktop. Choose a new writable local working directory in MAPDL, then use **File > Read Input from** or `/INPUT,'run_z0_fresh','mac','N:\Desktop'`. This starts a fresh model in the current session. Earlier results are preserved by new Z06C/Z06T names and an existing-output guard. The macro does not select a CPU count or switch an already-running MAPDL process between SMP and DMP; those remain launch settings.

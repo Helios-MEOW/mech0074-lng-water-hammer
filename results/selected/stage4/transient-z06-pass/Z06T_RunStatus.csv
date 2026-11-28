@@ -1,0 +1,17 @@
+Metric,Value
+result_sets,  0.20200000000000E+03
+transient_steps,  0.20000000000000E+03
+structural_dt_s,  0.50000000000000E-03
+duration_s,  0.10000000000000E+00
+initialization_offset_s,  0.10000000000000E-02
+Rayleigh_alpha_per_s,  0.84773019232790E+00
+Rayleigh_beta_s,  0.37006957255564E-04
+maximum_incremental_displacement_m,  0.24097403089441E-10
+maximum_total_displacement_m,  0.32041030759854E-01
+minimum_nominal_longitudinal_stress_Pa, -0.44306359501768E+08
+maximum_nominal_longitudinal_stress_Pa,  0.70516390209238E+08
+peak_total_anchor_force_N,  0.65436364545727E+05
+peak_incremental_anchor_force_N,  0.71335310324803E-03
+peak_total_anchor_moment_Nm,  0.34166237426991E+06
+maximum_stress_extrema_change_from_initial_Pa,  0.00000000000000E+00
+zero_surge_control_pass,  0.10000000000000E+01

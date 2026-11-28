@@ -1,0 +1,101 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=25mm]{geometry}
+\usepackage{amsmath,booktabs}
+\title{Stage 4: zero-surge control result review}
+\author{MECH0074}
+\date{28 November 2026}
+\begin{document}
+\maketitle
+\section{Question and declared model}
+The control asks whether the initialized cold equilibrium remains stationary when
+the additional bend forces vanish. The adopted model is the horizontal XY loop
+with gravity in negative Z, fixed terminals, native steady internal and external
+pressure, one fluid-mass contribution, and linear unprestressed PIPE288 stiffness.
+The cold temperature is $111\,\mathrm{K}$ relative to the stress-free
+$293\,\mathrm{K}$. These are adopted inputs; the control does not establish
+their physical completeness.
+
+Let $\mathbf u_0$ denote the equilibrium established by the transient
+initialization and let $\mathbf q=\mathbf u-\mathbf u_0$. With constant
+matrices and fixed steady loads, the incremental equation is
+\[
+ \mathbf M\ddot{\mathbf q}+\mathbf C\dot{\mathbf q}
+ +\mathbf K\mathbf q=\Delta\mathbf f(t).
+\]
+For this control,
+\[
+ \Delta\mathbf f=\mathbf0,\qquad
+ \mathbf q(0)=\mathbf0,\qquad
+ \dot{\mathbf q}(0)=\mathbf0.
+\]
+The stationary solution is therefore $\mathbf q(t)=\mathbf0$. Departures in
+the numerical result measure initialization and integration drift within the
+implemented model, not agreement with an external physical experiment.
+
+\section{Owner execution and observed evidence}
+The owner identified the supplied exports as a new run after changing launcher
+settings. The received release banners identify ANSYS 2024 R1, build 24.1,
+UP20231106. The full startup banner and hash of the executed input copy remain
+unreceived. The expected source is the standalone macro at commit
+\texttt{5a039533cdb1f0b6d767ce72251684f2d7f17424}; this source identity is
+not substituted for a measured hash of the executed copy.
+
+The final transcript completes 200 steps of
+$\Delta t=5\times10^{-4}\,\mathrm{s}$ over a physical duration of
+$0.1\,\mathrm{s}$. The final solver time is $0.101\,\mathrm{s}$ because
+initialization occupies $0.001\,\mathrm{s}$. POST1 confirms 202 saved sets,
+including two initialization substeps. The transcript records the response
+exports and database save; the progress file records
+\texttt{B4\_Z06\_PASS}.
+
+\section{Reported screens}
+The following values are the owner's native MAPDL summaries. The assistant did
+not independently rerun the numerical checker or recompute these extrema.
+The thresholds were declared in the supplied macro before this run.
+\begin{center}
+\begin{tabular}{lll}
+\toprule
+Metric & Reported value & Acceptance limit\\
+\midrule
+Maximum incremental displacement & $2.40974\times10^{-11}\,\mathrm m$
+ & $10^{-7}\,\mathrm m$\\
+Peak incremental anchor force & $7.13353\times10^{-4}\,\mathrm N$
+ & $1\,\mathrm N$\\
+Change in stress extrema & $0\,\mathrm{Pa}$ as reported
+ & $100\,\mathrm{Pa}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+All three declared screens pass. The reported maximum total displacement,
+$0.032041030759854\,\mathrm m$, includes the initialized cold deformation;
+the stationary prediction applies to the increment, not the total displacement.
+The reported nominal longitudinal stress extrema are
+$-44.306359501768\,\mathrm{MPa}$ and $70.516390209238\,\mathrm{MPa}$.
+Zero reported stress drift is interpreted at native output precision.
+
+File-format inspection finds 201 history records, 402 anchor records and
+804 bend-motion records. Column counts, nonblank fields and time/entity keys
+are consistent; this is a structural inspection of the exports rather than an
+independent numerical acceptance calculation.
+
+\section{Acceptance boundary and next calculation}
+The received main transcripts contain no error, warning or fatal markers.
+Two supplied error files contain only release banners. The transient error
+file, exact launch configuration, executed-copy hash, new-run cold CSVs and
+native-file identities remain secondary provenance items for the owner's
+later archive. Earlier partial-run cold exports are not attributed to this run.
+
+Accept the declared zero-surge screens and the completed exporter sequence.
+This does not establish forced-response mesh or timestep convergence,
+nonzero hydraulic-table transfer, physical phase validity, piping-code
+compliance or design benefit. The standalone control used native zero tables;
+the B32 calculation will use the previously prepared CSV pressure-force histories.
+
+B32 uses the already authorised illustrative network. The owner's preparation
+reports nonpositive network absolute pressure from approximately
+$0.201364\,\mathrm s$. Subsequent single-phase results are formal continuation.
+Positive pressure before that time does not alone establish LNG phase stability
+without a composition-specific saturation threshold. The original transient
+study specification retains the full load-transfer and constitutive limitations.
+\end{document}
+

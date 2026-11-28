@@ -1,0 +1,103 @@
+{
+  "status": "declared_zero_surge_screens_accepted_secondary_provenance_pending",
+  "owner_execution_date": "2026-11-28",
+  "owner_reports_new_run_with_changed_launcher_settings": true,
+  "expected_source_commit": "5a039533cdb1f0b6d767ce72251684f2d7f17424",
+  "expected_macro_sha256": "a58e596c87587bc3d7a7cb39b1007463239a93cf84aa49bb786c8492ffbebf01",
+  "executed_macro_sha256": null,
+  "actual_launch_process_count": null,
+  "actual_working_directory": null,
+  "observed_release": "ANSYS 2024 R1 BUILD 24.1 UP20231106",
+  "completed_transient_substeps": 200,
+  "observed_result_sets": 202,
+  "observed_final_solver_time_s": "0.101",
+  "final_progress_marker": "B4_Z06_PASS",
+  "error_warning_fatal_markers_in_received_solver_transcripts": [],
+  "received_error_files": "Z06C.err and B4z007.err contain release banners only",
+  "native_status_strings": {
+    "result_sets": "0.20200000000000E+03",
+    "transient_steps": "0.20000000000000E+03",
+    "structural_dt_s": "0.50000000000000E-03",
+    "duration_s": "0.10000000000000E+00",
+    "initialization_offset_s": "0.10000000000000E-02",
+    "Rayleigh_alpha_per_s": "0.84773019232790E+00",
+    "Rayleigh_beta_s": "0.37006957255564E-04",
+    "maximum_incremental_displacement_m": "0.24097403089441E-10",
+    "maximum_total_displacement_m": "0.32041030759854E-01",
+    "minimum_nominal_longitudinal_stress_Pa": "-0.44306359501768E+08",
+    "maximum_nominal_longitudinal_stress_Pa": "0.70516390209238E+08",
+    "peak_total_anchor_force_N": "0.65436364545727E+05",
+    "peak_incremental_anchor_force_N": "0.71335310324803E-03",
+    "peak_total_anchor_moment_Nm": "0.34166237426991E+06",
+    "maximum_stress_extrema_change_from_initial_Pa": "0.00000000000000E+00",
+    "zero_surge_control_pass": "0.10000000000000E+01"
+  },
+  "format_review": {
+    "history_records": 201,
+    "anchor_records": 402,
+    "bend_records": 804,
+    "status_metrics": 16,
+    "duplicate_keys": [],
+    "blank_fields": 0
+  },
+  "selected_files": {
+    "Z06C_solver.out": {
+      "uploaded_name": "Z06C_solver(2).out",
+      "sha256": "e4aeada7b41cde7d1fd806e4ae9bdec0cca4cf8134ebcdac21f49f991e99461f",
+      "bytes": 33384
+    },
+    "Z06T_solver.out": {
+      "uploaded_name": "Z06T_solver(3).out",
+      "sha256": "632475df5fe7c897b9a01ebd9279491be23eabf58666bc2063a0c1c1d6c0eb6a",
+      "bytes": 85828
+    },
+    "Z06C.err": {
+      "uploaded_name": "Z06C.err",
+      "sha256": "481f68d4955b194377e534e73026d13bb75e591d1e1487c3ca44be843b852604",
+      "bytes": 80
+    },
+    "B4z007.err": {
+      "uploaded_name": "B4z007.err",
+      "sha256": "df154ed483eba0910821182b319e97defe740677d338de426ebf738ffa896a96",
+      "bytes": 80
+    },
+    "Z06_progress.txt": {
+      "uploaded_name": "Z06_progress.txt",
+      "sha256": "64823055952c203468685c1bb245a23b0838c67dd1a6ec99cec9bcf927fc6377",
+      "bytes": 62
+    },
+    "Z06T_History.csv": {
+      "uploaded_name": "Z06T_History.csv",
+      "sha256": "e6f411488e555ffa47fc21e87ad9cc5a88ece6dc0845b72643da9717b605024b",
+      "bytes": 19362
+    },
+    "Z06T_Anchors.csv": {
+      "uploaded_name": "Z06T_Anchors.csv",
+      "sha256": "65957a9ed38fde0008a6f31ca625e7c9b13dcb878b47c43bd5ebd86466ddb507",
+      "bytes": 51904
+    },
+    "Z06T_BendMotion.csv": {
+      "uploaded_name": "Z06T_BendMotion.csv",
+      "sha256": "40e5449e505a990c82ac73408fa0f48acdfd353c873b019e850759e483067e3f",
+      "bytes": 103762
+    },
+    "Z06T_RunStatus.csv": {
+      "uploaded_name": "Z06T_RunStatus.csv",
+      "sha256": "2721e0802ed166d629b7fb96fa514553c8273a852fc96d5a5758f4503992db25",
+      "bytes": 812
+    }
+  },
+  "outstanding_secondary_evidence": [
+    "Z06T.err",
+    "complete startup banner",
+    "executed input copy/hash",
+    "new-run cold CSVs",
+    "native database/result identity"
+  ],
+  "limitations": [
+    "No conclusion about cause of earlier stall or GUI-dialog behaviour",
+    "Native zero tables do not validate B32 CSV load transfer",
+    "No nonzero-response convergence, design or physical-validity acceptance"
+  ],
+  "review_scope": "Read source/logs/native metrics; inspect CSV formats; hash/copy files. No assistant numerical checker, solver, test, plot or document build."
+}
