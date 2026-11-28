@@ -22,18 +22,21 @@ def wrapper(case: str, leg: int) -> str:
     if (case, leg) not in {("TH6", 6), ("TH8", 8)}:
         raise ValueError("Only the two declared thermal controls are supported")
     lines = ["! Fresh disposable session; change to this case's folder first.",
+             f"! Startup job: B4launch{leg}. Do not use {case} or a case-only variation.",
              "! No pressure, gravity or transient forcing: isolated thermal control.",
              "FINISH", "/CLEAR,NOSTART", "/GOPR", "B4READY = 1"]
     for name in SOURCES:
         lines += [f"/INQUIRE,B4EXIST,EXIST,{Path(name).stem},mac",
-                  "*IF,B4EXIST,NE,1,THEN", "  B4READY = 0", "*ENDIF"]
+                  "*IF,B4EXIST,NE,1,THEN", f"  /COM,B4_{case}_MISSING_INPUT: {name}",
+                  "  B4READY = 0", "*ENDIF"]
     prior = [(case, ext) for ext in ("db", "rst", "lock", "err")]
     prior += [(case + "0", "lock"), (case + "_solver", "out"),
               (case + "_started", "txt"), (case + "_Metadata", "csv"),
               (case + "_ThermalSummary", "csv")]
     for stem, ext in prior:
         lines += [f"/INQUIRE,B4EXIST,EXIST,{stem},{ext}",
-                  "*IF,B4EXIST,EQ,1,THEN", "  B4READY = 0", "*ENDIF"]
+                  "*IF,B4EXIST,EQ,1,THEN", f"  /COM,B4_{case}_EXISTING_FILE: {stem}.{ext}",
+                  "  B4READY = 0", "*ENDIF"]
     lines += ["*IF,B4READY,EQ,1,THEN", f"*CFOPEN,{case}_started,txt", "*VWRITE",
               "('Started: retain this folder and use a new folder for any repeat.')", "*CFCLOS",
               f"CASEID = '{case}'", "CASENUM = 30", "NARC = 32", "MAXEL = 0.25",
@@ -50,7 +53,9 @@ def wrapper(case: str, leg: int) -> str:
               f"/COM,B4_{case}_EXPORTS_READY_FOR_REVIEW", "*ELSE",
               f"/COM,B4_{case}_INCOMPLETE: retain files and inspect logs.", "*ENDIF",
               "*ELSE", f"/COM,B4_{case}_INVALID_RESULT_SET: inspect logs.", "*ENDIF",
-              "*ELSE", f"/COM,B4_{case}_NOT_STARTED: missing input or used folder.", "*ENDIF", ""]
+              "*ELSE", f"/COM,B4_{case}_NOT_STARTED: see named files above.",
+              f"/COM,Use a fresh folder and startup job B4launch{leg}; case-only renaming is insufficient.",
+              "*ENDIF", ""]
     return "\n".join(lines)
 
 

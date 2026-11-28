@@ -1,0 +1,19 @@
+{
+  "review_type": "Inspection of owner-computed metrics; no numerical recomputation or solver run",
+  "owner_generation_utc": "2026-11-28T21:23:10.007423+00:00",
+  "source_commit": "ca4872aeb4853ae8fd53bc4a924c2acf0964d7fe",
+  "evidence_commit": "a095c4264eee5e1af3639da7507e2cee14b89d54",
+  "received_files": {
+    "metrics.json": {
+      "bytes": 206426,
+      "sha256": "e42ad55cb8ef5fa5c7949ec8324534ebb39e4751a23d43279def8b15ec50861d"
+    },
+    "provenance(1).json": {
+      "bytes": 29179,
+      "sha256": "c7450c884e64ef62790c62ba267b970356d5e5cf9a726af282591b9705a6aa1d"
+    }
+  },
+  "reviewed_comparison_source_sha256": "c9caae67080fac915c2579cf756ae22344c1e614f34272f994190d7cbe887d70",
+  "configuration_sha256": "72ebf74abd64ac9f00c779b46ee4e45c101fe74f0b7e72fb6353680a0633a687",
+  "provenance_checks": "Recorded input identities agree with recorded configuration; repository config and pinned comparison source hashes match. Numerical values were read, not regenerated."
+}

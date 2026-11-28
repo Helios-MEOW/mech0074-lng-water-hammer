@@ -26,9 +26,17 @@ is refused; preserve it and choose a new name for a repeat.
 ## Run in Citrix
 
 Open **two fresh disposable MAPDL sessions**, using the successful shared-memory
-launcher configuration from the completed runs. Use different startup job names
-(for example `B4th6` and `B4th8`, not `TH6` and `TH8`) and separate case working
-directories. Do not load these wrappers into a session with an unsaved model:
+launcher configuration from the completed runs. Set these fields explicitly:
+
+| Session | Launcher job name | Working directory |
+| --- | --- | --- |
+| 6 m control | `B4launch6` | `N:\Desktop\b4thermal01\TH6` |
+| 8 m control | `B4launch8` | `N:\Desktop\b4thermal01\TH8` |
+
+The launcher name must differ from the case name, including when case is
+ignored. `Th6` and `TH6` collide on the observed Windows filesystem, as do
+`Th8` and `TH8`. Startup creates the job's error/lock files, which the guard
+correctly treats as existing case files. Do not load these wrappers into a session with an unsaved model:
 they clear its database. Each case is a single static solve; neither requires
 the long transient loop. They may run concurrently if the licence permits.
 
@@ -55,6 +63,30 @@ Exit both sessions normally before collecting files. Return a ZIP containing
 the manifest, run macros, all case CSVs, `*_solver.out`, every `.err` file and
 `*_progress.txt`. Keep `.db` and `.rst` locally; they are not needed in the
 compact review ZIP. Do not omit a warning-bearing error file.
+
+## Restart after the observed launcher-name collision
+
+The owner's 28 November transcripts show that both source files were found,
+the `.db` and `.rst` checks found no files, and the `.lock` and `.err` checks
+stopped both cases. Neither transcript reaches a solve or writes the started
+marker. This is a startup naming collision, not an interrupted thermal solve.
+
+1. Exit both MAPDL sessions normally and retain `b4thermal01` as the record.
+2. Create `N:\Desktop\b4thermal02\TH6` and `N:\Desktop\b4thermal02\TH8`.
+3. Copy only `b4_dynamic_cold.mac`, `b4_thermal_summary.mac` and the matching
+   `run_TH6_only.mac` / `run_TH8_only.mac` into each new folder. The original
+   macros remain usable. Keep the original manifest alongside the new folders
+   to identify the unchanged inputs.
+4. Launch with job names `B4launch6` and `B4launch8`, using those new working
+   directories, and issue the same `/INPUT` commands shown above. If using
+   `/CWD`, change its parent to `b4thermal02`.
+
+Do not copy the complete used case folders, delete active lock files or disable
+the lock check. Newly generated wrappers identify every blocking filename
+instead of returning only the generic missing-input/used-folder message.
+
+File naming references: [Microsoft Windows naming rules](https://learn.microsoft.com/en-gb/windows/win32/fileio/naming-a-file)
+and [Ansys job-file management](https://ansyshelp.ansys.com/public/Views/Secured/corp/v242/en/ans_cmd/Hlp_C_FILNAME.html).
 
 ## What the comparison answers
 

@@ -147,7 +147,7 @@ Visible content:
 | --- | --- |
 | Zero-surge control | Declared incremental screens passed |
 | Structural and hydraulic refinement | Pairwise screens passed |
-| Structural timestep | 30 of 56 channels need detailed review |
+| Structural timestep | Peaks differ by less than 1%, but 30 of 56 waveform screens remain open |
 | Slower closure | Preferred candidate for the longer-record check |
 
 Closing statement: “The slower-closure result is promising within the stated
@@ -157,8 +157,9 @@ Speaker notes:
 
 > We have checked that the cold state does not generate artificial surge
 > motion, and compared structural and hydraulic refinements. Those screens
-> passed. The timestep comparison is still open: some histories differ even
-> where their peak values are close. We therefore keep the numerical conclusion
+> passed. The timestep comparison is still open: peak differences are below
+> one percent, but anchor Y-force histories differ by up to about six percent.
+> We therefore keep the numerical conclusion
 > provisional. Slower closure is the preferred candidate for the longer-record
 > check once the timestep is resolved. The work goes beyond a single attractive
 > contour by tracing the loading, separating cold and transient motion, and
@@ -166,8 +167,8 @@ Speaker notes:
 > single-phase hydraulic model, which needs an appropriate LNG phase criterion.
 
 Sources in notes: owner-returned comparison summary from
-`stage4-20261128T212309999402Z`, retained Z06 review, and the derivation above.
-Replace the timestep row only after reviewing its detailed metrics. The longer
+`stage4-20261128T212309999402Z`, the [detailed metric review](timestep-metrics-review.md),
+retained Z06 review, and the derivation above. The longer
 record and thermal controls have not yet supplied accepted outputs.
 
 ## Backup material and exact completion slots

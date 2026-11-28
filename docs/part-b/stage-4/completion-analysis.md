@@ -92,6 +92,11 @@ cannot replace the complete-record comparison without explanation.
 
 ## The timestep files are separate from the animation data
 
+The owner has now supplied the detailed files. Their
+[review](timestep-metrics-review.md) distinguishes sub-1% peak differences from
+larger force/stress waveform differences. The full-history status remains open.
+The paths below are retained for reproduction; the files need not be sent again.
+
 `b32a01` contains the animation export. The 36-figure comparison reported the
 following output directory on the owner's Arch machine:
 
