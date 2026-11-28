@@ -24,6 +24,7 @@ import numpy as np
 from response_suite.analysis import EvidenceError, load_case, read_table
 from response_suite.runner import DEFAULT_CONFIG, REPO_ROOT, _git_revision
 from response_suite.style import clean_label
+from native_animation_geometry import display_positions, tube_geometry
 
 
 FIELDS = {
@@ -189,63 +190,90 @@ def render(data, field, args, output):
     title, label, cmap, signed = FIELDS[field]
     limit = max(float(np.abs(values).max()), 1e-12)
     clim = (-limit, limit) if signed else (0.0, limit)
-    xyz, u, du = data["xyz"], data["u"], data["du"]
+    xyz, u = data["xyz"], data["u"]
+    reference, positions = display_positions(xyz, u, args.scale, args.motion)
     if args.motion == "incremental":
-        reference = xyz + u[0]
-        positions = reference[None, :, :] + args.scale * du
-        deformation_label = f"Cold-relative motion x{args.scale:g}; grey = cold centreline"
+        reference_label = "cold state"
     else:
-        reference = xyz
-        positions = xyz[None, :, :] + args.scale * u
-        deformation_label = f"Total motion x{args.scale:g}; grey = installation centreline"
-    cells = np.column_stack([np.full(len(data["connections"]), 2), data["connections"]]).ravel()
+        reference_label = "installation geometry"
     cell_field = values.shape[1] == len(data["connections"])
+    sides = 48
 
     def surface(frame):
-        line = pv.PolyData(positions[frame], lines=cells)
-        target = line.cell_data if cell_field else line.point_data
-        target["value"] = values[frame]
-        # Constant radius: this is a display tube, not a solid or wall mesh.
-        return line.tube(radius=data["radius"], radius_factor=1.0, n_sides=20, capping=False)
+        vertices, faces = tube_geometry(positions[frame], data["radius"], sides)
+        skin = pv.PolyData(vertices, faces=faces)
+        target = skin.cell_data if cell_field else skin.point_data
+        # One element scalar per circumferential quad, or one node scalar per
+        # ring vertex. Never average neighbouring element stress values.
+        target["value"] = np.repeat(values[frame], sides)
+        return skin
 
     mesh = surface(0)
     plot = pv.Plotter(off_screen=True, window_size=(1920, 1080))
     plot.set_background("white")
     plot.add_mesh(mesh, scalars="value", preference="cell" if cell_field else "point",
-                  cmap=cmap, clim=clim, smooth_shading=False,
-                  scalar_bar_args={"title": label, "vertical": False,
-                                   "position_x": 0.27, "position_y": 0.12,
-                                   "width": 0.46, "height": 0.07,
-                                   "title_font_size": 18, "label_font_size": 16,
+                  cmap=cmap, clim=clim, smooth_shading=False, lighting=False,
+                  scalar_bar_args={"title": "", "vertical": False,
+                                   "position_x": 0.25, "position_y": 0.105,
+                                   "width": 0.50, "height": 0.045,
+                                   "label_font_size": 18, "n_labels": 5,
+                                   "font_family": "times", "bold": False,
                                    "color": "black", "fmt": "%.3g"})
-    plot.add_mesh(pv.PolyData(reference, lines=cells), color="#707070", line_width=3,
-                  label="Reference centreline")
+    rv, rf = tube_geometry(reference, data["radius"], sides)
+    plot.add_silhouette(pv.PolyData(rv, faces=rf), color="#64748b",
+                        line_width=2, opacity=0.8)
     anchor_points = reference[np.asarray(data["spec"]["anchors"]) - 1]
     plot.add_points(anchor_points, color="black", point_size=16, render_points_as_spheres=True)
-    plot.add_point_labels(anchor_points, ["Anchor 1", "Anchor 2"], font_size=16,
-                          text_color="black", shape_opacity=0.7, always_visible=True)
-    plot.add_text(clean_label(f"{data['case']}: {title}"), position="upper_edge",
-                  font_size=22, color="black", font="times")
-    plot.add_text(deformation_label + "\nDisplay tube; diameter unchanged; nodal chords",
-                  position="lower_right", font_size=13, color="black")
-    plot.add_text("PROVISIONAL | timestep review pending\nIllustrative network; phase stability unverified",
-                  position="lower_left", font_size=13, color="#7a2525")
-    if cell_field:
-        plot.add_text("Element-end envelope; constant colour per element\nNot a resolved wall-stress contour",
-                      position="upper_right", font_size=13, color="black")
-    plot.add_axes(xlabel="x", ylabel="y", zlabel="z", color="black")
-    lower = np.minimum(positions.min(axis=(0, 1)), reference.min(axis=0)) - data["radius"]
-    upper = np.maximum(positions.max(axis=(0, 1)), reference.max(axis=0)) + data["radius"]
+    label_points = anchor_points + np.array([[-0.7, -0.7, 0.2], [0.7, -0.7, 0.2]])
+    for start, end in zip(anchor_points, label_points):
+        plot.add_mesh(pv.Line(start, end), color="#334155", line_width=2)
+    plot.add_point_labels(label_points, ["Anchor 1", "Anchor 2"], font_size=22,
+                          font_family="times", text_color="black", shape_color="white",
+                          shape_opacity=0.9, show_points=False, always_visible=True)
+
+    def text_at(text, x, y, size=16, align="left", color="#202020", name=None):
+        actor = plot.add_text(text, position=(x, y), viewport=True, font="times",
+                              font_size=size, color=color, name=name)
+        actor.prop.justification_horizontal = align
+        actor.prop.justification_vertical = "center"
+        return actor
+
+    text_at(clean_label(f"{data['case']}: {title}"), 0.5, 0.963, 23, "center")
+    text_at(f"Combined x, y, z motion | amplification x{args.scale:g}",
+            0.96, 0.911, 16, "right")
+    # Separate label from VTK's tick layout to prevent title/tick collisions.
+    text_at(label, 0.5, 0.18, 18, "center")
+    detail = "Element-end envelope; uniform around each display section" if cell_field else "Nodal values; colours use unamplified displacement"
+    text_at(f"Grey outline: {reference_label} | {detail}", 0.5, 0.075, 14, "center")
+    text_at("PROVISIONAL: timestep review pending | Illustrative network; phase stability unverified",
+            0.5, 0.027, 14, "center", "#7a2525")
+    plot.add_axes(xlabel="x", ylabel="y", zlabel="z", color="black",
+                  viewport=(0.025, 0.06, 0.15, 0.25))
+    lower = np.minimum(positions.min(axis=(0, 1)),
+                       np.minimum(reference.min(axis=0), label_points.min(axis=0))) - data["radius"]
+    upper = np.maximum(positions.max(axis=(0, 1)),
+                       np.maximum(reference.max(axis=0), label_points.max(axis=0))) + data["radius"]
     bounds = np.column_stack([lower, upper]).ravel()
     plot.show_bounds(bounds=bounds, xtitle="x (m)", ytitle="y (m)", ztitle="z (m)",
-                     color="black", font_size=14, location="outer", all_edges=False)
-    if args.view == "xy":
-        plot.view_xy()
+                     color="#475569", font_size=18, font_family="times", bold=False,
+                     location="outer", all_edges=False, use_3d_text=False,
+                     n_xlabels=3, n_ylabels=3, n_zlabels=2, fmt="%.1f")
+    centre = (lower + upper) / 2
+    if args.azimuth is not None or args.elevation is not None or args.view == "iso":
+        azimuth = args.azimuth if args.azimuth is not None else -60.0
+        elevation = args.elevation if args.elevation is not None else 35.0
+        az, el = np.deg2rad([azimuth, elevation])
+        direction = np.array([np.cos(el) * np.cos(az), np.cos(el) * np.sin(az), np.sin(el)])
+        up = [0, 0, 1]
     else:
-        plot.view_isometric()
+        direction = {"xy": np.array([0, 0, 1]), "xz": np.array([0, -1, 0]),
+                     "yz": np.array([1, 0, 0])}[args.view]
+        up = [0, 1, 0] if args.view == "xy" else [0, 0, 1]
+    plot.camera_position = [centre + 2 * np.linalg.norm(upper - lower) * direction, centre, up]
     plot.enable_parallel_projection()
     plot.reset_camera(bounds=bounds)
-    plot.camera.zoom(0.84)
+    plot.camera.zoom(0.96)
+    camera_position = [list(v) for v in plot.camera_position]
     peak_frame = int(np.argmax(np.max(np.abs(values), axis=1)))
     movie = output / (field + ".mp4")
     slowdown = 1.0 / (args.fps * (data["time"][1] - data["time"][0]))
@@ -259,12 +287,11 @@ def render(data, field, args, output):
         for frame, time in enumerate(data["time"]):
             mesh.copy_from(surface(frame))
             cutoff = data["spec"]["nonpositive_pressure_time_s"]
-            warning = ""
-            if cutoff is not None and time >= cutoff:
-                warning = "\nBeyond nonpositive-pressure event: formal continuation"
-            plot.add_text(f"Physical time: {time:.4f} s\nPlayback slowed {slowdown:.3g}x" + warning,
-                          name="clock", position="upper_left", font_size=15,
-                          color="#7a2525" if warning else "black")
+            beyond = cutoff is not None and time >= cutoff
+            text_at(f"Physical time: {time:.4f} s | Playback slowed {slowdown:.3g}x",
+                    0.04, 0.911, 16, name="clock")
+            text_at("Beyond nonpositive-pressure event: formal continuation" if beyond else "",
+                    0.5, 0.866, 14, "center", "#7a2525", name="phase")
             plot.write_frame()
             if frame == peak_frame:
                 plot.screenshot(str(output / (field + "_sampled_peak.png")), scale=2)
@@ -276,6 +303,11 @@ def render(data, field, args, output):
             "frames": len(values), "playback_slowdown": float(slowdown),
             "encoding": {"requested_frame_size_px": [1920, 1080], "codec": "libx264",
                          "pixel_format": "yuv420p", "imageio_macro_block_size": 2},
+            "camera_position": camera_position,
+            "camera_controls": {"view": args.view, "azimuth_deg": args.azimuth,
+                                "elevation_deg": args.elevation},
+            "motion_components": ["x", "y", "z"], "field_controls_colour_only": True,
+            "display_surface": "Shared rings at native nodes; 48 quads per element; lighting off",
             "range_basis": "All exported frames, not all native result sets",
             "association": "element-end envelope" if cell_field else "nodal values"}
 
@@ -291,13 +323,19 @@ def main():
     parser.add_argument("--motion", choices=["incremental", "total"], default="incremental")
     parser.add_argument("--scale", type=float, default=10)
     parser.add_argument("--fps", type=int, default=30)
-    parser.add_argument("--view", choices=["iso", "xy"], default="iso")
+    parser.add_argument("--view", choices=["iso", "xy", "xz", "yz"], default="iso")
+    parser.add_argument("--azimuth", type=float, help="Camera degrees about +z, from +x; overrides view")
+    parser.add_argument("--elevation", type=float, help="Camera degrees above the xy plane; overrides view")
     parser.add_argument("--check-only", action="store_true")
     parser.add_argument("--output", type=Path)
     args = parser.parse_args()
     if (not re.fullmatch(r"[A-Za-z0-9-]+", args.prefix) or not np.isfinite(args.scale)
             or args.scale <= 0 or args.fps < 1 or args.fps > 120):
         parser.error("Use a simple export prefix, positive finite scale and 1–120 fps")
+    if args.azimuth is not None and not np.isfinite(args.azimuth):
+        parser.error("Camera azimuth must be finite")
+    if args.elevation is not None and (not np.isfinite(args.elevation) or abs(args.elevation) >= 89.9):
+        parser.error("Custom elevation must be between -89.9 and 89.9 degrees; use --view xy for top view")
     output = None
     manifest = {}
     try:
@@ -322,10 +360,11 @@ def main():
                     "source_files": [identity(Path(__file__)), identity(args.config),
                                      identity(REPO_ROOT / "scripts/stage4/response_suite/analysis.py"),
                                      identity(REPO_ROOT / "scripts/stage4/response_suite/style.py"),
+                                     identity(REPO_ROOT / "scripts/stage4/native_animation_geometry.py"),
                                      identity(REPO_ROOT / "models/ansys/transient/export_B32_animation.mac")],
                     "validation_scope": "Selected frames matched pinned CSVs; not convergence acceptance",
                     "native_file_identity": "Source run recorded by macro; large RST/DB not hashed",
-                    "geometry": "Actual nodal endpoints and element connectivity; display tubes use straight chords",
+                    "geometry": "Actual nodal positions with all xyz translations; shared display rings; no intra-element FE recovery",
                     "motion": args.motion, "deformation_scale": args.scale,
                     "limitations": ["Timestep-sensitive channels remain under review.",
                                     "Illustrative single-phase continuation; phase stability unverified.",

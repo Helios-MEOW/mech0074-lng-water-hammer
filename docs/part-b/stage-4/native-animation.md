@@ -9,8 +9,11 @@ does not solve again. It avoids transferring or committing native result files.
 **Status:** B32 native export completed in MAPDL 2024 R1 with 401 frames,
 193 nodes and 192 elements. The supplied files passed structural inspection;
 the owner subsequently reported three completed local movies after the
-renderer cross-checks. Visual inspection and regression-test results remain
-pending. Mesh and hydraulic comparisons met the declared screens, while 30 of
+renderer cross-checks. The first stills revealed overlapping colour-bar labels,
+small axes, a hidden anchor label and seams between separate display tubes.
+The revised source addresses these and adds camera controls; local rendering
+and visual review of this revision remain pending. Regression-test results
+remain pending. Mesh and hydraulic comparisons met the declared screens, while 30 of
 56 timestep channels require review. Animations remain provisional.
 
 ## What the pictures represent
@@ -25,13 +28,23 @@ pending. Mesh and hydraulic comparisons met the declared screens, while 30 of
 | `bending` | Maximum bending-moment magnitude over an element's two ends, kN m | Sequential; constant colour per element |
 
 The renderer connects actual FE nodal coordinates using actual element
-connectivity. It adds circular display tubes of the model's outer radius.
+connectivity. It adds a continuous circular display skin of the model's outer
+radius, using one shared 48-point ring per node. Parallel transport orients
+these display rings; it does not infer physical section rotations. Each
+element owns its own strip of quads, so stress colours remain element values
+and are never averaged across a junction. Lighting is disabled to keep the
+surface colours consistent with the colour bar.
 Translations are recovered at every retained node, not interpolated from the
 four bend histories. Straight segments join the nodal positions: this is not
 the complete cubic intra-element displacement recovery, a deformable wall mesh,
 or a reconstruction of cross-section rotations/ovalisation. Colours for nodal
 quantities interpolate along those display segments. Stress colours represent
 the specified element-end envelope, uniformly around the displayed tube.
+
+**Every animation moves one pipe in x, y and z simultaneously.** `--fields`
+chooses the colour quantity only. Selecting `dz` does not suppress x/y motion;
+selecting `du` displays $\sqrt{\Delta u_x^2+\Delta u_y^2+\Delta u_z^2}$ as colour.
+There is no need to combine component movies to obtain the full deformation.
 
 There is no von Mises, fatigue, code-utilisation or temperature-transient map.
 Those would require suitable additional results and interpretation. Uniform
@@ -151,6 +164,42 @@ Other combinations:
   --fields ut sigma_min bending --motion total --scale 1 --view xy
 ```
 
+### One pipe, all three displacement components, a new orientation
+
+This produces one magnitude-coloured movie with simultaneous x/y/z motion:
+
+```bash
+.venv/bin/python scripts/stage4/animate_native.py \
+  --export-dir "$HOME/Desktop/b4anim01" \
+  --evidence-root ../mech0074-stage4-evidence/results/incoming/stage4 \
+  --fields du --motion incremental --scale 10 --fps 30 \
+  --azimuth -60 --elevation 35
+```
+
+Camera azimuth is measured about global +z, from +x towards +y. Elevation is
+measured above the xy plane. Camera changes do not rotate the model, loads or
+result components. Omitting both angles uses the selected `--view` preset:
+
+| Option | Camera view |
+| --- | --- |
+| `--view iso` | Oblique overview from azimuth −60°, elevation 35°; both anchors face the viewer |
+| `--view xy` | Top view from +z; x horizontal, y vertical |
+| `--view xz` | Side view from −y; x horizontal, z vertical |
+| `--view yz` | End view from +x; y horizontal, z vertical |
+
+Either angle overrides the preset; an omitted companion angle uses −60° or
+35°, respectively. Use `--view xy` for an exact top view instead of a custom
+90° elevation. All motion components remain active in every view. A top or
+side projection can conceal motion along its viewing direction, so use an
+oblique view to inspect simultaneous three-dimensional motion. No extra
+out-of-plane motion is added to make it more visible.
+
+The grey outline is the reference tube silhouette. Its visible portions depend
+on occlusion and the actual displacement. Offset labels with leader lines
+identify both anchors. The colour-bar title and ticks occupy separate bands;
+text margins and coordinate label sizes are explicit. Camera position and the
+fact that all three motion components are included are stored in provenance.
+
 PyVista uses the local graphics stack; ImageIO/FFmpeg writes the movies. No
 browser, cloud service or solver connection is used. If off-screen rendering
 fails on Hyprland, retain the traceback and `provenance.json`. The earlier
@@ -176,7 +225,7 @@ $$
 Total-motion display instead uses
 $\mathbf{x}^{\mathrm{display}}_n=\mathbf{x}_n+s\mathbf{u}_n(t)$.
 The scalar colours always use physical, **unamplified** values. Pipe radius is
-not amplified. Grey geometry shows the appropriate reference centreline.
+not amplified. The grey silhouette shows the appropriate reference geometry.
 Large display factors may visually overlap tubes without representing contact.
 
 At each element end, local PIPE288 resultants give the circular-section nominal
