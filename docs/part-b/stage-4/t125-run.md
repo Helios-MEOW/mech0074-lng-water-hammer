@@ -1,5 +1,11 @@
 # One further structural timestep comparison: T125
 
+**Priority update, 28 November 2026:** retained as an optional additional
+verification run while the owner finalises the presentation. It is not a
+prerequisite for drafting the existing-results slides and is not the brief's
+longer-duration preferred-design run. The unresolved waveform screen remains
+disclosed. See [current priorities](completion-analysis.md).
+
 Prepared for owner execution only. No solver or numerical comparison was run
 by the assistant. The [focused review](timestep-histories-review.md) explains
 why the comparison retains the complete 1 s duration.

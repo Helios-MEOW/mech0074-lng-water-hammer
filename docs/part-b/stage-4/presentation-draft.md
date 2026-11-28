@@ -5,6 +5,22 @@ not a completed PowerPoint. Place it into the team's actual UCL template once
 the current template/deck is available. Do not copy results from the separate
 teammate reference presentation. Timings below include time for the animation.
 
+## Recording priority — 28 November 2026
+
+Finalise the existing-results narrative now for recording on Sunday 29 November.
+Further T125 refinement is deferred as a presentation dependency. The known
+waveform discrepancy remains disclosed; it is not relabelled as a pass.
+Keep one replaceable result slot for the preferred design's longer-duration
+record, plus the existing modal-forcing interpretation slot. Both can be added
+without rebuilding the presentation.
+
+Brief distinction (version 5, p. 3): a longer run for the preferred design and
+comparison of modal forcing with natural frequencies are explicitly required.
+The T125 case, a particular 0.125 ms step and the project's 1% waveform screen
+are not prescribed. T125 still spans 1 s; it is different from extending the
+preferred design's physical record. Nonlinear closure profiles, extra external
+pressure/temperature cases and an accelerated solver are optional extensions.
+
 ## Slide 1 — Travelling pressure loads on the cold loop
 
 **Time: 0:00–0:45**
@@ -45,6 +61,13 @@ Speaker notes:
 Sources in notes: [model derivation](transient-study.tex),
 [force preparation](../../../scripts/stage4/prepare_transient_study.py),
 [native full transient](../../../models/ansys/transient/b4_full_transient.mac).
+
+Required short evidence insertion: one reviewed modal-forcing/frequency
+comparison. Use $Q_i=\phi_i^T\Delta\mathbf f$ for the matched modes, not the
+net resultant alone. Add the observed frequency/overlap statement once the
+already-prepared local post-processing output is available. Reserve roughly
+10 seconds within this slide's time; do not invent a dominant mode or claim
+resonance solely from nearby frequencies. Full spectra can remain in backup.
 
 ## Slide 2 — Baseline motion and stress
 
@@ -150,11 +173,17 @@ Visible content:
 | --- | --- |
 | Zero-surge control | Declared incremental screens passed |
 | Structural and hydraulic refinement | Pairwise screens passed |
-| Structural timestep | Peaks differ by less than 1%, but 30 of 56 waveform screens remain open |
-| Slower closure | Preferred candidate for the longer-record check |
+| Structural timestep | Peak differences <1%; force-history differences reach about 6% |
+| Slower closure | Lower reported peaks in the existing 1 s comparison |
 
-Closing statement: “The slower-closure result is promising within the stated
-model. Final numerical acceptance and LNG phase validity remain separate checks.”
+Closing statement: “Slower closure is the stronger candidate in this model;
+its operating suitability still depends on shutdown requirements and the
+hydraulic model's phase limitations.”
+
+One reserved result slot: **Longer S200 record — [duration] s; [peak demand
+comparison with the first second]; [continued, periodic or decaying motion as
+actually observed].** Add one small history figure or one quantitative sentence
+after review. Do not prefill a settling time or assume the response decays.
 
 Speaker notes:
 
@@ -162,13 +191,17 @@ Speaker notes:
 > motion, and compared structural and hydraulic refinements. Those screens
 > passed. The timestep comparison is still open: peak differences are below
 > one percent, but anchor Y-force histories differ by up to about six percent.
-> The differences become larger later in the record, so a further full-record
-> timestep comparison is prepared. We keep the numerical conclusion
-> provisional. Slower closure is the preferred candidate for the longer-record
-> check once the timestep is resolved. The work goes beyond a single attractive
-> contour by tracing the loading, separating cold and transient motion, and
-> testing sensitivity. The remaining physical limitation is the simplified
-> single-phase hydraulic model, which needs an appropriate LNG phase criterion.
+> This supports closer agreement of peak demand than of the detailed timing.
+> Slower closure gives the strongest improvement among the changes studied.
+> Its practical use must also meet shutdown requirements. The single-phase
+> hydraulic model remains a limitation once the pressure approaches conditions
+> where vapour can form. These results support a comparative recommendation,
+> rather than a certified operating limit.
+
+Insert the reviewed longer-record finding into this slide's narration when it
+arrives. Until then, record the earlier slides independently or leave this
+single slide's final take until the result is available. T125 completion is not
+a prerequisite for preparing or recording the existing-results slides.
 
 Sources in notes: owner-returned comparison summary from
 `stage4-20261128T212309999402Z`, the [detailed metric review](timestep-metrics-review.md),
@@ -183,12 +216,12 @@ their zero-gravity warning recorded and the final execution-provenance ZIP pendi
 | --- | --- | --- |
 | Modal excitation | $Q_i=\phi_i^T\Delta f$ and six mode-specific histories/spectra | Local modal figure output and its provenance |
 | Thermal accommodation | $K u_{th}=f_{th}$, TH6/TH8 movement and anchor-load comparison | Final execution-provenance ZIP and independent stress comparison |
-| Timestep review | Returned figures, exact peak/waveform metrics and worst-difference times | Prepared T125 owner-run exports and T250/T125 comparison |
+| Timestep review | Returned figures, exact peak/waveform metrics and worst-difference times | No new run needed to present the existing limitation; T125 is deferred |
 | Damping | 0.5%, 1%, 2% Rayleigh target comparison | Existing design/damping suite output |
-| Preferred design persistence | Same-model longer-duration comparison | New owner-run preferred-case result after timestep decision |
+| Preferred design persistence | One reserved longer-duration result slot | New owner-run preferred-case record with timestep settings and limitations stated |
 | Nonlinear closure extension | Matched start/end speed and duration, documented profile | Profile inputs and numerical settings agreed after review |
 
-The nonlinear closure study is a focused extension. Extra external-pressure or
+The nonlinear closure study is deferred as an optional extension. Extra external-pressure or
 wall-gradient cases would need a newly justified physical model and inputs.
 They are not required merely to increase the number of simulations.
 

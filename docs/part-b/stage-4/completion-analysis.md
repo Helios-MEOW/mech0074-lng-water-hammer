@@ -9,7 +9,23 @@ All commands below run on the owner's Arch computer. They read acquired or
 previously prepared data; they do not launch ANSYS. The evidence is pinned to
 `a095c4264eee5e1af3639da7507e2cee14b89d54`. Keep the existing evidence worktree.
 
-## Current action: one further timestep comparison
+## Current action: finalise the presentation from existing results
+
+The owner has prioritised finishing the slides before Sunday's recording.
+Complete the existing-results narrative, captions, reference notes and model
+appendix now. Keep one replaceable slot for the preferred design's longer
+physical record. The [four-slide content](presentation-draft.md) reflects this
+priority. No optional run blocks slide preparation.
+
+Version 5 of the coursework brief, p. 3, explicitly requests a longer run for
+the preferred design and comparison of modal forcing with natural frequencies.
+The latter can use the existing local post-processing script below; it does
+not require another ANSYS run. The brief does not specify T125 or a 1% waveform
+tolerance. Retain the measured waveform limitation when presenting the existing
+results. Defer nonlinear closure variants, new external-load physics and solver
+acceleration work until the required presentation content is complete.
+
+## Deferred additional timestep refinement
 
 The owner has supplied the six focused figures and their metrics/provenance.
 The [history review](timestep-histories-review.md) records the result: close
@@ -17,12 +33,14 @@ peaks, with later force/displacement differences still exceeding the waveform
 screen. The worst reported anchor differences occur at 0.7910 and 0.9555 s.
 An early-time check would miss them.
 
-One isolated T125 case is now prepared at 0.125 ms over the same complete 1 s.
-Use the [native run instructions and complete input ZIP](t125-run.md). It has
-8000 dynamic steps and retains the full solver and original load tables. No
-solver run, pass or wall-clock speed-up is claimed. Continue the independent
-analysis below while the owner runs it. New profile/long-record settings remain
-provisional until that comparison is reviewed.
+One isolated T125 case remains prepared at 0.125 ms over the same complete 1 s.
+Its [native instructions and input ZIP](t125-run.md) remain available, but it is
+not the immediate next action. It has 8000 dynamic steps and retains the full
+solver and original load tables. It does not satisfy the separate request for
+a longer physical record of the preferred design. A longer preferred-case run
+can be reported with its actual timestep and the unresolved numerical limits;
+do not call it fully waveform-converged without evidence. No solver was launched
+or stopped by the assistant.
 
 ## Reproducing the completed focused figures
 
