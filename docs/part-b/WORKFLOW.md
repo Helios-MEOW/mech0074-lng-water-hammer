@@ -14,12 +14,15 @@ Older run records describe historical work only; they do not authorize new execu
 
 ## Branches
 
+The [repository branch guide](../BRANCHES.md) is the concise current map, including integration order and GitHub enforcement status. On 28 November the owner requested a data-visualisation branch, publication documentation and an explanatory notebook. These are prepared on Helios-MEOW/data-visualisation, based on B4 commit 0566e30; they do not publish the repository or authorise assistant numerical execution. The [notebook](../../notebooks/stage4_model_walkthrough.ipynb) is unexecuted. The [performance guide](stage-4/performance.md) prepares an owner-run SMP comparison for future sessions; it does not change the active run.
+
 | Stage | Working branch | Scope |
 | --- | --- | --- |
 | B1 — Pressure waves | [Helios-MEOW/b1-pressure-waves](https://github.com/Helios-MEOW/mech0074-lng-water-hammer/tree/Helios-MEOW/b1-pressure-waves) | Derivation, 100 m benchmark, verification, limitations, pressure interface |
 | B2 — Cantilever verification | [Helios-MEOW/b2-cantilever-verification](https://github.com/Helios-MEOW/mech0074-lng-water-hammer/tree/Helios-MEOW/b2-cantilever-verification) | Fluid mass, element formulation, 4/10/20 m bending frequencies |
 | B3 — Expansion-loop modes | [Helios-MEOW/b3-expansion-loop-modes](https://github.com/Helios-MEOW/mech0074-lng-water-hammer/tree/Helios-MEOW/b3-expansion-loop-modes) | Geometry, restraints, bend flexibility, modes and sensitivity |
 | B4 — Coupled response | [Helios-MEOW/b4-coupled-response](https://github.com/Helios-MEOW/mech0074-lng-water-hammer/tree/Helios-MEOW/b4-coupled-response) | Load transfer, cooldown, transient response and modifications |
+| Visualisation and publication preparation | [Helios-MEOW/data-visualisation](https://github.com/Helios-MEOW/mech0074-lng-water-hammer/tree/Helios-MEOW/data-visualisation) | Explanatory notebook, plot conventions, branch documentation and owner-run performance preparation |
 
 B1–B3 start from the main-branch scaffold plus this shared workflow. B4 retains its existing history and draft PR #2. A branch is a work area, not evidence that its stage is complete.
 
@@ -57,3 +60,4 @@ The coursework brief is the requirements source. The teammate Stage 1 MATLAB pac
 Keep given values, adopted assumptions, derived predictions, imported evidence and newly executed results distinct. Maintain scientific prose in LaTeX, and keep learning prompts, execution instructions and progress commentary in Markdown.
 
 Store local jobs and large outputs under runs/. Record the input snapshot, commit, command, installed versions, outputs and limitations before selecting small results for Git. Do not label a check as passed until the owner's corresponding execution evidence has been inspected.
+

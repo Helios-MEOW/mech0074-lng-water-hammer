@@ -1,0 +1,351 @@
+"""Owner-local PIPE288 movies from compact native POST1 exports; never solves.
+
+Read the native-animation guide before interpreting tube colour as a stress field.
+This renderer connects actual element endpoints; it does not recover the cubic
+intra-element solution or a resolved pipe-wall surface.
+"""
+from __future__ import annotations
+
+import argparse
+import csv
+import hashlib
+import importlib.metadata
+import io
+import json
+import platform
+import re
+import sys
+import traceback
+from datetime import datetime, timezone
+from pathlib import Path
+
+import numpy as np
+
+from response_suite.analysis import EvidenceError, load_case, read_table
+from response_suite.runner import DEFAULT_CONFIG, REPO_ROOT, _git_revision
+from response_suite.style import clean_label
+
+
+FIELDS = {
+    "du": ("Cold-relative displacement", "Displacement magnitude (mm)", "viridis", False),
+    "ut": ("Total displacement", "Displacement magnitude (mm)", "viridis", False),
+    "dx": ("Cold-relative x displacement", "Signed x displacement (mm)", "coolwarm", True),
+    "dy": ("Cold-relative y displacement", "Signed y displacement (mm)", "coolwarm", True),
+    "dz": ("Cold-relative z displacement", "Signed z displacement (mm)", "coolwarm", True),
+    "sigma_max": ("Upper longitudinal stress envelope", "Nominal longitudinal stress (MPa)", "coolwarm", True),
+    "sigma_min": ("Lower longitudinal stress envelope", "Nominal longitudinal stress (MPa)", "coolwarm", True),
+    "bending": ("Bending moment envelope", "Bending moment magnitude (kN m)", "viridis", False),
+}
+
+
+def identity(path: Path) -> dict:
+    raw = path.read_bytes()
+    return {"file": str(path.resolve()), "bytes": len(raw), "sha256": hashlib.sha256(raw).hexdigest()}
+
+
+def require_close(actual, expected, description, *, atol=1e-9, rtol=1e-6):
+    actual, expected = np.asarray(actual), np.asarray(expected)
+    if (actual.shape != expected.shape or not np.isfinite(actual).all()
+            or not np.isfinite(expected).all()
+            or not np.allclose(actual, expected, rtol=rtol, atol=atol)):
+        raise EvidenceError(f"Native animation cross-check failed: {description}")
+
+
+def integer(values, description):
+    values = np.asarray(values)
+    if not np.isfinite(values).all() or np.any(values != np.floor(values)):
+        raise EvidenceError(f"Non-integer {description}")
+    return values.astype(np.int64)
+
+
+def frame_block(table, times, ids, description):
+    """Require complete time-major, entity-minor blocks; never silently reorder."""
+    if len(table) != len(times) * len(ids):
+        raise EvidenceError(f"Missing/extra rows in {description}")
+    blocks = table.reshape(len(times), len(ids), table.shape[1])
+    require_close(blocks[:, :, 0], np.broadcast_to(times[:, None], blocks[:, :, 0].shape),
+                  description + " times", atol=1e-9, rtol=0)
+    require_close(blocks[:, :, 1], np.broadcast_to(ids, blocks[:, :, 1].shape),
+                  description + " IDs", atol=0, rtol=0)
+    return blocks[:, :, 2:]
+
+
+def stress_endpoints(forces, area, inertia, radius):
+    """PIPE288 local SMISC N, My, Mz at both ends, in SI units."""
+    ends = forces.reshape(*forces.shape[:-1], 2, 3)
+    axial = ends[..., 0] / area
+    bending_moment = np.linalg.norm(ends[..., 1:3], axis=-1)
+    bending_stress = radius * bending_moment / inertia
+    return axial - bending_stress, axial + bending_stress, bending_moment
+
+
+def load_native(folder: Path, prefix: str, evidence_root: Path, case_name: str, config_path: Path):
+    config = json.loads(config_path.read_text(encoding="utf-8"))
+    if case_name not in config["cases"]:
+        raise EvidenceError("Case is absent from pinned comparison configuration")
+    spec = config["cases"][case_name]
+    case = load_case(evidence_root, case_name, spec, config["settings"])
+    provenance = []
+
+    def source(suffix):
+        path = folder / (prefix + suffix)
+        provenance.append(identity(path))
+        return path
+
+    complete = source("_complete.txt").read_text(encoding="utf-8-sig").strip()
+    if complete != "B4_ANIMATION_EXPORT_COMPLETE":
+        raise EvidenceError("Missing native export completion marker")
+    meta_path = source("_meta.csv")
+    rows = list(csv.reader(io.StringIO(meta_path.read_text(encoding="utf-8-sig"))))
+    if not rows or rows[0] != ["Metric", "Value"] or any(len(r) != 2 for r in rows[1:]):
+        raise EvidenceError("Malformed animation metadata")
+    meta = {k.strip(): v.strip() for k, v in rows[1:]}
+    if len(meta) != len(rows) - 1 or meta.pop("source_run", None) != spec["run_id"]:
+        raise EvidenceError("Duplicate metadata or wrong source run")
+    meta = {k: float(v) for k, v in meta.items()}
+    if not all(np.isfinite(v) for v in meta.values()):
+        raise EvidenceError("Non-finite animation metadata")
+    stride = int(integer(meta["stride_steps"], "frame stride"))
+    if stride < 1 or spec["steps"] % stride:
+        raise EvidenceError("Frame stride must be positive and divide the native step count")
+    steps = np.arange(0, spec["steps"] + 1, stride)
+    times = steps * spec["dt_s"]
+    for key, value in {"frames": len(steps), "transient_steps": spec["steps"],
+                       "structural_dt_s": spec["dt_s"],
+                       "initialization_offset_s": spec["initialization_offset_s"]}.items():
+        require_close(meta[key], value, key, atol=1e-10, rtol=0)
+    # Section constants are explicit from the model source, also exported from DB.
+    section = {"outer_radius_m": 0.813 / 2,
+               "steel_area_m2": np.pi * (0.813**2 - 0.79394**2) / 4,
+               "second_moment_m4": np.pi * (0.813**4 - 0.79394**4) / 64}
+    for key, value in section.items():
+        require_close(meta[key], value, key, atol=1e-12, rtol=1e-9)
+
+    def read(suffix, columns):
+        path = source(suffix)
+        # Newly exported files are hashed for this run; reference CSVs are pinned.
+        return read_table(path, columns, {"sha256": provenance[-1]["sha256"]})[0]
+
+    frames = read("_frames.csv", ["Frame", "Step", "SolverTime_s", "Time_s"])
+    expected_frames = np.column_stack([np.arange(len(steps)), steps,
+                                      times + spec["initialization_offset_s"], times])
+    require_close(frames, expected_frames, "frame map", atol=1e-9, rtol=0)
+    nodes = read("_nodes.csv", ["Node", "X_m", "Y_m", "Z_m"])
+    elements = read("_elements.csv", ["Element", "NodeI", "NodeJ"])
+    nids, eids = integer(nodes[:, 0], "node IDs"), integer(elements[:, 0], "element IDs")
+    require_close(nids, np.arange(1, len(nodes) + 1), "contiguous unique node IDs", atol=0, rtol=0)
+    require_close(eids, np.arange(1, len(elements) + 1), "contiguous unique element IDs", atol=0, rtol=0)
+    require_close(meta["nodes"], len(nodes), "node count", atol=0, rtol=0)
+    require_close(meta["elements"], len(elements), "element count", atol=0, rtol=0)
+    # This exporter supports the existing single-chain B4 loop only.
+    if len(elements) != len(nodes) - 1:
+        raise EvidenceError("Expected one open chain of pipe elements")
+    connections = integer(elements[:, 1:3], "element endpoints")
+    require_close(connections, np.column_stack([nids[:-1], nids[1:]]),
+                  "loop connectivity", atol=0, rtol=0)
+    xyz = nodes[:, 1:4]
+    cold_name = spec["cold_id"] + "_NodeDisplacements.csv"
+    cold, _ = read_table(evidence_root / spec["folder"] / cold_name,
+                        ["Node", "X_m", "Y_m", "Z_m", "UX_m", "UY_m", "UZ_m"],
+                        spec["files"][cold_name])
+    require_close(nodes, cold[:, :4], "geometry against reviewed cold export", atol=1e-7, rtol=0)
+    motion = read("_motion.csv", ["Time_s", "Node", "UX_m", "UY_m", "UZ_m"])
+    forces = read("_forces.csv", ["Time_s", "Element", "NI_N", "MYI_Nm", "MZI_Nm", "NJ_N", "MYJ_Nm", "MZJ_Nm"])
+    u = frame_block(motion, times, nids, "motion")
+    f = frame_block(forces, times, eids, "element resultants")
+    du = u - u[0]
+    require_close(u[0], cold[:, 4:7], "initial displacement against cold state", atol=1e-7)
+    require_close(np.linalg.norm(u, axis=2).max(axis=1),
+                  case.series["global.ut"].values[steps], "total displacement maxima")
+    require_close(np.linalg.norm(du, axis=2).max(axis=1),
+                  case.series["global.du"].values[steps], "incremental displacement maxima")
+    for bend, nid in enumerate(spec["bends"], 1):
+        for j, axis in enumerate("xyz"):
+            require_close(du[:, nid - 1, j], case.series[f"bend{bend}.du_{axis}"].values[steps],
+                          f"bend {bend} signed {axis} displacement")
+    low, high, moment = stress_endpoints(f, meta["steel_area_m2"],
+                                       meta["second_moment_m4"], meta["outer_radius_m"])
+    require_close(low.min(axis=(1, 2)), case.series["global.sigma_min"].values[steps],
+                  "minimum longitudinal stress", atol=100)
+    require_close(high.max(axis=(1, 2)), case.series["global.sigma_max"].values[steps],
+                  "maximum longitudinal stress", atol=100)
+    fields = {"du": np.linalg.norm(du, axis=2) * 1e3,
+              "ut": np.linalg.norm(u, axis=2) * 1e3,
+              **{key: du[:, :, j] * 1e3 for j, key in enumerate(["dx", "dy", "dz"])},
+              "sigma_max": high.max(axis=2) * 1e-6,
+              "sigma_min": low.min(axis=2) * 1e-6,
+              "bending": moment.max(axis=2) * 1e-3}
+    return {"case": case_name, "spec": spec, "time": times, "steps": steps,
+            "xyz": xyz, "connections": connections - 1, "u": u, "du": du,
+            "fields": fields, "radius": meta["outer_radius_m"],
+            "provenance": provenance + case.provenance,
+            "evidence_commit": config["evidence_commit"]}
+
+
+def render(data, field, args, output):
+    import pyvista as pv
+
+    values = data["fields"][field]
+    title, label, cmap, signed = FIELDS[field]
+    limit = max(float(np.abs(values).max()), 1e-12)
+    clim = (-limit, limit) if signed else (0.0, limit)
+    xyz, u, du = data["xyz"], data["u"], data["du"]
+    if args.motion == "incremental":
+        reference = xyz + u[0]
+        positions = reference[None, :, :] + args.scale * du
+        deformation_label = f"Cold-relative motion x{args.scale:g}; grey = cold centreline"
+    else:
+        reference = xyz
+        positions = xyz[None, :, :] + args.scale * u
+        deformation_label = f"Total motion x{args.scale:g}; grey = installation centreline"
+    cells = np.column_stack([np.full(len(data["connections"]), 2), data["connections"]]).ravel()
+    cell_field = values.shape[1] == len(data["connections"])
+
+    def surface(frame):
+        line = pv.PolyData(positions[frame], lines=cells)
+        target = line.cell_data if cell_field else line.point_data
+        target["value"] = values[frame]
+        # Constant radius: this is a display tube, not a solid or wall mesh.
+        return line.tube(radius=data["radius"], radius_factor=1.0, n_sides=20, capping=False)
+
+    mesh = surface(0)
+    plot = pv.Plotter(off_screen=True, window_size=(1920, 1080))
+    plot.set_background("white")
+    plot.add_mesh(mesh, scalars="value", preference="cell" if cell_field else "point",
+                  cmap=cmap, clim=clim, smooth_shading=False,
+                  scalar_bar_args={"title": label, "vertical": False,
+                                   "position_x": 0.27, "position_y": 0.12,
+                                   "width": 0.46, "height": 0.07,
+                                   "title_font_size": 18, "label_font_size": 16,
+                                   "color": "black", "fmt": "%.3g"})
+    plot.add_mesh(pv.PolyData(reference, lines=cells), color="#707070", line_width=3,
+                  label="Reference centreline")
+    anchor_points = reference[np.asarray(data["spec"]["anchors"]) - 1]
+    plot.add_points(anchor_points, color="black", point_size=16, render_points_as_spheres=True)
+    plot.add_point_labels(anchor_points, ["Anchor 1", "Anchor 2"], font_size=16,
+                          text_color="black", shape_opacity=0.7, always_visible=True)
+    plot.add_text(clean_label(f"{data['case']}: {title}"), position="upper_edge",
+                  font_size=22, color="black", font="times")
+    plot.add_text(deformation_label + "\nDisplay tube; diameter unchanged; nodal chords",
+                  position="lower_right", font_size=13, color="black")
+    plot.add_text("PROVISIONAL | timestep review pending\nIllustrative network; phase stability unverified",
+                  position="lower_left", font_size=13, color="#7a2525")
+    if cell_field:
+        plot.add_text("Element-end envelope; constant colour per element\nNot a resolved wall-stress contour",
+                      position="upper_right", font_size=13, color="black")
+    plot.add_axes(xlabel="x", ylabel="y", zlabel="z", color="black")
+    lower = np.minimum(positions.min(axis=(0, 1)), reference.min(axis=0)) - data["radius"]
+    upper = np.maximum(positions.max(axis=(0, 1)), reference.max(axis=0)) + data["radius"]
+    bounds = np.column_stack([lower, upper]).ravel()
+    plot.show_bounds(bounds=bounds, xtitle="x (m)", ytitle="y (m)", ztitle="z (m)",
+                     color="black", font_size=14, location="outer", all_edges=False)
+    if args.view == "xy":
+        plot.view_xy()
+    else:
+        plot.view_isometric()
+    plot.enable_parallel_projection()
+    plot.reset_camera(bounds=bounds)
+    plot.camera.zoom(0.84)
+    peak_frame = int(np.argmax(np.max(np.abs(values), axis=1)))
+    movie = output / (field + ".mp4")
+    slowdown = 1.0 / (args.fps * (data["time"][1] - data["time"][0]))
+    try:
+        plot.open_movie(str(movie), framerate=args.fps, quality=9, codec="libx264")
+        plot.show(auto_close=False, interactive=False)
+        for frame, time in enumerate(data["time"]):
+            mesh.copy_from(surface(frame))
+            cutoff = data["spec"]["nonpositive_pressure_time_s"]
+            warning = ""
+            if cutoff is not None and time >= cutoff:
+                warning = "\nBeyond nonpositive-pressure event: formal continuation"
+            plot.add_text(f"Physical time: {time:.4f} s\nPlayback slowed {slowdown:.3g}x" + warning,
+                          name="clock", position="upper_left", font_size=15,
+                          color="#7a2525" if warning else "black")
+            plot.write_frame()
+            if frame == peak_frame:
+                plot.screenshot(str(output / (field + "_sampled_peak.png")), scale=2)
+    finally:
+        plot.close()
+    return {"field": field, "movie": movie.name, "colour_range": list(clim),
+            "units": label, "peak_frame": peak_frame,
+            "peak_physical_time_s": float(data["time"][peak_frame]),
+            "frames": len(values), "playback_slowdown": float(slowdown),
+            "range_basis": "All exported frames, not all native result sets",
+            "association": "element-end envelope" if cell_field else "nodal values"}
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--export-dir", type=Path, required=True)
+    parser.add_argument("--prefix", default="B32a01")
+    parser.add_argument("--case", default="B32")
+    parser.add_argument("--evidence-root", type=Path, required=True)
+    parser.add_argument("--config", type=Path, default=DEFAULT_CONFIG)
+    parser.add_argument("--fields", nargs="+", choices=FIELDS, default=["du", "sigma_max", "dz"])
+    parser.add_argument("--motion", choices=["incremental", "total"], default="incremental")
+    parser.add_argument("--scale", type=float, default=10)
+    parser.add_argument("--fps", type=int, default=30)
+    parser.add_argument("--view", choices=["iso", "xy"], default="iso")
+    parser.add_argument("--check-only", action="store_true")
+    parser.add_argument("--output", type=Path)
+    args = parser.parse_args()
+    if (not re.fullmatch(r"[A-Za-z0-9-]+", args.prefix) or not np.isfinite(args.scale)
+            or args.scale <= 0 or args.fps < 1 or args.fps > 120):
+        parser.error("Use a simple export prefix, positive finite scale and 1–120 fps")
+    output = None
+    manifest = {}
+    try:
+        data = load_native(args.export_dir.resolve(), args.prefix, args.evidence_root.resolve(),
+                           args.case, args.config.resolve())
+        stamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%S%fZ")
+        output = (args.output or REPO_ROOT / "runs/visualisation" / ("animation-" + stamp)).resolve()
+        for source in (args.export_dir.resolve(), args.evidence_root.resolve()):
+            if output == source or output.is_relative_to(source):
+                raise EvidenceError("Write animation outputs outside input/evidence folders")
+        output.mkdir(parents=True, exist_ok=False)
+        versions = {"python": platform.python_version()}
+        for package in ["numpy", "pyvista", "vtk", "matplotlib", "imageio", "imageio-ffmpeg"]:
+            try:
+                versions[package] = importlib.metadata.version(package)
+            except importlib.metadata.PackageNotFoundError:
+                versions[package] = "not installed"
+        manifest = {"status": "export_cross_checks_pass_render_pending", "case": args.case,
+                    "source_revision": _git_revision(REPO_ROOT), "versions": versions,
+                    "command": sys.argv, "inputs": data["provenance"],
+                    "evidence_commit": data["evidence_commit"],
+                    "source_files": [identity(Path(__file__)), identity(args.config),
+                                     identity(REPO_ROOT / "scripts/stage4/response_suite/analysis.py"),
+                                     identity(REPO_ROOT / "scripts/stage4/response_suite/style.py"),
+                                     identity(REPO_ROOT / "models/ansys/transient/export_B32_animation.mac")],
+                    "validation_scope": "Selected frames matched pinned CSVs; not convergence acceptance",
+                    "native_file_identity": "Source run recorded by macro; large RST/DB not hashed",
+                    "geometry": "Actual nodal endpoints and element connectivity; display tubes use straight chords",
+                    "motion": args.motion, "deformation_scale": args.scale,
+                    "limitations": ["Timestep-sensitive channels remain under review.",
+                                    "Illustrative single-phase continuation; phase stability unverified.",
+                                    "No intra-element cubic recovery or pipe-wall stress reconstruction.",
+                                    "Frame decimation is for visualisation only; peaks may occur between frames."],
+                    "movies": []}
+        path = output / "provenance.json"
+        path.write_text(json.dumps(manifest, indent=2, allow_nan=False) + "\n")
+        if not args.check_only:
+            for field in dict.fromkeys(args.fields):
+                print(f"Rendering {field} from {len(data['time'])} native frames", flush=True)
+                manifest["movies"].append(render(data, field, args, output))
+                path.write_text(json.dumps(manifest, indent=2, allow_nan=False) + "\n")
+            manifest["status"] = "rendered_provisional_review_required"
+        path.write_text(json.dumps(manifest, indent=2, allow_nan=False) + "\n")
+        print(json.dumps({"output": str(output), "status": manifest["status"],
+                          "frames": len(data["time"]), "movies": len(manifest["movies"])}, indent=2))
+        return 0
+    except Exception as exc:
+        if output is not None and output.is_dir() and manifest:
+            manifest.update(status="failed_do_not_use_partial_movies", error=str(exc))
+            (output / "provenance.json").write_text(json.dumps(manifest, indent=2, allow_nan=False) + "\n")
+        print(f"Animation stopped: {exc}", file=sys.stderr)
+        traceback.print_exc()
+        return 2
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
