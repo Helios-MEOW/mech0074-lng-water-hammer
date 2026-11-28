@@ -2,12 +2,20 @@
 
 Consume immutable owner-generated exports; keep plotting separate from solving.
 
+The [native loop animation workflow](part-b/stage-4/native-animation.md) now
+prepares a compact POST1 export in Citrix and local PyVista movies on Arch.
+The large RST stays in Citrix. It includes fixed colour ranges, explicit
+deformation scale, actual physical time, reference geometry and provisional
+labels. Native execution and visual review remain owner-run and pending.
+
 The [response comparison suite](part-b/stage-4/response-comparisons.md) now
 provides a local CLI and [walkthrough notebook](../notebooks/stage4_response_comparisons.ipynb)
 for B32/M64/H800/T250 comparisons, with optional design and damping comparisons.
 It binds to the reviewed evidence upload by file hashes, writes numerical
 metrics and paired overlay/difference figures, and records provenance. Source
-is prepared; local tests, numerical execution and visual review remain pending.
+is prepared. The owner has now reported 36 figures: mesh and hydraulic screens
+passed, while 30 of 56 timestep channels require review. The detailed metrics
+and figure quality still require review; no full convergence claim is made.
 
 Figure styling uses centred titles, mathematical units, clear legends, and
 case-specific colours, markers and line styles. Plain-text labels are sanitised

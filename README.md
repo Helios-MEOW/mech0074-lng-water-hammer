@@ -15,6 +15,7 @@ This coursework studies how valve closure generates travelling pressure waves an
 | Install the local reading/plotting environment | [Setup](docs/setup.md) |
 | Run or review Stage 4 | [Stage 4 guide](docs/part-b/stage-4/README.md) and [refinement instructions](docs/part-b/stage-4/refinement-run.md) |
 | Prepare figures and animations | [Visualisation specification](docs/visualisation.md) |
+| Animate the actual loop from native results | [Citrix export and Arch rendering](docs/part-b/stage-4/native-animation.md) |
 | Compare completed response histories and export figures | [Local comparison suite](docs/part-b/stage-4/response-comparisons.md) and [notebook](notebooks/stage4_response_comparisons.ipynb) |
 | Understand runtime and multicore options | [MAPDL performance](docs/part-b/stage-4/performance.md) |
 | Prepare the assessed ZIP or a later public release | [Publication and packaging](docs/publishing.md) |
@@ -38,9 +39,11 @@ The active path is Python preparation â†’ native ANSYS Mechanical APDL macros â†
 Z06 passed its three declared zero-surge screens. B32, M64, H800, T250, S200,
 L8, D005 and D020 now have completed exports on the separate evidence branch,
 reviewed at [this immutable evidence review](https://github.com/Helios-MEOW/mech0074-lng-water-hammer/blob/4a954dec7d1a8c6cd6f536c630161d0ae7cce7a6/results/selected/stage4/upload-review-01/README.md).
-The comparison suite is prepared for local execution. Full history acceptance
-remains pending; TH6 and TH8 thermal-only controls have not been run. Completion
-is not convergence or physical validation.
+The owner has run the comparison suite: mesh and hydraulic screens passed;
+30 of 56 timestep channels require review. Detailed history acceptance remains
+pending. Native animation postprocessing is prepared, with local execution and
+visual review pending. TH6 and TH8 thermal-only controls have not been run.
+Completion is not convergence or physical validation.
 
 ## Repository map
 

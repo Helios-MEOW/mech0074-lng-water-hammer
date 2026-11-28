@@ -1,0 +1,213 @@
+# Native loop animation on Arch, with large results retained in Citrix
+
+The 50 GB native run stays in Citrix. A POST1 macro reads selected existing result
+sets and exports the complete loop's nodal translations and element-end
+resultants. Python/PyVista renders that smaller export on the owner's Arch
+computer. This route needs no ANSYS installation or DPF server on Arch and
+does not solve again. It avoids transferring or committing native result files.
+
+**Status:** source prepared; native export, regression tests and rendering await
+owner-local execution. The owner reported that mesh and hydraulic comparisons
+met the declared screens, while 30 of 56 timestep channels require review.
+Animations remain provisional. A completed export is not convergence acceptance.
+
+## What the pictures represent
+
+| Field option | Quantity | Colour convention |
+| --- | --- | --- |
+| `du` | Cold-relative translation magnitude, mm | Sequential; zero to maximum exported value |
+| `ut` | Total translation magnitude from installation geometry, mm | Sequential |
+| `dx`, `dy`, `dz` | Signed cold-relative component, mm | Diverging, symmetric about zero |
+| `sigma_max` | Maximum upper longitudinal stress bound over an element's two ends, MPa | Signed diverging; constant colour per element |
+| `sigma_min` | Minimum lower longitudinal stress bound over an element's two ends, MPa | Signed diverging; constant colour per element |
+| `bending` | Maximum bending-moment magnitude over an element's two ends, kN m | Sequential; constant colour per element |
+
+The renderer connects actual FE nodal coordinates using actual element
+connectivity. It adds circular display tubes of the model's outer radius.
+Translations are recovered at every retained node, not interpolated from the
+four bend histories. Straight segments join the nodal positions: this is not
+the complete cubic intra-element displacement recovery, a deformable wall mesh,
+or a reconstruction of cross-section rotations/ovalisation. Colours for nodal
+quantities interpolate along those display segments. Stress colours represent
+the specified element-end envelope, uniformly around the displayed tube.
+
+There is no von Mises, fatigue, code-utilisation or temperature-transient map.
+Those would require suitable additional results and interpretation. Uniform
+111 K in this structural model does not provide a transient thermal field.
+
+## 1. Export on Citrix
+
+1. Download [export_B32_animation.mac](../../../models/ansys/transient/export_B32_animation.mac)
+   using GitHub's **Download raw file** button. Put it in the original completed
+   B32 folder, alongside `B32T.db` and the combined `B32T.rst`. The reviewed folder
+   name was `b4b3201`; use the actual location in your session.
+2. Open a **new disposable MAPDL session**, with this folder as its working
+   directory and a fresh job name, such as `B4animlaunch01`. One core is enough
+   for this export; this is result reading, not a parallel solve. Keep unrelated
+   running solver sessions separate.
+3. In the MAPDL command input, run:
+
+   ```text
+   /INPUT,export_B32_animation,mac
+   ```
+
+4. Wait for `B4_ANIMATION_EXPORT_COMPLETE`. The file `B32a01_progress.txt`
+   reports the last exported frame. Large-result reading may be limited by
+   Citrix storage speed. The macro requests only 401 sets, but makes no runtime
+   guarantee. No `SOLVE` or `SAVE` command is present.
+5. Exit this postprocessing session **without saving the database**. Select all
+   `B32a01*` files in File Explorer, zip them and copy the ZIP to Arch. Also retain
+   the exact macro used. Include the export log and `.err` for review, as well as
+   the six CSVs and completion marker. The CSVs should be of order tens of MB,
+   not tens of GB; compression will depend on their contents.
+
+The macro is deliberately B32-specific for the first end-to-end check. It
+verifies final step, set count, time and PIPE288 numbering. A prior `_started`
+file prevents overwriting a partial/previous export. For a repeat, use a fresh
+session and change `AVOUT = 'B32a01'` to `AVOUT = 'B32a02'`; pass the matching
+`--prefix B32a02` on Arch. Do not rename result files to disguise a different
+case. Other cases need their own matched exporter settings.
+
+Default `AVSTR = 5` exports the static equilibrium at physical time zero and
+every fifth B32 transient step through 1 s. This gives 0.0025 s between frames.
+The renderer plays those actual snapshots at 30 fps: approximately 13.4 s of
+video for the one-second response. It does not create a sinusoidal loop from a
+single deformed shape, or interpolate extra times. Decimation can omit peaks
+or alias high-frequency motion; retain the existing full-rate CSVs for metrics.
+For denser animation, use stride 1 in a fresh export; it reads five times as many
+transient sets. A reduced frame interval does not improve solver convergence.
+
+## 2. Prepare Arch
+
+From the existing repository, fetch the current visualisation branch. If Git
+reports local edits, preserve them before switching; do not reset or discard.
+
+```bash
+cd /home/helios/Projects/mech0074-lng-water-hammer
+git fetch origin
+git switch Helios-MEOW/data-visualisation
+git pull --ff-only
+.venv/bin/python -m pip install -r requirements-animation.txt
+.venv/bin/python -m unittest discover -s tests -p 'test_stage4_native_animation.py' -v
+```
+
+Use the existing detached evidence worktree at
+`../mech0074-stage4-evidence/results/incoming/stage4`. If not already present,
+create it once, following the [comparison guide](response-comparisons.md).
+Extract the transferred files into `~/Desktop/b4anim01`, directly inside that
+folder rather than inside a second nested directory.
+
+First validate without opening a rendering backend:
+
+```bash
+.venv/bin/python scripts/stage4/animate_native.py \
+  --export-dir "$HOME/Desktop/b4anim01" \
+  --evidence-root ../mech0074-stage4-evidence/results/incoming/stage4 \
+  --check-only
+```
+
+This checks completeness, numbering, geometry, timestamps, initial displacement,
+global displacement extrema, all four bend increments, and nominal stress
+extrema at every exported time against the hash-pinned reviewed CSVs. It rejects
+mismatches rather than repairing or smoothing them. The RST/DB themselves are
+not hashed by this lightweight macro; source-run metadata and these independent
+checks establish the stated, limited correspondence. Review the native export
+log and `.err` too. A completion marker alone cannot rule out MAPDL warnings.
+
+Then render:
+
+```bash
+.venv/bin/python scripts/stage4/animate_native.py \
+  --export-dir "$HOME/Desktop/b4anim01" \
+  --evidence-root ../mech0074-stage4-evidence/results/incoming/stage4 \
+  --fields du sigma_max dz \
+  --motion incremental --scale 10 --fps 30
+```
+
+Each requested field produces a 1920×1080 MP4 and a 3840×2160 PNG at its largest
+absolute displayed value. The output path is printed and defaults to a fresh
+`runs/visualisation/animation-<UTC timestamp>/`. `provenance.json` records input
+hashes, source revision, package versions, units, scale, frame times and limits.
+The PNG's time is recorded there: it is a **sampled** extremum, not necessarily
+the full-rate peak. Partial movies are marked unusable if rendering fails.
+
+Other combinations:
+
+```bash
+# Total motion from the installation geometry, at actual displacement scale.
+.venv/bin/python scripts/stage4/animate_native.py \
+  --export-dir "$HOME/Desktop/b4anim01" \
+  --evidence-root ../mech0074-stage4-evidence/results/incoming/stage4 \
+  --fields ut sigma_min bending --motion total --scale 1 --view xy
+```
+
+PyVista uses the local graphics stack; ImageIO/FFmpeg writes the movies. No
+browser, cloud service or solver connection is used. If off-screen rendering
+fails on Hyprland, retain the traceback and `provenance.json`. The earlier
+CSV-only comparison suite does not establish that VTK/OpenGL is configured.
+Do not alter or rerun the structural simulation to fix a rendering dependency.
+
+## Mathematical definitions and display assumptions
+
+Let $\mathbf{x}_n$ be the installation coordinate and
+$\mathbf{u}_{n,0}=\mathbf{u}_n(t=0)$ the equilibrated cold displacement.
+
+$$
+\Delta\mathbf{u}_n(t)=\mathbf{u}_n(t)-\mathbf{u}_{n,0}.
+$$
+
+Default display geometry, with amplification $s$, is
+
+$$
+\mathbf{x}^{\mathrm{display}}_n(t)
+=\mathbf{x}_n+\mathbf{u}_{n,0}+s\Delta\mathbf{u}_n(t).
+$$
+
+Total-motion display instead uses
+$\mathbf{x}^{\mathrm{display}}_n=\mathbf{x}_n+s\mathbf{u}_n(t)$.
+The scalar colours always use physical, **unamplified** values. Pipe radius is
+not amplified. Grey geometry shows the appropriate reference centreline.
+Large display factors may visually overlap tubes without representing contact.
+
+At each element end, local PIPE288 resultants give the circular-section nominal
+longitudinal envelope:
+
+$$
+A_s=\frac{\pi}{4}(D_o^2-D_i^2),\qquad
+I=\frac{\pi}{64}(D_o^4-D_i^4),\qquad R_o=\frac{D_o}{2},
+$$
+
+$$
+\sigma_\pm=\frac{N}{A_s}\pm\frac{R_o}{I}\sqrt{M_y^2+M_z^2}.
+$$
+
+The model values are $D_o=0.813\,\mathrm{m}$ and
+$D_i=0.79394\,\mathrm{m}$. The exporter reads $A_s,I,R_o$ from the saved model;
+the renderer checks them against these declared values. SMISC positions
+1/2/3 and 14/15/16 supply $N,M_y,M_z$ at ends I and J. This matches the existing
+history exporter. It is not an equivalent stress or a separate hoop/shear
+assessment. Neither envelope identifies the circumferential point of a peak.
+
+The numerical cross-check uses relative tolerance $10^{-6}$ plus absolute
+$10^{-9}\,\mathrm{m}$ for displacement histories and $100\,\mathrm{Pa}$ for
+stress extrema. Geometry/initial cold displacement use $10^{-7}\,\mathrm{m}$.
+These are export-consistency tolerances, not convergence criteria.
+
+Colour limits are fixed across all exported frames of each movie. Signed fields
+use symmetric limits about zero; magnitude fields start at zero. Separate cases
+would need shared colour limits, camera and amplification for visual comparison.
+The current CLI prepares single-case movies, not a quantitative side-by-side
+case comparison.
+
+Solver timestamps are converted once: $t=t_{\mathrm{solver}}-0.001\,\mathrm{s}$.
+At and after the configured first nonpositive-pressure time, the video explicitly
+labels the formal continuation. Earlier positive pressure does not validate
+LNG phase stability. The provisional timestep label remains throughout.
+
+## Software references
+
+- Ansys, [PIPE288 element reference](https://ansyshelp.ansys.com/public/Views/Secured/corp/v242/en/ans_elem/Hlp_E_PIPE288.html): linearised longitudinal stress and SMISC definitions. Online 2024 R2 reference consulted; production solves used 2024 R1 and the mappings agree with the existing exporter.
+- Ansys, [RESUME](https://ansyshelp.ansys.com/public/Views/Secured/corp/v252/en/ans_cmd/Hlp_C_RESUME.html), [*VGET](https://ansyshelp.ansys.com/public/Views/Secured/corp/v252/en/ans_cmd/Hlp_C_VGET_st.html), and [*VLEN](https://ansyshelp.ansys.com/public/Views/Secured/corp/v252/en/ans_cmd/Hlp_C_VLEN.html): database/result extraction and vector row controls. These online pages are 2025 R2; local 2024 R1 execution remains the compatibility check.
+- PyVista, [tube filter](https://docs.pyvista.org/api/core/_autosummary/pyvista.PolyDataFilters.tube.html) and [movie writer](https://docs.pyvista.org/api/plotting/_autosummary/pyvista.Plotter.open_movie.html): display geometry and local video encoding.
+
+These are primary software references, not evidence of physical validation.
