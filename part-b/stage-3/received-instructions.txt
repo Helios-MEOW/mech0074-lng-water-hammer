@@ -1,0 +1,23 @@
+How to use the .mac file:
+
+Open Ansys in Mechanical APDL mode
+
+Edit the .mac file in notepad to adjust the input parameters to what you need.
+In Ansys, select the Utility menu --> File --> Read Input From... and then select the .mac file.
+
+Once the solve has completed (should only take a few seconds, if the terminal is looping then some value has gone wrong), check the run dir for ExpansionLoop_ModeSummary.csv.
+
+The columns in the excel file will follow this arrangement:
+
+Column:
+1 - ***
+2 - Natural frequency
+3 - RMS x displacement
+4 - RMS y displacement
+5 - RMS z displacement
+6 - Percentage displacement associated with the XY plane (in order to check for in-plane, out-of-plane modes)
+7 - Percentage associated with Z direction
+8 - ***
+
+The % at which association is made can be adjusted under DOMTHRESH.
+If you wish to see a certain visual 3d plot of one of the modes, change MODEPLOT 

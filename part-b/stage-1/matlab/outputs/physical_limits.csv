@@ -1,0 +1,2 @@
+min_p_abs_Pa,earliest_minimum_sample_s,x_at_earliest_minimum_m,max_valve_p_abs_Pa,first_nonpositive_sample_s,earliest_zero_crossing_x_m,interpolated_earliest_zero_crossing_s,max_baseline_exact_error_Pa
+-50750,0.201818181818182,100,1450750,0.201363636363636,99.5,0.201142191142191,1.03609636425972e-08

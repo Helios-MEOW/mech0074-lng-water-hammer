@@ -1,0 +1,53 @@
+{
+  "date": "2026-11-29",
+  "repository": "Helios-MEOW/mech0074-lng-water-hammer",
+  "scope": "Part B code and numerical evidence",
+  "stage4_base_commit": "abff09ef0eb2513f2ac9260e0c90dbe2d3c7f146",
+  "received_stage_snapshots": [
+    {
+      "stage": 1,
+      "branch": "Helios-MEOW/b1-pressure-waves",
+      "commit": "75d35e7d67a413695f2c18319d9b01ee4c4d9c13",
+      "receipt": "part-b/stage-1/receipt.json",
+      "receipt_sha256": "b2a4d97a2498b65d375f7a1b16cdbed186cf497d2d73f3fd05620561c400686a",
+      "original_archive_entries": 22,
+      "unique_received_paths": 22
+    },
+    {
+      "stage": 2,
+      "branch": "Helios-MEOW/b2-cantilever-verification",
+      "commit": "0cb457f35fbd735a4c2d08904a90b8d907706517",
+      "receipt": "part-b/stage-2/receipt.json",
+      "receipt_sha256": "623cbb256a70a8dc717be5077ee79f0ffc6404307837f6bdf951fb514166283c",
+      "original_archive_entries": 46,
+      "unique_received_paths": 32
+    },
+    {
+      "stage": 3,
+      "branch": "Helios-MEOW/b3-expansion-loop-modes",
+      "commit": "e602857d828223249b2269c596f8c717ec185a6b",
+      "receipt": "part-b/stage-3/receipt.json",
+      "receipt_sha256": "b24ca2c1e55f4d9349707f6adb6098694627250a5bbcc09e4a0c7079e4199812",
+      "original_archive_entries": 2,
+      "unique_received_paths": 2
+    }
+  ],
+  "source_relationship": "The combined branch copies the received stage package paths exactly from these commits, including their stage guides and receipts. Stage branches remain the working locations for future changes.",
+  "frozen_stage4_evidence_commit": "a095c4264eee5e1af3639da7507e2cee14b89d54",
+  "automatic_recoupling_performed": false,
+  "new_solver_execution": false,
+  "integrity_check": {
+    "original_entries": 70,
+    "unique_original_files": 56,
+    "derived_matlab_files": 2,
+    "derived_csv_views": 5,
+    "unique_hash_checked_files": 63,
+    "duplicate_archive_aliases": 14,
+    "status": "pass"
+  },
+  "open_items": [
+    "Stage 2 native Workbench dependencies absent from the supplied archive.",
+    "Stage 3 archive has no newly supplied numerical result exports.",
+    "Stage 4 one-second response retains its documented timestep waveform and physical-validity limits; longer preferred-design structural run unfinished."
+  ]
+}

@@ -1,6 +1,15 @@
 # Part B: staged development and local execution
 
-## Current Stage 4 handover — 29 November 2026
+## Part B repository consolidation — 29 November 2026
+
+The owner supplied the remaining team Stage 1–3 packages and authorised their addition to the respective branches. They are now retained as a combined snapshot alongside Stage 4. Use the [Part B index](../../part-b/README.md), [import/interface review](RECEIVED_STAGES_20261129.md) and [snapshot identities](../../part-b/snapshot.json) for current navigation. Part A is outside this coding repository's deliverable scope.
+
+All 70 archive entries are accounted for. Original source/data bytes are preserved; two MATLAB text scripts and five CSV views were extracted for readability. The only executed new helper verifies file hashes. No MATLAB, ANSYS, numerical model, parameter sweep, regression suite or document build was run for the import. The complete Stage 2 native Workbench project is not present; the Stage 3 archive contains source only.
+
+Existing Stage 4 source, load contracts, solver results and scientific limitations are unchanged. Receipt of the Stage 1 five-second hydraulic record does not produce a five-second structural result. Earlier current-action wording below is historical; the combined index and final Stage 4 handover take precedence for navigation. Main integration remains a separate action.
+
+
+## Previous Stage 4 handover checkpoint — 29 November 2026
 
 The owner requested consolidation of the code, execution order, expected outputs and interpretation on the Stage 4 branch. [HANDOVER.md](stage-4/HANDOVER.md) and [CODE_GUIDE.md](stage-4/CODE_GUIDE.md) are the current entry points. The completed one-second results are the presentation basis; the longer preferred-design run is not completed or scheduled. The prior presentation request separately authorised postprocessing and rendering of supplied animation data. This repository-finalisation increment performs static source/document checks only, not solver runs or numerical regression execution.
 
@@ -63,4 +72,3 @@ The coursework brief is the requirements source. The teammate Stage 1 MATLAB pac
 Keep given values, adopted assumptions, derived predictions, imported evidence and newly executed results distinct. Maintain scientific prose in LaTeX, and keep learning prompts, execution instructions and progress commentary in Markdown.
 
 Store local jobs and large outputs under runs/. Record the input snapshot, commit, command, installed versions, outputs and limitations before selecting small results for Git. Do not label a check as passed until the owner's corresponding execution evidence has been inspected.
-

@@ -1,0 +1,42 @@
+{
+  "received": "2026-11-29",
+  "outer_archive": {
+    "filename": "OneDrive_1_29-11-2026.zip",
+    "sha256": "8b2c061cbfe68dbc81cfdc0dbee748491f27b2d1b009a002d5c7d5ef98b8555b",
+    "bytes": 10288410
+  },
+  "packages": {
+    "Stage_3_ansys.zip": {
+      "sha256": "b8b02cd601d11bed3b7d6ff29a6db96e27010013a224eacc4a0b581224cdc19a",
+      "bytes": 4853
+    }
+  },
+  "attribution": "User-supplied team coursework package; individual author identity is not asserted beyond the supplied documentation. Original attribution is retained.",
+  "original_files": 2,
+  "retained_unique_paths": 2,
+  "entries": [
+    {
+      "package": "Stage_3_ansys.zip",
+      "tag": "stage3",
+      "path": "How to use the .mac file.txt",
+      "bytes": 917,
+      "sha256": "6e7b091ce8259ec6c3f67061c44f6d5a9f60d412c9095b59be85fbdee4fb186b",
+      "git_blob_sha1": "3d153b963b797c61e3819b3153c52eb486d1dd91",
+      "stage": 3,
+      "repository_path": "part-b/stage-3/received-instructions.txt",
+      "status": "retained_exactly"
+    },
+    {
+      "package": "Stage_3_ansys.zip",
+      "tag": "stage3",
+      "path": "ExpansionLoop_Modal_Displacements.mac",
+      "bytes": 10335,
+      "sha256": "f61526900bd18d91fe1d86dd14d18ef69abe9d9f12421d63153d5f2a58bb9c08",
+      "git_blob_sha1": "08ccb5a859c14937c440eee40c2b781a73033686",
+      "stage": 3,
+      "repository_path": "part-b/stage-3/ansys/ExpansionLoop_Modal_Displacements.mac",
+      "status": "retained_exactly"
+    }
+  ],
+  "execution": "Source/archive and saved-output inspection only; no MATLAB or ANSYS execution during import."
+}

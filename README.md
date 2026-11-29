@@ -1,12 +1,23 @@
-# LNG water hammer and expansion-loop dynamics
+# MECH0074 Part B — numerical models and evidence
 
 UCL MECH0074 — Engineering in Extreme Environments, 2026/27.
 
-This coursework studies how valve closure generates travelling pressure waves and how those waves excite a cold, liquid-filled expansion loop. We examine loop motion, anchor loads, nominal longitudinal stress and the effects of closure time and loop dimensions.
+This repository contains the coding, native models and numerical evidence for **Part B**: pressure waves, cantilever verification, expansion-loop modes and coupled cold/transient response.
+
+**[Start with the combined Part B guide](part-b/README.md).** The team's Stage 1–3 packages are retained alongside the completed Stage 4 implementation. Their source commits and evidence identities are recorded in [part-b/snapshot.json](part-b/snapshot.json).
+
+| Stage | Code and run guide | Received content |
+| --- | --- | --- |
+| 1 — Pressure waves | [Stage 1](part-b/stage-1/README.md) | MATLAB source, verification tables, figures and full five-second pressure field |
+| 2 — Cantilever verification | [Stage 2](part-b/stage-2/README.md) | Live Scripts, readable MATLAB copies, data, figures and incomplete native project descriptors |
+| 3 — Expansion-loop modes | [Stage 3](part-b/stage-3/README.md) | Original APDL macro, run guide and output definitions |
+| 4 — Coupled response | [Stage 4](docs/part-b/stage-4/HANDOVER.md) | Existing cold/transient source, reviewed one-second results, comparisons and animations |
+
+Use the [appendix code-file map](docs/part-b/SUBMISSION_FILE_MAP.md) when preparing the assessed ZIP. [The import/interface review](docs/part-b/RECEIVED_STAGES_20261129.md) explains the Stage 2 mesh-data distinction, missing native dependencies and how the received packages relate to the frozen Stage 4 results.
 
 **Stage 4 handover: 29 November 2026.** This branch consolidates the completed one-second study, its source code, interpretation, comparison figures and animation workflow. Start with the **[final runbook](docs/part-b/stage-4/HANDOVER.md)** and **[source catalogue](docs/part-b/stage-4/CODE_GUIDE.md)**. It is not a validated LNG design tool or a piping-code compliance assessment. The repository remains private.
 
-## Start here
+## Stage 4 reading and reproduction
 
 | Reader | Entry point |
 | --- | --- |
@@ -21,11 +32,10 @@ This coursework studies how valve closure generates travelling pressure waves an
 | Understand runtime and multicore options | [MAPDL performance](docs/part-b/stage-4/performance.md) |
 | Prepare the assessed ZIP or a later public release | [Publication and packaging](docs/publishing.md) |
 
-## Coursework structure
+## Part B structure
 
 | Part | Purpose | Dependency |
 | --- | --- | --- |
-| A | Literature review and physical context | Can proceed independently; informs final interpretation |
 | B1 — pressure waves | Pressure rise, propagation, reflection and forcing frequencies | Supplies pressure histories and hydraulic stations |
 | B2 — cantilever verification | Verify the fluid-filled structural formulation on a simpler beam | Informs B3 |
 | B3 — loop modes | Establish geometry, restraints, mode shapes and frequencies | Supplies B4 structural model and modal diagnostics |
@@ -71,3 +81,10 @@ Read [main/AGENTS.md](https://github.com/Helios-MEOW/mech0074-lng-water-hammer/b
 
 No open-source licence has been assigned. Keep credentials, licence configuration, installers and unapproved third-party material out of a public release. GitHub does not replace the assessed Moodle ZIP; see [publication and packaging](docs/publishing.md).
 
+## Received-file integrity
+
+```bash
+python3 scripts/partb/verify_received.py
+```
+
+The combined snapshot checks 63 unique source/evidence/derived files from three receipts and accounts for all 70 original archive entries. This checks identities only; it does not execute a numerical model. Stage 1–3 working branches were updated separately. Main is unchanged by this consolidation.
