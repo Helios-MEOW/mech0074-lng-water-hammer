@@ -1,0 +1,551 @@
+{
+  "created_utc": "2026-11-28T23:16:57.972379+00:00",
+  "generation_status": "complete_owner_review_required",
+  "source_commit": "9f1311d1784d3bd72dc14000f9d35b8b35694129",
+  "source_sha256": {
+    "scripts/stage4/response_suite/__init__.py": "ac245b6ee7ef8e30b3740416fcfabc0baa95583a3c6456d2c7a5b5879c16834f",
+    "scripts/stage4/response_suite/analysis.py": "6298ad7aa72bf106c7821bf27fa02e8e2af5a17fa92ae893b3811a5ec03f2f2e",
+    "scripts/stage4/response_suite/plots.py": "2d6cd21bfdca87446d2a2a6f29a689a64447cffceff68f2946e59b82307b6568",
+    "scripts/stage4/response_suite/runner.py": "bd784c7d4db53aa4b3fd1c51a4b36e0289e815d7807a75be4a3e108e6bf714c1",
+    "scripts/stage4/response_suite/style.py": "332d832b08da78e1fe597e4260a17f157d9f3655b9c93d4a0764e7a46dbc2406",
+    "scripts/stage4/compare_responses.py": "0cd82aa8f8b0b5e51b5a86099a6aaf48e91b6a35a88e2bb6e078c8dd532156dd"
+  },
+  "config_sha256": "72ebf74abd64ac9f00c779b46ee4e45c101fe74f0b7e72fb6353680a0633a687",
+  "configuration": {
+    "schema_version": 1,
+    "evidence_commit": "a095c4264eee5e1af3639da7507e2cee14b89d54",
+    "evidence_branch": "Helios-MEOW/b4-run-evidence",
+    "evidence_review_commit": "4a954dec7d1a8c6cd6f536c630161d0ae7cce7a6",
+    "settings": {
+      "relative_tolerance": 0.01,
+      "time_atol_s": 1e-10,
+      "coordinate_atol_m": 1e-07,
+      "absolute_tolerances_SI": {
+        "m": 1e-07,
+        "N": 1,
+        "N m": 1,
+        "Pa": 100
+      }
+    },
+    "tolerance_basis": "Project screening choices, not material limits or a universal convergence standard. 1% materially nonzero maxima was declared earlier; waveform screening and a 1 N m small-moment screen are explicit extensions. Peak timing requires review.",
+    "cases": {
+      "B32": {
+        "label": "Baseline (B32)",
+        "folder": "b4b3201",
+        "run_id": "B32T",
+        "cold_id": "B32C",
+        "steps": 2000,
+        "dt_s": 0.0005,
+        "duration_s": 1,
+        "initialization_offset_s": 0.001,
+        "bends": [
+          17,
+          73,
+          121,
+          177
+        ],
+        "anchors": [
+          1,
+          193
+        ],
+        "nonpositive_pressure_time_s": 0.20136363636363636,
+        "files": {
+          "B32T_History.csv": {
+            "sha256": "a4361d2fc074e16c2cf17e167b9ca819a4394036d3329933ee85ab92ace67d27"
+          },
+          "B32T_Anchors.csv": {
+            "sha256": "3264b6cd0cc1e9ef148f63674139c7957210cdafb2704536da7216e81a7432b0"
+          },
+          "B32T_BendMotion.csv": {
+            "sha256": "3df6ee6321539a1c8ce92bb0ec790fb264fa0411601ba171081e6a66f92a1f26"
+          },
+          "B32T_RunStatus.csv": {
+            "sha256": "50f1f222e4c0b1b89a32dd42b9f3c98245976e08311c456cd6d8163e4b3a25c6"
+          },
+          "B32C_NodeDisplacements.csv": {
+            "git_blob_sha1": "77d7335b86803d1233b8371063644ce4fe64d38e"
+          }
+        }
+      },
+      "M64": {
+        "label": "Finer structural mesh (M64)",
+        "folder": "b4ref01",
+        "run_id": "M64T",
+        "cold_id": "M64C",
+        "steps": 2000,
+        "dt_s": 0.0005,
+        "duration_s": 1,
+        "initialization_offset_s": 0.001,
+        "bends": [
+          33,
+          145,
+          241,
+          353
+        ],
+        "anchors": [
+          1,
+          385
+        ],
+        "nonpositive_pressure_time_s": 0.20136363636363636,
+        "files": {
+          "M64T_History.csv": {
+            "sha256": "9efb35c553e6b89e4e5875f4d2836a64b0795ed433b5815f4e44adf1e86c9883"
+          },
+          "M64T_Anchors.csv": {
+            "sha256": "b8284e2b5556a63f133c3a468480b6ce056125a310caffb8bb8a9bfdb2882866"
+          },
+          "M64T_BendMotion.csv": {
+            "sha256": "64a9b87a3c0410cc33196b96866d070a2cee6023856f5d3373d0c3b5cb95ff19"
+          },
+          "M64T_RunStatus.csv": {
+            "sha256": "77872c27e7ee6979c6efdfb44a67c1e29a9c5f244dbf74482f710aa3e91e72bb"
+          },
+          "M64C_NodeDisplacements.csv": {
+            "git_blob_sha1": "9214d5a02c61244e54cde4a5141a442f4135e482"
+          }
+        }
+      },
+      "H800": {
+        "label": "Finer hydraulic grid (H800)",
+        "folder": "b4ref01",
+        "run_id": "H800T",
+        "cold_id": "H800C",
+        "steps": 2000,
+        "dt_s": 0.0005,
+        "duration_s": 1,
+        "initialization_offset_s": 0.001,
+        "bends": [
+          17,
+          73,
+          121,
+          177
+        ],
+        "anchors": [
+          1,
+          193
+        ],
+        "nonpositive_pressure_time_s": 0.20125,
+        "files": {
+          "H800T_History.csv": {
+            "sha256": "a91d7e40a5d6acf83412dc384723662af20d6a2546780c85c75d528bf21e1dc1"
+          },
+          "H800T_Anchors.csv": {
+            "sha256": "bffe6bc03bbbe02f623610f46356c4a6c5289ac033c8fca21c81b5bab306b19c"
+          },
+          "H800T_BendMotion.csv": {
+            "sha256": "e3bda0062fa85d7695b6fed069277ee1ed0af5025f8e5fb5f28f332afb24d4e1"
+          },
+          "H800T_RunStatus.csv": {
+            "sha256": "442310a452d66c3e28d64ff35b23415608bebf53a28ba688626be9b4c53fa7df"
+          },
+          "H800C_NodeDisplacements.csv": {
+            "git_blob_sha1": "77d7335b86803d1233b8371063644ce4fe64d38e"
+          }
+        }
+      },
+      "T250": {
+        "label": "Smaller time step (T250)",
+        "folder": "t250_parallel01",
+        "run_id": "T250T",
+        "cold_id": "T250C",
+        "steps": 4000,
+        "dt_s": 0.00025,
+        "duration_s": 1,
+        "initialization_offset_s": 0.001,
+        "bends": [
+          17,
+          73,
+          121,
+          177
+        ],
+        "anchors": [
+          1,
+          193
+        ],
+        "nonpositive_pressure_time_s": 0.20136363636363636,
+        "files": {
+          "T250T_History.csv": {
+            "sha256": "f5d669379a2788208383400eee63bca2219c88765d93fa8b9c602bc7bd010b6d"
+          },
+          "T250T_Anchors.csv": {
+            "sha256": "cee56d6b7778df06bce7e8d9f9fe48e2a7331e66dcd11a41784093b5e17334c6"
+          },
+          "T250T_BendMotion.csv": {
+            "sha256": "d85331d9ffdec37159ea917537e137f00f26eb8232c55f84e58115aa2810d7d6"
+          },
+          "T250T_RunStatus.csv": {
+            "sha256": "e1c74881deb9d16cded867d0674b8d9d02c60495643b5842df3e3ed427648b49"
+          },
+          "T250C_NodeDisplacements.csv": {
+            "git_blob_sha1": "77d7335b86803d1233b8371063644ce4fe64d38e"
+          }
+        }
+      },
+      "S200": {
+        "label": "Slower valve closure (S200)",
+        "folder": "S200",
+        "run_id": "S200T",
+        "cold_id": "S200C",
+        "steps": 2000,
+        "dt_s": 0.0005,
+        "duration_s": 1,
+        "initialization_offset_s": 0.001,
+        "bends": [
+          17,
+          73,
+          121,
+          177
+        ],
+        "anchors": [
+          1,
+          193
+        ],
+        "nonpositive_pressure_time_s": null,
+        "files": {
+          "S200T_History.csv": {
+            "sha256": "f59bc9da682b6200e390dc3bc45f0a0bda3b94f34c23f03fd97d60e8aca662a4"
+          },
+          "S200T_Anchors.csv": {
+            "sha256": "1e89840c293672d9761db5038c3e0d351dd0ec975e203569d414ddc067355265"
+          },
+          "S200T_BendMotion.csv": {
+            "sha256": "76caa96999c9f7b29dd091457204ae763843db78a37ad744060c02db43639732"
+          },
+          "S200T_RunStatus.csv": {
+            "sha256": "5385e70c23be6483bef41454eea6e47d1220187aad69530d58fb33293270490b"
+          },
+          "S200C_NodeDisplacements.csv": {
+            "git_blob_sha1": "77d7335b86803d1233b8371063644ce4fe64d38e"
+          }
+        }
+      },
+      "L8": {
+        "label": "Longer loop legs (L8)",
+        "folder": "L8",
+        "run_id": "L8T",
+        "cold_id": "L8C",
+        "steps": 2000,
+        "dt_s": 0.0005,
+        "duration_s": 1,
+        "initialization_offset_s": 0.001,
+        "bends": [
+          17,
+          81,
+          129,
+          193
+        ],
+        "anchors": [
+          1,
+          209
+        ],
+        "nonpositive_pressure_time_s": 0.20136363636363636,
+        "files": {
+          "L8T_History.csv": {
+            "sha256": "7174e86d84281f92d10e68b1c623bcd951ec640a0cca608e26340b4f019f7a4c"
+          },
+          "L8T_Anchors.csv": {
+            "sha256": "2f444b3c9a5f2d2beb40cc9f5e499b4e041d09b3216c4c34512fd337f5edba84"
+          },
+          "L8T_BendMotion.csv": {
+            "sha256": "9ca11e79ef9e90d4d7ddcdb897bdc084aaa4e164f560a7e966d5ecbee26078d2"
+          },
+          "L8T_RunStatus.csv": {
+            "sha256": "1b9cbe345625d1d07fe0c3fa20d4ce6a75d17ecd3461a1f2081f281fdce2f809"
+          },
+          "L8C_NodeDisplacements.csv": {
+            "git_blob_sha1": "982983cc46d01a6be81b5351cf7be8c7d75b9fa3"
+          }
+        }
+      },
+      "D005": {
+        "label": "Lower damping (D005)",
+        "folder": "D005",
+        "run_id": "D005T",
+        "cold_id": "D005C",
+        "steps": 2000,
+        "dt_s": 0.0005,
+        "duration_s": 1,
+        "initialization_offset_s": 0.001,
+        "bends": [
+          17,
+          73,
+          121,
+          177
+        ],
+        "anchors": [
+          1,
+          193
+        ],
+        "nonpositive_pressure_time_s": 0.20136363636363636,
+        "files": {
+          "D005T_History.csv": {
+            "sha256": "d7d3631a35202c89809b9e1d5852e2042b47f1bbf9adeb44a0c402e5107e1631"
+          },
+          "D005T_Anchors.csv": {
+            "sha256": "f8a05f8a4196dfdec03aff53350d604480ca34a178c3ddf8fdb8340b57d67f3e"
+          },
+          "D005T_BendMotion.csv": {
+            "sha256": "d9f95b89213ce371f184c6c10e665d1be730183b93d027a132efe9a2c38490c4"
+          },
+          "D005T_RunStatus.csv": {
+            "sha256": "634acdbd832d20d1453f7ff2043f5cb03199fdbd40d89ad195d802c8d7cd7937"
+          },
+          "D005C_NodeDisplacements.csv": {
+            "git_blob_sha1": "82fae2fd164c08eb8eb6a695606906c1e7761fd5"
+          }
+        }
+      },
+      "D020": {
+        "label": "Higher damping (D020)",
+        "folder": "D020",
+        "run_id": "D020T",
+        "cold_id": "D020C",
+        "steps": 2000,
+        "dt_s": 0.0005,
+        "duration_s": 1,
+        "initialization_offset_s": 0.001,
+        "bends": [
+          17,
+          73,
+          121,
+          177
+        ],
+        "anchors": [
+          1,
+          193
+        ],
+        "nonpositive_pressure_time_s": 0.20136363636363636,
+        "files": {
+          "D020T_History.csv": {
+            "sha256": "56a0c403726cff19ef88b110c005355d8f3107fb4383bea9d03bef481925815c"
+          },
+          "D020T_Anchors.csv": {
+            "sha256": "dba28e188cf373ef6d314ae0a79337f90f825d0a4fb79a4a3fa149000f2c961a"
+          },
+          "D020T_BendMotion.csv": {
+            "sha256": "947459968098b0273438c8b254ccc7921d2769705b3fc60d8fae5bd130e11f57"
+          },
+          "D020T_RunStatus.csv": {
+            "sha256": "1bb4f72e9e853c2ea0d5ed495fbe2885ebdec04e82b1f54215ad685640de1172"
+          },
+          "D020C_NodeDisplacements.csv": {
+            "git_blob_sha1": "82fae2fd164c08eb8eb6a695606906c1e7761fd5"
+          }
+        }
+      }
+    },
+    "comparisons": [
+      {
+        "id": "mesh",
+        "title": "Structural mesh refinement",
+        "kind": "convergence",
+        "baseline": "B32",
+        "reference": "M64"
+      },
+      {
+        "id": "hydraulic",
+        "title": "Hydraulic grid refinement",
+        "kind": "convergence",
+        "baseline": "B32",
+        "reference": "H800"
+      },
+      {
+        "id": "timestep",
+        "title": "Structural time-step refinement",
+        "kind": "convergence",
+        "baseline": "B32",
+        "reference": "T250"
+      },
+      {
+        "id": "closure",
+        "title": "Valve closure comparison",
+        "kind": "design",
+        "baseline": "B32",
+        "reference": "S200"
+      },
+      {
+        "id": "loop",
+        "title": "Loop geometry comparison",
+        "kind": "design",
+        "baseline": "B32",
+        "reference": "L8"
+      },
+      {
+        "id": "lower-damping",
+        "title": "Lower damping sensitivity",
+        "kind": "damping",
+        "baseline": "B32",
+        "reference": "D005"
+      },
+      {
+        "id": "higher-damping",
+        "title": "Higher damping sensitivity",
+        "kind": "damping",
+        "baseline": "B32",
+        "reference": "D020"
+      }
+    ],
+    "scope_notes": [
+      "TH6 and TH8 have not been run.",
+      "Full records are illustrative single-phase continuations, not validated LNG predictions.",
+      "L8 changes geometry, hydraulic stationing and Rayleigh calibration.",
+      "D020 records a late crash after completed exports; its CSV hashes match prior attachments.",
+      "H800's missing subsequent T250 driver is explained; T250 evidence is in its separate completed folder."
+    ]
+  },
+  "declared_evidence_commit": "a095c4264eee5e1af3639da7507e2cee14b89d54",
+  "observed_evidence_checkout_commit": "a095c4264eee5e1af3639da7507e2cee14b89d54",
+  "input_identities": {
+    "B32": [
+      {
+        "file": "b4b3201/B32T_History.csv",
+        "bytes": 192162,
+        "sha256": "a4361d2fc074e16c2cf17e167b9ca819a4394036d3329933ee85ab92ace67d27",
+        "git_blob_sha1": "95ddd2b55e3428fea8122e26eef9e6cea80638ec"
+      },
+      {
+        "file": "b4b3201/B32T_BendMotion.csv",
+        "bytes": 1032562,
+        "sha256": "3df6ee6321539a1c8ce92bb0ec790fb264fa0411601ba171081e6a66f92a1f26",
+        "git_blob_sha1": "d9d9c1f6a7f0aaba3be975ffa8a2c68a2535d63d"
+      },
+      {
+        "file": "b4b3201/B32T_Anchors.csv",
+        "bytes": 516304,
+        "sha256": "3264b6cd0cc1e9ef148f63674139c7957210cdafb2704536da7216e81a7432b0",
+        "git_blob_sha1": "ab7eb69024b1028ceae55139036861550133adf4"
+      },
+      {
+        "file": "b4b3201/B32C_NodeDisplacements.csv",
+        "bytes": 23965,
+        "sha256": "af65c57e155722beb5805fcb4602d7c52f37d236544dfc858daf227be12e6042",
+        "git_blob_sha1": "77d7335b86803d1233b8371063644ce4fe64d38e"
+      },
+      {
+        "file": "b4b3201/B32T_RunStatus.csv",
+        "bytes": 812,
+        "sha256": "50f1f222e4c0b1b89a32dd42b9f3c98245976e08311c456cd6d8163e4b3a25c6",
+        "git_blob_sha1": "c82683fe86168acbfcba0edce132b4a09ccc9ce6"
+      }
+    ],
+    "T250": [
+      {
+        "file": "t250_parallel01/T250T_History.csv",
+        "bytes": 384162,
+        "sha256": "f5d669379a2788208383400eee63bca2219c88765d93fa8b9c602bc7bd010b6d",
+        "git_blob_sha1": "61e71e7c5b4e897cd34c9a7fc2cfc4f4eef92348"
+      },
+      {
+        "file": "t250_parallel01/T250T_BendMotion.csv",
+        "bytes": 2064562,
+        "sha256": "d85331d9ffdec37159ea917537e137f00f26eb8232c55f84e58115aa2810d7d6",
+        "git_blob_sha1": "14da6bbcfa1ee1793a8a6d2610f8b7a98a9a3b35"
+      },
+      {
+        "file": "t250_parallel01/T250T_Anchors.csv",
+        "bytes": 1032304,
+        "sha256": "cee56d6b7778df06bce7e8d9f9fe48e2a7331e66dcd11a41784093b5e17334c6",
+        "git_blob_sha1": "a0b7efb498a89c5a2a8b88e53492eaa5ee628128"
+      },
+      {
+        "file": "t250_parallel01/T250C_NodeDisplacements.csv",
+        "bytes": 23965,
+        "sha256": "af65c57e155722beb5805fcb4602d7c52f37d236544dfc858daf227be12e6042",
+        "git_blob_sha1": "77d7335b86803d1233b8371063644ce4fe64d38e"
+      },
+      {
+        "file": "t250_parallel01/T250T_RunStatus.csv",
+        "bytes": 812,
+        "sha256": "e1c74881deb9d16cded867d0674b8d9d02c60495643b5842df3e3ed427648b49",
+        "git_blob_sha1": "cc846390274e640f5c74b6d39e247d2f540b37e9"
+      }
+    ]
+  },
+  "versions": {
+    "python": "3.14.8",
+    "numpy": "2.5.5",
+    "matplotlib": "3.11.2"
+  },
+  "platform": "Linux-7.2.11-arch1-1-x86_64-with-glibc2.44",
+  "settings": {
+    "groups": [
+      "convergence"
+    ],
+    "figure_level": "key",
+    "formats": [
+      "pdf",
+      "png"
+    ],
+    "png_dpi": 600,
+    "comparison_ids": [
+      "timestep"
+    ],
+    "plot_channels": [
+      "global.du",
+      "global.sigma_min",
+      "global.sigma_max",
+      "bend1.du_y",
+      "anchor1.df_y",
+      "anchor2.df_y"
+    ]
+  },
+  "processing": "SI calculations; no smoothing, interpolation, phase alignment or solver calls. Common native times for differences; all native samples for peaks.",
+  "interpretation": "Pairwise numerical screens only; no asymptotic-convergence, physical-validation or design-code claim.",
+  "thermal_controls": "TH6/TH8 controls are outside this pinned transient evidence dataset. Consult the separate thermal review; combined cold loads here do not isolate thermal accommodation.",
+  "figures": [
+    {
+      "comparison": "timestep",
+      "channel": "global.du",
+      "title": "Maximum incremental displacement",
+      "files": [
+        "figures/timestep-global-du.pdf",
+        "figures/timestep-global-du.png"
+      ]
+    },
+    {
+      "comparison": "timestep",
+      "channel": "global.sigma_min",
+      "title": "Minimum nominal longitudinal stress",
+      "files": [
+        "figures/timestep-global-sigma-min.pdf",
+        "figures/timestep-global-sigma-min.png"
+      ]
+    },
+    {
+      "comparison": "timestep",
+      "channel": "global.sigma_max",
+      "title": "Maximum nominal longitudinal stress",
+      "files": [
+        "figures/timestep-global-sigma-max.pdf",
+        "figures/timestep-global-sigma-max.png"
+      ]
+    },
+    {
+      "comparison": "timestep",
+      "channel": "bend1.du_y",
+      "title": "Bend 1: incremental y displacement",
+      "files": [
+        "figures/timestep-bend1-du-y.pdf",
+        "figures/timestep-bend1-du-y.png"
+      ]
+    },
+    {
+      "comparison": "timestep",
+      "channel": "anchor1.df_y",
+      "title": "Anchor 1: incremental y force",
+      "files": [
+        "figures/timestep-anchor1-df-y.pdf",
+        "figures/timestep-anchor1-df-y.png"
+      ]
+    },
+    {
+      "comparison": "timestep",
+      "channel": "anchor2.df_y",
+      "title": "Anchor 2: incremental y force",
+      "files": [
+        "figures/timestep-anchor2-df-y.pdf",
+        "figures/timestep-anchor2-df-y.png"
+      ]
+    }
+  ]
+}

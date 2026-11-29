@@ -1,0 +1,51 @@
+{
+  "review_type": "Inspection of owner-computed metrics and supplied figures; no numerical recomputation",
+  "owner_generation_utc": "2026-11-28T23:16:57.972379+00:00",
+  "source_commit": "9f1311d1784d3bd72dc14000f9d35b8b35694129",
+  "evidence_commit": "a095c4264eee5e1af3639da7507e2cee14b89d54",
+  "received_files": {
+    "metrics(1).json": {
+      "bytes": 77935,
+      "sha256": "18b1c884e4c4238cbfc09271e4e01c9756e3c132508384d747604e8b242a8c04"
+    },
+    "provenance(2).json": {
+      "bytes": 17954,
+      "sha256": "81bcebe9d9436c3127252a9197e80fb1ba4af03823e9b30a8362c62f54d00a0f"
+    },
+    "timestep-anchor1-df-y.webp": {
+      "bytes": 163280,
+      "sha256": "59287fd31b389841c8f54de2ac7e5f14e4a513a659d9441f5345ba7d7d2eaeac"
+    },
+    "timestep-anchor2-df-y.webp": {
+      "bytes": 168962,
+      "sha256": "7215d7f9479ac29894d99592883cc3fe73b50fc9d43fa0a8a6d49d0c11edc970"
+    },
+    "timestep-bend1-du-y.webp": {
+      "bytes": 152876,
+      "sha256": "b69915a51e064f7e73f1233cd2d717377b75b786e76f8552099195ba00d46696"
+    },
+    "timestep-global-du.webp": {
+      "bytes": 126364,
+      "sha256": "92986c1d78a2a3b821245a8b78b9f5860c8f6b0deb2f357c78daf31b0e4588f4"
+    },
+    "timestep-global-sigma-max.webp": {
+      "bytes": 151946,
+      "sha256": "fdf544f306bf8a7f9b92e9ab3538184911efbdabe61be4acda59c5a9fe1d3170"
+    },
+    "timestep-global-sigma-min.webp": {
+      "bytes": 148250,
+      "sha256": "076253441567585815f8d17581105511b46cb1820d15b7b1c7acfd1f4cbc6166"
+    }
+  },
+  "source_sha256": {
+    "scripts/stage4/response_suite/__init__.py": "ac245b6ee7ef8e30b3740416fcfabc0baa95583a3c6456d2c7a5b5879c16834f",
+    "scripts/stage4/response_suite/analysis.py": "6298ad7aa72bf106c7821bf27fa02e8e2af5a17fa92ae893b3811a5ec03f2f2e",
+    "scripts/stage4/response_suite/plots.py": "2d6cd21bfdca87446d2a2a6f29a689a64447cffceff68f2946e59b82307b6568",
+    "scripts/stage4/response_suite/runner.py": "bd784c7d4db53aa4b3fd1c51a4b36e0289e815d7807a75be4a3e108e6bf714c1",
+    "scripts/stage4/response_suite/style.py": "332d832b08da78e1fe597e4260a17f157d9f3655b9c93d4a0764e7a46dbc2406",
+    "scripts/stage4/compare_responses.py": "0cd82aa8f8b0b5e51b5a86099a6aaf48e91b6a35a88e2bb6e078c8dd532156dd"
+  },
+  "configuration_sha256": "72ebf74abd64ac9f00c779b46ee4e45c101fe74f0b7e72fb6353680a0633a687",
+  "checks": "All six comparison source hashes and config hash match. Recorded input identities agree with recorded config. Native inputs not numerically re-evaluated. Unit-test execution not reported.",
+  "retained_files": "results/selected/stage4/timestep-focused-01: exact copies of metrics and provenance"
+}

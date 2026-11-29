@@ -1,6 +1,12 @@
 # Part B: staged development and local execution
 
-## Current working agreement — 23 November 2026
+## Current Stage 4 handover — 29 November 2026
+
+The owner requested consolidation of the code, execution order, expected outputs and interpretation on the Stage 4 branch. [HANDOVER.md](stage-4/HANDOVER.md) and [CODE_GUIDE.md](stage-4/CODE_GUIDE.md) are the current entry points. The completed one-second results are the presentation basis; the longer preferred-design run is not completed or scheduled. The prior presentation request separately authorised postprocessing and rendering of supplied animation data. This repository-finalisation increment performs static source/document checks only, not solver runs or numerical regression execution.
+
+The dated checkpoints below preserve the development record. Their next-action instructions are superseded by the current handover. Teammates' code will be reviewed on the respective stage branches when supplied; this update neither merges main nor changes those branches.
+
+## Historical working agreement — 23 November 2026
 
 Develop the coursework in stages with the owner. Explain the engineering question, derivations, given values, modelling assumptions, verification evidence and limitations before advancing to the next implementation step.
 
@@ -57,3 +63,4 @@ The coursework brief is the requirements source. The teammate Stage 1 MATLAB pac
 Keep given values, adopted assumptions, derived predictions, imported evidence and newly executed results distinct. Maintain scientific prose in LaTeX, and keep learning prompts, execution instructions and progress commentary in Markdown.
 
 Store local jobs and large outputs under runs/. Record the input snapshot, commit, command, installed versions, outputs and limitations before selecting small results for Git. Do not label a check as passed until the owner's corresponding execution evidence has been inspected.
+

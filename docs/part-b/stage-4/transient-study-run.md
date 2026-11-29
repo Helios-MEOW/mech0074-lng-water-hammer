@@ -1,5 +1,7 @@
 # Combined owner-run Stage 4 transient study
 
+**Current status — 29 November 2026:** [HANDOVER.md](HANDOVER.md) is the final runbook. The completed one-second results are retained; the longer preferred-design run is uncompleted. The instructions and next-action wording below are historical. No repeat solve is required for finalisation.
+
 **Current owner checkpoint:** [Z06 has passed the declared zero-surge screens](../../../results/selected/stage4/transient-z06-pass/README.md), with completed solve/export logs. Proceed through the [B32-only guide](b32-only-run.md), reusing the already prepared `b4trans03` inputs. Do not rerun preparation or the full batch for this next case. The sections below retain the original study preparation and full-batch instructions for reference.
 
 This package reuses the completed `b4modes01` exports. It handles the precisely identified old bend-CSV defect read-only; it neither edits the original exports nor repeats the modal solves. Preparation performs mode matching, checks the pressure calculation against an independent delayed-wave solution and generates one native batch.
@@ -99,3 +101,4 @@ python3 -m unittest discover -s tests -p 'test_stage4_transient_inputs.py'
 ```
 
 These tests cover zero flow, first arrival, Joukowsky amplitude, reservoir/valve reflection signs, nonpositive-pressure flags, Rayleigh calibration and uniform bend-force/moment balance. Their outcome is unconfirmed until the owner supplies it.
+

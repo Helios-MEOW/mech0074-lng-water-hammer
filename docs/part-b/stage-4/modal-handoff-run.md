@@ -1,5 +1,7 @@
 # Next run: baseline, refined and modified modal models
 
+**Current status — 29 November 2026:** [HANDOVER.md](HANDOVER.md) is the final runbook. The completed one-second results are retained; the longer preferred-design run is uncompleted. The instructions and next-action wording below are historical. No repeat solve is required for finalisation.
+
 ## Existing completed run: no repeat solve for the bend-table defect
 
 The owner supplied `D32C0.zip` from `b4modes01`. [The review](../../../results/selected/stage4/modal-01/README.md) records six completed solves, 40 converged modes per model and an isolated ten-row bend-export defect. Corrected four-row tables are retained alongside unchanged originals. The source exporter is fixed; this does not require another solve.
@@ -59,3 +61,4 @@ python3 -m unittest discover -s tests -p 'test_stage4_modal_handoff.py'
 ```
 
 The four tests, scripts and new macros are source-prepared; only AST syntax parsing, JSON readability and file hashes were checked here. No assistant numerical execution or document build occurred.
+

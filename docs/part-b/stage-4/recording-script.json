@@ -1,0 +1,41 @@
+{
+  "date": "2026-11-29",
+  "slides": [
+    {
+      "slide": 1,
+      "time": "0:00–0:12",
+      "speech": "Stage four asks whether pressure loading can excite the loop’s modes, and whether changing valve closure or loop geometry reduces the resulting structural response."
+    },
+    {
+      "slide": 2,
+      "time": "0:12–0:38",
+      "speech": "We begin from the cold operating state, which already includes displacement and stress. The animation shows the baseline's additional motion, magnified ten times, under time-dependent bend loads. The grey outline is the cold reference. Structural motion does not update the flow. This is the combined transient response; we assess excitation of individual modes using the next two graphs."
+    },
+    {
+      "slide": 3,
+      "time": "0:38–1:17",
+      "speech": "The equation projects the incremental load vector onto each mass-normalized mode shape. A nonzero generalized force means the loading can directly excite that mode. The graph shows nonzero peaks for all six selected modes. Increasing closure time from twenty to two hundred milliseconds reduces every peak. This establishes coupling between the pressure loading and the modes. However, force magnitude alone does not rank their displacement contributions. We also need to consider frequency content."
+    },
+    {
+      "slide": 4,
+      "time": "1:17–1:58",
+      "speech": "For mode two, the natural frequency is 7.379 hertz, marked by the dashed line. The baseline load spectrum contains content nearby, around the seven- and eight-hertz bins. Slower closure reduces those amplitudes. This supports possible resonant excitation, but frequency overlap alone does not establish sustained resonance. The one-second record gives approximately one-hertz bin spacing, with additional broadening from the Hann window. The next comparison shows what happens to the structural response."
+    },
+    {
+      "slide": 5,
+      "time": "1:58–2:41",
+      "speech": "The stress animation shows the baseline case. The graph compares peaks over the first second. Slower closure reduces incremental displacement from about twenty point two to four point four millimetres, a seventy-eight percent reduction. Tensile nominal stress falls by sixty-one percent, and total anchor force by fifty-five percent. Slower closure is therefore a promising candidate, provided it fits the emergency-shutdown strategy. These single-phase model results are not validated LNG operating limits. The geometry modification gives a different result."
+    },
+    {
+      "slide": 6,
+      "time": "2:41–3:18",
+      "speech": "Increasing the loop legs from six to eight metres reduces incremental motion by thirty-four percent. However, total displacement rises by twenty-eight percent, tensile stress by 3.7 percent, and total anchor force by 13.9 percent. This is a trade-off rather than an overall improvement. The case also changes hydraulic stationing and damping calibration, so we cannot attribute everything to structural flexibility. Total displacement includes the combined cold operating state, not thermal movement alone."
+    },
+    {
+      "slide": 7,
+      "time": "3:18–4:00",
+      "speech": "The answer to our question is that pressure loading can excite the selected modes. Of the two modifications, slower closure gives the clearer reduction in the reported one-second peaks. These findings inform ASME B31.3 stress and flexibility assessment, support-capacity checks, and SIGTTO surge and emergency-shutdown considerations. They do not establish code compliance. Selected global peaks change by less than one percent with time-step refinement, but stress-waveform convergence remains unresolved. Sustained resonance and later peaks remain unassessed. Within those limits, slower closure is the candidate to prioritise."
+    }
+  ],
+  "source": "Presentation sequence 12; final spoken paragraphs after animation insertion. Timing targets, not a recorded delivery."
+}

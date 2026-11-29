@@ -1,6 +1,6 @@
 # Three numerical refinements after B32
 
-**Owner update: M64 is already running.** Let it finish, then use [the separate H800 and T250 launch route](remaining-refinements.md) with four-core SMP where allocated resources permit. Do not rerun this full three-case wrapper or change the active M64 session. The one-core instructions below record the original recovery route, not an optimal performance setting.
+**Current status — 29 November 2026:** [HANDOVER.md](HANDOVER.md) is the final runbook. The completed one-second results are retained; the longer preferred-design run is uncompleted. The instructions and next-action wording below are historical. No repeat solve is required for finalisation.
 
 B32 has completed its 2000 transient steps and response exports. Its received main logs contain no error, warning or fatal markers; the sampled force-table guards and final result-set guard pass. [The result record](../../../results/selected/stage4/transient-b32-01/README.md) states the remaining limits. Preserve B32 and Z06; neither needs another solve for this increment.
 
@@ -14,6 +14,8 @@ The next entry point is [run_refinements.mac](../../../models/ansys/transient/ru
 | T250 | Same as B32 | 400 | 0.00025 s | 4000 |
 
 All three use the original 1 s record, geometry, closure and baseline Rayleigh coefficients. M64 keeps the same coefficients rather than recalibrating them, to isolate the mesh change. These are the brief's numerical checks; optional closure-profile experiments follow them.
+
+Historical update: M64 was already running when [the separate H800/T250 launch route](remaining-refinements.md) was supplied with four-core SMP where allocated resources permitted. The one-core sequence below records the original recovery route, not a later performance recommendation.
 
 ## Prepare the folder in Citrix
 
@@ -52,3 +54,4 @@ Compare each case separately with B32 using the existing 1% screen for materiall
 The illustrative single-phase hydraulic model reaches nonpositive absolute pressure at about 0.201364 s (0.20125 s for H800). Numerical refinement does not repair this physical limitation; positive pressure alone also does not prove LNG phase stability. Keep the full-record results labelled as formal model responses. No design-safety or code-compliance claim follows from these checks.
 
 This increment was source-reviewed only. The assistant ran no simulation, numerical checker, test, plot or document build.
+

@@ -1,0 +1,17 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb}
+\begin{document}
+% Short equation source for the final recording slides; no new derivation.
+\begin{align}
+  \Delta\vec{u}(t) &= \vec{u}(t)-\vec{u}_{\mathrm{cold}},\\
+  Q_r(t) &= \vec{\phi}_r^{\mathsf T}\Delta\vec{F}(t),
+  \qquad \vec{\phi}_r^{\mathsf T}\mathbf{M}\vec{\phi}_r=1,\\
+  f_2 &= 7.379\,\mathrm{Hz},\\
+  \Delta\vec{F}_j(t) &= A_i\,\Delta p_j(t)
+    \left(\vec{t}_{\mathrm{in},j}-\vec{t}_{\mathrm{out},j}\right),\\
+  \sum_j\vec{F}_j &= \vec{0},\qquad
+  \sum_j\vec{M}_j=\vec{0}.
+\end{align}
+% The final line is a uniform-pressure free-body check including the declared
+% end contributions. Zero net force/moment does not imply zero modal forcing.
+\end{document}

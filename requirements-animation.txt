@@ -1,0 +1,6 @@
+# Owner-local rendering of compact native MAPDL exports. No solver/server.
+# Separate from chart-only dependencies; resolved versions go into provenance.
+-r requirements-visualisation.txt
+pyvista>=0.44,<0.50
+imageio>=2.31,<3
+imageio-ffmpeg>=0.5,<0.7
