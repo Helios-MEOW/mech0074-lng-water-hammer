@@ -1,34 +1,32 @@
-# MECH0074 — LNG water hammer and expansion-loop dynamics
+# MECH0074 Part B — numerical models and evidence
 
-Reproducible coursework models for pressure waves, liquid-filled pipe vibration, cryogenic contraction and transient structural response.
+UCL MECH0074, Engineering in Extreme Environments, 2026/27. This repository contains the coding, native models, numerical evidence and reproduction documentation for **Part B**.
 
-## Status
+## This branch: Stage 1 — Pressure waves
 
-Part B is being developed stage by stage. Read the [branch map and local-execution agreement](docs/part-b/WORKFLOW.md) before working. The current B1 increment documents the acoustic model and adds prescribed valve-velocity profiles, exact constraint bounds, a local preview and local tests. These are prepared for owner execution; no newly executed simulation or test results are supplied. B2/B3 are prepared as work branches. Existing B4 prototype work is retained on its own branch and must be assessed on its recorded evidence.
+**[Start with the Stage 1 code and run guide](part-b/stage-1/README.md).** Received MATLAB source and one-/five-second benchmark outputs, including the full pressure field. The 29 November 2026 team upload is preserved with original attribution and per-file identities in [receipt.json](part-b/stage-1/receipt.json).
 
-The owner runs all simulations, tests and document builds locally. Presentation preparation remains deferred until results exist.
+The guide explains why each file is needed, execution order, inputs, expected outputs, units and limitations. Original supplied results and newly prepared documentation are distinguished. No MATLAB or ANSYS calculation was rerun during import.
 
-## Layout
+```bash
+python3 scripts/partb/verify_received.py --stage 1
+```
 
-| Path | Purpose |
+This checks source/evidence hashes only. Numerical reproduction commands are in the stage guide. Use fresh run folders to protect received outputs.
+
+## Part B stages
+
+| Stage | Working branch |
 | --- | --- |
-| `configs/` | Supplied parameters and explicitly unresolved inputs |
-| `src/hydraulics/` | One-dimensional pressure-wave solver |
-| `src/coupling/` | Hydraulic-station mapping and pressure-to-force transfer |
-| `src/postprocessing/` | Modal, convergence and design comparisons |
-| `models/abaqus/` | Model generation, job control and output extraction |
-| `notebooks/` | Optional local Jupyter entry points |
-| `tests/` | Analytical benchmarks and numerical checks |
-| `docs/` | Setup, assumptions, verification and provenance |
-| `results/selected/` | Small, reviewed outputs with run metadata |
-| `runs/` | Local generated jobs and large results; ignored by Git |
+| 1 — Pressure waves | [Helios-MEOW/b1-pressure-waves](https://github.com/Helios-MEOW/mech0074-lng-water-hammer/tree/Helios-MEOW/b1-pressure-waves) |
+| 2 — Cantilever verification | [Helios-MEOW/b2-cantilever-verification](https://github.com/Helios-MEOW/mech0074-lng-water-hammer/tree/Helios-MEOW/b2-cantilever-verification) |
+| 3 — Expansion-loop modes | [Helios-MEOW/b3-expansion-loop-modes](https://github.com/Helios-MEOW/mech0074-lng-water-hammer/tree/Helios-MEOW/b3-expansion-loop-modes) |
+| 4 — Coupled response | [Helios-MEOW/b4-coupled-response](https://github.com/Helios-MEOW/mech0074-lng-water-hammer/tree/Helios-MEOW/b4-coupled-response) |
 
-Start with [setup](docs/setup.md), [assumptions](docs/assumptions.md) and [verification](docs/verification.md).
+The Stage 4 branch retains a combined snapshot of the received Stage 1–3 packages alongside its existing cold/transient implementation. Each stage branch remains the working location for changes to that stage. The combined snapshot is documented and versioned; branches do not update one another automatically.
 
-## Development
+## Existing work and preservation
 
-Use task branches and review changes before merging into `main`. Record the model inputs, software versions and commit for each run. Do not commit credentials or licence files. Do not delete branches or rewrite shared history without explicit agreement.
+Earlier source, derivations and development records remain in their existing paths and Git history. The received package is under `part-b/stage-1/`; it does not overwrite another stage's model. Read the [working agreement](docs/part-b/WORKFLOW.md) and root [AGENTS.md](AGENTS.md) before changes. Main integration is separate from these stage-branch updates.
 
-## Submission
-
-GitHub is the development record. The brief also requires a reproducible ZIP uploaded to Moodle; see [submission](docs/submission.md). No open-source licence has been assigned to this coursework repository.
+Keep source/configuration, received results, new outputs and validation claims distinct. Generated jobs belong under ignored `runs/`. Keep complete native run folders for the assessed ZIP; the stage guide identifies any missing native dependencies. The repository is a development/evidence record, not a piping-code compliance assessment.

@@ -1,5 +1,7 @@
 # Stage 1 — pressure-wave formulation and closure profiles
 
+**Current received benchmark:** [the Stage 1 package guide](../../../part-b/stage-1/README.md) now contains the supplied MATLAB solver and results. The closure-profile extension below remains a separate earlier development path; it is not part of the received benchmark execution.
+
 ## Current increment
 
 The benchmark question is: what pressure rise, travel times and forcing frequencies follow a prescribed rapid valve-velocity closure in the 100 m pipe?

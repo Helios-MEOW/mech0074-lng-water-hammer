@@ -1,0 +1,43 @@
+MECH0074 CW1 | Stage 1 pressure data for Stage 4
+
+Stage 1 simulates rapid valve closure in a 100 m LNG line. The valve
+velocity falls to zero over 20 ms. The first surge is 750.75 kPa and
+the ideal valve pressure oscillation has a dominant frequency of 2.75 Hz.
+
+Extract the pressure at each bend
+
+1. Extract the ZIP. In MATLAB, open MECH0074_Stage1 as the Current Folder.
+2. Set bendStations_m to a row vector of four distances in metres, in bend
+   order. Measure from the reservoir to each bend centre along the pipe
+   centreline, including any intervening bend arc lengths. The supplied
+   benchmark runs from 0 m at the reservoir to 100 m at the valve.
+3. Run this command after defining bendStations_m.
+
+   h = map_stage4_pressures("outputs/pressure_field_5s.mat", bendStations_m);
+
+   h.t_s is the shared time vector in seconds. Column j of each pressure
+   array corresponds to bendStations_m(j). Keep that shared time vector
+   when loading the four bends so the wave travel delays are preserved.
+
+Choose the pressure for your load case
+
+  h.delta_p_Pa       Pressure change from the initial state. Use this for
+                      transient loading if the structure already carries
+                      the initial static pressure load.
+  h.p_transmural_Pa  Internal minus external pressure, including the initial
+                      598,675 Pa difference. Use this for total loading.
+  h.p_abs_Pa          Absolute internal pressure. Use this to assess whether
+                      the liquid pressure falls to its bubble point.
+
+Interpret the negative absolute pressure
+
+The reflected pressure drop first takes the ideal model to zero absolute
+pressure near 0.201 s and reaches -50.75 kPa absolute. This flags failure
+of the single-phase assumption. Real LNG may start to vaporise at its
+mixture bubble point before that zero crossing. Use the original trace
+for the idealised coursework coupling and label the resulting structural
+response accordingly. Clipping the trace changes the forcing waveform.
+A physical load prediction would require a cavitation-capable calculation.
+
+See README.md in MECH0074_Stage1 for the model assumptions, verification
+results and bend-force convention.
