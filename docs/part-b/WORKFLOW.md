@@ -1,5 +1,10 @@
 # Part B: staged development and local execution
 
+## Received team package — 29 November 2026
+
+Stage 2 source and supplied evidence are now retained under [part-b/stage-2](../../part-b/stage-2/README.md). Use that guide for the current run order, actual supplied filenames, expected outputs and evidence limits. The import preserves original bytes and adds documentation/derived text views; it does not execute MATLAB or ANSYS. The dated current-focus statements below describe earlier development checkpoints.
+
+
 ## Current working agreement — 23 November 2026
 
 Develop the coursework in stages with the owner. Explain the engineering question, derivations, given values, modelling assumptions, verification evidence and limitations before advancing to the next implementation step.
