@@ -1,0 +1,11 @@
+{
+  "received": "2026-11-30",
+  "outer_archive": "OneDrive_1_11-30-2026.zip",
+  "package": "Stage3Final/Stage_3_ansys.zip",
+  "bytes": 4853,
+  "sha256": "b8b02cd601d11bed3b7d6ff29a6db96e27010013a224eacc4a0b581224cdc19a",
+  "git_blob_sha1": "a5bf026b63155f4b486b8462e2672194813d8ef3",
+  "status": "byte_identical_to_previous_received_package",
+  "existing_receipt": "part-b/stage-3/receipt.json",
+  "new_solver_execution": false
+}
