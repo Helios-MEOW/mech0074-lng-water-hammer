@@ -1,0 +1,11 @@
+{
+  "received": "2026-11-30",
+  "outer_archive": "OneDrive_1_11-30-2026.zip",
+  "package": "MECH0074_Stage1.zip",
+  "bytes": 6389444,
+  "sha256": "cc7621c6917c7dc3d6dfed6e07f702a8ea718988fac95acd2aeeb104539a1922",
+  "git_blob_sha1": "d3c847a70c33e872dc1dd73ac223a2e5e53816c2",
+  "status": "byte_identical_to_previous_received_package",
+  "existing_receipt": "part-b/stage-1/receipt.json",
+  "new_solver_execution": false
+}
