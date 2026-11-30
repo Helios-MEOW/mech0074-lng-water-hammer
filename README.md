@@ -1,5 +1,7 @@
 # MECH0074 Part B — numerical models and evidence
 
+**30 November team update:** Stage 2 now includes the corrected three-length workbook, the expanded MATLAB comparison and revised outputs. Stage 1 and Stage 3 source packages were confirmed unchanged. Start with [Part B run order](part-b/README.md), [delivery record](docs/RECEIVED_STAGES_20261130.md) and [independent Stage 2 arithmetic review](docs/STAGE2_REVIEW_20261130.json).
+
 UCL MECH0074 — Engineering in Extreme Environments, 2026/27.
 
 This repository contains the coding, native models and numerical evidence for **Part B**: pressure waves, cantilever verification, expansion-loop modes and coupled cold/transient response.

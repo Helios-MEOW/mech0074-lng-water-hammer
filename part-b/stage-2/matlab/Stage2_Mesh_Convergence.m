@@ -1,3 +1,4 @@
+
 %% MECH0074 CW1 - Stage 2
 % Mesh convergence study
 % 10 m LNG-filled cantilever pipe
@@ -138,3 +139,4 @@ if all(delta(:,3) < criterion)
 else
     fprintf('\nFurther mesh refinement is required.\n');
 end
+

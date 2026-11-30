@@ -1,13 +1,13 @@
 {
-  "date": "2026-11-29",
+  "date": "2026-11-30",
   "repository": "Helios-MEOW/mech0074-lng-water-hammer",
   "scope": "Part B code and numerical evidence",
-  "stage4_base_commit": "abff09ef0eb2513f2ac9260e0c90dbe2d3c7f146",
+  "stage4_base_commit": "de995cc89616c70a45feb76909832a32c5481a42",
   "received_stage_snapshots": [
     {
       "stage": 1,
       "branch": "Helios-MEOW/b1-pressure-waves",
-      "commit": "75d35e7d67a413695f2c18319d9b01ee4c4d9c13",
+      "commit": "7b813b3a7950fbf95264af7452c95e3bcf82c6ee",
       "receipt": "part-b/stage-1/receipt.json",
       "receipt_sha256": "b2a4d97a2498b65d375f7a1b16cdbed186cf497d2d73f3fd05620561c400686a",
       "original_archive_entries": 22,
@@ -16,16 +16,16 @@
     {
       "stage": 2,
       "branch": "Helios-MEOW/b2-cantilever-verification",
-      "commit": "0cb457f35fbd735a4c2d08904a90b8d907706517",
+      "commit": "d04c26165205161bd6c1f2d7894f9b6da5ee0ea3",
       "receipt": "part-b/stage-2/receipt.json",
-      "receipt_sha256": "623cbb256a70a8dc717be5077ee79f0ffc6404307837f6bdf951fb514166283c",
-      "original_archive_entries": 46,
-      "unique_received_paths": 32
+      "receipt_sha256": "eaa6b84466f6594a4d7b12ef6b0626edc3cb57cebfe22501864e6a894dff480f",
+      "original_archive_entries": 55,
+      "unique_received_paths": 47
     },
     {
       "stage": 3,
       "branch": "Helios-MEOW/b3-expansion-loop-modes",
-      "commit": "e602857d828223249b2269c596f8c717ec185a6b",
+      "commit": "3f5d03455515fb8beb5b514f7321d137b7da7295",
       "receipt": "part-b/stage-3/receipt.json",
       "receipt_sha256": "b24ca2c1e55f4d9349707f6adb6098694627250a5bbcc09e4a0c7079e4199812",
       "original_archive_entries": 2,
@@ -37,17 +37,16 @@
   "automatic_recoupling_performed": false,
   "new_solver_execution": false,
   "integrity_check": {
-    "original_entries": 70,
-    "unique_original_files": 56,
-    "derived_matlab_files": 2,
-    "derived_csv_views": 5,
-    "unique_hash_checked_files": 63,
-    "duplicate_archive_aliases": 14,
-    "status": "pass"
+    "original_entries": 79,
+    "unique_hash_checked_files": 84,
+    "duplicate_archive_aliases": 8,
+    "status": "pass",
+    "native_solver_execution": false
   },
   "open_items": [
     "Stage 2 native Workbench dependencies absent from the supplied archive.",
     "Stage 3 archive has no newly supplied numerical result exports.",
     "Stage 4 one-second response retains its documented timestep waveform and physical-validity limits; longer preferred-design structural run unfinished."
-  ]
+  ],
+  "latest_delivery_note": "docs/RECEIVED_STAGES_20261130.md"
 }
