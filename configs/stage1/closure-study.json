@@ -1,0 +1,53 @@
+{
+  "schema_version": 1,
+  "status": "Boundary-law preparation; no hydraulic solver or optimisation result",
+  "benchmark_specification": "configs/stage1/benchmark-specification.json",
+  "reference_profiles": [
+    "linear",
+    "cubic",
+    "cosine"
+  ],
+  "illustrative_two_stage": {
+    "switch_fraction": 0.4,
+    "velocity_fraction": 0.3
+  },
+  "illustrative_two_stage_status": "Demonstration of the parameterisation; not an optimised or recommended profile",
+  "constraints": {
+    "max_deceleration_m_s2": null,
+    "max_deceleration_basis": null,
+    "monotonic_velocity": true,
+    "same_initial_velocity_and_closure_time": true,
+    "equal_closure_throughput": false,
+    "throughput_note": "Report closure throughput. Imposing the linear-profile throughput on the two-stage family collapses it to the linear law."
+  },
+  "preview": {
+    "samples_during_closure": 1001,
+    "switch_fractions_for_feasibility": [
+      0.1,
+      0.2,
+      0.3,
+      0.4,
+      0.5,
+      0.6,
+      0.7,
+      0.8,
+      0.9
+    ]
+  },
+  "future_response_study": {
+    "objective_definition": null,
+    "frequency_band_Hz": null,
+    "physical_pressure_limits_Pa": null,
+    "wave_speed_uncertainty_m_s": null,
+    "structural_damping_uncertainty": null,
+    "note": "Dependent pressure/structural optimisation requires an explicitly defined objective, model validity and justified ranges. Preview does not use these unresolved fields."
+  },
+  "execution": {
+    "owner": "user",
+    "location": "user computer",
+    "assistant_runs": false,
+    "cloud_runs": false,
+    "ci_runs": false
+  },
+  "results": null
+}

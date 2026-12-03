@@ -1,0 +1,421 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs,longtable,array,tabularx}
+\usepackage{xcolor}
+\usepackage[hidelinks]{hyperref}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.55em}
+\setlength{\emergencystretch}{2em}
+\renewcommand{\arraystretch}{1.18}
+\newcommand{\dd}{\mathrm{d}}
+\newcommand{\unit}[1]{\,\mathrm{#1}}
+\title{MECH0074: Part B, Stage 1\\
+Pressure-wave model formulation and analytical verification targets}
+\author{Group working document}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+A one-dimensional model is formulated for the pressure disturbance produced by a prescribed valve-velocity closure in a 100 m LNG line. Mass conservation, a linear compressibility relation and axial momentum conservation yield coupled equations for pressure and velocity. Characteristic relations establish the initial pressure rise and the reflection conditions. Travel times, oscillation frequencies and the reduced first pressure peak near the reservoir are then derived. Supplied inputs, modelling assumptions and analytical predictions are distinguished throughout. This note contains no newly executed simulation results.
+\end{abstract}
+
+\section{Engineering question and scope}
+The Stage 1 question is how a prescribed valve closure generates a pressure rise, how that disturbance propagates and reflects, and which frequencies occur in the resulting ideal hydraulic forcing. The coursework requires a 100 m benchmark; pressure histories at 10, 25 and 50 m from the reservoir and at the valve; comparison with theoretical pressure rise, travel time and period; and a record longer than one second for frequency estimation \cite{brief}.
+
+The primary unknowns are the internal absolute pressure \(p(x,t)\) and cross-section-averaged axial fluid velocity \(u(x,t)\). They are fields over \(0\leq x\leq L\), rather than single peak values. Position \(x=0\) denotes the reservoir and \(x=L\) the valve. Positive velocity points from the reservoir towards the valve. Time \(t=0\) is the start of closure.
+
+The benchmark is a mathematical verification problem with explicitly idealised physics. Its 100 m length does not prescribe the developed length of a later expansion-loop or network model. Structural motion, thermal contraction and bend forces are not solved in this stage. The eventual interface is a pressure history at each required hydraulic station on a shared time axis.
+
+\section{Given values and quantities derived from them}
+The values in Table~\ref{tab:given} are prescribed by the brief \cite{brief}. Their presence does not determine every modelling choice: using the bulk sound speed as the pipe-wave speed, for example, additionally requires a rigid-wall benchmark assumption.
+
+\begin{table}[htbp]
+\centering
+\caption{Supplied Stage 1 inputs. Pressures are absolute unless explicitly stated otherwise.}
+\label{tab:given}
+\begin{tabularx}{\linewidth}{@{}lXl@{}}
+\toprule
+Symbol & Quantity & Value \\
+\midrule
+\(L\) & Benchmark length & \(100\unit{m}\) \\
+\(\rho_0\) & Reference liquid density & \(455\unit{kg\,m^{-3}}\) \\
+\(c\) & Bulk liquid sound speed & \(1100\unit{m\,s^{-1}}\) \\
+\(u_0\) & Initial axial velocity & \(1.5\unit{m\,s^{-1}}\) \\
+\(p_0\) & Initial internal pressure & \(700000\unit{Pa}\) \\
+\(p_{\mathrm{ext}}\) & External pressure & \(101325\unit{Pa}\) \\
+\(t_c\) & Linear velocity-closure duration & \(0.020\unit{s}\) \\
+\(D_i\) & Pipe inside diameter & \(0.79394\unit{m}\) \\
+\(D_o\) & Pipe outside diameter & \(0.813\unit{m}\) \\
+\(x_j\) & Monitoring stations from reservoir & \(10,25,50,100\unit{m}\) \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+The cold condition is 111 K following cooldown from 293 K. The brief also supplies structural material data, including 304 stainless steel and its cold Young's modulus. Those data are reserved for the structural model and any separately justified elastic-wall extension. No temperature-dependent equation of state or LNG composition is inferred from them.
+
+Useful derived quantities are
+\begin{align}
+A &= \frac{\pi D_i^2}{4}, &
+h &= \frac{D_o-D_i}{2}=0.00953\unit{m}, \label{eq:area}\\
+K &= \rho_0 c^2=550.55\unit{MPa}, &
+Z &= \rho_0 c=500500\unit{Pa\,s\,m^{-1}}. \label{eq:modulus}
+\end{align}
+Here \(A\) is flow area, \(h\) is wall thickness, \(K\) is the reference isentropic bulk modulus implied by the supplied density and sound speed, and \(Z\) is the acoustic impedance relating pressure to velocity for a travelling plane wave. These quantities are analytical deductions, not additional measurements.
+
+\section{Assumptions and their consequences}
+\begin{longtable}{@{}p{0.23\linewidth}p{0.70\linewidth}@{}}
+\toprule
+Assumption & Purpose and consequence \\
+\midrule
+\endhead
+One-dimensional, uniform section &
+Use cross-section-averaged fields in a straight constant-area line. Local three-dimensional valve and bend flows are outside this benchmark. \\
+Rigid, stationary wall &
+The benchmark wave speed equals the supplied bulk sound speed \(c\). Wall compliance and two-way fluid--structure interaction are omitted. \\
+Homogeneous single-phase liquid &
+Use one density and one acoustic constitutive relation. A phase-change threshold crossing invalidates physical interpretation of continued single-phase propagation. \\
+Small acoustic perturbations &
+Retain first-order density and velocity disturbances, while evaluating coefficients at the reference state. This does not mean the liquid is incompressible. \\
+Negligible mean-flow advection &
+Use waves travelling at \(\pm c\) in the pipe frame to leading order in \(u_0/c\). The correction associated with convection is excluded. \\
+Negligible friction &
+Establish a lossless reference with a uniform initial pressure. Any later frictional case requires a compatible steady initial solution. \\
+Horizontal pipe &
+Exclude a hydrostatic pressure gradient from the axial benchmark. \\
+Fixed-pressure reservoir &
+Impose \(p(0,t)=p_0\), representing an ideal reservoir whose pressure is unaffected by the transient. \\
+Prescribed valve velocity &
+Apply the given linear velocity closure. This is not a linear valve-area law or a valve discharge-coefficient model. \\
+Constant external pressure &
+Use the supplied external pressure when forming pressure differences for structural loading. It does not drive the internal acoustic equations. \\
+\bottomrule
+\end{longtable}
+
+The small parameter associated with the initial flow is
+\begin{equation}
+\varepsilon=\frac{u_0}{c}=\frac{1.5}{1100}\simeq1.36\times10^{-3}.
+\end{equation}
+A surge can be comparable with \(p_0\) while still corresponding to a small density perturbation: the relevant compressibility scale is \(K\), not \(p_0\). This distinction does not protect the liquid from phase change during a pressure reduction.
+
+Water-hammer models differ in their treatment of wave speed, wall stress and dissipative processes; their governing assumptions determine their range of applicability \cite{ghidaoui}. The assumptions above are selected for an interpretable benchmark and require subsequent assessment before physical design conclusions.
+
+\section{Initial conditions and boundary data}
+The initial state is
+\begin{equation}
+p(x,0)=p_0,\qquad u(x,0)=u_0. \label{eq:initial}
+\end{equation}
+The upstream boundary is
+\begin{equation}
+p(0,t)=p_0. \label{eq:reservoir}
+\end{equation}
+At the downstream boundary, the supplied velocity law is
+\begin{equation}
+u(L,t)=u_v(t)=
+\begin{cases}
+u_0(1-t/t_c), & 0\leq t<t_c,\\
+0, & t\geq t_c.
+\end{cases}
+\label{eq:valve}
+\end{equation}
+The reservoir velocity and valve pressure are outputs. Prescribing both pressure and velocity independently at either end would generally overconstrain the acoustic problem.
+
+Uniform initial flow and pressure are consistent with the frictionless, constant-area equations. If wall friction is introduced, a nonzero initial pressure gradient is generally needed to sustain the flow. Starting that modified model from the same uniform pressure without justification would introduce an unintended transient.
+
+\section{Derivation from conservation laws}
+\subsection{Mass conservation}
+For a fixed segment \([x_1,x_2]\) of constant area \(A\), conservation of mass gives
+\begin{equation}
+\frac{\dd}{\dd t}\int_{x_1}^{x_2}\rho A\,\dd x+
+[\rho u A]_{x_1}^{x_2}=0,
+\end{equation}
+where \(\rho(x,t)\) is the instantaneous density and
+\([q]_{x_1}^{x_2}=q(x_2)-q(x_1)\).
+Since the segment is arbitrary and \(A\) is constant,
+\begin{equation}
+\frac{\partial\rho}{\partial t}
++\frac{\partial(\rho u)}{\partial x}=0. \label{eq:mass}
+\end{equation}
+Write
+\begin{equation}
+\rho=\rho_0+\rho',\qquad p=p_0+p',\qquad u=u_0+u',
+\end{equation}
+where primes denote disturbances from the initial state. Removing products of perturbations from Equation~\eqref{eq:mass} yields
+\begin{equation}
+\frac{\partial\rho'}{\partial t}
++u_0\frac{\partial\rho'}{\partial x}
++\rho_0\frac{\partial u'}{\partial x}=0.
+\label{eq:linear-mass}
+\end{equation}
+
+Define the isentropic acoustic speed at the reference state by
+\begin{equation}
+c^2=\left(\frac{\partial p}{\partial\rho}\right)_s,
+\qquad p'=c^2\rho',
+\label{eq:eos}
+\end{equation}
+where the subscript \(s\) denotes constant specific entropy for the small acoustic disturbance. Multiplying Equation~\eqref{eq:linear-mass} by \(c^2\), then neglecting the mean-advection term to leading order in \(u_0/c\), gives
+\begin{equation}
+\boxed{\frac{\partial p'}{\partial t}
++\rho_0 c^2\frac{\partial u'}{\partial x}=0.}
+\label{eq:acoustic-mass}
+\end{equation}
+A local decrease of velocity in the downstream direction has
+\(\partial u'/\partial x<0\), so the local pressure rises.
+Density changes have been retained through Equation~\eqref{eq:eos}; setting density strictly constant before deriving this relation would remove the finite-speed acoustic mechanism.
+
+\subsection{Axial momentum conservation}
+With friction, gravity along the pipe and wall motion omitted, the axial momentum balance for the same segment is
+\begin{equation}
+\frac{\dd}{\dd t}\int_{x_1}^{x_2}\rho u A\,\dd x+
+[\rho u^2 A]_{x_1}^{x_2}
+=-[pA]_{x_1}^{x_2}.
+\end{equation}
+Its differential form, combined with mass conservation, is
+\begin{equation}
+\rho\left(\frac{\partial u}{\partial t}
++u\frac{\partial u}{\partial x}\right)
+=-\frac{\partial p}{\partial x}.
+\end{equation}
+Linearising about the uniform reference state first gives
+\begin{equation}
+\rho_0\left(\frac{\partial u'}{\partial t}
++u_0\frac{\partial u'}{\partial x}\right)
+=-\frac{\partial p'}{\partial x}.
+\end{equation}
+Dividing both sides by the nonzero reference density isolates acceleration:
+\begin{equation}
+\frac{\rho_0}{\rho_0}
+\left(\frac{\partial u'}{\partial t}
++u_0\frac{\partial u'}{\partial x}\right)
+=-\frac{1}{\rho_0}\frac{\partial p'}{\partial x}.
+\end{equation}
+The coefficient \(1/\rho_0\) therefore results from division; density has not been replaced by its reciprocal as a physical property. The pressure gradient is force per unit volume, and division by mass per unit volume gives acceleration. Moving the pressure-gradient term to the left gives
+\begin{equation}
+\frac{\partial u'}{\partial t}
++u_0\frac{\partial u'}{\partial x}
++\frac{1}{\rho_0}\frac{\partial p'}{\partial x}=0.
+\end{equation}
+Dropping mean advection consistently with the mass equation produces
+\begin{equation}
+\boxed{\frac{\partial u'}{\partial t}
++\frac{1}{\rho_0}\frac{\partial p'}{\partial x}=0.}
+\label{eq:acoustic-momentum}
+\end{equation}
+Pressure increasing towards the valve has a positive axial gradient and therefore decelerates the fluid.
+
+The two boxed equations are the model to be solved. Their first terms represent local changes; their spatial-gradient terms couple compression to acceleration. In dimensional terms, both terms in Equation~\eqref{eq:acoustic-mass} have units \(\mathrm{Pa\,s^{-1}}\), and both in Equation~\eqref{eq:acoustic-momentum} have units \(\mathrm{m\,s^{-2}}\).
+
+The constant area cancels from these equations written in pressure and velocity. It remains necessary for converting velocity to volume flow \(Q=Au\), and later for pressure-force calculations. This cancellation is specific to the stated constant-area model.
+
+\subsection{Wave equation}
+Differentiate Equation~\eqref{eq:acoustic-mass} with respect to time and Equation~\eqref{eq:acoustic-momentum} with respect to position. Eliminating the mixed derivative of velocity gives
+\begin{equation}
+\boxed{\frac{\partial^2p'}{\partial t^2}
+-c^2\frac{\partial^2p'}{\partial x^2}=0.}
+\label{eq:wave}
+\end{equation}
+Pressure disturbances therefore propagate at speed \(c\) in either direction under the selected approximation. Velocity obeys the corresponding wave equation.
+
+\section{Characteristic relations and boundary closure}
+Define the characteristic variables
+\begin{equation}
+w_+=p'+\rho_0 c u',\qquad
+w_-=p'-\rho_0 c u'.
+\end{equation}
+Adding \(\rho_0 c\) times the momentum equation to the mass equation, and then subtracting it, gives
+\begin{align}
+\frac{\partial w_+}{\partial t}
++c\frac{\partial w_+}{\partial x}&=0,\\
+\frac{\partial w_-}{\partial t}
+-c\frac{\partial w_-}{\partial x}&=0.
+\end{align}
+Thus \(w_+\) is constant along paths \(\dd x/\dd t=+c\), and \(w_-\) is constant along paths \(\dd x/\dd t=-c\). These are the characteristic relations from which a numerical method will be constructed in the next increment.
+
+The physical fields are recovered using
+\begin{equation}
+p=p_0+\frac{w_++w_-}{2},\qquad
+u=u_0+\frac{w_+-w_-}{2\rho_0 c}.
+\label{eq:recover}
+\end{equation}
+At the reservoir, the outgoing-to-reservoir \(w_-\) is determined by the interior. Enforcing \(p'=0\) supplies the incoming-to-pipe characteristic:
+\begin{equation}
+w_+(0,t)=-w_-(0,t).
+\end{equation}
+At the valve, the interior supplies \(w_+\). With
+\(u'_v=u_v-u_0\), the velocity prescription supplies
+\begin{equation}
+w_-(L,t)=w_+(L,t)-2\rho_0 c u'_v(t).
+\end{equation}
+These relations specify one incoming characteristic at each end and determine the otherwise unknown boundary pressure or velocity.
+
+\section{Initial pressure rise and sign convention}
+Before a reservoir reflection returns, the characteristic arriving at the valve is undisturbed: \(w_+=0\). Consequently,
+\begin{equation}
+p'=-\rho_0 c u'=\rho_0 c(u_0-u_v).
+\end{equation}
+The signed velocity change at full closure is \(u'=-u_0\). Defining the positive speed reduction \(\Delta u_{\mathrm{loss}}=u_0-u_v\) avoids a sign ambiguity:
+\begin{equation}
+\boxed{\Delta p=\rho_0 c\Delta u_{\mathrm{loss}}.}
+\label{eq:joukowsky}
+\end{equation}
+For complete rapid closure,
+\begin{align}
+\Delta p &=455\times1100\times1.5
+=750750\unit{Pa}=0.75075\unit{MPa},\\
+p_{\max,\mathrm{first}}&=p_0+\Delta p
+=1.45075\unit{MPa}. \label{eq:firstpeak}
+\end{align}
+Pressure rise and peak absolute pressure are different quantities.
+
+The implied relative density increase is
+\begin{equation}
+\frac{\rho'}{\rho_0}
+=\frac{\Delta p}{\rho_0 c^2}
+=\frac{u_0}{c}\simeq1.36\times10^{-3}.
+\end{equation}
+The full initial rise is reached only if closure finishes before the first reservoir reflection returns:
+\begin{equation}
+t_c<\frac{2L}{c},
+\qquad
+\frac{t_c}{2L/c}=0.11.
+\end{equation}
+The numerical baseline satisfies this rapid-closure criterion. A slower closure interacts with returning waves and requires the time-dependent solution rather than unconditional use of the full initial jump.
+
+\section{Travel, reflection and frequency}
+\subsection{Travel times and reflection signs}
+The leading edge of the initial disturbance reaches position \(x\) at
+\begin{equation}
+t_{\mathrm{incident}}(x)=\frac{L-x}{c}.
+\end{equation}
+After reflection at the reservoir, its leading edge reaches that position at
+\begin{equation}
+t_{\mathrm{reflected}}(x)=\frac{L+x}{c}.
+\end{equation}
+These are wavefront arrival times, not half-rise times; a numerical measurement using another marker must be compared with the same analytical marker.
+
+Let \(P_i\) and \(P_r\) be incident and reflected pressure-disturbance amplitudes at a boundary. At a fixed-pressure reservoir their sum must vanish, giving \(P_r=-P_i\). At a stationary closed valve, opposing travelling waves have opposite pressure--velocity signs. Zero fluctuating velocity there requires \(P_r=P_i\). The pressure-reflection coefficients are therefore \(-1\) and \(+1\), respectively.
+
+The one-way and return times are
+\begin{equation}
+\tau=\frac{L}{c}=0.09091\unit{s},
+\qquad
+2\tau=0.18182\unit{s}.
+\end{equation}
+A complete round trip multiplies a pressure disturbance by \((-1)(+1)=-1\). Two round trips restore its original sign and phase:
+\begin{equation}
+\boxed{T=\frac{4L}{c}=0.36364\unit{s},\qquad
+f_1=\frac{1}{T}=\frac{c}{4L}=2.75\unit{Hz}.}
+\end{equation}
+
+\subsection{Independent standing-wave derivation}
+After closure, consider oscillatory fields \(\widetilde p,\widetilde u\) about the static state \(p=p_0,\ u=0\). The tilde distinguishes these modal disturbances from the earlier primed variables referenced to the initial flowing state. The same linear equations apply.
+
+For \(\widetilde p=P(x)\cos(\omega t)\), the wave equation becomes
+\begin{equation}
+P''+k^2P=0,\qquad k=\frac{\omega}{c}.
+\end{equation}
+The reservoir condition \(P(0)=0\) gives \(P(x)=B\sin(kx)\). At the closed valve, \(\widetilde u(L,t)=0\) at all times. The momentum equation therefore gives \(P'(L)=0\). It follows that
+\begin{equation}
+\cos(kL)=0,\qquad
+k_nL=\frac{(2n-1)\pi}{2},\qquad n=1,2,\ldots
+\end{equation}
+and
+\begin{equation}
+\boxed{f_n=\frac{(2n-1)c}{4L}.}
+\end{equation}
+The first five allowed hydraulic frequencies are \(2.75,\ 8.25,\ 13.75,\ 19.25,\ 24.75\unit{Hz}\). The closure history and observation location determine their amplitudes. These hydraulic frequencies are not structural natural frequencies; the latter belong to Stages 2 and 3.
+
+\section{Why the first peak differs near the reservoir}
+The incident and reflected leading edges at position \(x\) are separated by
+\begin{equation}
+\Delta t(x)=t_{\mathrm{reflected}}-t_{\mathrm{incident}}
+=\frac{2x}{c}.
+\end{equation}
+During linear velocity closure, the incident pressure rises at rate \(\Delta p/t_c\). If the reflected pressure reduction arrives before that rise is complete, it limits the first peak. Equivalently, before later reflections contribute, define
+\[
+S(t)=\min\!\left(\max\!\left(\frac{t}{t_c},0\right),1\right).
+\]
+The incident and first reservoir-reflected contributions give
+\begin{equation}
+p'(x,t)=\Delta p\left[
+S\!\left(t-\frac{L-x}{c}\right)
+-
+S\!\left(t-\frac{L+x}{c}\right)
+\right].
+\end{equation}
+The difference of the two delayed ramps has maximum
+\begin{equation}
+\boxed{\Delta p_{\max,\mathrm{first}}(x)
+=\Delta p\min\!\left(1,\frac{2x}{ct_c}\right).}
+\end{equation}
+At 10 m, \(2x/c=0.01818\unit{s}<t_c\), so
+\begin{equation}
+\Delta p_{\max,\mathrm{first}}(10\unit{m})
+=750750\frac{20}{1100(0.020)}
+=682500\unit{Pa}.
+\end{equation}
+The predicted peak absolute pressure there is \(1.3825\unit{MPa}\). This is a reflection effect within the lossless model, not evidence of frictional dissipation.
+
+The initial ramp occupies axial length \(ct_c=22\unit{m}\). A mesh study must resolve both the propagation and the ramp corners; agreement in peak pressure alone does not establish waveform accuracy.
+
+\section{Pressure conventions and physical limits}
+Three pressure quantities have different purposes:
+\begin{align}
+p_{\mathrm{abs}}&=p,\\
+p_{\mathrm{tm}}&=p_{\mathrm{abs}}-p_{\mathrm{ext}},\\
+\delta p&=p_{\mathrm{abs}}-p_0.
+\end{align}
+Here \(p_{\mathrm{tm}}\) is the transmural pressure across the pipe wall and \(\delta p\) is the increment from the initial internal pressure. Initially,
+\begin{equation}
+p_{\mathrm{tm},0}=598675\unit{Pa},\qquad \delta p_0=0.
+\end{equation}
+A later structural calculation already equilibrated under initial pressure must distinguish incremental loads from total loads. External pressure cancels from the transient increment only because it has been assumed constant.
+
+The ideal reflected cycle permits
+\begin{equation}
+p_{\min,\mathrm{ideal}}=p_0-\rho_0 c u_0
+=-50750\unit{Pa}.
+\end{equation}
+Such a result cannot be interpreted as a credible sustained single-phase LNG pressure. The actual phase boundary depends on composition and temperature. Vapour cavity formation and collapse can alter the transient and generate additional pressure peaks \cite{bergant}. Zero absolute pressure is therefore a definite warning, not a justified LNG phase-change threshold.
+
+The raw ideal trace should be retained for verification and labelled by its assumptions. Clipping its trough or changing the physical initial pressure would change the problem rather than establish a valid phase-change solution. An extended model requires identified fluid properties, an appropriate phase-change formulation and separate verification.
+
+\section{Verification questions for the next implementation increment}
+The analytical results in this note are predictions to compare with future local runs. Verification should establish whether the numerical implementation solves the specified ideal equations. Physical validation requires appropriate independent observations or experiments; agreement with this derivation alone does not supply that evidence.
+
+The next increment will derive the characteristic update and examine:
+\begin{enumerate}
+\item preservation of a quiescent equilibrium and the prescribed reservoir and valve conditions;
+\item signed pressure rise, consistent arrival markers and reflected-wave shape;
+\item the complete period and hydraulic frequencies, using both time-domain and spectral measurements;
+\item systematic spatial refinement, coupled space--time refinement and interpolation sensitivity as distinct checks;
+\item pressure conventions, station interpolation and preservation of a common time axis;
+\item minimum absolute pressure and the explicitly unresolved physical validity threshold.
+\end{enumerate}
+No acceptance threshold, computed error, FFT peak or convergence order is claimed as a new result here. The characteristic-grid alignment of a particular case must be distinguished from general accuracy. Numerical dissipation must also be distinguished from physical friction.
+
+The present formulation leaves the LNG composition, mixture bubble point, viscosity, roughness, elastic-wall restraint model, real network length and bend stationing unresolved. These inputs should be supplied or justified before their dependent physical extensions.
+
+\begin{thebibliography}{9}
+\bibitem{brief}
+University College London. \emph{MECH0074 Engineering in Extreme Environments: Coursework Assessment Brief}. Academic year 2026/27, v5, pp.~3--4. User-supplied coursework material.
+
+\bibitem{ghidaoui}
+Ghidaoui MS, Zhao M, McInnis DA, Axworthy DH.
+A review of water hammer theory and practice.
+\emph{Applied Mechanics Reviews}. 2005;58.
+\href{https://doi.org/10.1115/1.1828050}{doi:10.1115/1.1828050}.
+
+\bibitem{bergant}
+Bergant A, Simpson AR, Tijsseling AS.
+Water hammer with column separation: a historical review.
+\emph{Journal of Fluids and Structures}. 2006;22(2):135--171.
+\href{https://doi.org/10.1016/j.jfluidstructs.2005.08.008}{doi:10.1016/j.jfluidstructs.2005.08.008}.
+\end{thebibliography}
+\end{document}

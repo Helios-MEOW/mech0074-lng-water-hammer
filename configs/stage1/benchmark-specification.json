@@ -1,0 +1,67 @@
+{
+  "schema_version": 1,
+  "status": "Formulation for review; not an executable solver configuration; no new simulation run",
+  "source": {
+    "title": "MECH0074 Coursework Assessment Brief 2026/27, v5",
+    "pages": [
+      3,
+      4
+    ],
+    "attachment": "Pasted text(20261123-154259).txt",
+    "note": "The typeset v5 brief was checked previously; damaged thermal-expansivity text is not used in this hydraulic formulation."
+  },
+  "units": "SI: m, kg, s, K, Pa",
+  "given": {
+    "benchmark_length_m": 100,
+    "monitor_stations_from_reservoir_m": [
+      10,
+      25,
+      50,
+      100
+    ],
+    "fluid_reference_density_kg_m3": 455,
+    "bulk_sound_speed_m_s": 1100,
+    "initial_velocity_m_s": 1.5,
+    "initial_internal_absolute_pressure_Pa": 700000,
+    "external_absolute_pressure_Pa": 101325,
+    "valve_closure_time_s": 0.02,
+    "valve_prescription": "velocity decreases linearly to zero; not valve area or opening",
+    "pipe_inner_diameter_m": 0.79394,
+    "pipe_outer_diameter_m": 0.813,
+    "cold_state_temperature_K": 111
+  },
+  "proposed_benchmark_assumptions": {
+    "geometry": "straight, horizontal, constant-area 100 m hydraulic benchmark",
+    "model": "one-dimensional linear acoustics; homogeneous single-phase liquid",
+    "wave_speed_choice": "use supplied bulk sound speed as benchmark wave speed; rigid wall",
+    "reference_density": "constant coefficient with first-order density perturbations retained",
+    "reservoir": "fixed internal absolute pressure equal to initial pressure",
+    "friction": "neglected for analytical verification; sensitivity remains planned",
+    "mean_flow_advection": "neglected to leading order in velocity / sound speed",
+    "pressure_clipping": "none; preserve ideal result and flag loss of physical validity",
+    "initial_state": "uniform pressure and velocity, compatible with the frictionless model"
+  },
+  "unresolved_for_physical_extension": {
+    "LNG_composition": null,
+    "mixture_bubble_point_pressure_Pa": null,
+    "dynamic_viscosity_Pa_s": null,
+    "pipe_roughness_m": null,
+    "wall_axial_restraint_assumption": null,
+    "effective_elastic_pipe_wave_speed_m_s": null,
+    "real_network_length_m": null,
+    "real_bend_hydraulic_stations_m": null
+  },
+  "next_decisions": [
+    "Explain and review the formulation",
+    "Derive the MOC discrete update in the next increment",
+    "Define local checks and acceptance criteria before coding"
+  ],
+  "execution": {
+    "owner": "user",
+    "location": "user computer",
+    "assistant_runs": false,
+    "cloud_runs": false,
+    "ci_runs": false
+  },
+  "results": null
+}
