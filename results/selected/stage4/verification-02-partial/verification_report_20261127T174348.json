@@ -1,0 +1,2855 @@
+{
+  "created_utc": "2026-11-27T17:43:48.830770+00:00",
+  "source_commit": null,
+  "source_commit_basis": "not_recorded",
+  "input_snapshot_hashes_match": false,
+  "solver_version_owner_reported": "ANSYS 2024 R1",
+  "provenance_errors": [
+    "Input snapshot hash mismatch: b4_verify_case.mac"
+  ],
+  "status": "incomplete_or_refinement_required",
+  "numerical_screens_pass": false,
+  "cases": {
+    "BFree": {
+      "case": "BFree",
+      "checks": [
+        {
+          "name": "metadata:model",
+          "residual": 0.0,
+          "limit": 1e-12,
+          "pass": true
+        },
+        {
+          "name": "metadata:keyopt3",
+          "residual": 0.0,
+          "limit": 3e-12,
+          "pass": true
+        },
+        {
+          "name": "metadata:narc",
+          "residual": 0.0,
+          "limit": 1e-12,
+          "pass": true
+        },
+        {
+          "name": "metadata:maxel_m",
+          "residual": 0.0,
+          "limit": 1e-12,
+          "pass": true
+        },
+        {
+          "name": "metadata:nodes",
+          "residual": 0.0,
+          "limit": 1.3e-11,
+          "pass": true
+        },
+        {
+          "name": "metadata:elements",
+          "residual": 0.0,
+          "limit": 1.2e-11,
+          "pass": true
+        },
+        {
+          "name": "metadata:T_K",
+          "residual": 0.0,
+          "limit": 1.1099999999999999e-10,
+          "pass": true
+        },
+        {
+          "name": "metadata:Tref_K",
+          "residual": 0.0,
+          "limit": 2.9299999999999997e-10,
+          "pass": true
+        },
+        {
+          "name": "metadata:alpha_per_K",
+          "residual": 0.0,
+          "limit": 1e-12,
+          "pass": true
+        },
+        {
+          "name": "metadata:E_Pa",
+          "residual": 0.0,
+          "limit": 0.213233,
+          "pass": true
+        },
+        {
+          "name": "metadata:Dout_m",
+          "residual": 0.0,
+          "limit": 1e-12,
+          "pass": true
+        },
+        {
+          "name": "metadata:Din_m",
+          "residual": 0.0,
+          "limit": 1e-12,
+          "pass": true
+        },
+        {
+          "name": "metadata:bar_length_m",
+          "residual": 0.0,
+          "limit": 6e-12,
+          "pass": true
+        },
+        {
+          "name": "metadata:section_cells",
+          "residual": 0.0,
+          "limit": 1.6e-11,
+          "pass": true
+        },
+        {
+          "name": "metadata:anchor1",
+          "residual": 0.0,
+          "limit": 1e-12,
+          "pass": true
+        },
+        {
+          "name": "metadata:anchor2",
+          "residual": 0.0,
+          "limit": 1.3e-11,
+          "pass": true
+        },
+        {
+          "name": "metadata:anchors",
+          "residual": 0.0,
+          "limit": 1e-12,
+          "pass": true
+        },
+        {
+          "name": "analytical area export",
+          "residual": -3.9898639947466563e-16,
+          "limit": 2.4055392032589397e-14,
+          "pass": true
+        },
+        {
+          "name": "analytical I export",
+          "residual": 1.235990476633475e-17,
+          "limit": 1.9414351022932876e-15,
+          "pass": true
+        },
+        {
+          "name": "section approximation:area",
+          "residual": 4.931794255491617e-05,
+          "limit": 0.01,
+          "pass": true
+        },
+        {
+          "name": "section approximation:Iyy",
+          "residual": 0.0001313595515947119,
+          "limit": 0.01,
+          "pass": true
+        },
+        {
+          "name": "section approximation:Izz",
+          "residual": 0.0001313595515947119,
+          "limit": 0.01,
+          "pass": true
+        },
+        {
+          "name": "anchor translations",
+          "residual": 0.0,
+          "limit": 1e-09,
+          "pass": true
+        },
+        {
+          "name": "anchor rotations",
+          "residual": 0.0,
+          "limit": 1e-09,
+          "pass": true
+        },
+        {
+          "name": "out-of-plane displacement",
+          "residual": 0.0,
+          "limit": 1e-09,
+          "pass": true
+        },
+        {
+          "name": "out-of-plane rotations",
+          "residual": 0.0,
+          "limit": 1e-09,
+          "pass": true
+        },
+        {
+          "name": "global force equilibrium",
+          "residual": 8.673627909e-07,
+          "limit": 0.0010000000008673628,
+          "pass": true
+        },
+        {
+          "name": "global moment equilibrium including r cross F",
+          "residual": 0.0,
+          "limit": 0.001,
+          "pass": true
+        },
+        {
+          "name": "bar coordinates",
+          "residual": 0.0,
+          "limit": 1e-09,
+          "pass": true
+        },
+        {
+          "name": "bar rotations",
+          "residual": 0.0,
+          "limit": 1e-09,
+          "pass": true
+        },
+        {
+          "name": "bar transverse displacement",
+          "residual": 0.0,
+          "limit": 1e-09,
+          "pass": true
+        },
+        {
+          "name": "bar bending moments",
+          "residual": 0.0,
+          "limit": 0.001,
+          "pass": true
+        },
+        {
+          "name": "analytical axial displacement field",
+          "residual": 1.734723475976807e-18,
+          "limit": 1.6287999999999997e-08,
+          "pass": true
+        },
+        {
+          "name": "analytical axial force",
+          "residual": 1.221308139e-06,
+          "limit": 0.001,
+          "pass": true
+        },
+        {
+          "name": "left reaction sign and magnitude",
+          "residual": -8.673627909e-07,
+          "limit": 0.001,
+          "pass": true
+        }
+      ],
+      "errors": [],
+      "warnings": [],
+      "result_evidence": {
+        "solver_cnvg_raw": 0.0,
+        "result_sets": 1.0,
+        "result_load_step": 1.0,
+        "result_substep": 1.0,
+        "result_time": 1.0,
+        "result_set_verified": 1.0
+      },
+      "section_relative_errors": {
+        "area": 4.931794255491617e-05,
+        "Iyy": 0.0001313595515947119,
+        "Izz": 0.0001313595515947119
+      },
+      "equilibrium": {
+        "force_residual_N": 8.673627909e-07,
+        "moment_residual_Nm": 0.0,
+        "force_scale_N": 8.673627909e-07,
+        "moment_scale_Nm": 0.0
+      },
+      "stress_extreme_locations": {
+        "min_element": 11,
+        "min_slot": 1,
+        "max_element": 6,
+        "max_slot": 1,
+        "sampling": "end output slots"
+      },
+      "qoi": {
+        "top_uy_m": 0.0,
+        "nodal_umax_m": 0.015288,
+        "left_fx_N": -8.673627909e-07,
+        "left_mz_Nm": 0.0,
+        "sigma_min_Pa": 5.765486988e-06,
+        "sigma_max_Pa": 5.077066037e-05
+      },
+      "analytical": {
+        "free_strain": -0.002548,
+        "free_tip_displacement_m": -0.015288,
+        "restrained_stress_Pa": 543317684.0,
+        "restrained_force_FE_area_N": 13069075.315163935
+      },
+      "screens_pass": true
+    },
+    "BFixed": {
+      "case": "BFixed",
+      "checks": [
+        {
+          "name": "metadata:model",
+          "residual": 0.0,
+          "limit": 2e-12,
+          "pass": true
+        },
+        {
+          "name": "metadata:keyopt3",
+          "residual": 0.0,
+          "limit": 3e-12,
+          "pass": true
+        },
+        {
+          "name": "metadata:narc",
+          "residual": 0.0,
+          "limit": 1e-12,
+          "pass": true
+        },
+        {
+          "name": "metadata:maxel_m",
+          "residual": 0.0,
+          "limit": 1e-12,
+          "pass": true
+        },
+        {
+          "name": "metadata:nodes",
+          "residual": 0.0,
+          "limit": 1.3e-11,
+          "pass": true
+        },
+        {
+          "name": "metadata:elements",
+          "residual": 0.0,
+          "limit": 1.2e-11,
+          "pass": true
+        },
+        {
+          "name": "metadata:T_K",
+          "residual": 0.0,
+          "limit": 1.1099999999999999e-10,
+          "pass": true
+        },
+        {
+          "name": "metadata:Tref_K",
+          "residual": 0.0,
+          "limit": 2.9299999999999997e-10,
+          "pass": true
+        },
+        {
+          "name": "metadata:alpha_per_K",
+          "residual": 0.0,
+          "limit": 1e-12,
+          "pass": true
+        },
+        {
+          "name": "metadata:E_Pa",
+          "residual": 0.0,
+          "limit": 0.213233,
+          "pass": true
+        },
+        {
+          "name": "metadata:Dout_m",
+          "residual": 0.0,
+          "limit": 1e-12,
+          "pass": true
+        },
+        {
+          "name": "metadata:Din_m",
+          "residual": 0.0,
+          "limit": 1e-12,
+          "pass": true
+        },
+        {
+          "name": "metadata:bar_length_m",
+          "residual": 0.0,
+          "limit": 6e-12,
+          "pass": true
+        },
+        {
+          "name": "metadata:section_cells",
+          "residual": 0.0,
+          "limit": 1.6e-11,
+          "pass": true
+        },
+        {
+          "name": "metadata:anchor1",
+          "residual": 0.0,
+          "limit": 1e-12,
+          "pass": true
+        },
+        {
+          "name": "metadata:anchor2",
+          "residual": 0.0,
+          "limit": 1.3e-11,
+          "pass": true
+        },
+        {
+          "name": "metadata:anchors",
+          "residual": 0.0,
+          "limit": 2e-12,
+          "pass": true
+        },
+        {
+          "name": "analytical area export",
+          "residual": -3.9898639947466563e-16,
+          "limit": 2.4055392032589397e-14,
+          "pass": true
+        },
+        {
+          "name": "analytical I export",
+          "residual": 1.235990476633475e-17,
+          "limit": 1.9414351022932876e-15,
+          "pass": true
+        },
+        {
+          "name": "section approximation:area",
+          "residual": 4.931794255491617e-05,
+          "limit": 0.01,
+          "pass": true
+        },
+        {
+          "name": "section approximation:Iyy",
+          "residual": 0.0001313595515947119,
+          "limit": 0.01,
+          "pass": true
+        },
+        {
+          "name": "section approximation:Izz",
+          "residual": 0.0001313595515947119,
+          "limit": 0.01,
+          "pass": true
+        },
+        {
+          "name": "anchor translations",
+          "residual": 0.0,
+          "limit": 1e-09,
+          "pass": true
+        },
+        {
+          "name": "anchor rotations",
+          "residual": 0.0,
+          "limit": 1e-09,
+          "pass": true
+        },
+        {
+          "name": "out-of-plane displacement",
+          "residual": 0.0,
+          "limit": 1e-09,
+          "pass": true
+        },
+        {
+          "name": "out-of-plane rotations",
+          "residual": 0.0,
+          "limit": 1e-09,
+          "pass": true
+        },
+        {
+          "name": "global force equilibrium",
+          "residual": 0.0,
+          "limit": 26.13915064,
+          "pass": true
+        },
+        {
+          "name": "global moment equilibrium including r cross F",
+          "residual": 0.0,
+          "limit": 0.001,
+          "pass": true
+        },
+        {
+          "name": "bar coordinates",
+          "residual": 0.0,
+          "limit": 1e-09,
+          "pass": true
+        },
+        {
+          "name": "bar rotations",
+          "residual": 0.0,
+          "limit": 1e-09,
+          "pass": true
+        },
+        {
+          "name": "bar transverse displacement",
+          "residual": 0.0,
+          "limit": 1e-09,
+          "pass": true
+        },
+        {
+          "name": "bar bending moments",
+          "residual": 0.0,
+          "limit": 0.001,
+          "pass": true
+        },
+        {
+          "name": "analytical axial displacement field",
+          "residual": 5.941518896e-18,
+          "limit": 1.6287999999999997e-08,
+          "pass": true
+        },
+        {
+          "name": "analytical axial force",
+          "residual": 0.3151639346033335,
+          "limit": 13.070075315163933,
+          "pass": true
+        },
+        {
+          "name": "left reaction sign and magnitude",
+          "residual": -0.004836065694689751,
+          "limit": 13.070075315163933,
+          "pass": true
+        },
+        {
+          "name": "right reaction sign and magnitude",
+          "residual": 0.004836065694689751,
+          "limit": 13.070075315163933,
+          "pass": true
+        },
+        {
+          "name": "restrained stress using FE area",
+          "residual": 13.102238297462463,
+          "limit": 544.317684,
+          "pass": true
+        }
+      ],
+      "errors": [],
+      "warnings": [],
+      "result_evidence": {
+        "solver_cnvg_raw": 0.0,
+        "result_sets": 1.0,
+        "result_load_step": 1.0,
+        "result_substep": 1.0,
+        "result_time": 1.0,
+        "result_set_verified": 1.0
+      },
+      "section_relative_errors": {
+        "area": 4.931794255491617e-05,
+        "Iyy": 0.0001313595515947119,
+        "Izz": 0.0001313595515947119
+      },
+      "equilibrium": {
+        "force_residual_N": 0.0,
+        "moment_residual_Nm": 0.0,
+        "force_scale_N": 26138150.64,
+        "moment_scale_Nm": 0.0
+      },
+      "stress_extreme_locations": {
+        "min_element": 1,
+        "min_slot": 1,
+        "max_element": 1,
+        "max_slot": 1,
+        "sampling": "end output slots"
+      },
+      "qoi": {
+        "top_uy_m": 0.0,
+        "nodal_umax_m": 5.941518896e-18,
+        "left_fx_N": -13069075.32,
+        "left_mz_Nm": 0.0,
+        "sigma_min_Pa": 543290875.6,
+        "sigma_max_Pa": 543290875.6
+      },
+      "analytical": {
+        "free_strain": -0.002548,
+        "free_tip_displacement_m": -0.015288,
+        "restrained_stress_Pa": 543317684.0,
+        "restrained_force_FE_area_N": 13069075.315163935
+      },
+      "screens_pass": true
+    },
+    "Zero": {
+      "case": "Zero",
+      "checks": [
+        {
+          "name": "metadata:model",
+          "residual": 0.0,
+          "limit": 1e-12,
+          "pass": true
+        },
+        {
+          "name": "metadata:keyopt3",
+          "residual": 0.0,
+          "limit": 1e-12,
+          "pass": true
+        },
+        {
+          "name": "metadata:narc",
+          "residual": 0.0,
+          "limit": 1.6e-11,
+          "pass": true
+        },
+        {
+          "name": "metadata:maxel_m",
+          "residual": 0.0,
+          "limit": 1e-12,
+          "pass": true
+        },
+        {
+          "name": "metadata:nodes",
+          "residual": 0.0,
+          "limit": 9.7e-11,
+          "pass": true
+        },
+        {
+          "name": "metadata:elements",
+          "residual": 0.0,
+          "limit": 9.6e-11,
+          "pass": true
+        },
+        {
+          "name": "metadata:T_K",
+          "residual": 0.0,
+          "limit": 2.9299999999999997e-10,
+          "pass": true
+        },
+        {
+          "name": "metadata:Tref_K",
+          "residual": 0.0,
+          "limit": 2.9299999999999997e-10,
+          "pass": true
+        },
+        {
+          "name": "metadata:alpha_per_K",
+          "residual": 0.0,
+          "limit": 1e-12,
+          "pass": true
+        },
+        {
+          "name": "metadata:E_Pa",
+          "residual": 0.0,
+          "limit": 0.213233,
+          "pass": true
+        },
+        {
+          "name": "metadata:Dout_m",
+          "residual": 0.0,
+          "limit": 1e-12,
+          "pass": true
+        },
+        {
+          "name": "metadata:Din_m",
+          "residual": 0.0,
+          "limit": 1e-12,
+          "pass": true
+        },
+        {
+          "name": "metadata:bar_length_m",
+          "residual": 0.0,
+          "limit": 6e-12,
+          "pass": true
+        },
+        {
+          "name": "metadata:section_cells",
+          "residual": 0.0,
+          "limit": 1.6e-11,
+          "pass": true
+        },
+        {
+          "name": "metadata:anchor1",
+          "residual": 0.0,
+          "limit": 1e-12,
+          "pass": true
+        },
+        {
+          "name": "metadata:anchor2",
+          "residual": 0.0,
+          "limit": 9.7e-11,
+          "pass": true
+        },
+        {
+          "name": "metadata:anchors",
+          "residual": 0.0,
+          "limit": 2e-12,
+          "pass": true
+        },
+        {
+          "name": "analytical area export",
+          "residual": -3.9898639947466563e-16,
+          "limit": 2.4055392032589397e-14,
+          "pass": true
+        },
+        {
+          "name": "analytical I export",
+          "residual": 1.235990476633475e-17,
+          "limit": 1.9414351022932876e-15,
+          "pass": true
+        },
+        {
+          "name": "section approximation:area",
+          "residual": 4.931794255491617e-05,
+          "limit": 0.01,
+          "pass": true
+        },
+        {
+          "name": "section approximation:Iyy",
+          "residual": 0.0001313595515947119,
+          "limit": 0.01,
+          "pass": true
+        },
+        {
+          "name": "section approximation:Izz",
+          "residual": 0.0001313595515947119,
+          "limit": 0.01,
+          "pass": true
+        },
+        {
+          "name": "anchor translations",
+          "residual": 0.0,
+          "limit": 1e-09,
+          "pass": true
+        },
+        {
+          "name": "anchor rotations",
+          "residual": 0.0,
+          "limit": 1e-09,
+          "pass": true
+        },
+        {
+          "name": "out-of-plane displacement",
+          "residual": 0.0,
+          "limit": 1e-09,
+          "pass": true
+        },
+        {
+          "name": "out-of-plane rotations",
+          "residual": 0.0,
+          "limit": 1e-09,
+          "pass": true
+        },
+        {
+          "name": "global force equilibrium",
+          "residual": 0.0,
+          "limit": 0.001,
+          "pass": true
+        },
+        {
+          "name": "global moment equilibrium including r cross F",
+          "residual": 0.0,
+          "limit": 0.001,
+          "pass": true
+        },
+        {
+          "name": "physical tracking point",
+          "residual": 0.0,
+          "limit": 1e-09,
+          "pass": true
+        },
+        {
+          "name": "loop endpoints",
+          "residual": 0.0,
+          "limit": 1e-09,
+          "pass": true
+        },
+        {
+          "name": "geometry reflection symmetry",
+          "residual": 5.000000413701855e-10,
+          "limit": 1e-09,
+          "pass": true
+        },
+        {
+          "name": "displacement reflection symmetry",
+          "residual": 0.0,
+          "limit": 1e-09,
+          "pass": true
+        },
+        {
+          "name": "rotation reflection symmetry",
+          "residual": 0.0,
+          "limit": 1e-09,
+          "pass": true
+        },
+        {
+          "name": "zero-load translations",
+          "residual": 0.0,
+          "limit": 1e-09,
+          "pass": true
+        },
+        {
+          "name": "zero-load rotations",
+          "residual": 0.0,
+          "limit": 1e-09,
+          "pass": true
+        },
+        {
+          "name": "zero-load individual reactions",
+          "residual": 0.0,
+          "limit": 0.001,
+          "pass": true
+        },
+        {
+          "name": "zero-load individual moments",
+          "residual": 0.0,
+          "limit": 0.001,
+          "pass": true
+        },
+        {
+          "name": "zero-load nominal stress",
+          "residual": 0.0,
+          "limit": 1.0,
+          "pass": true
+        }
+      ],
+      "errors": [],
+      "warnings": [],
+      "result_evidence": {
+        "solver_cnvg_raw": 0.0,
+        "result_sets": 1.0,
+        "result_load_step": 1.0,
+        "result_substep": 1.0,
+        "result_time": 1.0,
+        "result_set_verified": 1.0
+      },
+      "section_relative_errors": {
+        "area": 4.931794255491617e-05,
+        "Iyy": 0.0001313595515947119,
+        "Izz": 0.0001313595515947119
+      },
+      "equilibrium": {
+        "force_residual_N": 0.0,
+        "moment_residual_Nm": 0.0,
+        "force_scale_N": 0.0,
+        "moment_scale_Nm": 0.0
+      },
+      "stress_extreme_locations": {
+        "min_element": 1,
+        "min_slot": 1,
+        "max_element": 1,
+        "max_slot": 1,
+        "sampling": "centroid repeated"
+      },
+      "qoi": {
+        "top_uy_m": 0.0,
+        "nodal_umax_m": 0.0,
+        "left_fx_N": 0.0,
+        "left_mz_Nm": 0.0,
+        "sigma_min_Pa": 0.0,
+        "sigma_max_Pa": 0.0
+      },
+      "screens_pass": true
+    },
+    "L16": {
+      "case": "L16",
+      "checks": [
+        {
+          "name": "metadata:model",
+          "residual": 0.0,
+          "limit": 1e-12,
+          "pass": true
+        },
+        {
+          "name": "metadata:keyopt3",
+          "residual": 0.0,
+          "limit": 1e-12,
+          "pass": true
+        },
+        {
+          "name": "metadata:narc",
+          "residual": 0.0,
+          "limit": 1.6e-11,
+          "pass": true
+        },
+        {
+          "name": "metadata:maxel_m",
+          "residual": 0.0,
+          "limit": 1e-12,
+          "pass": true
+        },
+        {
+          "name": "metadata:nodes",
+          "residual": 0.0,
+          "limit": 9.7e-11,
+          "pass": true
+        },
+        {
+          "name": "metadata:elements",
+          "residual": 0.0,
+          "limit": 9.6e-11,
+          "pass": true
+        },
+        {
+          "name": "metadata:T_K",
+          "residual": 0.0,
+          "limit": 1.1099999999999999e-10,
+          "pass": true
+        },
+        {
+          "name": "metadata:Tref_K",
+          "residual": 0.0,
+          "limit": 2.9299999999999997e-10,
+          "pass": true
+        },
+        {
+          "name": "metadata:alpha_per_K",
+          "residual": 0.0,
+          "limit": 1e-12,
+          "pass": true
+        },
+        {
+          "name": "metadata:E_Pa",
+          "residual": 0.0,
+          "limit": 0.213233,
+          "pass": true
+        },
+        {
+          "name": "metadata:Dout_m",
+          "residual": 0.0,
+          "limit": 1e-12,
+          "pass": true
+        },
+        {
+          "name": "metadata:Din_m",
+          "residual": 0.0,
+          "limit": 1e-12,
+          "pass": true
+        },
+        {
+          "name": "metadata:bar_length_m",
+          "residual": 0.0,
+          "limit": 6e-12,
+          "pass": true
+        },
+        {
+          "name": "metadata:section_cells",
+          "residual": 0.0,
+          "limit": 1.6e-11,
+          "pass": true
+        },
+        {
+          "name": "metadata:anchor1",
+          "residual": 0.0,
+          "limit": 1e-12,
+          "pass": true
+        },
+        {
+          "name": "metadata:anchor2",
+          "residual": 0.0,
+          "limit": 9.7e-11,
+          "pass": true
+        },
+        {
+          "name": "metadata:anchors",
+          "residual": 0.0,
+          "limit": 2e-12,
+          "pass": true
+        },
+        {
+          "name": "analytical area export",
+          "residual": -3.9898639947466563e-16,
+          "limit": 2.4055392032589397e-14,
+          "pass": true
+        },
+        {
+          "name": "analytical I export",
+          "residual": 1.235990476633475e-17,
+          "limit": 1.9414351022932876e-15,
+          "pass": true
+        },
+        {
+          "name": "section approximation:area",
+          "residual": 4.931794255491617e-05,
+          "limit": 0.01,
+          "pass": true
+        },
+        {
+          "name": "section approximation:Iyy",
+          "residual": 0.0001313595515947119,
+          "limit": 0.01,
+          "pass": true
+        },
+        {
+          "name": "section approximation:Izz",
+          "residual": 0.0001313595515947119,
+          "limit": 0.01,
+          "pass": true
+        },
+        {
+          "name": "anchor translations",
+          "residual": 0.0,
+          "limit": 1e-09,
+          "pass": true
+        },
+        {
+          "name": "anchor rotations",
+          "residual": 0.0,
+          "limit": 1e-09,
+          "pass": true
+        },
+        {
+          "name": "out-of-plane displacement",
+          "residual": 0.0,
+          "limit": 1e-09,
+          "pass": true
+        },
+        {
+          "name": "out-of-plane rotations",
+          "residual": 0.0,
+          "limit": 1e-09,
+          "pass": true
+        },
+        {
+          "name": "global force equilibrium",
+          "residual": 1.9652748050000002e-07,
+          "limit": 0.0843144822,
+          "pass": true
+        },
+        {
+          "name": "global moment equilibrium including r cross F",
+          "residual": 2.9580842238219e-06,
+          "limit": 0.4267269956029581,
+          "pass": true
+        },
+        {
+          "name": "physical tracking point",
+          "residual": 0.0,
+          "limit": 1e-09,
+          "pass": true
+        },
+        {
+          "name": "loop endpoints",
+          "residual": 0.0,
+          "limit": 1e-09,
+          "pass": true
+        },
+        {
+          "name": "geometry reflection symmetry",
+          "residual": 5.000000413701855e-10,
+          "limit": 1e-09,
+          "pass": true
+        },
+        {
+          "name": "displacement reflection symmetry",
+          "residual": 1.7518603538e-14,
+          "limit": 2.6204921629999995e-08,
+          "pass": true
+        },
+        {
+          "name": "rotation reflection symmetry",
+          "residual": 1.5583426672e-15,
+          "limit": 2.70810035e-09,
+          "pass": true
+        }
+      ],
+      "errors": [],
+      "warnings": [],
+      "result_evidence": {
+        "solver_cnvg_raw": 0.0,
+        "result_sets": 1.0,
+        "result_load_step": 1.0,
+        "result_substep": 1.0,
+        "result_time": 1.0,
+        "result_set_verified": 1.0
+      },
+      "section_relative_errors": {
+        "area": 4.931794255491617e-05,
+        "Iyy": 0.0001313595515947119,
+        "Izz": 0.0001313595515947119
+      },
+      "equilibrium": {
+        "force_residual_N": 1.9652748050000002e-07,
+        "moment_residual_Nm": 2.9580842238219e-06,
+        "force_scale_N": 83314.4822,
+        "moment_scale_Nm": 425726.99560295814
+      },
+      "stress_extreme_locations": {
+        "min_element": 1,
+        "min_slot": 1,
+        "max_element": 1,
+        "max_slot": 1,
+        "sampling": "centroid repeated"
+      },
+      "qoi": {
+        "top_uy_m": -0.02520492163,
+        "nodal_umax_m": 0.02520492163,
+        "left_fx_N": -41657.2411,
+        "left_mz_Nm": 212863.4978,
+        "sigma_min_Pa": -42810576.51,
+        "sigma_max_Pa": 46269847.71
+      },
+      "screens_pass": true
+    },
+    "L32": {
+      "case": "L32",
+      "checks": [
+        {
+          "name": "metadata:model",
+          "residual": 0.0,
+          "limit": 1e-12,
+          "pass": true
+        },
+        {
+          "name": "metadata:keyopt3",
+          "residual": 0.0,
+          "limit": 1e-12,
+          "pass": true
+        },
+        {
+          "name": "metadata:narc",
+          "residual": 0.0,
+          "limit": 3.2e-11,
+          "pass": true
+        },
+        {
+          "name": "metadata:maxel_m",
+          "residual": 0.0,
+          "limit": 1e-12,
+          "pass": true
+        },
+        {
+          "name": "metadata:nodes",
+          "residual": 0.0,
+          "limit": 1.93e-10,
+          "pass": true
+        },
+        {
+          "name": "metadata:elements",
+          "residual": 0.0,
+          "limit": 1.92e-10,
+          "pass": true
+        },
+        {
+          "name": "metadata:T_K",
+          "residual": 0.0,
+          "limit": 1.1099999999999999e-10,
+          "pass": true
+        },
+        {
+          "name": "metadata:Tref_K",
+          "residual": 0.0,
+          "limit": 2.9299999999999997e-10,
+          "pass": true
+        },
+        {
+          "name": "metadata:alpha_per_K",
+          "residual": 0.0,
+          "limit": 1e-12,
+          "pass": true
+        },
+        {
+          "name": "metadata:E_Pa",
+          "residual": 0.0,
+          "limit": 0.213233,
+          "pass": true
+        },
+        {
+          "name": "metadata:Dout_m",
+          "residual": 0.0,
+          "limit": 1e-12,
+          "pass": true
+        },
+        {
+          "name": "metadata:Din_m",
+          "residual": 0.0,
+          "limit": 1e-12,
+          "pass": true
+        },
+        {
+          "name": "metadata:bar_length_m",
+          "residual": 0.0,
+          "limit": 6e-12,
+          "pass": true
+        },
+        {
+          "name": "metadata:section_cells",
+          "residual": 0.0,
+          "limit": 1.6e-11,
+          "pass": true
+        },
+        {
+          "name": "metadata:anchor1",
+          "residual": 0.0,
+          "limit": 1e-12,
+          "pass": true
+        },
+        {
+          "name": "metadata:anchor2",
+          "residual": 0.0,
+          "limit": 1.93e-10,
+          "pass": true
+        },
+        {
+          "name": "metadata:anchors",
+          "residual": 0.0,
+          "limit": 2e-12,
+          "pass": true
+        },
+        {
+          "name": "analytical area export",
+          "residual": -3.9898639947466563e-16,
+          "limit": 2.4055392032589397e-14,
+          "pass": true
+        },
+        {
+          "name": "analytical I export",
+          "residual": 1.235990476633475e-17,
+          "limit": 1.9414351022932876e-15,
+          "pass": true
+        },
+        {
+          "name": "section approximation:area",
+          "residual": 4.931794255491617e-05,
+          "limit": 0.01,
+          "pass": true
+        },
+        {
+          "name": "section approximation:Iyy",
+          "residual": 0.0001313595515947119,
+          "limit": 0.01,
+          "pass": true
+        },
+        {
+          "name": "section approximation:Izz",
+          "residual": 0.0001313595515947119,
+          "limit": 0.01,
+          "pass": true
+        },
+        {
+          "name": "anchor translations",
+          "residual": 0.0,
+          "limit": 1e-09,
+          "pass": true
+        },
+        {
+          "name": "anchor rotations",
+          "residual": 0.0,
+          "limit": 1e-09,
+          "pass": true
+        },
+        {
+          "name": "out-of-plane displacement",
+          "residual": 0.0,
+          "limit": 1e-09,
+          "pass": true
+        },
+        {
+          "name": "out-of-plane rotations",
+          "residual": 0.0,
+          "limit": 1e-09,
+          "pass": true
+        },
+        {
+          "name": "global force equilibrium",
+          "residual": 5.036139896299999e-06,
+          "limit": 0.08424209011999999,
+          "pass": true
+        },
+        {
+          "name": "global moment equilibrium including r cross F",
+          "residual": 3.941165050491747e-05,
+          "limit": 0.42635076763941165,
+          "pass": true
+        },
+        {
+          "name": "physical tracking point",
+          "residual": 0.0,
+          "limit": 1e-09,
+          "pass": true
+        },
+        {
+          "name": "loop endpoints",
+          "residual": 0.0,
+          "limit": 1e-09,
+          "pass": true
+        },
+        {
+          "name": "geometry reflection symmetry",
+          "residual": 5.000000413701855e-10,
+          "limit": 1e-09,
+          "pass": true
+        },
+        {
+          "name": "displacement reflection symmetry",
+          "residual": 1.0000004296850662e-12,
+          "limit": 2.6202183709999997e-08,
+          "pass": true
+        },
+        {
+          "name": "rotation reflection symmetry",
+          "residual": 9.999997791637627e-14,
+          "limit": 2.70912962e-09,
+          "pass": true
+        }
+      ],
+      "errors": [],
+      "warnings": [],
+      "result_evidence": {
+        "solver_cnvg_raw": 0.0,
+        "result_sets": 1.0,
+        "result_load_step": 1.0,
+        "result_substep": 1.0,
+        "result_time": 1.0,
+        "result_set_verified": 1.0
+      },
+      "section_relative_errors": {
+        "area": 4.931794255491617e-05,
+        "Iyy": 0.0001313595515947119,
+        "Izz": 0.0001313595515947119
+      },
+      "equilibrium": {
+        "force_residual_N": 5.036139896299999e-06,
+        "moment_residual_Nm": 3.941165050491747e-05,
+        "force_scale_N": 83242.09012,
+        "moment_scale_Nm": 425350.7676394117
+      },
+      "stress_extreme_locations": {
+        "min_element": 1,
+        "min_slot": 1,
+        "max_element": 1,
+        "max_slot": 1,
+        "sampling": "centroid repeated"
+      },
+      "qoi": {
+        "top_uy_m": -0.02520218371,
+        "nodal_umax_m": 0.02520218371,
+        "left_fx_N": -41621.04506,
+        "left_mz_Nm": 212675.3838,
+        "sigma_min_Pa": -42793183.59,
+        "sigma_max_Pa": 46252574.96
+      },
+      "screens_pass": true
+    },
+    "L64": {
+      "case": "L64",
+      "checks": [
+        {
+          "name": "metadata:model",
+          "residual": 0.0,
+          "limit": 1e-12,
+          "pass": true
+        },
+        {
+          "name": "metadata:keyopt3",
+          "residual": 0.0,
+          "limit": 1e-12,
+          "pass": true
+        },
+        {
+          "name": "metadata:narc",
+          "residual": 0.0,
+          "limit": 6.4e-11,
+          "pass": true
+        },
+        {
+          "name": "metadata:maxel_m",
+          "residual": 0.0,
+          "limit": 1e-12,
+          "pass": true
+        },
+        {
+          "name": "metadata:nodes",
+          "residual": 0.0,
+          "limit": 3.85e-10,
+          "pass": true
+        },
+        {
+          "name": "metadata:elements",
+          "residual": 0.0,
+          "limit": 3.84e-10,
+          "pass": true
+        },
+        {
+          "name": "metadata:T_K",
+          "residual": 0.0,
+          "limit": 1.1099999999999999e-10,
+          "pass": true
+        },
+        {
+          "name": "metadata:Tref_K",
+          "residual": 0.0,
+          "limit": 2.9299999999999997e-10,
+          "pass": true
+        },
+        {
+          "name": "metadata:alpha_per_K",
+          "residual": 0.0,
+          "limit": 1e-12,
+          "pass": true
+        },
+        {
+          "name": "metadata:E_Pa",
+          "residual": 0.0,
+          "limit": 0.213233,
+          "pass": true
+        },
+        {
+          "name": "metadata:Dout_m",
+          "residual": 0.0,
+          "limit": 1e-12,
+          "pass": true
+        },
+        {
+          "name": "metadata:Din_m",
+          "residual": 0.0,
+          "limit": 1e-12,
+          "pass": true
+        },
+        {
+          "name": "metadata:bar_length_m",
+          "residual": 0.0,
+          "limit": 6e-12,
+          "pass": true
+        },
+        {
+          "name": "metadata:section_cells",
+          "residual": 0.0,
+          "limit": 1.6e-11,
+          "pass": true
+        },
+        {
+          "name": "metadata:anchor1",
+          "residual": 0.0,
+          "limit": 1e-12,
+          "pass": true
+        },
+        {
+          "name": "metadata:anchor2",
+          "residual": 0.0,
+          "limit": 3.85e-10,
+          "pass": true
+        },
+        {
+          "name": "metadata:anchors",
+          "residual": 0.0,
+          "limit": 2e-12,
+          "pass": true
+        },
+        {
+          "name": "analytical area export",
+          "residual": -3.9898639947466563e-16,
+          "limit": 2.4055392032589397e-14,
+          "pass": true
+        },
+        {
+          "name": "analytical I export",
+          "residual": 1.235990476633475e-17,
+          "limit": 1.9414351022932876e-15,
+          "pass": true
+        },
+        {
+          "name": "section approximation:area",
+          "residual": 4.931794255491617e-05,
+          "limit": 0.01,
+          "pass": true
+        },
+        {
+          "name": "section approximation:Iyy",
+          "residual": 0.0001313595515947119,
+          "limit": 0.01,
+          "pass": true
+        },
+        {
+          "name": "section approximation:Izz",
+          "residual": 0.0001313595515947119,
+          "limit": 0.01,
+          "pass": true
+        },
+        {
+          "name": "anchor translations",
+          "residual": 0.0,
+          "limit": 1e-09,
+          "pass": true
+        },
+        {
+          "name": "anchor rotations",
+          "residual": 0.0,
+          "limit": 1e-09,
+          "pass": true
+        },
+        {
+          "name": "out-of-plane displacement",
+          "residual": 0.0,
+          "limit": 1e-09,
+          "pass": true
+        },
+        {
+          "name": "out-of-plane rotations",
+          "residual": 0.0,
+          "limit": 1e-09,
+          "pass": true
+        },
+        {
+          "name": "global force equilibrium",
+          "residual": 2.9773807451000003e-06,
+          "limit": 0.08422400946,
+          "pass": true
+        },
+        {
+          "name": "global moment equilibrium including r cross F",
+          "residual": 3.3241056371480396e-05,
+          "limit": 0.42625680103324104,
+          "pass": true
+        },
+        {
+          "name": "physical tracking point",
+          "residual": 0.0,
+          "limit": 1e-09,
+          "pass": true
+        },
+        {
+          "name": "loop endpoints",
+          "residual": 0.0,
+          "limit": 1e-09,
+          "pass": true
+        },
+        {
+          "name": "geometry reflection symmetry",
+          "residual": 5.000018177270249e-10,
+          "limit": 1e-09,
+          "pass": true
+        },
+        {
+          "name": "displacement reflection symmetry",
+          "residual": 1.000000082740371e-11,
+          "limit": 2.6201499889999998e-08,
+          "pass": true
+        },
+        {
+          "name": "rotation reflection symmetry",
+          "residual": 9.999999960041972e-13,
+          "limit": 2.708853311e-09,
+          "pass": true
+        }
+      ],
+      "errors": [],
+      "warnings": [],
+      "result_evidence": {
+        "solver_cnvg_raw": 0.0,
+        "result_sets": 1.0,
+        "result_load_step": 1.0,
+        "result_substep": 1.0,
+        "result_time": 1.0,
+        "result_set_verified": 1.0
+      },
+      "section_relative_errors": {
+        "area": 4.931794255491617e-05,
+        "Iyy": 0.0001313595515947119,
+        "Izz": 0.0001313595515947119
+      },
+      "equilibrium": {
+        "force_residual_N": 2.9773807451000003e-06,
+        "moment_residual_Nm": 3.3241056371480396e-05,
+        "force_scale_N": 83224.00946,
+        "moment_scale_Nm": 425256.80103324103
+      },
+      "stress_extreme_locations": {
+        "min_element": 1,
+        "min_slot": 1,
+        "max_element": 1,
+        "max_slot": 1,
+        "sampling": "centroid repeated"
+      },
+      "qoi": {
+        "top_uy_m": -0.02520149989,
+        "nodal_umax_m": 0.02520149989,
+        "left_fx_N": -41612.00473,
+        "left_mz_Nm": 212628.4005,
+        "sigma_min_Pa": -42788840.19,
+        "sigma_max_Pa": 46248261.76
+      },
+      "screens_pass": true
+    },
+    "C16": {
+      "case": "C16",
+      "checks": [
+        {
+          "name": "metadata:model",
+          "residual": 0.0,
+          "limit": 1e-12,
+          "pass": true
+        },
+        {
+          "name": "metadata:keyopt3",
+          "residual": 0.0,
+          "limit": 3e-12,
+          "pass": true
+        },
+        {
+          "name": "metadata:narc",
+          "residual": 0.0,
+          "limit": 1.6e-11,
+          "pass": true
+        },
+        {
+          "name": "metadata:maxel_m",
+          "residual": 0.0,
+          "limit": 1e-12,
+          "pass": true
+        },
+        {
+          "name": "metadata:nodes",
+          "residual": 0.0,
+          "limit": 9.7e-11,
+          "pass": true
+        },
+        {
+          "name": "metadata:elements",
+          "residual": 0.0,
+          "limit": 9.6e-11,
+          "pass": true
+        },
+        {
+          "name": "metadata:T_K",
+          "residual": 0.0,
+          "limit": 1.1099999999999999e-10,
+          "pass": true
+        },
+        {
+          "name": "metadata:Tref_K",
+          "residual": 0.0,
+          "limit": 2.9299999999999997e-10,
+          "pass": true
+        },
+        {
+          "name": "metadata:alpha_per_K",
+          "residual": 0.0,
+          "limit": 1e-12,
+          "pass": true
+        },
+        {
+          "name": "metadata:E_Pa",
+          "residual": 0.0,
+          "limit": 0.213233,
+          "pass": true
+        },
+        {
+          "name": "metadata:Dout_m",
+          "residual": 0.0,
+          "limit": 1e-12,
+          "pass": true
+        },
+        {
+          "name": "metadata:Din_m",
+          "residual": 0.0,
+          "limit": 1e-12,
+          "pass": true
+        },
+        {
+          "name": "metadata:bar_length_m",
+          "residual": 0.0,
+          "limit": 6e-12,
+          "pass": true
+        },
+        {
+          "name": "metadata:section_cells",
+          "residual": 0.0,
+          "limit": 1.6e-11,
+          "pass": true
+        },
+        {
+          "name": "metadata:anchor1",
+          "residual": 0.0,
+          "limit": 1e-12,
+          "pass": true
+        },
+        {
+          "name": "metadata:anchor2",
+          "residual": 0.0,
+          "limit": 9.7e-11,
+          "pass": true
+        },
+        {
+          "name": "metadata:anchors",
+          "residual": 0.0,
+          "limit": 2e-12,
+          "pass": true
+        },
+        {
+          "name": "analytical area export",
+          "residual": -3.9898639947466563e-16,
+          "limit": 2.4055392032589397e-14,
+          "pass": true
+        },
+        {
+          "name": "analytical I export",
+          "residual": 1.235990476633475e-17,
+          "limit": 1.9414351022932876e-15,
+          "pass": true
+        },
+        {
+          "name": "section approximation:area",
+          "residual": 4.931794255491617e-05,
+          "limit": 0.01,
+          "pass": true
+        },
+        {
+          "name": "section approximation:Iyy",
+          "residual": 0.0001313595515947119,
+          "limit": 0.01,
+          "pass": true
+        },
+        {
+          "name": "section approximation:Izz",
+          "residual": 0.0001313595515947119,
+          "limit": 0.01,
+          "pass": true
+        },
+        {
+          "name": "anchor translations",
+          "residual": 0.0,
+          "limit": 1e-09,
+          "pass": true
+        },
+        {
+          "name": "anchor rotations",
+          "residual": 0.0,
+          "limit": 1e-09,
+          "pass": true
+        },
+        {
+          "name": "out-of-plane displacement",
+          "residual": 0.0,
+          "limit": 1e-09,
+          "pass": true
+        },
+        {
+          "name": "out-of-plane rotations",
+          "residual": 0.0,
+          "limit": 1e-09,
+          "pass": true
+        },
+        {
+          "name": "global force equilibrium",
+          "residual": 9.038906827e-06,
+          "limit": 0.08425507203999999,
+          "pass": true
+        },
+        {
+          "name": "global moment equilibrium including r cross F",
+          "residual": 0.00017087973537854902,
+          "limit": 0.42642341697087977,
+          "pass": true
+        },
+        {
+          "name": "physical tracking point",
+          "residual": 0.0,
+          "limit": 1e-09,
+          "pass": true
+        },
+        {
+          "name": "loop endpoints",
+          "residual": 0.0,
+          "limit": 1e-09,
+          "pass": true
+        },
+        {
+          "name": "geometry reflection symmetry",
+          "residual": 5.000000413701855e-10,
+          "limit": 1e-09,
+          "pass": true
+        },
+        {
+          "name": "displacement reflection symmetry",
+          "residual": 1.9999999920083944e-12,
+          "limit": 2.620308715e-08,
+          "pass": true
+        },
+        {
+          "name": "rotation reflection symmetry",
+          "residual": 9.999999960041972e-13,
+          "limit": 2.706882332e-09,
+          "pass": true
+        }
+      ],
+      "errors": [],
+      "warnings": [],
+      "result_evidence": {
+        "solver_cnvg_raw": 0.0,
+        "result_sets": 1.0,
+        "result_load_step": 1.0,
+        "result_substep": 1.0,
+        "result_time": 1.0,
+        "result_set_verified": 1.0
+      },
+      "section_relative_errors": {
+        "area": 4.931794255491617e-05,
+        "Iyy": 0.0001313595515947119,
+        "Izz": 0.0001313595515947119
+      },
+      "equilibrium": {
+        "force_residual_N": 9.038906827e-06,
+        "moment_residual_Nm": 0.00017087973537854902,
+        "force_scale_N": 83255.07204,
+        "moment_scale_Nm": 425423.41697087977
+      },
+      "stress_extreme_locations": {
+        "min_element": 1,
+        "min_slot": 1,
+        "max_element": 1,
+        "max_slot": 1,
+        "sampling": "end output slots"
+      },
+      "qoi": {
+        "top_uy_m": -0.02520308715,
+        "nodal_umax_m": 0.02520308715,
+        "left_fx_N": -41627.53602,
+        "left_mz_Nm": 212711.7084,
+        "sigma_min_Pa": -42809428.12,
+        "sigma_max_Pa": 46266232.68
+      },
+      "screens_pass": true
+    },
+    "C32": {
+      "case": "C32",
+      "checks": [
+        {
+          "name": "metadata:model",
+          "residual": 0.0,
+          "limit": 1e-12,
+          "pass": true
+        },
+        {
+          "name": "metadata:keyopt3",
+          "residual": 0.0,
+          "limit": 3e-12,
+          "pass": true
+        },
+        {
+          "name": "metadata:narc",
+          "residual": 0.0,
+          "limit": 3.2e-11,
+          "pass": true
+        },
+        {
+          "name": "metadata:maxel_m",
+          "residual": 0.0,
+          "limit": 1e-12,
+          "pass": true
+        },
+        {
+          "name": "metadata:nodes",
+          "residual": 0.0,
+          "limit": 1.93e-10,
+          "pass": true
+        },
+        {
+          "name": "metadata:elements",
+          "residual": 0.0,
+          "limit": 1.92e-10,
+          "pass": true
+        },
+        {
+          "name": "metadata:T_K",
+          "residual": 0.0,
+          "limit": 1.1099999999999999e-10,
+          "pass": true
+        },
+        {
+          "name": "metadata:Tref_K",
+          "residual": 0.0,
+          "limit": 2.9299999999999997e-10,
+          "pass": true
+        },
+        {
+          "name": "metadata:alpha_per_K",
+          "residual": 0.0,
+          "limit": 1e-12,
+          "pass": true
+        },
+        {
+          "name": "metadata:E_Pa",
+          "residual": 0.0,
+          "limit": 0.213233,
+          "pass": true
+        },
+        {
+          "name": "metadata:Dout_m",
+          "residual": 0.0,
+          "limit": 1e-12,
+          "pass": true
+        },
+        {
+          "name": "metadata:Din_m",
+          "residual": 0.0,
+          "limit": 1e-12,
+          "pass": true
+        },
+        {
+          "name": "metadata:bar_length_m",
+          "residual": 0.0,
+          "limit": 6e-12,
+          "pass": true
+        },
+        {
+          "name": "metadata:section_cells",
+          "residual": 0.0,
+          "limit": 1.6e-11,
+          "pass": true
+        },
+        {
+          "name": "metadata:anchor1",
+          "residual": 0.0,
+          "limit": 1e-12,
+          "pass": true
+        },
+        {
+          "name": "metadata:anchor2",
+          "residual": 0.0,
+          "limit": 1.93e-10,
+          "pass": true
+        },
+        {
+          "name": "metadata:anchors",
+          "residual": 0.0,
+          "limit": 2e-12,
+          "pass": true
+        },
+        {
+          "name": "analytical area export",
+          "residual": -3.9898639947466563e-16,
+          "limit": 2.4055392032589397e-14,
+          "pass": true
+        },
+        {
+          "name": "analytical I export",
+          "residual": 1.235990476633475e-17,
+          "limit": 1.9414351022932876e-15,
+          "pass": true
+        },
+        {
+          "name": "section approximation:area",
+          "residual": 4.931794255491617e-05,
+          "limit": 0.01,
+          "pass": true
+        },
+        {
+          "name": "section approximation:Iyy",
+          "residual": 0.0001313595515947119,
+          "limit": 0.01,
+          "pass": true
+        },
+        {
+          "name": "section approximation:Izz",
+          "residual": 0.0001313595515947119,
+          "limit": 0.01,
+          "pass": true
+        },
+        {
+          "name": "anchor translations",
+          "residual": 0.0,
+          "limit": 1e-09,
+          "pass": true
+        },
+        {
+          "name": "anchor rotations",
+          "residual": 0.0,
+          "limit": 1e-09,
+          "pass": true
+        },
+        {
+          "name": "out-of-plane displacement",
+          "residual": 0.0,
+          "limit": 1e-09,
+          "pass": true
+        },
+        {
+          "name": "out-of-plane rotations",
+          "residual": 0.0,
+          "limit": 1e-09,
+          "pass": true
+        },
+        {
+          "name": "global force equilibrium",
+          "residual": 0.001970786085617266,
+          "limit": 0.08422725503000002,
+          "pass": true
+        },
+        {
+          "name": "global moment equilibrium including r cross F",
+          "residual": 0.012942340516019613,
+          "limit": 0.42627497094234046,
+          "pass": true
+        },
+        {
+          "name": "physical tracking point",
+          "residual": 0.0,
+          "limit": 1e-09,
+          "pass": true
+        },
+        {
+          "name": "loop endpoints",
+          "residual": 0.0,
+          "limit": 1e-09,
+          "pass": true
+        },
+        {
+          "name": "geometry reflection symmetry",
+          "residual": 5.000000413701855e-10,
+          "limit": 1e-09,
+          "pass": true
+        },
+        {
+          "name": "displacement reflection symmetry",
+          "residual": 2.91000000138264e-10,
+          "limit": 2.62017257e-08,
+          "pass": true
+        },
+        {
+          "name": "rotation reflection symmetry",
+          "residual": 4.500000003702931e-11,
+          "limit": 2.708825048e-09,
+          "pass": true
+        }
+      ],
+      "errors": [],
+      "warnings": [],
+      "result_evidence": {
+        "solver_cnvg_raw": 0.0,
+        "result_sets": 1.0,
+        "result_load_step": 1.0,
+        "result_substep": 1.0,
+        "result_time": 1.0,
+        "result_set_verified": 1.0
+      },
+      "section_relative_errors": {
+        "area": 4.931794255491617e-05,
+        "Iyy": 0.0001313595515947119,
+        "Izz": 0.0001313595515947119
+      },
+      "equilibrium": {
+        "force_residual_N": 0.001970786085617266,
+        "moment_residual_Nm": 0.012942340516019613,
+        "force_scale_N": 83227.25503000001,
+        "moment_scale_Nm": 425274.9709423405
+      },
+      "stress_extreme_locations": {
+        "min_element": 1,
+        "min_slot": 1,
+        "max_element": 1,
+        "max_slot": 1,
+        "sampling": "end output slots"
+      },
+      "qoi": {
+        "top_uy_m": -0.0252017257,
+        "nodal_umax_m": 0.0252017257,
+        "left_fx_N": -41613.6285,
+        "left_mz_Nm": 212637.4843,
+        "sigma_min_Pa": -42792902.91,
+        "sigma_max_Pa": 46251677.87
+      },
+      "screens_pass": true
+    },
+    "C64": {
+      "case": "C64",
+      "checks": [
+        {
+          "name": "metadata:model",
+          "residual": 0.0,
+          "limit": 1e-12,
+          "pass": true
+        },
+        {
+          "name": "metadata:keyopt3",
+          "residual": 0.0,
+          "limit": 3e-12,
+          "pass": true
+        },
+        {
+          "name": "metadata:narc",
+          "residual": 0.0,
+          "limit": 6.4e-11,
+          "pass": true
+        },
+        {
+          "name": "metadata:maxel_m",
+          "residual": 0.0,
+          "limit": 1e-12,
+          "pass": true
+        },
+        {
+          "name": "metadata:nodes",
+          "residual": 0.0,
+          "limit": 3.85e-10,
+          "pass": true
+        },
+        {
+          "name": "metadata:elements",
+          "residual": 0.0,
+          "limit": 3.84e-10,
+          "pass": true
+        },
+        {
+          "name": "metadata:T_K",
+          "residual": 0.0,
+          "limit": 1.1099999999999999e-10,
+          "pass": true
+        },
+        {
+          "name": "metadata:Tref_K",
+          "residual": 0.0,
+          "limit": 2.9299999999999997e-10,
+          "pass": true
+        },
+        {
+          "name": "metadata:alpha_per_K",
+          "residual": 0.0,
+          "limit": 1e-12,
+          "pass": true
+        },
+        {
+          "name": "metadata:E_Pa",
+          "residual": 0.0,
+          "limit": 0.213233,
+          "pass": true
+        },
+        {
+          "name": "metadata:Dout_m",
+          "residual": 0.0,
+          "limit": 1e-12,
+          "pass": true
+        },
+        {
+          "name": "metadata:Din_m",
+          "residual": 0.0,
+          "limit": 1e-12,
+          "pass": true
+        },
+        {
+          "name": "metadata:bar_length_m",
+          "residual": 0.0,
+          "limit": 6e-12,
+          "pass": true
+        },
+        {
+          "name": "metadata:section_cells",
+          "residual": 0.0,
+          "limit": 1.6e-11,
+          "pass": true
+        },
+        {
+          "name": "metadata:anchor1",
+          "residual": 0.0,
+          "limit": 1e-12,
+          "pass": true
+        },
+        {
+          "name": "metadata:anchor2",
+          "residual": 0.0,
+          "limit": 3.85e-10,
+          "pass": true
+        },
+        {
+          "name": "metadata:anchors",
+          "residual": 0.0,
+          "limit": 2e-12,
+          "pass": true
+        },
+        {
+          "name": "analytical area export",
+          "residual": -3.9898639947466563e-16,
+          "limit": 2.4055392032589397e-14,
+          "pass": true
+        },
+        {
+          "name": "analytical I export",
+          "residual": 1.235990476633475e-17,
+          "limit": 1.9414351022932876e-15,
+          "pass": true
+        },
+        {
+          "name": "section approximation:area",
+          "residual": 4.931794255491617e-05,
+          "limit": 0.01,
+          "pass": true
+        },
+        {
+          "name": "section approximation:Iyy",
+          "residual": 0.0001313595515947119,
+          "limit": 0.01,
+          "pass": true
+        },
+        {
+          "name": "section approximation:Izz",
+          "residual": 0.0001313595515947119,
+          "limit": 0.01,
+          "pass": true
+        },
+        {
+          "name": "anchor translations",
+          "residual": 0.0,
+          "limit": 1e-09,
+          "pass": true
+        },
+        {
+          "name": "anchor rotations",
+          "residual": 0.0,
+          "limit": 1e-09,
+          "pass": true
+        },
+        {
+          "name": "out-of-plane displacement",
+          "residual": 0.0,
+          "limit": 1e-09,
+          "pass": true
+        },
+        {
+          "name": "out-of-plane rotations",
+          "residual": 0.0,
+          "limit": 1e-09,
+          "pass": true
+        },
+        {
+          "name": "global force equilibrium",
+          "residual": 0.005523596569792874,
+          "limit": 0.0842203012100002,
+          "pass": true
+        },
+        {
+          "name": "global moment equilibrium including r cross F",
+          "residual": 0.03995299807866104,
+          "limit": 0.42623787935299806,
+          "pass": true
+        },
+        {
+          "name": "physical tracking point",
+          "residual": 0.0,
+          "limit": 1e-09,
+          "pass": true
+        },
+        {
+          "name": "loop endpoints",
+          "residual": 0.0,
+          "limit": 1e-09,
+          "pass": true
+        },
+        {
+          "name": "geometry reflection symmetry",
+          "residual": 5.000018177270249e-10,
+          "limit": 1e-09,
+          "pass": true
+        },
+        {
+          "name": "displacement reflection symmetry",
+          "residual": 9.040000000740817e-10,
+          "limit": 2.6201385420000004e-08,
+          "pass": true
+        },
+        {
+          "name": "rotation reflection symmetry",
+          "residual": 1.3900000009510471e-10,
+          "limit": 2.708777248e-09,
+          "pass": true
+        }
+      ],
+      "errors": [],
+      "warnings": [],
+      "result_evidence": {
+        "solver_cnvg_raw": 0.0,
+        "result_sets": 1.0,
+        "result_load_step": 1.0,
+        "result_substep": 1.0,
+        "result_time": 1.0,
+        "result_set_verified": 1.0
+      },
+      "section_relative_errors": {
+        "area": 4.931794255491617e-05,
+        "Iyy": 0.0001313595515947119,
+        "Izz": 0.0001313595515947119
+      },
+      "equilibrium": {
+        "force_residual_N": 0.005523596569792874,
+        "moment_residual_Nm": 0.03995299807866104,
+        "force_scale_N": 83220.3012100002,
+        "moment_scale_Nm": 425237.8793529981
+      },
+      "stress_extreme_locations": {
+        "min_element": 1,
+        "min_slot": 1,
+        "max_element": 1,
+        "max_slot": 1,
+        "sampling": "end output slots"
+      },
+      "qoi": {
+        "top_uy_m": -0.02520138542,
+        "nodal_umax_m": 0.025201385420000007,
+        "left_fx_N": -41610.15336,
+        "left_mz_Nm": 212618.9344,
+        "sigma_min_Pa": -42788773.21,
+        "sigma_max_Pa": 46248040.84
+      },
+      "screens_pass": true
+    }
+  },
+  "comparisons": [
+    {
+      "kind": "mesh",
+      "case_a": "L16",
+      "case_b": "L32",
+      "quantity": "top_uy_m",
+      "usable": true,
+      "change": 0.0001086264040091355,
+      "basis": "relative",
+      "limit": 0.01,
+      "pass_screen": true
+    },
+    {
+      "kind": "mesh",
+      "case_a": "L16",
+      "case_b": "L32",
+      "quantity": "nodal_umax_m",
+      "usable": true,
+      "change": 0.0001086264040091355,
+      "basis": "relative",
+      "limit": 0.01,
+      "pass_screen": true
+    },
+    {
+      "kind": "mesh",
+      "case_a": "L16",
+      "case_b": "L32",
+      "quantity": "left_fx_N",
+      "usable": true,
+      "change": 0.000868901517340344,
+      "basis": "relative",
+      "limit": 0.01,
+      "pass_screen": true
+    },
+    {
+      "kind": "mesh",
+      "case_a": "L16",
+      "case_b": "L32",
+      "quantity": "left_mz_Nm",
+      "usable": true,
+      "change": 0.0008837306628154139,
+      "basis": "relative",
+      "limit": 0.01,
+      "pass_screen": true
+    },
+    {
+      "kind": "mesh",
+      "case_a": "L16",
+      "case_b": "L32",
+      "quantity": "sigma_min_Pa",
+      "usable": true,
+      "change": 0.00040627623867507543,
+      "basis": "relative",
+      "limit": 0.01,
+      "pass_screen": true
+    },
+    {
+      "kind": "mesh",
+      "case_a": "L16",
+      "case_b": "L32",
+      "quantity": "sigma_max_Pa",
+      "usable": true,
+      "change": 0.0003733046650219891,
+      "basis": "relative",
+      "limit": 0.01,
+      "pass_screen": true
+    },
+    {
+      "kind": "mesh",
+      "case_a": "L32",
+      "case_b": "L64",
+      "quantity": "top_uy_m",
+      "usable": true,
+      "change": 2.7133363039824442e-05,
+      "basis": "relative",
+      "limit": 0.01,
+      "pass_screen": true
+    },
+    {
+      "kind": "mesh",
+      "case_a": "L32",
+      "case_b": "L64",
+      "quantity": "nodal_umax_m",
+      "usable": true,
+      "change": 2.7133363039824442e-05,
+      "basis": "relative",
+      "limit": 0.01,
+      "pass_screen": true
+    },
+    {
+      "kind": "mesh",
+      "case_a": "L32",
+      "case_b": "L64",
+      "quantity": "left_fx_N",
+      "usable": true,
+      "change": 0.00021720574259881823,
+      "basis": "relative",
+      "limit": 0.01,
+      "pass_screen": true
+    },
+    {
+      "kind": "mesh",
+      "case_a": "L32",
+      "case_b": "L64",
+      "quantity": "left_mz_Nm",
+      "usable": true,
+      "change": 0.0002209155528982367,
+      "basis": "relative",
+      "limit": 0.01,
+      "pass_screen": true
+    },
+    {
+      "kind": "mesh",
+      "case_a": "L32",
+      "case_b": "L64",
+      "quantity": "sigma_min_Pa",
+      "usable": true,
+      "change": 0.00010149747309337683,
+      "basis": "relative",
+      "limit": 0.01,
+      "pass_screen": true
+    },
+    {
+      "kind": "mesh",
+      "case_a": "L32",
+      "case_b": "L64",
+      "quantity": "sigma_max_Pa",
+      "usable": true,
+      "change": 9.325318652492553e-05,
+      "basis": "relative",
+      "limit": 0.01,
+      "pass_screen": true
+    },
+    {
+      "kind": "mesh",
+      "case_a": "C16",
+      "case_b": "C32",
+      "quantity": "top_uy_m",
+      "usable": true,
+      "change": 5.4019175980228056e-05,
+      "basis": "relative",
+      "limit": 0.01,
+      "pass_screen": true
+    },
+    {
+      "kind": "mesh",
+      "case_a": "C16",
+      "case_b": "C32",
+      "quantity": "nodal_umax_m",
+      "usable": true,
+      "change": 5.4019175980228056e-05,
+      "basis": "relative",
+      "limit": 0.01,
+      "pass_screen": true
+    },
+    {
+      "kind": "mesh",
+      "case_a": "C16",
+      "case_b": "C32",
+      "quantity": "left_fx_N",
+      "usable": true,
+      "change": 0.000334094239767609,
+      "basis": "relative",
+      "limit": 0.01,
+      "pass_screen": true
+    },
+    {
+      "kind": "mesh",
+      "case_a": "C16",
+      "case_b": "C32",
+      "quantity": "left_mz_Nm",
+      "usable": true,
+      "change": 0.000348942239984342,
+      "basis": "relative",
+      "limit": 0.01,
+      "pass_screen": true
+    },
+    {
+      "kind": "mesh",
+      "case_a": "C16",
+      "case_b": "C32",
+      "quantity": "sigma_min_Pa",
+      "usable": true,
+      "change": 0.00038601800411065373,
+      "basis": "relative",
+      "limit": 0.01,
+      "pass_screen": true
+    },
+    {
+      "kind": "mesh",
+      "case_a": "C16",
+      "case_b": "C32",
+      "quantity": "sigma_max_Pa",
+      "usable": true,
+      "change": 0.0003145881814210075,
+      "basis": "relative",
+      "limit": 0.01,
+      "pass_screen": true
+    },
+    {
+      "kind": "mesh",
+      "case_a": "C32",
+      "case_b": "C64",
+      "quantity": "top_uy_m",
+      "usable": true,
+      "change": 1.3502249966966804e-05,
+      "basis": "relative",
+      "limit": 0.01,
+      "pass_screen": true
+    },
+    {
+      "kind": "mesh",
+      "case_a": "C32",
+      "case_b": "C64",
+      "quantity": "nodal_umax_m",
+      "usable": true,
+      "change": 1.3502249966691469e-05,
+      "basis": "relative",
+      "limit": 0.01,
+      "pass_screen": true
+    },
+    {
+      "kind": "mesh",
+      "case_a": "C32",
+      "case_b": "C64",
+      "quantity": "left_fx_N",
+      "usable": true,
+      "change": 8.35096607834206e-05,
+      "basis": "relative",
+      "limit": 0.01,
+      "pass_screen": true
+    },
+    {
+      "kind": "mesh",
+      "case_a": "C32",
+      "case_b": "C64",
+      "quantity": "left_mz_Nm",
+      "usable": true,
+      "change": 8.723720590035551e-05,
+      "basis": "relative",
+      "limit": 0.01,
+      "pass_screen": true
+    },
+    {
+      "kind": "mesh",
+      "case_a": "C32",
+      "case_b": "C64",
+      "quantity": "sigma_min_Pa",
+      "usable": true,
+      "change": 9.650432008973354e-05,
+      "basis": "relative",
+      "limit": 0.01,
+      "pass_screen": true
+    },
+    {
+      "kind": "mesh",
+      "case_a": "C32",
+      "case_b": "C64",
+      "quantity": "sigma_max_Pa",
+      "usable": true,
+      "change": 7.863563372157815e-05,
+      "basis": "relative",
+      "limit": 0.01,
+      "pass_screen": true
+    },
+    {
+      "kind": "interpolation",
+      "case_a": "L16",
+      "case_b": "C16",
+      "quantity": "top_uy_m",
+      "usable": true,
+      "change": 7.278261075066282e-05,
+      "basis": "relative",
+      "limit": 0.01,
+      "pass_screen": true
+    },
+    {
+      "kind": "interpolation",
+      "case_a": "L16",
+      "case_b": "C16",
+      "quantity": "nodal_umax_m",
+      "usable": true,
+      "change": 7.278261075066282e-05,
+      "basis": "relative",
+      "limit": 0.01,
+      "pass_screen": true
+    },
+    {
+      "kind": "interpolation",
+      "case_a": "L16",
+      "case_b": "C16",
+      "quantity": "left_fx_N",
+      "usable": true,
+      "change": 0.0007130832291243533,
+      "basis": "relative",
+      "limit": 0.01,
+      "pass_screen": true
+    },
+    {
+      "kind": "interpolation",
+      "case_a": "L16",
+      "case_b": "C16",
+      "quantity": "left_mz_Nm",
+      "usable": true,
+      "change": 0.0007130832743461982,
+      "basis": "relative",
+      "limit": 0.01,
+      "pass_screen": true
+    },
+    {
+      "kind": "interpolation",
+      "case_a": "L16",
+      "case_b": "C16",
+      "quantity": "sigma_min_Pa",
+      "usable": true,
+      "change": 2.6824913225178058e-05,
+      "basis": "relative",
+      "limit": 0.01,
+      "pass_screen": true
+    },
+    {
+      "kind": "interpolation",
+      "case_a": "L16",
+      "case_b": "C16",
+      "quantity": "sigma_max_Pa",
+      "usable": true,
+      "change": 7.812928243591126e-05,
+      "basis": "relative",
+      "limit": 0.01,
+      "pass_screen": true
+    },
+    {
+      "kind": "interpolation",
+      "case_a": "L32",
+      "case_b": "C32",
+      "quantity": "top_uy_m",
+      "usable": true,
+      "change": 1.8173425178922652e-05,
+      "basis": "relative",
+      "limit": 0.01,
+      "pass_screen": true
+    },
+    {
+      "kind": "interpolation",
+      "case_a": "L32",
+      "case_b": "C32",
+      "quantity": "nodal_umax_m",
+      "usable": true,
+      "change": 1.8173425178922652e-05,
+      "basis": "relative",
+      "limit": 0.01,
+      "pass_screen": true
+    },
+    {
+      "kind": "interpolation",
+      "case_a": "L32",
+      "case_b": "C32",
+      "quantity": "left_fx_N",
+      "usable": true,
+      "change": 0.00017819254632617446,
+      "basis": "relative",
+      "limit": 0.01,
+      "pass_screen": true
+    },
+    {
+      "kind": "interpolation",
+      "case_a": "L32",
+      "case_b": "C32",
+      "quantity": "left_mz_Nm",
+      "usable": true,
+      "change": 0.00017820351054657194,
+      "basis": "relative",
+      "limit": 0.01,
+      "pass_screen": true
+    },
+    {
+      "kind": "interpolation",
+      "case_a": "L32",
+      "case_b": "C32",
+      "quantity": "sigma_min_Pa",
+      "usable": true,
+      "change": 6.558988522479137e-06,
+      "basis": "relative",
+      "limit": 0.01,
+      "pass_screen": true
+    },
+    {
+      "kind": "interpolation",
+      "case_a": "L32",
+      "case_b": "C32",
+      "quantity": "sigma_max_Pa",
+      "usable": true,
+      "change": 1.9395460702012692e-05,
+      "basis": "relative",
+      "limit": 0.01,
+      "pass_screen": true
+    },
+    {
+      "kind": "interpolation",
+      "case_a": "L64",
+      "case_b": "C64",
+      "quantity": "top_uy_m",
+      "usable": true,
+      "change": 4.5421899688249105e-06,
+      "basis": "relative",
+      "limit": 0.01,
+      "pass_screen": true
+    },
+    {
+      "kind": "interpolation",
+      "case_a": "L64",
+      "case_b": "C64",
+      "quantity": "nodal_umax_m",
+      "usable": true,
+      "change": 4.542189968549574e-06,
+      "basis": "relative",
+      "limit": 0.01,
+      "pass_screen": true
+    },
+    {
+      "kind": "interpolation",
+      "case_a": "L64",
+      "case_b": "C64",
+      "quantity": "left_fx_N",
+      "usable": true,
+      "change": 4.449124746612403e-05,
+      "basis": "relative",
+      "limit": 0.01,
+      "pass_screen": true
+    },
+    {
+      "kind": "interpolation",
+      "case_a": "L64",
+      "case_b": "C64",
+      "quantity": "left_mz_Nm",
+      "usable": true,
+      "change": 4.4519452611837466e-05,
+      "basis": "relative",
+      "limit": 0.01,
+      "pass_screen": true
+    },
+    {
+      "kind": "interpolation",
+      "case_a": "L64",
+      "case_b": "C64",
+      "quantity": "sigma_min_Pa",
+      "usable": true,
+      "change": 1.5653614283374608e-06,
+      "basis": "relative",
+      "limit": 0.01,
+      "pass_screen": true
+    },
+    {
+      "kind": "interpolation",
+      "case_a": "L64",
+      "case_b": "C64",
+      "quantity": "sigma_max_Pa",
+      "usable": true,
+      "change": 4.776828178770833e-06,
+      "basis": "relative",
+      "limit": 0.01,
+      "pass_screen": true
+    }
+  ],
+  "input_and_text_output_sha256": {
+    "BFixed0.err": "de830918d25522af5b470bd5c991c37ddeb60180f1a8c731909ce3f91e38c9e2",
+    "BFixed0.log": "5a5e1b97c267c4a767430d301ebabbb1ba5eeb7eb364114a9e10d34aac9c2cac",
+    "BFixed1.err": "de830918d25522af5b470bd5c991c37ddeb60180f1a8c731909ce3f91e38c9e2",
+    "BFixed1.out": "864740a1e4d07bda7762c3d9f940f7a2a1a79bbc0aeb44bf5853b548673b4b7a",
+    "BFixed2.err": "de830918d25522af5b470bd5c991c37ddeb60180f1a8c731909ce3f91e38c9e2",
+    "BFixed2.out": "a2d214ebf72321e3727e0dc713aceda10f6da1905d5b80a851ab3a831e60a229",
+    "BFixed3.err": "de830918d25522af5b470bd5c991c37ddeb60180f1a8c731909ce3f91e38c9e2",
+    "BFixed3.out": "cdca480cc2209bf8c6dc63e4ff506e1bc461bbbffdebcbf167c29babda8162b7",
+    "BFixed_AnchorReactions.csv": "faa9f300c28e2b303c8153311c4597ab9a14e4532f468395a77a091127c4dcbe",
+    "BFixed_BeamEndResults.csv": "70c2067df5b0c997e0d477deaff419182b8bdcb2e1744cfbbf240dd7a0ad4f4e",
+    "BFixed_Metadata.csv": "4727efd9269c9d3b01f2c24a3e6be52db958ab30a95c5b8e9a34f0e86cd629ef",
+    "BFixed_NodalRotations.csv": "e1188635c4f7c6cdaffe622062efe5dc41c5deb91a693473a61adac7e6e2bba2",
+    "BFixed_NodeDisplacements.csv": "8daee5dae31d700796978cdc7918c8dc88b54bb20d9fd9bcd75034715d24f51e",
+    "BFixed_solver.out": "499e9c9ec75953f665c89ad0799b20af587ae13fe620892f33533eb64f50281a",
+    "BFree0.err": "8057f867b9d4636f54b38e84415bc1e49c7ee58c64a9ad0a5561311c99984aaf",
+    "BFree0.log": "5a5e1b97c267c4a767430d301ebabbb1ba5eeb7eb364114a9e10d34aac9c2cac",
+    "BFree1.err": "8057f867b9d4636f54b38e84415bc1e49c7ee58c64a9ad0a5561311c99984aaf",
+    "BFree1.out": "fe26135b003143fbcaa9b8889145316248c18c12ca6fe3d19121107cba90c92c",
+    "BFree2.err": "8057f867b9d4636f54b38e84415bc1e49c7ee58c64a9ad0a5561311c99984aaf",
+    "BFree2.out": "d9476203ddef64a4fc7d3dca36b5a7d7124fe0a338c0c7e51e0019452d71797d",
+    "BFree3.err": "8057f867b9d4636f54b38e84415bc1e49c7ee58c64a9ad0a5561311c99984aaf",
+    "BFree3.out": "46a84f3311515f847e28082ee4ba1c0b75850c477f59115f67ac2f8cd088412e",
+    "BFree_AnchorReactions.csv": "b307a6a3ebb58bbee8363eaaae487e1a9d78fb595d78a01289c1e64ba0ebb669",
+    "BFree_BeamEndResults.csv": "c562e46c3d3eeea7f8e25888b902c5e9cc89902c8255adb617885918d3d44d1c",
+    "BFree_Metadata.csv": "76c72a2ea6b3f6907d2622cc1ee2693a41a4b60d405a03ec04b96031f19e54f5",
+    "BFree_NodalRotations.csv": "e1188635c4f7c6cdaffe622062efe5dc41c5deb91a693473a61adac7e6e2bba2",
+    "BFree_NodeDisplacements.csv": "0777369a107e0ee8558c3adde7b9cc9c193fdd437c9fe359560b443068f47c21",
+    "BFree_solver.out": "583b9212d41149678fba52973d527b584e601b5cb8f7ab85fd9ea90411e60886",
+    "C16_0.err": "db1579e1aeaab63736ac712076ca0215726e4f48dd9df35b6c565b0107265326",
+    "C16_0.log": "5a5e1b97c267c4a767430d301ebabbb1ba5eeb7eb364114a9e10d34aac9c2cac",
+    "C16_1.err": "db1579e1aeaab63736ac712076ca0215726e4f48dd9df35b6c565b0107265326",
+    "C16_1.out": "3cab91a8dc2dbdc6fe4379d586ebb6527cb765e74863f008e4202da26b7367ec",
+    "C16_2.err": "db1579e1aeaab63736ac712076ca0215726e4f48dd9df35b6c565b0107265326",
+    "C16_2.out": "36c3ee50fb26a7a85fac223abb1b559221ea1442c1eae99bc9a2304c4c1d7cd5",
+    "C16_3.err": "8d7fb8c246d4e657356568a1dccd060e874a48f95e5ad6d9feb83935d8a577c3",
+    "C16_3.out": "5c92aab4829877c7f8bceeb4852053605fac4da4faf82b95b797edfd5ad725c9",
+    "C16_AnchorReactions.csv": "cddaca270b2063bfb184ecffb28bf0f1a191d3ad87d089f6ad7203f1b614c168",
+    "C16_BeamEndResults.csv": "c066bc1443777d7712c682c5512138b7bea7c12186b985343ed050e7ad17a0cd",
+    "C16_Metadata.csv": "0101fd152a47628e1f0a3de7cce526feba506481655a9f9c28929db92a5ffe44",
+    "C16_NodalRotations.csv": "b5715b046e35b1c62b266cc954fd5a0990ce10731b6bfabb5331afb8119128cd",
+    "C16_NodeDisplacements.csv": "13d373b2a6cbc3628b88dd88e5e0550cd6436a929dbde914d788d3d23e99779b",
+    "C16_solver.out": "1caae39c8c842589e1acb5d79a691679e3727149a3cb6662a2eb7b4ae6b6eac1",
+    "C32_0.err": "dba3804d52ffc16e4154b23fe4f48fe3b5dc1c687350bf0c22bd1906a37b7006",
+    "C32_0.log": "5a5e1b97c267c4a767430d301ebabbb1ba5eeb7eb364114a9e10d34aac9c2cac",
+    "C32_1.err": "dba3804d52ffc16e4154b23fe4f48fe3b5dc1c687350bf0c22bd1906a37b7006",
+    "C32_1.out": "e12df5863a9c1f39a248603ce3bee35449dbc610ecf4080eb5290758dc1777cc",
+    "C32_2.err": "dba3804d52ffc16e4154b23fe4f48fe3b5dc1c687350bf0c22bd1906a37b7006",
+    "C32_2.out": "37e7a156a5b0d7144c23390d7dd3b0b316b44fae426acfc019bf7266d0b21c5a",
+    "C32_3.err": "dba3804d52ffc16e4154b23fe4f48fe3b5dc1c687350bf0c22bd1906a37b7006",
+    "C32_3.out": "2779e67edb30dfb36a194aea43208f221386d038a288b8aafc6f50a5350fef6d",
+    "C32_AnchorReactions.csv": "a4c8c66cfc63ac0ce58b853c7fc67bcaeab0632d90b371d3ae3085539d05588b",
+    "C32_BeamEndResults.csv": "88338744c07993e7e2f12e3def724ca55b9ba5089e49d86aa0df773ef20f64bd",
+    "C32_Metadata.csv": "f34ec6f5731703f3ecc7d1b5f5b3f845c489162f9add69dcf3f952dfc9a69956",
+    "C32_NodalRotations.csv": "208ccdb5aab597322e0d424312d975698e03f78d02cd9448a911f7be87580379",
+    "C32_NodeDisplacements.csv": "fa67ce98cd2cea43e0e4500759d4e8328a4794e7d112baad9acc4429f4660b55",
+    "C32_solver.out": "a16396bdf7ff78fca0787d8d8427f0f3b69bf02bf653256f0ef782b37e0ff59a",
+    "C64_0.err": "04399cfc8d06c428f185bc6a0126718cce516d4b6c294b641cdbd00dbac42ca7",
+    "C64_0.log": "b7e74d5c9cb62e17f309b9498ff4a66f9bfd0fe65b30ed676156cc93ae493741",
+    "C64_1.err": "04399cfc8d06c428f185bc6a0126718cce516d4b6c294b641cdbd00dbac42ca7",
+    "C64_1.out": "a75638fe6b2c96050e7a311374f8b22915f64b99709d974c5bb66d406952edb8",
+    "C64_2.err": "04399cfc8d06c428f185bc6a0126718cce516d4b6c294b641cdbd00dbac42ca7",
+    "C64_2.out": "7d16631b87fc3d3be0f83ed86c276e6afd7954e76480a28e96c6dd7de7027ac2",
+    "C64_3.err": "04399cfc8d06c428f185bc6a0126718cce516d4b6c294b641cdbd00dbac42ca7",
+    "C64_3.out": "65c3c703681d4b5ae7a77017366a9ef08009653fc27e8b27f49f700f54dc020e",
+    "C64_AnchorReactions.csv": "874b864214e002f89be88ceb5cbaebe99c9759db77b610c2fd617bd9ba37f697",
+    "C64_BeamEndResults.csv": "f5639c37a12fa49ccec6e9f9c0a31393dac1f89a2bf621dc8719771305ed9980",
+    "C64_Metadata.csv": "2bc54b017ae5e053ab2e22332af4f4277b1850444555ea8456874f678c0c1165",
+    "C64_NodalRotations.csv": "a50904911c909892f1395259241504fe0d20a8ee4eb37dd8eb2092f34d90abf2",
+    "C64_NodeDisplacements.csv": "887254f09de84daf760e83105cdfaf220ff2268f25d4424e06ae8c760189fe74",
+    "C64_solver.out": "5c8c9a55df30aee7ef68e4653d5f6f00b46793d76b79164156baac4acdaf80c7",
+    "L16_0.err": "218f170d11a1109607132611ce0f66ae94040a5f6c6a6a293481dceb1568f6a5",
+    "L16_0.log": "5a5e1b97c267c4a767430d301ebabbb1ba5eeb7eb364114a9e10d34aac9c2cac",
+    "L16_1.err": "218f170d11a1109607132611ce0f66ae94040a5f6c6a6a293481dceb1568f6a5",
+    "L16_1.out": "bfb50726e5d1621b8f1162036c4831ee9ac5609f5836ff91508a0b7a34bd21e8",
+    "L16_2.err": "218f170d11a1109607132611ce0f66ae94040a5f6c6a6a293481dceb1568f6a5",
+    "L16_2.out": "1f9854bddeef11ccd7b0fa34123c9927ec45c4e5cf817be902c910b65a92632f",
+    "L16_3.err": "218f170d11a1109607132611ce0f66ae94040a5f6c6a6a293481dceb1568f6a5",
+    "L16_3.out": "2371f7091ddbaa8b90465e14084ae560dba7e0492ae4baf612693da2a6d984b8",
+    "L16_AnchorReactions.csv": "e57fe7d4409043a23be6b6217ae59c3c64930f1c97f086148774040d7a65f724",
+    "L16_BeamEndResults.csv": "8d31dca39eae053bb40754706427c11c2b316d983fbb02c55af640f2a653f5f9",
+    "L16_Metadata.csv": "8e927c66780647940e2cc7357b9d1e1acad6d1192747eca1bd972c9ebf7d94ea",
+    "L16_NodalRotations.csv": "e8c2479ca68bed48db6b356346ac796dde93107123e3bbb72b297ab645d6c438",
+    "L16_NodeDisplacements.csv": "993d3ab80561439a261be555c984d7f7beb14ec00fdd108d8083e691f41b3b84",
+    "L16_solver.out": "132bbd184d9c29cde5a0e9674eea52a90bdca71971702224812bc68cef6f6b12",
+    "L32_0.err": "983b7d5c673e7574f63fc140827af03e08e72314d7eb68409662634fd946cb23",
+    "L32_0.log": "5a5e1b97c267c4a767430d301ebabbb1ba5eeb7eb364114a9e10d34aac9c2cac",
+    "L32_1.err": "9d7079035b9278288bc8df3908d90424ba9c2f95cd241c8016c659e78e479f16",
+    "L32_1.out": "7ea2605b1b4392a559b4ae2eb444bf0bb850d44c7c6d00a33e141fc5d5f65c13",
+    "L32_2.err": "9d7079035b9278288bc8df3908d90424ba9c2f95cd241c8016c659e78e479f16",
+    "L32_2.out": "959f603233134fb4cc99d42995042f3a70900dfde7824b397cf4f65d4e657ecd",
+    "L32_3.err": "9d7079035b9278288bc8df3908d90424ba9c2f95cd241c8016c659e78e479f16",
+    "L32_3.out": "b9c1d6fad078627d55800dd2ded5f7da80b02f2ec8d7b210ea7b3b18a1d36fb7",
+    "L32_AnchorReactions.csv": "c684684689b418a28931f6f0cc0504649c25c2d1a8a34365c61dde5ae6120540",
+    "L32_BeamEndResults.csv": "28b7721231717f826259af7abc0d3a595b4733d6a412e38d5a3331339a1c2498",
+    "L32_Metadata.csv": "8ee9d4f2cd2618961c9747fbbcba141cd2efb0d030051186721e74c9793ea64f",
+    "L32_NodalRotations.csv": "b2624d431791b4cd01e771e7324e4b303dacb741a74fb80ea8faa9c999717776",
+    "L32_NodeDisplacements.csv": "b665117c44639bd27a800bf8cf0c5496925f76ebcf8ca88a312eca54f029bd7b",
+    "L32_solver.out": "b8535391305ee21f4d35a60eccb103dbaa4ac2f1365186997fd59c5cfba0887f",
+    "L64_0.err": "126b8ac11a2a90708237965f658d9dc1cdcd55a480734a63f9734dafe2090f58",
+    "L64_0.log": "5a5e1b97c267c4a767430d301ebabbb1ba5eeb7eb364114a9e10d34aac9c2cac",
+    "L64_1.err": "126b8ac11a2a90708237965f658d9dc1cdcd55a480734a63f9734dafe2090f58",
+    "L64_1.out": "ff470ab28de5bd5dcbaef5122b931d6a3741a0022ef1ed4eb07db38bca55ef40",
+    "L64_2.err": "126b8ac11a2a90708237965f658d9dc1cdcd55a480734a63f9734dafe2090f58",
+    "L64_2.out": "3e5577df68adb2567da96650d087a89be43a51b0cdc1d1588732f1b2cd0a8f23",
+    "L64_3.err": "126b8ac11a2a90708237965f658d9dc1cdcd55a480734a63f9734dafe2090f58",
+    "L64_3.out": "a6963ed9029174dce572c9118d4700030d39dedcd7bdc98ab33b102400071450",
+    "L64_AnchorReactions.csv": "15c1d556baf78d15704e53d804b6b606990c2c277b2acd8ce3b76411f2d72b69",
+    "L64_BeamEndResults.csv": "dfc0ae94542b9773b3bb55d3766f4ae8c50dc6042b6a3361f2bcba87d6b8a364",
+    "L64_Metadata.csv": "a1962225ab2bdd4029cdb4bdb3d8c33e135f9861704c69bf8689445734f173e9",
+    "L64_NodalRotations.csv": "fbcde6aefca5817f2d1987947c6cd154e3e043535ad13d83678a6bd094e04452",
+    "L64_NodeDisplacements.csv": "f607fe1764a5186cd55616f61bf41c9e581446d0324307c23670fadff5504937",
+    "L64_solver.out": "90359dfa117a5fd36b8dc1689ccbc05ae25e7a3222deef0f83bd8c8d05d5769a",
+    "Zero0.err": "e586a3e2543c9791996e7a84b391e7e1cfd4a343a08068779a8c170afb5cb8d1",
+    "Zero0.log": "5a5e1b97c267c4a767430d301ebabbb1ba5eeb7eb364114a9e10d34aac9c2cac",
+    "Zero1.err": "e586a3e2543c9791996e7a84b391e7e1cfd4a343a08068779a8c170afb5cb8d1",
+    "Zero1.out": "9ca8646acb02e2937e4c88707545623395675050b70f2bb632476e6aaf3b89f0",
+    "Zero2.err": "e586a3e2543c9791996e7a84b391e7e1cfd4a343a08068779a8c170afb5cb8d1",
+    "Zero2.out": "cbc47998afa9d361f0f02f46780ce5a470ed89bbaf3317f35ba5fbcea4251d3e",
+    "Zero3.err": "e586a3e2543c9791996e7a84b391e7e1cfd4a343a08068779a8c170afb5cb8d1",
+    "Zero3.out": "7cdfa24384a0c3049268e8264108fd72bf545e1390dafcdb2e72f3061ae328fa",
+    "Zero_AnchorReactions.csv": "f679d547f6daa8343e507b21ef1d9f84f86417a139800b98f6d5965ebd57f319",
+    "Zero_BeamEndResults.csv": "d1c0bd3c447d2637891d8841fa6b2ee3c671a09bda85cfe4ceafc08aef7a8d16",
+    "Zero_Metadata.csv": "c128951a657844d94da790c3e93fae1c9e4a69cf0c448367a9ba3564461d09fb",
+    "Zero_NodalRotations.csv": "de719e881e4b6182f68507f5aa2ca825a1a3ff89f43b0d7af482ccacb35d0b41",
+    "Zero_NodeDisplacements.csv": "5125cef4bb1f5658ce0749ca66aebf0298ca1f5747dd59535f4f9bbe04ba1a82",
+    "Zero_solver.out": "756c1a4f62d80287bbc12b2445e74af7f8ab9858fc0c20e7b5824d5c51b5d81e",
+    "cases.json": "80c9bd1ea5adff6a0da53e9b8761905fa33a38b3fff23866ec4dd7b06f4e931c",
+    "run_verification.mac": "932335f23b7c3269a2c91c90ad4979d66166e0dbd7f96da487129a3261e8386e"
+  },
+  "limitations": [
+    "No physical validation or code-compliance claim",
+    "Source identity is checked against saved macros and cases.json; a reported Git commit is not independently verified",
+    "Manual solver-warning review remains required",
+    "Nodal displacement and end-slot/centroid stress extrema are sampled quantities",
+    "Mesh refinement changes both chord geometry and displacement discretisation",
+    "Section, elbow ovalisation, geometric stiffness and operating loads remain separate modelling questions",
+    "Static checks do not verify assembled mass, modes, hydraulic resolution or transient timestep"
+  ]
+}

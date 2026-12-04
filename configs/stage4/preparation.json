@@ -1,0 +1,647 @@
+{
+  "schema_version": 1,
+  "status": "preparation only; not runnable and not consumed by existing coupling scripts",
+  "units": "SI: m, kg, s, K, Pa",
+  "teaching_inputs_file": "configs/teaching_case.json",
+  "source_documents": {
+    "brief": {
+      "filename": "MECH0074_CW1_2026_27_v5.pdf",
+      "sha256": "caed2203a6651208bc1fc657e28417129cc8fab1e3f25ad149ea2ae5e8729eb5",
+      "use": "requirements and given values; no overrides"
+    },
+    "stage3": {
+      "filename": "MECH0074_Part_B_Stage_3.pdf",
+      "sha256": "211e8c2b4b5e61d0a3ca565cffd8647e02db3f786a864dcaa1e7cb0fb4f6f685",
+      "use": "reported structural choices; model reproduction pending"
+    },
+    "stage3_native": {
+      "archive_filename": "Stage_3_ansys.zip",
+      "archive_sha256": "b8b02cd601d11bed3b7d6ff29a6db96e27010013a224eacc4a0b581224cdc19a",
+      "source_macro_path": "models/ansys/source/ExpansionLoop_Modal_Displacements.mac",
+      "source_macro_sha256": "f61526900bd18d91fe1d86dd14d18ef69abe9d9f12421d63153d5f2a58bb9c08",
+      "inspection_status": "source inspected; owner modal CSVs received; full solver evidence incomplete"
+    }
+  },
+  "reported_stage3": {
+    "nominal_vertical_length_m": 6,
+    "nominal_upper_length_m": 4,
+    "length_convention_confirmed": true,
+    "loop_plane": "XY",
+    "poisson_ratio_assumption": 0.3,
+    "element_description": "The report describes Euler-Bernoulli; authoritative source selects BEAM188 (see native_model).",
+    "initial_elements_per_quarter_bend": 16,
+    "initial_max_straight_element_length_m": 0.5,
+    "fluid_mass_per_length_used_in_solver_kg_m": null,
+    "thermal_prestress_in_reported_modes": false,
+    "supports": {
+      "A": {
+        "terminal_fixed_dofs": [
+          "UX",
+          "UY",
+          "UZ",
+          "RX",
+          "RY",
+          "RZ"
+        ],
+        "intermediate_guides": []
+      },
+      "B": {
+        "inherits": "A",
+        "intermediate_guides": [
+          {
+            "location": "midpoint of each vertical leg",
+            "fixed_dofs": [
+              "UX",
+              "UZ"
+            ],
+            "free_dofs": [
+              "UY",
+              "RX",
+              "RY",
+              "RZ"
+            ]
+          }
+        ]
+      },
+      "C": {
+        "inherits": "B",
+        "intermediate_guides": [
+          {
+            "location": "midpoint of upper section",
+            "fixed_dofs": [
+              "UY",
+              "UZ"
+            ],
+            "free_dofs": [
+              "UX",
+              "RX",
+              "RY",
+              "RZ"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "proposed_baseline": {
+    "support_configuration": "A",
+    "selection_confirmed": false,
+    "geometry_revision": "native source sha256 f61526900bd18d91fe1d86dd14d18ef69abe9d9f12421d63153d5f2a58bb9c08",
+    "native_model_path": "models/ansys/stage3_handoff.mac",
+    "structural_solver_and_version": null,
+    "pressure_loading_approximation": "one-way compact pressure contribution, conditional on scale and load-transfer checks",
+    "thermal_linearisation": null,
+    "gravity_included": true
+  },
+  "geometry_handoff": {
+    "coordinate_basis_confirmed": true,
+    "centreline_coordinates_file": null,
+    "connectivity_file": null,
+    "terminal_straight_lengths_m": [
+      0,
+      0
+    ],
+    "load_application_and_transfer_file": null,
+    "coordinate_temperature_reference": "unprestressed source coordinates; thermal reference to be established"
+  },
+  "hydraulic_handoff": {
+    "network_length_m": null,
+    "bend_stations_m": null,
+    "wave_speed_used_m_s": null,
+    "wave_speed_basis": null,
+    "pressure_histories_file": null,
+    "velocity_histories_file": null,
+    "initial_pressure_profile_file": null,
+    "friction_model": null,
+    "timestep_s": null,
+    "duration_s": null,
+    "minimum_absolute_pressure_Pa": null,
+    "phase_threshold_absolute_Pa": null,
+    "phase_threshold_basis": null,
+    "physical_validity_interval_s": null
+  },
+  "structural_handoff": {
+    "cold_equilibrium_file": null,
+    "modal_export_file": null,
+    "mode_normalisation": null,
+    "generalised_masses_file": null,
+    "mode_count": null,
+    "damping_ratio": null,
+    "damping_basis": null,
+    "reaction_and_stress_recovery_file": null
+  },
+  "comparison_cases": [
+    {
+      "id": "baseline",
+      "change": "nominal cryogenic loop and brief linear closure"
+    },
+    {
+      "id": "closure_time",
+      "change": "closure duration only",
+      "closure_time_s": null
+    },
+    {
+      "id": "loop_size",
+      "change": "one documented straight dimension",
+      "dimension_name": null,
+      "dimension_value_m": null
+    }
+  ],
+  "execution": {
+    "owner_local_only": true,
+    "new_results_available": true,
+    "owner_selected_solver_host": "UCL Windows session accessed through Citrix; owner execution only"
+  },
+  "native_model": {
+    "handoff_macro_path": "models/ansys/stage3_handoff.mac",
+    "element": "BEAM188",
+    "interpolation_keyopt_3": 0,
+    "beam_theory": "Timoshenko",
+    "length_convention": "tangent-to-tangent straights, confirmed from node-generation loops",
+    "structural_terminal_straight_lengths_m": [
+      0,
+      0
+    ],
+    "structural_anchor_coordinates_m": [
+      [
+        0,
+        0,
+        0
+      ],
+      [
+        9.6,
+        0,
+        0
+      ]
+    ],
+    "default_node_count_expected": 97,
+    "default_element_count_expected": 96,
+    "default_bend_midpoint_nodes_expected": [
+      9,
+      37,
+      61,
+      89
+    ],
+    "default_guide_nodes_expected": {
+      "left_leg": 23,
+      "top": 49,
+      "right_leg": 75
+    },
+    "source_modulus_Pa": 213330000000,
+    "stage4_teaching_modulus_Pa": 213233000000,
+    "added_liquid_mass_expression": "RHO_LNG * PI * DIN**2 / 4 via beam SECCONTROL ADDMAS",
+    "requested_modal_normalisation": "mass matrix",
+    "cold_equilibrium_solved": false,
+    "owner_reproduction_completed": false,
+    "owner_reproduction_evidence": "30 modal records and 97-node eigenvector coverage inspected; completion and normalisation verification incomplete",
+    "received_output_archive": {
+      "filename": "OneDrive_1_27-11-2026.zip",
+      "sha256": "11dd5d759c6318bea1efe2700544a64c21a88fafb7ccf7af141eab477d357f13",
+      "release_from_error_header": "ANSYS 2024 R1",
+      "supplied_error_log": "one LTOP naming warning; no errors",
+      "full_solver_output_received": false,
+      "native_database_received": false,
+      "conventions_received": false
+    }
+  },
+  "thermal_diagnostic": {
+    "macro_path": "models/ansys/stage4_cooldown.mac",
+    "runner_path": "scripts/stage4/run_cooldown.py",
+    "status": "owner native run reported complete; selected exports inspected; full logs and convergence pending",
+    "full_operating_baseline": false,
+    "stress_free_reference_temperature_K": 293,
+    "reference_temperature_basis": "explicit diagnostic assumption applied to source coordinates",
+    "uniform_temperature_K": 111,
+    "constant_E_Pa": 213233000000,
+    "constant_alpha_per_K": 1.4e-05,
+    "support_configuration": "two end anchors; six DOFs fixed; no intermediate guides",
+    "geometric_nonlinearity": false,
+    "steady_pressure_included": false,
+    "gravity_included": false,
+    "owner_run_completed": true,
+    "selected_results_path": "results/selected/stage4/cooldown-01",
+    "native_archive_sha256": "d5eaa3a88c82682060d1f47d71c2491d895c9496092ba144041a165c2dbf9c94",
+    "text_export_archive_sha256": "8479317c6e15e6e2d45c22277302596b13aa6413429958d64216e8b1fbd3301d",
+    "executed_macro_sha256": "c6b7a489ac68109575d47d664916eedebbd179dd192aaada0b33f07b17b751f8",
+    "executed_source_commit": "2ab53984361e4593bc16eec871255ca28506612c",
+    "python_runner_verified": false,
+    "full_solver_log_received": false,
+    "convergence_established": false,
+    "beam_result_location": "KEYOPT(3)=0: centroidal SMISC values repeated in end I/J output slots"
+  },
+  "thermal_verification": {
+    "status": "owner report: all 308 case checks and 42 comparisons pass; supplied macro identity owner-confirmed; raw solver/native identity review pending",
+    "guide_path": "docs/part-b/stage-4/verification.md",
+    "mathematics_path": "docs/part-b/stage-4/verification.tex",
+    "native_driver_path": "models/ansys/verification/run_verification.mac",
+    "case_contract_path": "models/ansys/verification/cases.json",
+    "optional_pymapdl_runner_path": "scripts/stage4/run_verification.py",
+    "checker_path": "scripts/stage4/check_verification.py",
+    "case_count": 9,
+    "control_cases": [
+      "BFree",
+      "BFixed",
+      "Zero"
+    ],
+    "mesh_series": {
+      "linear": [
+        "L16",
+        "L32",
+        "L64"
+      ],
+      "cubic": [
+        "C16",
+        "C32",
+        "C64"
+      ]
+    },
+    "owner_run_completed": null,
+    "tests_executed": true,
+    "animations_deferred": true,
+    "first_attempt_record": "results/selected/stage4/verification-01/README.md",
+    "case_contract_version": 2,
+    "owner_partial_run_evidence_received": true,
+    "full_suite_evidence_complete": false,
+    "received_case_csvs": [
+      "BFree",
+      "BFixed",
+      "Zero",
+      "L16",
+      "L32",
+      "L64",
+      "C16",
+      "C32",
+      "C64"
+    ],
+    "pending_case_csvs": [],
+    "partial_export_record": "results/selected/stage4/verification-02-partial/README.md",
+    "linear_mesh_review": "docs/part-b/stage-4/linear-mesh-review.tex",
+    "owner_csv_exports_complete": true,
+    "comparative_review": "docs/part-b/stage-4/thermal-verification-review.tex",
+    "existing_run_review_guide": "docs/part-b/stage-4/review-existing-run.md",
+    "owner_reported_run_folder": "/home/helios/Desktop/b4verify02 on Arch; confirmed by owner terminal listing",
+    "checker_regression_execution": {
+      "actor": "owner",
+      "test_count": 7,
+      "result": "OK",
+      "evidence": "terminal output supplied in conversation on 2026-11-27",
+      "source_commit_recorded": null
+    },
+    "owner_checker_report_received": true,
+    "owner_checker_report_path": "results/selected/stage4/verification-02-partial/verification_report_20261127T174348.json",
+    "owner_checker_report_status": "incomplete_or_refinement_required",
+    "owner_case_checks_pass_reported": true,
+    "owner_mesh_interpolation_screens_pass_reported": true,
+    "pending_input_snapshot": null,
+    "assistant_tests_executed": false,
+    "shared_macro_source_confirmation": {
+      "status": "owner_confirmed_supplied_macro_used",
+      "confirmation_date": "2026-11-27",
+      "basis": "Owner confirms the executed macro was the file downloaded from this conversation.",
+      "source_path": "models/ansys/verification/b4_verify_case.mac",
+      "retained_source_at_commit": "3a3f5a8851816d82912dc1ddb6ed623bca013f08",
+      "sha256": "b7477209d4664cdfcd5447f3b95506b10df4c6a8e3f7393f54e64cd859af924e",
+      "retained_source_matches_expected_hash": true,
+      "execution_time_snapshot_independently_received": false,
+      "run_folder_copy_at_report_time": "absent",
+      "local_copy_restoration_confirmed": false,
+      "blocks_operating_baseline_preparation": false,
+      "repeat_thermal_solve_required_for_this_omission": false
+    }
+  },
+  "cold_operating_preparation": {
+    "status": "owner reports cold numerical screens pass; PH32 warnings and release reviewed; combined raw data review deferred; modal handoff prepared",
+    "guide_path": "docs/part-b/stage-4/cold-operating-baseline.md",
+    "mathematics_path": "docs/part-b/stage-4/cold-operating-baseline.tex",
+    "accepted_mesh_case": null,
+    "gravity_vector_m_s2": [
+      0,
+      0,
+      -9.81
+    ],
+    "steady_pressure_representation": "uniform 700000 Pa internal / 101325 Pa external absolute; explicit illustrative baseline approximation",
+    "uniform_teaching_pressure_adopted": true,
+    "loop_pressure_diagnostic": {
+      "status": "declared linear static response screens accepted from owner checker and completed transcripts; zero-gravity warnings reviewed within diagnostic scope",
+      "directory": "models/ansys/loop-pressure",
+      "driver": "models/ansys/loop-pressure/run_loop_pressure.mac",
+      "shared_macro": "models/ansys/loop-pressure/b4_loop_case.mac",
+      "case_contract": "models/ansys/loop-pressure/cases.json",
+      "guide_path": "docs/part-b/stage-4/loop-pressure.md",
+      "mathematics_path": "docs/part-b/stage-4/loop-pressure.tex",
+      "case_names": [
+        "PT32",
+        "PG32",
+        "PP32",
+        "PX32"
+      ],
+      "expected_csv_count": 40,
+      "candidate_element": "PIPE288, cubic, thick-pipe, 3D; 192 straight chords",
+      "fluid_mass": "native Mint material 2 plus face-3 wetting datum; artificial hydrostatic head cancelled at initial Z=0",
+      "pressure_reference": "uniform 598675 Pa internal / zero external increment from common ambient; diagnostic only",
+      "terminal_comparison": "native caps versus endpoint-only cancellation using actual first/last chord directions",
+      "pressure_load_stiffness": false,
+      "geometric_nonlinearity": false,
+      "owner_execution_completed": true,
+      "runtime_verified": true,
+      "assistant_execution": false,
+      "adopts_production_pressure_profile": false,
+      "adopts_production_terminal_traction": false,
+      "software_reference_release": "2024 R2",
+      "target_owner_release": "2024 R1",
+      "input_sha256": {
+        "run_loop_pressure.mac": "0f25f00289a17d53c1343f3cb8c7df1a1dd6454585cd4c5c8e0aaa82744cf285",
+        "b4_loop_case.mac": "d87c46c5d06875d43c7f8c4cec5d6ffe8ee43ff6ce018ab9b343e1e231dabfe8",
+        "cases.json": "2960dc78d17c7a5c4890e8a5f269bbbfb3ec5091edd5726f0eda1e0f42661950"
+      },
+      "owner_exports_received": true,
+      "selected_results_path": "results/selected/stage4/loop-pressure-01",
+      "review_path": "docs/part-b/stage-4/loop-pressure-result-review.tex",
+      "solver_logs_received": true,
+      "error_files_received": false,
+      "reported_result_sets_verified": true,
+      "reported_balance_screens_pass": true,
+      "terminal_response_byte_identical_pairs": 5,
+      "full_paired_response_screen_accepted": true,
+      "owner_checker_path": "scripts/stage4/check_loop_pressure.py",
+      "regression_tests_path": "tests/test_stage4_loop_pressure.py",
+      "owner_checker_report_received": true,
+      "regression_results_received": false,
+      "executed_input_source_commit": null,
+      "repeat_solve_requested": false,
+      "owner_checker_report_path": "results/selected/stage4/loop-pressure-01/loop_pressure_report_20261127T210502475472.json",
+      "owner_checker_original_report_status": "numerical_screens_pass_solver_logs_pending",
+      "solver_review_receipt_path": "results/selected/stage4/loop-pressure-01/solver-review-receipt.json",
+      "observed_solver_release": null,
+      "warning_counts": {
+        "PT32": 4,
+        "PG32": 0,
+        "PP32": 4,
+        "PX32": 4
+      },
+      "warning_disposition": "zero vertical acceleration with fluid free-surface input; accepted only for isolated linear static controls; no dynamic mass claim",
+      "secondary_evidence_delivery": "final owner ZIP archives; no immediate file request",
+      "regression_test_count": 10,
+      "assistant_tests_executed": false,
+      "checker_source_changed_after_owner_report": "Missing release banner is now missing provenance, not solver failure; response thresholds and computations unchanged."
+    },
+    "straight_pressure_diagnostic": {
+      "status": "eight owner CSVs and 2024 R1 solver transcript reviewed; scoped straight-pipe response screen accepted; exact execution-input/native identity unconfirmed",
+      "macro_path": "models/ansys/stage4_pressure_checks.mac",
+      "macro_sha256": "32d9d8c6c7b6786dfaf88286baf6bc48f2fdb1442ea465bfd0ce4ba9ab2af190",
+      "guide_path": "docs/part-b/stage-4/pressure-check.md",
+      "mathematics_path": "docs/part-b/stage-4/pressure-check.tex",
+      "job_name": "PCheck",
+      "case_names": [
+        "PFree",
+        "PFixed",
+        "PNoCap",
+        "PHydro"
+      ],
+      "candidate_element": "PIPE288, cubic, thick-pipe, 3D",
+      "specimen_length_m": 6,
+      "elements_per_specimen": 12,
+      "circumferential_cells": 32,
+      "wall_cells": 5,
+      "software_reference_release": "2024 R2",
+      "target_owner_release": "2024 R1",
+      "changes_existing_loop_formulation": false,
+      "adopts_full_loop_pressure_profile": false,
+      "owner_execution_completed": true,
+      "runtime_verified": true,
+      "runtime_verification_scope": "2024 R1 static step, result reading and exports completed; no error or warning messages found in supplied transcript",
+      "assistant_execution": false,
+      "analytical_acceptance": "four-control linear static straight-pipe response screen accepted; no automated checker count or curved-loop/dynamic acceptance",
+      "owner_exports_received": true,
+      "selected_results_path": "results/selected/stage4/pressure-01",
+      "review_path": "docs/part-b/stage-4/pressure-result-review.tex",
+      "full_solver_log_received": true,
+      "solver_log_path": "results/selected/stage4/pressure-01/PCheck_solver.out",
+      "solver_log_sha256": "6fa0ef4a30d5fbda865333b7e0c2c9625ad3ee57a3e775bab53005d714549b4d",
+      "error_or_warning_markers_found_in_supplied_log": false,
+      "error_files_received": false,
+      "executed_macro_snapshot_received": false,
+      "actual_solver_release": "ANSYS 2024 R1 (24.1), Windows x64",
+      "executed_source_commit": null,
+      "owner_checker_report_received": false,
+      "independent_native_file_identity_verified": false,
+      "remaining_provenance_blocks_loop_preparation": false,
+      "repeat_solve_requested": false
+    },
+    "cold_modal_formulation": null,
+    "operating_solution_file": null,
+    "proposed_component_cases": [
+      "T",
+      "G",
+      "P",
+      "O-L",
+      "O-N"
+    ],
+    "assistant_solver_or_test_execution": false,
+    "provisional_mesh_candidate": "C32",
+    "mesh_candidate_basis": "192 cubic elements retained for baseline preparation: thermal response screens and six G32/G64 gravity response screens pass; pressure and dynamic mesh studies remain separate",
+    "gravity_basis": "Horizontal XY orientation explicitly adopted by owner on 2026-11-27; 9.81 m/s2 is an explicit rounded modelling assumption.",
+    "gravity_diagnostic": {
+      "case_id": "G32",
+      "mesh_basis": "provisional C32",
+      "macro_path": "models/ansys/stage4_gravity.mac",
+      "guide_path": "docs/part-b/stage-4/gravity-check.md",
+      "mathematics_path": "docs/part-b/stage-4/gravity-check.tex",
+      "owner_execution_completed": true,
+      "runtime_verified": true,
+      "assistant_execution": false,
+      "temperature_equals_reference_K": 293,
+      "constant_modulus_Pa": 213233000000,
+      "supports": "two terminal anchors, six DOFs fixed; no intermediate guides",
+      "expected_nodes": 193,
+      "expected_elements": 192,
+      "pressure_included": false,
+      "thermal_strain_included": false,
+      "geometric_nonlinearity": false,
+      "force_tolerance": "0.001 N + 1e-6 * predicted FE weight",
+      "moment_tolerance": "0.001 N m + 1e-6 * predicted FE weight * 9.6 m",
+      "software_reference_release": "2024 R2",
+      "target_owner_release": "2024 R1",
+      "macro_sha256": "e456e2b92f6b06dbc0ad99a1f61542a83ee0a799b37a279b90a06ea79e5022d9",
+      "owner_exports_received": true,
+      "reported_saved_result_set_verified": true,
+      "reported_force_balance_screen": true,
+      "reported_moment_balance_screen": true,
+      "selected_results_path": "results/selected/stage4/gravity-01",
+      "result_review_path": "docs/part-b/stage-4/gravity-result-review.tex",
+      "raw_solver_logs_received": true,
+      "runtime_verification_scope": "2024 R1 static step and export path completed; owner-local exported-data and response checks pass",
+      "actual_solver_release": "ANSYS 2024 R1",
+      "supplied_logs_reviewed": true,
+      "error_or_warning_markers_found": false,
+      "processor_zero_error_file_received": false,
+      "gravity_response_mesh_screen_accepted": true,
+      "gravity_response_mesh_screen_scope": "six declared G32/G64 nodal/end-sampled static gravity quantities within 1%; no convergence order or continuum-error bound",
+      "owner_checker_report_path": "results/selected/stage4/gravity-02/gravity_report_20261127T185335557896.json"
+    },
+    "gravity_refinement": {
+      "case_id": "G64",
+      "macro_path": "models/ansys/stage4_gravity_refinement.mac",
+      "macro_sha256": "de06e5e23277610ba98a8e6f6fdb7eb2d13af98eac7cba1006b3e57910852ff0",
+      "status": "owner G64 static step and exports completed; all case checks and six paired response comparisons pass",
+      "expected_nodes": 385,
+      "expected_elements": 384,
+      "chords_per_bend": 64,
+      "max_straight_length_m": 0.125,
+      "paired_comparison_relative_limit": 0.01,
+      "comparison_quantities": [
+        "top_midpoint_UZ",
+        "max_sampled_nodal_displacement_norm",
+        "left_anchor_MX",
+        "left_anchor_MY",
+        "max_sampled_absolute_torque",
+        "max_sampled_absolute_nominal_normal_stress"
+      ],
+      "owner_execution_completed": true,
+      "assistant_execution": false,
+      "owner_exports_received": true,
+      "raw_solver_logs_received": true,
+      "actual_solver_release": "ANSYS 2024 R1",
+      "supplied_logs_reviewed": true,
+      "error_or_warning_markers_found": false,
+      "processor_zero_error_file_received": false,
+      "reported_saved_result_set_verified": true,
+      "reported_force_balance_screen": true,
+      "reported_moment_balance_screen": true,
+      "selected_results_path": "results/selected/stage4/gravity-02",
+      "gravity_response_mesh_screen_accepted": true,
+      "gravity_response_mesh_screen_scope": "six declared G32/G64 nodal/end-sampled static gravity quantities within 1%; no convergence order or continuum-error bound",
+      "owner_checker_report_path": "results/selected/stage4/gravity-02/gravity_report_20261127T185335557896.json"
+    },
+    "gravity_pair_checker": {
+      "path": "scripts/stage4/check_gravity.py",
+      "tests": "tests/test_stage4_gravity_verification.py",
+      "owner_execution_pending": false,
+      "assistant_execution": false,
+      "static_review": "source inspected and syntax-parsed only",
+      "scope": "retained exports and supplied logs; no native-file identity or full dynamic mass-matrix verification",
+      "owner_report_received": true,
+      "owner_report_path": "results/selected/stage4/gravity-02/gravity_report_20261127T185335557896.json",
+      "owner_report_sha256": "6a6ff9f68212205b6998a7e4a322d382c44f6515b3c61fb6d2cbf11cb58b26f5",
+      "owner_report_status": "screens_pass_review_pending",
+      "review_disposition": "declared gravity response screen accepted",
+      "case_check_counts": {
+        "G32": 1397,
+        "G64": 2741
+      },
+      "all_case_checks_pass": true,
+      "paired_comparison_count": 6,
+      "all_paired_comparisons_pass": true,
+      "input_hashes_match_retained_files": true,
+      "largest_relative_change": 0.0036661792903122164,
+      "largest_change_quantity": "nominal_normal_stress_absmax_Pa",
+      "regression_results_received": false,
+      "executed_source_commit_recorded": null,
+      "python_version_recorded": null
+    },
+    "linear_cold_baseline": {
+      "status": "owner_reported_numerical_screens_pass_PH32_warning_reviewed",
+      "directory": "models/ansys/cold-baseline",
+      "driver": "models/ansys/cold-baseline/run_cold_baseline.mac",
+      "shared_macro": "models/ansys/cold-baseline/b4_cold_case.mac",
+      "case_contract": "models/ansys/cold-baseline/cases.json",
+      "guide": "docs/part-b/stage-4/cold-state-run.md",
+      "derivation": "docs/part-b/stage-4/cold-state-superposition.tex",
+      "prepare_script": "scripts/stage4/prepare_cold_baseline.py",
+      "checker": "scripts/stage4/check_cold_baseline.py",
+      "case_names": [
+        "PH32",
+        "OL32",
+        "OX32"
+      ],
+      "expected_csv_count": 30,
+      "reference_cases": [
+        "PT32",
+        "PG32",
+        "PP32"
+      ],
+      "assumed_uniform_pressure": true,
+      "unloaded_installation_reference": true,
+      "terminal_reference_convention": "native caps at fixed terminals; endpoint-cancelled sensitivity retained separately",
+      "actual_network_terminal_traction": null,
+      "owner_execution_completed": true,
+      "response_screen_accepted": false,
+      "assistant_execution": false,
+      "regression_tests_executed": false,
+      "optional_pymapdl_route_verified": false,
+      "owner_checker_summary_received": true,
+      "owner_reported_numerical_screens_pass": true,
+      "owner_full_checker_json_received": false,
+      "independent_combined_response_review_complete": false,
+      "can_prepare_next_stage": true,
+      "checkpoint": "results/selected/stage4/cold-01/README.md",
+      "PH32_direct_files_received": true,
+      "PH32_solver_release": "2024 R1",
+      "PH32_warning_disposition": "same intentionally zero-gravity interior-fluid/free-surface warning; scoped static use accepted; no error markers found"
+    }
+  },
+  "illustrative_network_preparation": {
+    "status": "owner authorised illustrative assumption; not executed",
+    "configuration": "configs/stage4/illustrative-network.json",
+    "physical_team_network_confirmed": false,
+    "four_hour_plan": "docs/part-b/stage-4/four-hour-run-plan.md"
+  },
+  "dynamic_model_preparation": {
+    "status": "owner solves completed; exact bend-export defect recovered; numerical modal mesh review pending",
+    "directory": "models/ansys/dynamics",
+    "guide": "docs/part-b/stage-4/modal-handoff-run.md",
+    "derivation": "docs/part-b/stage-4/modal-handoff.tex",
+    "prepare_script": "scripts/stage4/prepare_modal_handoff.py",
+    "checker": "scripts/stage4/check_modal_handoff.py",
+    "models": [
+      "D32",
+      "D64",
+      "L832"
+    ],
+    "requested_modes_per_model": 40,
+    "normalization": "mass matrix requested",
+    "prestress_included": false,
+    "transient_method_planned": "native full linear transient; total reactions recovered from transient results",
+    "assistant_execution": false,
+    "tests_executed": false,
+    "owner_results_received": true,
+    "solver_release": "ANSYS 2024 R1",
+    "owner_execution_completed": true,
+    "source_commit": "22974bed1e6c3b65b5b8778de7cfdd2b393a613a",
+    "review_receipt": "results/selected/stage4/modal-01/review-receipt.json",
+    "bend_export_correction": "retain original rows 1,5,8,10 only for the verified legacy array-tail pattern",
+    "modal_mesh_accepted": false,
+    "repeat_ansys_solve_required_for_export_defect": false
+  },
+  "full_transient_study": {
+    "status": "prepared_not_executed",
+    "owner_local_only": true,
+    "preparer": "scripts/stage4/prepare_transient_study.py",
+    "native_macro": "models/ansys/transient/b4_full_transient.mac",
+    "run_guide": "docs/part-b/stage-4/transient-study-run.md",
+    "mathematical_specification": "docs/part-b/stage-4/transient-study.tex",
+    "zero_surge_gate": true,
+    "transient_cases": [
+      "Z0",
+      "B32",
+      "M64",
+      "H800",
+      "T250",
+      "D005",
+      "D020",
+      "S200",
+      "L8"
+    ],
+    "thermal_only_cases": [
+      "TH6",
+      "TH8"
+    ],
+    "modal_preflight": "owner-local classification and shape matching integrated in preparation; pending execution",
+    "hydraulic_scope": "authorised illustrative lossless single-phase 100 m network; nonpositive pressure flagged, no phase-validity claim",
+    "dynamic_scope": "linear unprestressed full direct integration; steady native pressure plus incremental compact bend forces",
+    "stress_scope": "nominal longitudinal axial+bending only",
+    "assistant_numerical_execution": false,
+    "tests_executed": false,
+    "preferred_design": null
+  }
+}

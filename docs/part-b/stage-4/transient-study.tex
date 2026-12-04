@@ -1,0 +1,144 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=25mm]{geometry}
+\usepackage{amsmath,amssymb,booktabs,hyperref,tabularx}
+\title{Stage 4: illustrative travelling-wave loading and full transient response}
+\author{MECH0074 working derivation}
+\date{Prepared 27 November 2026; owner execution and numerical review pending}
+\begin{document}
+\maketitle
+
+\section{Question, evidence and assumptions}
+We seek the displacement, support-force and nominal longitudinal-stress histories of a cold, anchored expansion loop subjected to travelling pressure disturbances. Two candidates are compared with the reference: a longer valve closure and longer loop legs. A change is not called an improvement before its thermal, dynamic and numerical consequences are reviewed. This document defines a calculation; it reports no newly executed result.
+
+\begin{center}\small\begin{tabularx}{\textwidth}{p{4cm}p{4.7cm}X}\toprule
+Quantity & Value & Basis \\\midrule
+Outer/inner diameter & $0.813/0.79394\ \mathrm m$ & coursework inputs \\
+Steel/LNG density & $8000/455\ \mathrm{kg\,m^{-3}}$ & teaching inputs \\
+Young's modulus & $213.233\ \mathrm{GPa}$ & coursework input \\
+Thermal expansivity & $1.4\times10^{-5}\ \mathrm{K^{-1}}$ & constant teaching value \\
+Cold/installation temperature & $111/293\ \mathrm K$ & cold input / installation assumption \\
+Poisson ratio & $0.30$ & retained assumption \\
+Initial absolute internal/external pressure & $700000/101325\ \mathrm{Pa}$ & operating input / ambient assumption \\
+Initial speed, reference closure & $1.5\ \mathrm{m\,s^{-1}},\ 0.02\ \mathrm s$ & teaching inputs \\
+Acoustic reference speed & $1100\ \mathrm{m\,s^{-1}}$ & supplied bulk speed adopted; no wall compliance \\
+Reservoir-to-valve length & $100\ \mathrm m$ & owner-authorised illustrative network \\
+Leg/top straight length; bend radius & $6/4\ \mathrm m;\ 1.4\ \mathrm m$ & retained geometry \\
+Gravity & $(0,0,-9.81)\ \mathrm{m\,s^{-2}}$ & horizontal XY-loop assumption \\
+Nominal damping targets & $1\%$, varied to $0.5\%,2\%$ & assumptions \\
+\bottomrule\end{tabularx}\end{center}
+
+The supports fix all six terminal degrees of freedom; there are no intermediate guides. Steel and liquid mass are included once through the native PIPE288 section and fluid-density definition. Cubic PIPE288 interpolation, consistent mass and the previously checked pressure convention are retained. Stiffness remains linear and unprestressed: thermal deformation is an equilibrium offset, not an update to geometry or geometric stiffness. These are modelling choices, not experimentally validated LNG behaviour.
+
+\section{Hydraulic calculation and an independent analytical reference}
+Let $x=0$ be a fixed-pressure reservoir and $x=L$ a prescribed-velocity valve. Write $p=p_0+p'$ and $u=U_0+u'$. Neglect friction, convective terms, wall compliance and phase change. The classical linear acoustic equations are\cite{ghidaoui}
+\begin{equation}
+ p'_t+\rho c^2u'_x=0,\qquad u'_t+\rho^{-1}p'_x=0.
+\end{equation}
+Define $w_+=p'+\rho c u'$ and $w_-=p'-\rho c u'$. Substitution gives
+\begin{equation}
+ (w_+)_t+c(w_+)_x=0,\quad (w_-)_t-c(w_-)_x=0,
+ \quad p'=\tfrac12(w_++w_-).
+\end{equation}
+Thus each invariant is transported along its own characteristic. With $\Delta x=L/N$ and $\Delta t_h=\Delta x/c$, transport is a one-cell shift at Courant number one. Initially both invariants vanish. The imposed velocity deficit is
+\begin{equation}
+ d(t)=U_0\min\{1,\max(0,t/T_c)\},\quad u'(L,t)=-d(t).
+\end{equation}
+Consequently the boundary updates are $w_+(0,t)=-w_-(0,t)$ and $w_-(L,t)=w_+(L,t)+2\rho c d(t)$. Spatial linear interpolation samples pressure at the four actual hydraulic stations; the structural tables interpolate in time independently.
+
+An independent reference follows by writing the valve-generated left-going wave as $g$. Reservoir reflection reverses pressure sign. At the valve,
+\begin{equation}
+ g(t)+g(t-2L/c)=\rho c d(t).
+\end{equation}
+Successive substitution, with all pre-closure terms zero, yields the finite-at-any-finite-time series
+\begin{equation}
+ p'(x,t)=\rho c\sum_{k\geq0}(-1)^k\left[
+ d\!\left(t-\frac{(2k+1)L-x}{c}\right)
+ -d\!\left(t-\frac{(2k+1)L+x}{c}\right)\right].
+\end{equation}
+This supplies reservoir cancellation, first arrival $(L-x)/c$, the pre-reflection Joukowsky scale $\Delta p_J=\rho cU_0$ and the repeated-reflection sign as independent checks on the characteristic update. Preparation compares all four sampled histories with this expression and stops if their maximum discrepancy exceeds $0.01\Delta p_J$. Agreement verifies the implementation of this simplified problem; it does not validate its physical assumptions. The ideal quarter-wave fundamental is $c/(4L)$, but a finite closure also excites harmonics and broad-band startup content.
+
+For leg length $\ell$ and upper straight $b$, centre the ideal loop by
+\begin{equation}
+ L_{\rm loop}=2\ell+b+2\pi R,\quad x_0=(L-L_{\rm loop})/2,
+\end{equation}
+and sample $x_j=x_0+s_j$, where
+\begin{equation}
+ (s_1,s_2,s_3,s_4)=\left(\frac{\pi R}{4},\ell+\frac{3\pi R}{4},
+ \ell+b+\frac{5\pi R}{4},2\ell+b+\frac{7\pi R}{4}\right).
+\end{equation}
+The 8 m-leg candidate changes stationing as well as structural flexibility; that combined consequence is explicit. It is not a fixed-load structural-only comparison.
+
+Absolute pressure is always $p_0+p'$, whereas the structural incremental load uses $p'$. The implementation records the minimum absolute pressure over every hydraulic grid node and the first nonpositive sample. It never clips pressure. Nonpositive values disqualify a physical single-phase interpretation; positive values alone do not establish it. LNG composition and a saturation-pressure criterion have not been supplied. Responses after breakdown are therefore a formal linear continuation, not a prediction of a liquid remaining intact. A physically defensible interval requires an appropriate phase threshold and may end earlier than the recorded nonpositive event.
+
+\section{Bend loads and steady-load accounting}
+For a compact bend, pressure forces on a fluid control volume are $p_iA_i\boldsymbol t_{\rm in}-p_oA_i\boldsymbol t_{\rm out}$. Neglecting momentum-flux change and fluid inertia inside the bend and reversing the wall-on-fluid interaction gives the pressure-only fluid-on-pipe resultant. Its incremental approximation is
+\begin{equation}
+ \boldsymbol F'_j(t)=A_i p'(x_j,t)\boldsymbol d_j,
+ \quad A_i=\pi D_i^2/4,\quad
+ \boldsymbol d_j=\boldsymbol t_{{\rm in},j}-\boldsymbol t_{{\rm out},j}.
+\end{equation}
+The four direction vectors in order along the pipe are
+\begin{equation}
+ (1,-1,0),\quad(-1,1,0),\quad(1,1,0),\quad(-1,-1,0).
+\end{equation}
+The force acts at the corresponding mid-arc node. For equal pressure increments, the adopted symmetric geometry gives
+\begin{equation}
+ \sum_j\boldsymbol F'_j=\boldsymbol0,\qquad
+ \sum_j\boldsymbol r_j\times\boldsymbol F'_j=\boldsymbol0.
+\end{equation}
+Preparation checks both using exported coordinates. This rigid-body balance does not prove identical work on every flexible mode, nor remove local bend deformation. A compact approximation additionally requires the pressure variation across a bend to be small, e.g. $(\pi R/2)/(cT_c)\ll1$ for closure-scale variation; short-wavelength components need greater care.
+
+Native steady internal/external pressure and their cap effects remain in the cold and transient models. Only the above incremental nodal forces are added; no incremental surface pressure or extra terminal surge caps are applied. This defines a reduced bend-excitation model. It omits distributed transient pressure strain, transient hoop/radial stress, detailed terminal surge traction, elbow ovalisation, fluid momentum effects and two-way coupling. It must not be presented as a complete fluid--structure model.
+
+For a requested mass-normalised mode $\boldsymbol\phi_r$, signed generalised forcing is
+\begin{equation}
+ Q_r(t)=\sum_j\boldsymbol\phi_r(\boldsymbol r_j)^T\boldsymbol F'_j(t).
+\end{equation}
+Opposite forces can reinforce a mode with opposite-signed displacements; global resultant cancellation alone says nothing about $Q_r$. The first six predominantly in-plane modes are exported for this comparison. Their translational classification and length-weighted MAC are diagnostics, not a reconstruction of the full consistent mass matrix.
+
+\section{Cold equilibrium and full structural time integration}
+With linear stiffness, first solve $K\boldsymbol u_0=\boldsymbol f_0$ for thermal, gravity and steady pressure loads. For $\boldsymbol u=\boldsymbol u_0+\boldsymbol q$,
+\begin{equation}
+ M\ddot{\boldsymbol q}+C\dot{\boldsymbol q}+K\boldsymbol q=\boldsymbol F'(t),
+ \qquad \boldsymbol q(0)=\dot{\boldsymbol q}(0)=\boldsymbol0.
+\end{equation}
+Native full transient integration recovers constrained reactions with dynamic contributions; summing static modal reaction exports would not establish those reactions. Full integration also avoids truncating the response to the six diagnostic modes.
+
+Choose Rayleigh damping $C=aM+bK$. For equal target $\zeta$ at angular frequencies $\omega_a,\omega_b$,
+\begin{equation}
+ \zeta_r=\frac{a}{2\omega_r}+\frac{b\omega_r}{2},\qquad
+ a=\frac{2\zeta\omega_a\omega_b}{\omega_a+\omega_b},\quad
+ b=\frac{2\zeta}{\omega_a+\omega_b}.
+\end{equation}
+Use the first and sixth predominantly in-plane modes for these two targets. The baseline/refined mesh pair keeps identical $a,b$ to isolate mesh effects. The 8 m-leg candidate recalibrates to its own two frequencies at the same target ratio. Every extracted mode's actual damping ratio is recorded because Rayleigh damping is not frequency independent.
+
+Newmark average acceleration uses $\beta_N=1/4$, $\gamma_N=1/2$:
+\begin{align}
+ \boldsymbol q_{n+1}&=\boldsymbol q_n+h\dot{\boldsymbol q}_n+
+ h^2[(1/2-\beta_N)\ddot{\boldsymbol q}_n+\beta_N\ddot{\boldsymbol q}_{n+1}],\\
+ \dot{\boldsymbol q}_{n+1}&=\dot{\boldsymbol q}_n+
+ h[(1-\gamma_N)\ddot{\boldsymbol q}_n+\gamma_N\ddot{\boldsymbol q}_{n+1}].
+\end{align}
+Solving equilibrium at $n+1$ gives effective stiffness $K+\gamma_N C/(\beta_Nh)+M/(\beta_Nh^2)$. Stability is not an accuracy guarantee; the timestep comparison remains required.
+
+The macro uses two identical static substeps with stepped loading and time integration off before switching integration on\cite{ansysTheory}. The artificial startup interval is $10^{-3}$ s; tables and output clocks account for that offset. Explicit Newmark coefficients and unsmoothed acceleration are requested\cite{ansysTintp}. A zero-surge control must remain within $10^{-7}$ m incremental displacement, 1 N incremental anchor-force norm and 100 Pa change in global nominal-stress extrema before the main sequence starts. These are declared numerical screens, not material allowables.
+
+\section{Outputs and acceptance}
+At each stored time recover the largest explicit-centreline-node displacement norms, all anchor reaction components and four bend displacements. Retain native result files for full-field inspection and animation. End section forces supply the nominal longitudinal extrema
+\begin{equation}
+ \sigma_{\pm}=\frac{N}{A_s}\pm\frac{r_o}{I}\sqrt{M_y^2+M_z^2},\quad
+ A_s=\frac{\pi}{4}(D_o^2-D_i^2),\quad
+ I=\frac{\pi}{64}(D_o^4-D_i^4).
+\end{equation}
+Here $N,M_y,M_z$ are native element resultants including the retained cold state; no additional $pA$ is added. The reported extrema span element ends and time. They exclude section ovalisation, local notch stresses and omitted transient pressure components. They are not von Mises stress, fatigue assessment or piping-code compliance. Explicit-node/end sampling must be considered when interpreting extrema between output locations.
+
+Compare, separately, 32 versus 64 chords per bend (straight size halved), 400 versus 800 hydraulic cells, and 0.5 versus 0.25 ms structural steps. Require at most 1\% relative change in materially nonzero response maxima as an initial screen, while inspecting histories and peak times. Near-zero quantities require a documented absolute scale. A pairwise pass is not an observed convergence order or proof of asymptotic convergence. Damping variation is uncertainty sensitivity rather than discretisation convergence.
+
+Thermal-only 6 m and 8 m-leg controls distinguish thermal movement from gravity sag in the combined cold state. Compare both design candidates using surge displacement, total and incremental support force, nominal longitudinal stress and thermal movement. Review the sign and frequency content of $Q_r$, recording spectral window, record length and frequency resolution $1/T$; a nearby eigenfrequency alone does not establish resonance. After these screens, select a candidate explicitly for the longer 5 s record. The longer duration does not cure the phase-validity limitation.
+
+\begin{thebibliography}{9}
+\bibitem{ghidaoui} M. S. Ghidaoui, M. Zhao, D. A. McInnis and D. H. Axworthy, ``A review of water hammer theory and practice'', \emph{Applied Mechanics Reviews} 58 (2005), 49--75. \url{https://doi.org/10.1115/1.1828050}. Used for the classical governing framework and model limitations; the delayed-wave construction above is derived here.
+\bibitem{ansysTheory} Ansys, \emph{Mechanical APDL Theory Reference}, transient analysis and initial conditions, 2024 R2 online documentation. \url{https://ansyshelp.ansys.com/public/Views/Secured/corp/v242/en/ans_thry/thy_anproc2.html}.
+\bibitem{ansysTintp} Ansys, \emph{Mechanical APDL Command Reference}, TINTP, TRNOPT, *TREAD, *VGET, *VOPER, *VSCFUN and PRRSOL, 2024 R2 online documentation. \url{https://ansyshelp.ansys.com/public/Views/Secured/corp/v242/en/ans_cmd/Hlp_C_TINTP.html}. Command semantics are a source reference, not solver-execution evidence. The owner's observed solver is 2024 R1; this new batch still requires native execution review.
+\end{thebibliography}
+\end{document}

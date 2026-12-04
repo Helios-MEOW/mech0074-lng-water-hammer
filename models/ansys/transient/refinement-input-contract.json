@@ -1,0 +1,93 @@
+{
+  "schema_version": 1,
+  "status": "prepared_owner_execution_required",
+  "source_manifest": "results/selected/stage4/transient-03-interrupted/study_manifest.json",
+  "prepared_source_commit": "22ec6d6d9f0adbd4e2433eebea3214669b4b34ce",
+  "case_order": [
+    "M64",
+    "H800",
+    "T250"
+  ],
+  "wrapper": "models/ansys/transient/run_refinements.mac",
+  "wrapper_checks": "existence and fresh output names only; no SHA256 or scientific acceptance",
+  "required_input_sha256": {
+    "b4_dynamic_cold.mac": "e3570fb69717ed303c3d6e72e0e33d0f707e6a598401e3bf9c06fdb4f722d167",
+    "b4_full_transient.mac": "a2a2c9f359b688a4a57fbe332c57153cb78d517aa23f10fac21b6fdffa9af359",
+    "b4_transient_export.mac": "db99548bd8c8e6494fbfa519e0660fb76ef7bfce33b87e192db616a7ae3f2912",
+    "run_M64.mac": "3164ee509e23cbd2b3ed2d2b570d3070092998fc680433b5747b3ac27dcdecdb",
+    "M64T_tables.mac": "fb67e72034c16639a50232071e08662f6cc2d71b24bf6cf24628291636cade92",
+    "M64T_B1X.csv": "0d294023ea3ed5b0a26f06da77b9b0b34553d9cd08131d6a47c157887465baac",
+    "M64T_B1Y.csv": "1dab53fb4fadbd4e4e55066f137b1961c9c283fc2b718bc359113b1251ec9079",
+    "M64T_B2X.csv": "14b6f8db57dd5f81d009acad54ee0cea83f195b7f0ebf14eabde9edeb4c53161",
+    "M64T_B2Y.csv": "273c6f7f860a7f2d9c4ba399e68e3ff0baa478198707a6e53f60b1bf4074b8ac",
+    "M64T_B3X.csv": "eb79bf8e025e636a259c11bb00c92a03249eccd7b8c4dc15ed9adcb6968aa64d",
+    "M64T_B3Y.csv": "eb79bf8e025e636a259c11bb00c92a03249eccd7b8c4dc15ed9adcb6968aa64d",
+    "M64T_B4X.csv": "de33e740b02e82fb0dadcc4652718e3a5e72c55ad6a56534ed274d6be18b6d87",
+    "M64T_B4Y.csv": "de33e740b02e82fb0dadcc4652718e3a5e72c55ad6a56534ed274d6be18b6d87",
+    "run_H800.mac": "528f2086207ac22469c860674467e3859d9a4480aef0c1d4fc638be2cbade9ac",
+    "H800T_tables.mac": "e80cba0612005d25f072f1a379794edfef0c60e642b9f9df175680fe71946f98",
+    "H800T_B1X.csv": "487a6e422e06546c0ec91edb27afee6386089688a932fb54afb622aabf181787",
+    "H800T_B1Y.csv": "bc28a58af0b29b5d7fa53cfddc95dc5e54fe51ec66f342caee48a8de497e2071",
+    "H800T_B2X.csv": "19f9722c0e487b4ec187c6975d259de5fd13c30d5eef286c6a3b6144b1d8d37f",
+    "H800T_B2Y.csv": "cf1860ccb52dce9d4e78f25bac98c9cae048a6358c329fa7d1d5c74330a9b00e",
+    "H800T_B3X.csv": "6841324677d7c9968d350826626edee45fb77eff6528171edb8d6761481585d7",
+    "H800T_B3Y.csv": "6841324677d7c9968d350826626edee45fb77eff6528171edb8d6761481585d7",
+    "H800T_B4X.csv": "60cd1b6cb44e6881a2d51799ba5737ae0818cbdcd9acd876cb0420d0d7eb3b42",
+    "H800T_B4Y.csv": "60cd1b6cb44e6881a2d51799ba5737ae0818cbdcd9acd876cb0420d0d7eb3b42",
+    "run_T250.mac": "a49dc570296b6e40be2f2853e2c7712fda02b028574848ff657b8d2ff44fe304",
+    "T250T_tables.mac": "a8d4993bd7725a7c8748ebc97d381522f35a91a7411063d923c9d944b98c0ce8",
+    "T250T_B1X.csv": "0d294023ea3ed5b0a26f06da77b9b0b34553d9cd08131d6a47c157887465baac",
+    "T250T_B1Y.csv": "1dab53fb4fadbd4e4e55066f137b1961c9c283fc2b718bc359113b1251ec9079",
+    "T250T_B2X.csv": "14b6f8db57dd5f81d009acad54ee0cea83f195b7f0ebf14eabde9edeb4c53161",
+    "T250T_B2Y.csv": "273c6f7f860a7f2d9c4ba399e68e3ff0baa478198707a6e53f60b1bf4074b8ac",
+    "T250T_B3X.csv": "eb79bf8e025e636a259c11bb00c92a03249eccd7b8c4dc15ed9adcb6968aa64d",
+    "T250T_B3Y.csv": "eb79bf8e025e636a259c11bb00c92a03249eccd7b8c4dc15ed9adcb6968aa64d",
+    "T250T_B4X.csv": "de33e740b02e82fb0dadcc4652718e3a5e72c55ad6a56534ed274d6be18b6d87",
+    "T250T_B4Y.csv": "de33e740b02e82fb0dadcc4652718e3a5e72c55ad6a56534ed274d6be18b6d87"
+  },
+  "audit_copies": [
+    "study_manifest.json",
+    "modal_preflight.json",
+    "M64T_Pressure.csv",
+    "M64T_ModalForcing.csv",
+    "H800T_Pressure.csv",
+    "H800T_ModalForcing.csv",
+    "T250T_Pressure.csv",
+    "T250T_ModalForcing.csv"
+  ],
+  "cases": [
+    {
+      "case_id": "M64",
+      "model": "D64",
+      "hydraulic_cells": 400,
+      "structural_dt_s": 0.0005,
+      "transient_steps": 2000,
+      "duration_s": 1,
+      "Rayleigh_alpha_per_s": 0.8477301923279035,
+      "Rayleigh_beta_s": 0.00003700695725556393
+    },
+    {
+      "case_id": "H800",
+      "model": "D32",
+      "hydraulic_cells": 800,
+      "structural_dt_s": 0.0005,
+      "transient_steps": 2000,
+      "duration_s": 1,
+      "Rayleigh_alpha_per_s": 0.8477301923279035,
+      "Rayleigh_beta_s": 0.00003700695725556393
+    },
+    {
+      "case_id": "T250",
+      "model": "D32",
+      "hydraulic_cells": 400,
+      "structural_dt_s": 0.00025,
+      "transient_steps": 4000,
+      "duration_s": 1,
+      "Rayleigh_alpha_per_s": 0.8477301923279035,
+      "Rayleigh_beta_s": 0.00003700695725556393
+    }
+  ],
+  "comparison_reference": "B32",
+  "response_tolerance_relative": 0.01,
+  "execution_performed_by_assistant": false
+}

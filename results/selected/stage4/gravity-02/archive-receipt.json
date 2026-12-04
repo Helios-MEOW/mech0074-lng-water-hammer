@@ -1,0 +1,118 @@
+{
+  "archive": "OneDrive_1_27-11-2026(3).zip",
+  "archive_sha256": "b51b5b1da6cab2293fc5372a6f131c2bb5ef12f582be252f523cfc011383986a",
+  "files": [
+    {
+      "path": "results/selected/stage4/gravity-01/G32_solver.out",
+      "archive_member": "G32_solver.out",
+      "bytes": 28133,
+      "sha256": "dd82583fed78fa6e1c1545b249d004e4942a5bd234337d108bb00a05d88bf10f",
+      "data_rows": null
+    },
+    {
+      "path": "results/selected/stage4/gravity-02/G64_1.err",
+      "archive_member": "G64_1.err",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "data_rows": null
+    },
+    {
+      "path": "results/selected/stage4/gravity-02/G64_2.err",
+      "archive_member": "G64_2.err",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "data_rows": null
+    },
+    {
+      "path": "results/selected/stage4/gravity-02/G64_3.err",
+      "archive_member": "G64_3.err",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "data_rows": null
+    },
+    {
+      "path": "results/selected/stage4/gravity-01/G32_3.err",
+      "archive_member": "G32_3.err",
+      "bytes": 80,
+      "sha256": "7dd9b45c552df33b0d741602a1a13dff0824de07512bb5b33a4654eda6436d07",
+      "data_rows": null
+    },
+    {
+      "path": "results/selected/stage4/gravity-01/G32_2.err",
+      "archive_member": "G32_2.err",
+      "bytes": 80,
+      "sha256": "7dd9b45c552df33b0d741602a1a13dff0824de07512bb5b33a4654eda6436d07",
+      "data_rows": null
+    },
+    {
+      "path": "results/selected/stage4/gravity-01/G32_1.err",
+      "archive_member": "G32_1.err",
+      "bytes": 80,
+      "sha256": "7dd9b45c552df33b0d741602a1a13dff0824de07512bb5b33a4654eda6436d07",
+      "data_rows": null
+    },
+    {
+      "path": "results/selected/stage4/gravity-02/G64_AnchorReactions.csv",
+      "archive_member": "grav02/G64_AnchorReactions.csv",
+      "bytes": 287,
+      "sha256": "22ec05aaa9cc7c7fc3783f3b03471d7edd3483c4944511f1d0e59c7df1485c66",
+      "data_rows": 2
+    },
+    {
+      "path": "results/selected/stage4/gravity-02/G64_BeamEndResults.csv",
+      "archive_member": "grav02/G64_BeamEndResults.csv",
+      "bytes": 94524,
+      "sha256": "2783d9526ac0cdad87d264ea2e441a96c017c2096d3428afe9bf475cb6d86bd7",
+      "data_rows": 768
+    },
+    {
+      "path": "results/selected/stage4/gravity-02/G64_BeamShearTorsion.csv",
+      "archive_member": "grav02/G64_BeamShearTorsion.csv",
+      "bytes": 65320,
+      "sha256": "5a0d9470aaeae8da6f02f8ae48a413d050f26a488c206dbc50ce72fa77021ebb",
+      "data_rows": 768
+    },
+    {
+      "path": "results/selected/stage4/gravity-02/G64_ElementMass.csv",
+      "archive_member": "grav02/G64_ElementMass.csv",
+      "bytes": 47285,
+      "sha256": "e5b0906d08c3e7447f90e2e34edf56d3fcba001c40ff5fd7cff4d8c1f638f279",
+      "data_rows": 384
+    },
+    {
+      "path": "results/selected/stage4/gravity-02/G64_GravityBalance.csv",
+      "archive_member": "grav02/G64_GravityBalance.csv",
+      "bytes": 1668,
+      "sha256": "c7768165cb3d856c3e6b4101ef76f9ad482ddbf90b7e6f9650fd4c3a746edbf6",
+      "data_rows": 38
+    },
+    {
+      "path": "results/selected/stage4/gravity-02/G64_Metadata.csv",
+      "archive_member": "grav02/G64_Metadata.csv",
+      "bytes": 1012,
+      "sha256": "79884b376b9c3ca2270b4274b2620b231ac7e4d3b1c2eef690d5507a6dea18ad",
+      "data_rows": 29
+    },
+    {
+      "path": "results/selected/stage4/gravity-02/G64_NodalRotations.csv",
+      "archive_member": "grav02/G64_NodalRotations.csv",
+      "bytes": 25828,
+      "sha256": "ebde2b60075ff8eaed0441ba43fed3e75fd7420ffed3d090bb672d70ab55935f",
+      "data_rows": 385
+    },
+    {
+      "path": "results/selected/stage4/gravity-02/G64_NodeDisplacements.csv",
+      "archive_member": "grav02/G64_NodeDisplacements.csv",
+      "bytes": 47773,
+      "sha256": "f5ba81cc2f9f4a8f47b52261aad3de72195967bd5d291a5994f64638dbfb405b",
+      "data_rows": 385
+    },
+    {
+      "path": "results/selected/stage4/gravity-02/G64_solver.out",
+      "archive_member": "grav02/G64_solver.out",
+      "bytes": 28059,
+      "sha256": "fdb6cd81f13dcd5eed1ba49d239ba85e6cdb1ca3961e3c46c70cf5b942cd6fab",
+      "data_rows": null
+    }
+  ]
+}

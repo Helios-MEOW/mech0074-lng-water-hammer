@@ -1,0 +1,53 @@
+! Owner-run only: copy this driver, b4_loop_case.mac and cases.json together.
+! Use a fresh EMPTY working directory and a disposable MAPDL session.
+! /CLEAR discards the active database. Existing completed runs stay separate.
+! Four independent models, each with its own jobname/log/result files.
+! The final marker means sequence finished, not analytical checks passed.
+FINISH
+
+! PT32: matched PIPE288 thermal-only loop.
+/CLEAR,NOSTART
+CASEID = 'PT32'
+CASENUM = 1
+TCOLD = 111
+GRAV = 0
+PTARG = 0
+POUT = 0
+CUTMODE = 0
+/INPUT,b4_loop_case,mac
+
+! PG32: matched PIPE288 gravity-only loop with native LNG mass.
+/CLEAR,NOSTART
+CASEID = 'PG32'
+CASENUM = 2
+TCOLD = 293
+GRAV = 9.81
+PTARG = 0
+POUT = 0
+CUTMODE = 0
+/INPUT,b4_loop_case,mac
+
+! PP32: uniform gauge-pressure increment, native caps on every chord.
+/CLEAR,NOSTART
+CASEID = 'PP32'
+CASENUM = 3
+TCOLD = 293
+GRAV = 0
+PTARG = 598675
+POUT = 0
+CUTMODE = 0
+/INPUT,b4_loop_case,mac
+
+! PX32: same pressure field; cancel only the two terminal cap resultants.
+! Does not establish the physical continuation/traction at actual anchors.
+/CLEAR,NOSTART
+CASEID = 'PX32'
+CASENUM = 4
+TCOLD = 293
+GRAV = 0
+PTARG = 598675
+POUT = 0
+CUTMODE = 1
+/INPUT,b4_loop_case,mac
+
+/COM,B4_LOOP_PRESSURE_SEQUENCE_FINISHED_REVIEW_LOGS

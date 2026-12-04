@@ -1,0 +1,217 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm]{geometry}
+\usepackage{amsmath,amssymb,booktabs}
+\usepackage[hidelinks]{hyperref}
+\title{Stage 4: Review of the first full-loop pressure exports}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+
+\section{Evidence and scope}
+The supplied archive \texttt{PX32\_LoadBalance.zip} contains ten CSV files for
+each of PT32, PG32, PP32 and PX32. All 40 files are retained unchanged in
+\texttt{results/selected/stage4/loop-pressure-01}, with byte hashes and row
+counts in the accompanying receipt. This review distinguishes observations
+read directly from the exports, the subsequently supplied owner numerical
+report, and a separate review of the four supplied solver transcripts.
+
+The candidate input source is commit
+\texttt{988034e5dcc3c6e8c0c4816e151a66725b29d6d0}.
+The original CSV archive contains no solver transcripts. The owner subsequently
+supplied all four transcripts and the unchanged checker report dated
+27 November 2026 at 21:05 UTC. The report's original
+\texttt{numerical\_screens\_pass\_solver\_logs\_pending} status is retained:
+the later log review is recorded separately in
+\texttt{solver-review-receipt.json}. All 48 reported input hashes and five
+reviewer-source hashes match the retained files at commit
+\texttt{5bff8e6da97b388470655e2a1c6415697d6bdb96}.
+Executed input snapshots and native result identity remain unconfirmed.
+
+\section{Reported configuration and global balance}
+All cases report 193 explicit nodes, 192 cubic PIPE288 elements, 32 chords per
+quarter bend, 32 circumferential cells and 5 wall cells. Both terminal anchors
+are fixed. Reported pressures, temperatures and terminal-cancellation flags
+match the four-case definitions. PG32 reports the intended input correction
+$-4463.55\,\mathrm{Pa}$ for the numerical wetting head; its target pressure
+increment remains zero. The other three cases have zero gravity.
+
+All metadata files report one result set, load step 1, substep 1, coordinate 1
+and a verified-set flag of one. Each reports raw \texttt{CNVG}=0, as in the
+previous successful owner static runs. That scalar is retained without using
+it as an unconditional success or failure criterion.
+
+\begin{center}
+\begin{tabular}{lrrrr}
+\toprule
+Case & $\|\mathbf r_F\|$ (N) & Force limit (N) &
+ $\|\mathbf r_M\|$ (N m) & Moment limit (N m)\\
+\midrule
+PT32 & $0.00182512$ & $1.00000$ & $0.0149415$ & $1.00000$\\
+PG32 & $0.144915$ & $1.10160$ & $1.01710$ & $1.97539$\\
+PP32 & $0.0000189298$ & $1.59277$ & $0.000149475$ & $6.69059$\\
+PX32 & $0.0000189298$ & $1.59277$ & $0.000149475$ & $6.69059$\\
+\bottomrule
+\end{tabular}
+\end{center}
+These are exported residuals and limits; all eight exported balance flags
+report a pass. The owner checker also passes the independent reconstruction
+from coordinates, reactions, mass and terminal-force definitions. For PG32,
+the reconstructed moment residual is $1.01713024\,\mathrm{N\,m}$ against
+$1.97538833\,\mathrm{N\,m}$; the checker reconstructs from the retained, rounded CSV entries rather than
+copying the exported residual. The small difference is retained.
+The PG32 residual is small relative to the approximately
+$101603\,\mathrm N$ weight, but is not zero. No unique numerical cause is
+assigned from the CSVs alone.
+
+\section{Thermal and gravity reproduction: inspected quantities}
+At the upper midpoint, node 97, the observed signed displacements are
+\begin{center}
+\begin{tabular}{llrr}
+\toprule
+Candidate & Component & Prior beam model (mm) & Pipe model (mm)\\
+\midrule
+PT32 versus C32 & $U_Y$ & $-25.20172570$ & $-25.20172374$\\
+PG32 versus G32 & $U_Z$ & $-20.07396908$ & $-20.07179484$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The gravity sag changes by approximately $0.011\%$, well within the declared
+$1\%$ screen for this quantity. Thermal midpoint motion is essentially
+unchanged at the displayed scale.
+
+The left-anchor thermal $F_X$ changes from $-41613.62850$ to
+$-41619.05923\,\mathrm N$, and $M_Z$ from $212637.4843$ to
+$212665.2418\,\mathrm{N\,m}$. Both changes are approximately $0.013\%$.
+The left-anchor gravity moments change from
+$(259580.0563,-70225.77624)$ to
+$(259585.9546,-70227.37194)\,\mathrm{N\,m}$ for $(M_X,M_Y)$.
+The owner checker passes all eleven declared thermal/gravity response
+quantities, including the remaining sampled extrema. This establishes the
+declared static formulation comparison, not pressure mesh convergence.
+
+\section{Pressure--thermal relation}
+The original derivation predicts, under the deliberately fixed stiffness,
+\begin{equation}
+ \mathbf u_{\rm PP}=\kappa\mathbf u_{\rm PT},\qquad
+ \mathbf R_{\rm PP}=\kappa\mathbf R_{\rm PT},\qquad
+ N_{w,\rm PP}=\kappa N_{\rm PT}+T,
+\end{equation}
+where $T=p_gA_i$ and
+\begin{equation}
+ \kappa=\frac{(1-2\nu)p_gA_i}{EA_s\alpha(111-293)}.
+\end{equation}
+The input-derived values exported in PP32 are
+$T=296385.10228625\,\mathrm N$ and
+$\kappa=-0.0090708937866147$. These are analytical predictions calculated
+from the inputs, not fitted response factors.
+
+The PP32 upper-midpoint $U_Y$ is $+0.2286021594\,\mathrm{mm}$, consistent
+with the signed scaling of PT32's $-25.20172374\,\mathrm{mm}$. The
+left-anchor $F_X$ is $+377.5220336\,\mathrm N$ and $M_Z$ is
+$-1929.063822\,\mathrm{N\,m}$, also consistent in the inspected comparison.
+At the first element's $I$ end, PT32 wall force is
+$41606.52734\,\mathrm N$ and PP32 wall force is
+$296007.6875\,\mathrm N$. The additive cap thrust is essential to this
+comparison; simple multiplication by $\kappa$ would give the wrong wall force.
+The owner checker passes complete componentwise evaluation of the exported
+corresponding nodes and element ends. Its largest pressure--thermal
+error-to-tolerance ratio is $5.18179\times10^{-5}$, in the wall-force/bending
+group. Equivalent stress is not scaled using this relation.
+
+\section{Terminal-force identity}
+All five PP32/PX32 file pairs containing displacements, rotations, wall axial
+force/bending, shear/torsion and section-stress extrema are byte-for-byte
+identical. Their recorded SHA-256 hashes agree pairwise. This establishes
+identity of every exported entry in those files, not merely agreement at one
+selected node. It does not establish identity of unexported internal fields.
+
+The terminal corrections in PX32 are
+\begin{align}
+ \Delta\mathbf f_s&=(+296295.8366,+7273.654526,0)\,\mathrm N,\\
+ \Delta\mathbf f_e&=(-296295.8366,+7273.654526,0)\,\mathrm N.
+\end{align}
+The resulting anchor reactions are
+\begin{center}
+\begin{tabular}{lrrr}
+\toprule
+Case/anchor & $F_X$ (N) & $F_Y$ (N) & $M_Z$ (N m)\\
+\midrule
+PP32 start & $+377.5220336$ & $+0.00000267038$ & $-1929.063822$\\
+PX32 start & $-295918.3146$ & $-7273.654523$ & $-1929.063822$\\
+PP32 end & $-377.5220373$ & $-0.0000212317$ & $+1929.063877$\\
+PX32 end & $+295918.3146$ & $-7273.654547$ & $+1929.063877$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The inspected differences satisfy
+$\mathbf R_{\rm PX}-\mathbf R_{\rm PP}=-\Delta\mathbf f$ to the
+displayed precision and declared tolerance. The anchor couples remain
+unchanged, as do the out-of-plane force components.
+
+The additional net force is $+14547.309052\,\mathrm N$ along $Y$ and
+its moment about the original origin is
+$+69827.08344954\,\mathrm{N\,m}$ about $Z$. The reaction sums balance
+these quantities. They follow from the actual first/last chord directions,
+whose $Y$ components are $\pm0.024541228522913$. They are the discrete
+terminal-direction effect described before execution, not a newly inferred
+physical pressure resultant for the smooth loop. These alternative anchor
+forces therefore do not by themselves determine the real support design.
+
+\section{Owner numerical report and solver transcripts}
+The report passes 122 check groups with 2434 samples in each of PT32, PP32
+and PX32, and 126 groups with 3019 samples in PG32. All 29 comparison groups
+pass, covering 11390 samples. No failed samples or numerical errors are
+reported. These counts describe the supplied report; the checker was not
+re-executed by the assistant.
+
+All four transcripts show a completed static load step 1/substep 1, successful
+result-set retrieval, database saving and the exact case-export completion
+marker. Each reports 192 elements, 577 total nodes including internal cubic
+nodes, 3450 equations and approximately $10357\,\mathrm{kg}$ total mass.
+The initial thin-pipe default note is followed by selection of thick-pipe
+\texttt{KEYOPT(4)=2}. Small deformation, no prestress and removal of pressure
+load stiffness match the diagnostic specification.
+
+No error, fatal or invalid-result markers were found in the supplied
+transcripts. PG32 contains no warning marker. PT32, PP32 and PX32 each contain
+four warnings about interior fluid/free-surface input with no vertical
+acceleration. These warnings are retained, not suppressed.
+
+The vendor documentation associates the face-3 free-surface input with
+positive vertical frame acceleration and uses it for internal-fluid mass and
+pressure effects\footnote{Ansys 2024 R2, PIPE288, Pressure Input:
+\url{https://ansyshelp.ansys.com/public/Views/Secured/corp/v242/en/ans_elem/Hlp_E_PIPE288.html}.
+This is an implementation reference; the present transcripts contain no
+release banner and do not independently establish the run's version.}.
+Here zero gravity is intentional in the three isolated controls. For their
+linear static equilibrium, inertia is absent and the fluid gravity load and
+hydrostatic head vanish. The completed solves and passing thermal/pressure
+identities support accepting those static response screens despite the
+warning. This is a scoped engineering disposition, not vendor confirmation
+of general zero-gravity fluid behaviour or validation of the dynamic mass
+model. The gravity case uses positive frame acceleration, has no such warning,
+and passes the mass/load and response comparisons.
+
+The supplied per-case transcripts have no startup release banner. Their version
+remains unknown. The checker has been adjusted to report this as missing
+provenance rather than a failed solve, while still rejecting error or
+invalid-result markers. Two regression cases were added for this distinction
+and warning retention; all ten test outcomes remain unreceived. The modified
+source was syntax-parsed only. The original owner report is unchanged.
+
+\section{Disposition}
+Accept the declared full-loop linear static response screens for continued
+baseline preparation. This includes the thermal/gravity reproduction,
+pressure--thermal identity, terminal-force identity and global balance.
+Execution-time source identity and complete supporting-file coverage remain
+open. Per the owner's instruction, secondary evidence will be supplied in
+ZIP archives at the end; missing secondary files do not trigger a repeat
+solve or checker run. No numerical checker, test, solver or document build
+was executed by the assistant in preparing this review.
+
+The conclusions remain limited to the linear static chord model. The actual
+network pressure, physical terminal traction, combined operating state,
+pressure mesh sensitivity, bend ovalisation, prestress and transient response
+are not established by these results.
+\end{document}

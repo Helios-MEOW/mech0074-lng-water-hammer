@@ -1,0 +1,100 @@
+{
+  "status": "G32 exports and supplied logs reviewed; owner-local report passes all G32 checks and paired G32/G64 response screens",
+  "received_date": "2026-11-27",
+  "archive_name": "OneDrive_1_27-11-2026(2)(1).zip",
+  "archive_sha256": "85cd91b4e1a9bd9480d2eb63af1d4a3fa47b69879b1f14e9fae8bec98f1571f6",
+  "source_path": "models/ansys/stage4_gravity.mac",
+  "source_commit_available": "308a6f906290eed16337ecc87038c819beb66f90",
+  "expected_macro_sha256": "e456e2b92f6b06dbc0ad99a1f61542a83ee0a799b37a279b90a06ea79e5022d9",
+  "source_association": "prepared macro supplied in conversation; exported settings match; no independent execution-time input comparison",
+  "executed_source_commit_recorded": null,
+  "executed_input_snapshot_received": false,
+  "raw_solver_logs_received": true,
+  "native_files_received": false,
+  "actual_solver_release_confirmed_from_current_logs": "ANSYS 2024 R1",
+  "reported_result_set_identity_verified": true,
+  "reported_force_balance_screen": true,
+  "reported_moment_balance_screen": true,
+  "reported_values": {
+    "predicted_mass_FE_kg": 10356.859023504,
+    "weight_magnitude_N": 101600.78702057,
+    "reaction_sum_FZ_N": 101600.78714382,
+    "force_residual_norm_N": 0.00012324478302619,
+    "force_tolerance_N": 0.10260078702057,
+    "moment_residual_norm_Nm": 0.0020409831348467,
+    "moment_tolerance_Nm": 0.97636755539751,
+    "top_node_UZ_m": -0.020073969076204,
+    "first_element_I_end_torque_Nm": -257778.4531,
+    "last_element_J_end_torque_Nm": 257778.4531
+  },
+  "whole_field_checker_independently_executed": true,
+  "gravity_mesh_comparison_completed": true,
+  "assistant_solver_or_numerical_checker_execution": false,
+  "review_path": "docs/part-b/stage-4/gravity-result-review.tex",
+  "files": [
+    {
+      "name": "G32_AnchorReactions.csv",
+      "bytes": 287,
+      "sha256": "06559c709c892cb95514adefcd6659e2ad75c093fb76338f3fcfa90877d3968f",
+      "data_rows": 2
+    },
+    {
+      "name": "G32_BeamEndResults.csv",
+      "bytes": 47292,
+      "sha256": "f69bbbf0740b4c86577e8c0657d77cdbbdd5a8d5098ecea05e96512f925c2c72",
+      "data_rows": 384
+    },
+    {
+      "name": "G32_BeamShearTorsion.csv",
+      "bytes": 32680,
+      "sha256": "62fdb281459f4dd36f7eb94645a84e523615e12695e80e4730a7e9f42e239d19",
+      "data_rows": 384
+    },
+    {
+      "name": "G32_ElementMass.csv",
+      "bytes": 23669,
+      "sha256": "b7fc13d61d9e06240abe486afbcbe8b41029178da0af6617428ad0c21248dbc8",
+      "data_rows": 192
+    },
+    {
+      "name": "G32_GravityBalance.csv",
+      "bytes": 1668,
+      "sha256": "591bb9593a8898eaa75fc956abb9fa74df17a0e5dbe9fff7e3a1b87c8f9a0c22",
+      "data_rows": 38
+    },
+    {
+      "name": "G32_Metadata.csv",
+      "bytes": 1012,
+      "sha256": "f7965588b2feba06ac1a2c5efceb93fdba19a39af7ebc6e6dd820da657a9907a",
+      "data_rows": 29
+    },
+    {
+      "name": "G32_NodalRotations.csv",
+      "bytes": 12964,
+      "sha256": "23a0eb0f63d7bc0e859011cb5e7fb8e4bec1781cce220998ab6831847fc626d5",
+      "data_rows": 193
+    },
+    {
+      "name": "G32_NodeDisplacements.csv",
+      "bytes": 23965,
+      "sha256": "11e5ae3c3d815d8322a29dd9871d544d61e4613371b018fbc274c88fc90a774f",
+      "data_rows": 193
+    }
+  ],
+  "supplied_logs_reviewed": true,
+  "error_or_warning_markers_found": false,
+  "processor_zero_error_file_received": false,
+  "supplementary_archive": {
+    "name": "OneDrive_1_27-11-2026(3).zip",
+    "sha256": "b51b5b1da6cab2293fc5372a6f131c2bb5ef12f582be252f523cfc011383986a",
+    "file_receipt": "results/selected/stage4/gravity-02/archive-receipt.json"
+  },
+  "solver_step_and_exports_completed": true,
+  "process_exit_independently_observed": false,
+  "whole_field_checker_actor": "owner",
+  "owner_checker_report_path": "results/selected/stage4/gravity-02/gravity_report_20261127T185335557896.json",
+  "owner_checker_report_sha256": "6a6ff9f68212205b6998a7e4a322d382c44f6515b3c61fb6d2cbf11cb58b26f5",
+  "input_hashes_match_retained_files": true,
+  "gravity_response_mesh_screen_accepted": true,
+  "scope": "declared static gravity quantities only; no continuum-error bound or dynamic mesh acceptance"
+}

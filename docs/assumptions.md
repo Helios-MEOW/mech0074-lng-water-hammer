@@ -4,7 +4,7 @@ No unresolved item below is an approved numerical assumption.
 
 | ID | Item | Status / required resolution |
 | --- | --- | --- |
-| A01 | Thermal expansivity | Exponent corrupted in supplied extract; recover original or justify integrated thermal strain from an identified source. |
+| A01 | Thermal expansivity | Resolved from the typeset v5 coursework brief, p. 4 (checked 2026-11-13 for B3/B4). The supplied constant 1.4 × 10⁻⁵ K⁻¹ gives a free strain of −0.002548 from 293 to 111 K. |
 | A02 | Loop geometry | Obtain straight lengths and layout; bend radius alone is insufficient. |
 | A03 | Network stationing | Define reservoir, valve and bend centreline stations separately from the 100 m benchmark. |
 | A04 | Supports | Define locations, restrained translations/rotations and sliding freedoms. |

@@ -1,0 +1,1714 @@
+
+ PRINTOUT RESUMED BY /GOP
+
+ TITLE= 
+ Stage 4 straight-pipe pressure controls                                       
+
+
+ PARAMETER PI =     3.141592654    
+
+ PARAMETER DOUT =    0.8130000000    
+
+ PARAMETER DIN =    0.7939400000    
+
+ PARAMETER WALLT =    0.9530000000E-02
+
+ PARAMETER RA =    0.3969700000    
+
+ PARAMETER RB =    0.4065000000    
+
+ PARAMETER AST =    0.2405539203E-01
+
+ PARAMETER AIN =    0.4950684466    
+
+ PARAMETER AOUT =    0.5191238387    
+
+ PARAMETER EXX =    0.2132330000E+12
+
+ PARAMETER NUXY =    0.3000000000    
+
+ PARAMETER PLEN =     6.000000000    
+
+ PARAMETER NEL =     12.00000000    
+
+ PARAMETER NCIRC =     32.00000000    
+
+ PARAMETER NTHICK =     5.000000000    
+
+ PARAMETER PG =     598675.0000    
+
+ PARAMETER PA =     101325.0000    
+
+ SET PARAMETER DIMENSIONS ON  PIN TYPE=ARRA  DIMENSIONS=     4     1     1
+
+ SET PARAMETER DIMENSIONS ON  POUT TYPE=ARRA  DIMENSIONS=     4     1     1
+
+ SET PARAMETER DIMENSIONS ON  CAPON TYPE=ARRA  DIMENSIONS=     4     1     1
+
+ SET PARAMETER DIMENSIONS ON  FIXEND TYPE=ARRA  DIMENSIONS=     4     1     1
+
+ SET PARAMETER DIMENSIONS ON  EDATA TYPE=ARRA  DIMENSIONS=     2     9     1
+
+ SET PARAMETER DIMENSIONS ON  TARGET TYPE=ARRA  DIMENSIONS=    12     1     1
+
+ PARAMETER PIN(1) =     598675.0000    
+
+ PARAMETER PIN(2) =     598675.0000    
+
+ PARAMETER PIN(3) =     598675.0000    
+
+ PARAMETER PIN(4) =     101325.0000    
+
+ PARAMETER POUT(4) =     101325.0000    
+
+ PARAMETER CAPON(1) =     1.000000000    
+
+ PARAMETER CAPON(2) =     1.000000000    
+
+ PARAMETER CAPON(4) =     1.000000000    
+
+ PARAMETER FIXEND(2) =     1.000000000    
+
+ *** MAPDL - ENGINEERING ANALYSIS SYSTEM  RELEASE 2024 R1          24.1     ***
+ Ansys Mechanical Enterprise Academic Research     
+ 00243192  VERSION=WINDOWS x64   19:28:57  NOV 27, 2026 CP=      6.703
+
+ Stage 4 straight-pipe pressure controls                                       
+
+
+
+          ***** MAPDL ANALYSIS DEFINITION (PREP7) *****
+
+ ENTER  /SHOW,DEVICE-NAME  TO ENABLE GRAPHIC DISPLAY
+ ENTER  FINISH             TO LEAVE PREP7
+ PRINTOUT KEY SET TO /GOPR (USE /NOPR TO SUPPRESS)
+
+ MATERIAL          1     EX   =  0.2132330E+12  
+
+ MATERIAL          1     PRXY =  0.3000000      
+
+ *DO LOOP ON PARAMETER= ITYPE FROM  1.0000     TO  2.0000     BY  1.0000    
+
+ *** NOTE ***                            CP =       6.703   TIME= 19:28:57
+ For element type 1 (PIPE288), KEYOPT(4) has been set equal to 1 (thin   
+ pipe theory).  You can reset it to 2 (thick pipe theory) by issuing     
+ the KEYOPT,1,4,2 command.                                               
+
+ ELEMENT TYPE          1 IS PIPE288      3-D 2-NODE PIPE             
+  KEYOPT( 1- 6)=        0      0      0        1      0      0
+  KEYOPT( 7-12)=        0      0      0        0      0      0
+  KEYOPT(13-18)=        0      0      0        0      0      0
+
+ CURRENT NODAL DOF SET IS  UX    UY    UZ    ROTX  ROTY  ROTZ
+  THREE-DIMENSIONAL MODEL
+
+ ELEMENT TYPE       1 IS PIPE288      3-D 2-NODE PIPE             
+  KEYOPT( 1- 6)=        0      0      3        1      0      0
+  KEYOPT( 7-12)=        0      0      0        0      0      0
+  KEYOPT(13-18)=        0      0      0        0      0      0
+
+ CURRENT NODAL DOF SET IS  UX    UY    UZ    ROTX  ROTY  ROTZ
+  THREE-DIMENSIONAL MODEL
+
+ ELEMENT TYPE       1 IS PIPE288      3-D 2-NODE PIPE             
+  KEYOPT( 1- 6)=        0      0      3        2      0      0
+  KEYOPT( 7-12)=        0      0      0        0      0      0
+  KEYOPT(13-18)=        0      0      0        0      0      0
+
+ CURRENT NODAL DOF SET IS  UX    UY    UZ    ROTX  ROTY  ROTZ
+  THREE-DIMENSIONAL MODEL
+
+ ELEMENT TYPE       1 IS PIPE288      3-D 2-NODE PIPE             
+  KEYOPT( 1- 6)=        0      0      3        2      0      0
+  KEYOPT( 7-12)=        0      0      0        0      0      0
+  KEYOPT(13-18)=        0      0      0        0      0      0
+
+ CURRENT NODAL DOF SET IS  UX    UY    UZ    ROTX  ROTY  ROTZ
+  THREE-DIMENSIONAL MODEL
+
+ PARAMETER KCAP =     0.000000000    
+
+ ELEMENT TYPE       1 IS PIPE288      3-D 2-NODE PIPE             
+  KEYOPT( 1- 6)=        0      0      3        2      0      0
+  KEYOPT( 7-12)=        0      0      0        0      0      0
+  KEYOPT(13-18)=        0      0      0        0      0      0
+
+ CURRENT NODAL DOF SET IS  UX    UY    UZ    ROTX  ROTY  ROTZ
+  THREE-DIMENSIONAL MODEL
+
+ ELEMENT TYPE       1 IS PIPE288      3-D 2-NODE PIPE             
+  KEYOPT( 1- 6)=        0      0      3        2      0      0
+  KEYOPT( 7-12)=        1      0      0        0      0      0
+  KEYOPT(13-18)=        0      0      0        0      0      0
+
+ CURRENT NODAL DOF SET IS  UX    UY    UZ    ROTX  ROTY  ROTZ
+  THREE-DIMENSIONAL MODEL
+
+ ELEMENT TYPE       1 IS PIPE288      3-D 2-NODE PIPE             
+  KEYOPT( 1- 6)=        0      0      3        2      0      0
+  KEYOPT( 7-12)=        1      0      1        0      0      0
+  KEYOPT(13-18)=        0      0      0        0      0      0
+
+ CURRENT NODAL DOF SET IS  UX    UY    UZ    ROTX  ROTY  ROTZ
+  THREE-DIMENSIONAL MODEL
+
+ ELEMENT TYPE       1 IS PIPE288      3-D 2-NODE PIPE             
+  KEYOPT( 1- 6)=        0      0      3        2      0      0
+  KEYOPT( 7-12)=        1      0      1        0      1      0
+  KEYOPT(13-18)=        0      0      0        0      0      0
+
+ CURRENT NODAL DOF SET IS  UX    UY    UZ    ROTX  ROTY  ROTZ
+  THREE-DIMENSIONAL MODEL
+
+ ELEMENT TYPE       1 IS PIPE288      3-D 2-NODE PIPE             
+  KEYOPT( 1- 6)=        0      0      3        2      0      0
+  KEYOPT( 7-12)=        1      0      1        0      1      0
+  KEYOPT(13-18)=        0      0      0        0      0      0
+
+ CURRENT NODAL DOF SET IS  UX    UY    UZ    ROTX  ROTY  ROTZ
+  THREE-DIMENSIONAL MODEL
+
+ *ENDDO  INDEX= ITYPE                           
+                                      
+   INPUT SECTION ID NUMBER               1
+   INPUT SECTION TYPE                 PIPE
+   INPUT PIPE SECTION NAME                    
+                     
+   SECTION ID NUMBER:             1
+   PIPE SECTION NAME IS:             
+   PIPE SECTION DATA SUMMARY:
+    Outside Diameter     = 0.81300    
+    Thickness            = 0.95300E-02
+    Area                 = 0.24055E-01
+    Iyy                  = 0.19414E-02
+    Torsion Constant     = 0.38828E-02
+    Shear Correction-yy  = 0.50012    
+    Num of Circum Cells  =  32
+    Num of Radial Cells  =   5
+
+ MATERIAL NUMBER SET TO         1
+
+ SECTION ID NUMBER=        1
+
+ *DO LOOP ON PARAMETER= ICASE FROM  1.0000     TO  4.0000     BY  1.0000    
+
+ PARAMETER NBASE =     0.000000000    
+
+ PARAMETER EBASE =     0.000000000    
+
+ PARAMETER YPOS =     0.000000000    
+
+ *DO LOOP ON PARAMETER= INODE FROM  0.0000     TO  12.000     BY  1.0000    
+
+ PARAMETER NID =     1.000000000    
+
+ PARAMETER XPOS =     0.000000000    
+
+ NODE          1  KCS=      0  X,Y,Z=  0.0000       0.0000       0.0000     
+
+ *ENDDO  INDEX= INODE                           
+
+ PARAMETER ITYPE =     1.000000000    
+
+ ELEMENT TYPE SET TO         1
+
+ *DO LOOP ON PARAMETER= IE FROM  1.0000     TO  12.000     BY  1.0000    
+
+ PARAMETER IEL =     1.000000000    
+
+ PARAMETER NLEFT =     1.000000000    
+
+ PARAMETER NRIGHT =     2.000000000    
+
+ ELEMENT      1       1      2      0
+
+ SPECIFIED SURFACE LOAD PRES FOR ELEMENT       1  LKEY =  1   KVAL = 1
+     VALUES =    0.59868E+06
+
+ SPECIFIED SURFACE LOAD PRES FOR ELEMENT       1  LKEY =  2   KVAL = 1
+     VALUES =     0.0000    
+
+ *ENDDO  INDEX= IE                              
+
+ PARAMETER NLEFT =     1.000000000    
+
+ PARAMETER NRIGHT =     13.00000000    
+
+ SPECIFIED CONSTRAINT UX   FOR SELECTED NODES            1 TO           1 BY           1
+ REAL=  0.00000000       IMAG=  0.00000000    
+ ADDITIONAL DOFS=  UY    UZ    ROTX  ROTY  ROTZ
+
+ *IF  FIXEND(ICASE)                     ( =   0.00000     )  EQ  
+      1                                 ( =   1.00000     )  THEN    
+
+ *ENDIF
+
+ *ENDDO  INDEX= ICASE                           
+
+ SELECT ALL ENTITIES OF TYPE= ALL  AND BELOW
+
+ *GET  NNODES    FROM  NODE  ITEM=COUN       VALUE=  52.0000000     
+
+ *GET  NELEMS    FROM  ELEM  ITEM=COUN           VALUE=  48.0000000    
+
+ *** MAPDL GLOBAL STATUS *** 
+
+ TITLE = Stage 4 straight-pipe pressure controls                               
+         2 ELEM TYPES DEFINED    MAX ELEM TYPE NUMBER =             2
+        48 ELEMENTS DEFINED      MAX ELEMENT NUMBER =              48
+        52 NODES DEFINED         MAX NODE NUMBER =                 52
+
+ WRITE ANSYS DATABASE AS AN ANSYS INPUT FILE: PCheck_Model.cdb                                                                                                                                                                                                                                                    
+
+
+ ***** ROUTINE COMPLETED *****  CP =         7.172
+
+
+
+ *****  MAPDL SOLUTION ROUTINE  *****
+
+
+ PERFORM A STATIC ANALYSIS
+  THIS WILL BE A NEW ANALYSIS
+
+ SMALL DEFORMATION ANALYSIS
+
+ TIME=  1.0000    
+
+ USE     1 SUBSTEP(S) THIS LOAD STEP FOR ALL  DEGREES OF FREEDOM
+
+ WRITE ALL  ITEMS TO THE DATABASE WITH A FREQUENCY OF ALL 
+   FOR ALL APPLICABLE ENTITIES
+
+ PRINT ESOL ITEMS WITH A FREQUENCY OF ALL 
+   FOR ALL APPLICABLE ENTITIES
+
+ *** NOTE ***                            CP =       7.297   TIME= 19:28:57
+ The automatic domain decomposition logic has selected the MESH domain   
+ decomposition method with 4 processes per solution.                     
+
+ *****  MAPDL SOLVE    COMMAND  *****
+
+ *** SELECTION OF ELEMENT TECHNOLOGIES FOR APPLICABLE ELEMENTS ***
+                ---GIVE SUGGESTIONS ONLY---
+
+ ELEMENT TYPE         1 IS PIPE288 . KEYOPT(3)=2 IS ALWAYS SUGGESTED.
+
+ ELEMENT TYPE         1 IS PIPE288 . KEYOPT(4) IS ALREADY SET AS SUGGESTED FOR THICK-WALLED PIPES.
+
+ ELEMENT TYPE         1 IS PIPE288 . KEYOPT(15) IS ALREADY SET AS SUGGESTED.
+
+ ELEMENT TYPE         2 IS PIPE288 . KEYOPT(3)=2 IS ALWAYS SUGGESTED.
+
+ ELEMENT TYPE         2 IS PIPE288 . KEYOPT(4) IS ALREADY SET AS SUGGESTED FOR THICK-WALLED PIPES.
+
+ ELEMENT TYPE         2 IS PIPE288 . KEYOPT(15) IS ALREADY SET AS SUGGESTED.
+
+
+
+                       S O L U T I O N   O P T I O N S
+
+   PROBLEM DIMENSIONALITY. . . . . . . . . . . . .3-D                  
+   DEGREES OF FREEDOM. . . . . . UX   UY   UZ   ROTX ROTY ROTZ
+   ANALYSIS TYPE . . . . . . . . . . . . . . . . .STATIC (STEADY-STATE)
+   GLOBALLY ASSEMBLED MATRIX . . . . . . . . . . .SYMMETRIC  
+
+ *** NOTE ***                            CP =       7.344   TIME= 19:28:57
+ The conditions for direct assembly have been met.  No .emat or .erot    
+ files will be produced.                                                 
+
+ *** NOTE ***                            CP =       7.344   TIME= 19:28:57
+ Internal nodes from 53 to 148 are created.                              
+ 96 internal nodes are used for quadratic and/or cubic options of        
+ BEAM188, PIPE288, and/or SHELL208.                                      
+
+  
+  
+     D I S T R I B U T E D   D O M A I N   D E C O M P O S E R
+  
+  ...Number of elements: 48
+  ...Number of nodes:    148
+  ...Decompose to 4 CPU domains
+  ...Element load balance ratio =     1.000
+
+
+                      L O A D   S T E P   O P T I O N S
+
+   LOAD STEP NUMBER. . . . . . . . . . . . . . . .     1
+   TIME AT END OF THE LOAD STEP. . . . . . . . . .  1.0000    
+   NUMBER OF SUBSTEPS. . . . . . . . . . . . . . .     1
+   STEP CHANGE BOUNDARY CONDITIONS . . . . . . . .    NO
+   PRINT OUTPUT CONTROLS
+      ITEM     FREQUENCY   COMPONENT
+      ESOL        ALL               
+   DATABASE OUTPUT CONTROLS
+      ITEM     FREQUENCY   COMPONENT
+       ALL        ALL               
+
+
+ SOLUTION MONITORING INFO IS WRITTEN TO FILE= PCheck.mntr                                                                                                                                                                                                                                                         
+
+ *** NOTE ***                            CP =       7.516   TIME= 19:28:57
+ Predictor is ON by default for structural elements with rotational      
+ degrees of freedom.  Use the PRED,OFF command to turn the predictor     
+ OFF if it adversely affects the convergence.                            
+
+
+ Range of element maximum matrix coefficients in global coordinates
+ Maximum = 1.107951136E+11 at element 14.                                
+ Minimum = 1.107951136E+11 at element 17.                                
+
+   *** ELEMENT MATRIX FORMULATION TIMES
+     TYPE    NUMBER   ENAME      TOTAL CP  AVE CP
+
+        1        36  PIPE288       0.188   0.005208
+        2        12  PIPE288       0.078   0.006510
+ Time at end of element matrix formulation CP = 7.578125.                
+
+ DISTRIBUTED SPARSE MATRIX DIRECT SOLVER.
+  Number of equations =         863,    Maximum wavefront =     36
+
+  Process memory allocated for solver              =     0.491 MB
+  Process memory required for in-core solution     =     0.471 MB
+  Process memory required for out-of-core solution =     0.471 MB
+
+  Total memory allocated for solver                =     1.963 MB
+  Total memory required for in-core solution       =     1.884 MB
+  Total memory required for out-of-core solution   =     1.884 MB
+
+ *** NOTE ***                            CP =       7.594   TIME= 19:28:58
+ The Distributed Sparse Matrix Solver is currently running in the        
+ in-core memory mode.  This memory mode uses the most amount of memory   
+ in order to avoid using the hard drive as much as possible, which most  
+ often results in the fastest solution time.  This mode is recommended   
+ if enough physical memory is present to accommodate all of the solver   
+ data.                                                                   
+ Distributed sparse solver maximum pivot= 3.795758523E+10 at node 39 UX. 
+ Distributed sparse solver minimum pivot= 127377856 at node 19 ROTX.     
+ Distributed sparse solver minimum pivot in absolute value= 127377856 at 
+ node 19 ROTX.                                                           
+
+ *** MAPDL - ENGINEERING ANALYSIS SYSTEM  RELEASE 2024 R1          24.1     ***
+ Ansys Mechanical Enterprise Academic Research     
+ 00243192  VERSION=WINDOWS x64   19:28:58  NOV 27, 2026 CP=      7.688
+
+ Stage 4 straight-pipe pressure controls                                       
+
+
+
+
+  ***** ELEMENT SOLUTION *****          TIME =   1.0000    
+  LOAD STEP=     1  SUBSTEP =     1  CUM. ITER.=     1
+
+ PIPE288   EL=      13  MAT=   1  SEC ID=   1  C.G.=( 0.2500    ,  2.000    ,  0.000    )  NODES=      14      15
+
+  Resultants  INT PT=  1 COORDS={ 0.5635E-01,  2.000    ,  0.000    }
+      FX= 0.17783E+06 MY=-0.69891E-09 MZ= 0.58993E-09 TQ=-0.37234E-23 SFZ= 0.40688E-21 SFY= 0.29558E-08
+      EX=-0.17012E-16 KY=-0.23448E-17 KZ=-0.17592E-19 TE=-0.11692E-31 SEZ= 0.41239E-30 SEY= 0.29958E-17
+      Int Press = 0.59868E+06 Ext Press =  0.0000     Effective Tens =-0.11855E+06
+
+  Beam cross section area at integration point 1 along the length COORDS={ 0.5635E-01,  2.000    ,  0.000    }  0.24055E-01
+
+  Resultants  INT PT=  2 COORDS={ 0.4436    ,  2.000    ,  0.000    }
+      FX= 0.17783E+06 MY=-0.69872E-09 MZ= 0.54835E-09 TQ= 0.36239E-23 SFZ= 0.40764E-21 SFY=-0.28769E-08
+      EX= 0.33607E-16 KY=-0.23448E-17 KZ=-0.11610E-18 TE= 0.11380E-31 SEZ= 0.41316E-30 SEY=-0.29158E-17
+      Int Press = 0.59868E+06 Ext Press =  0.0000     Effective Tens =-0.11855E+06
+
+  Beam cross section area at integration point 2 along the length COORDS={ 0.4436    ,  2.000    ,  0.000    }  0.24055E-01
+
+  Resultants  INT PT=  3 COORDS={ 0.2500    ,  2.000    ,  0.000    }
+      FX= 0.17783E+06 MY=-0.69493E-09 MZ= 0.28549E-09 TQ=-0.17409E-24 SFZ= 0.40693E-21 SFY= 0.13820E-09
+      EX= 0.63164E-16 KY=-0.23448E-17 KZ=-0.74895E-18 TE=-0.54669E-33 SEZ= 0.41244E-30 SEY= 0.14007E-18
+      Int Press = 0.59868E+06 Ext Press =  0.0000     Effective Tens =-0.11855E+06
+
+  Beam cross section area at integration point 3 along the length COORDS={ 0.2500    ,  2.000    ,  0.000    }  0.24055E-01
+
+ Material Point output for element      13  TYPE - PIPE288 
+
+ INT,SEC PTS    Y            Z          Sxx(axial)   Syy(hoop)    Szz(radial)     Sxy         Syz          Sxz     
+    MAX =    0.40650      0.40650       0.73928E+07  0.25241E+08   342.78      0.25103E-06   0.0000      0.15925E-08
+    MIN =   -0.40650     -0.40650       0.73925E+07  0.24642E+08 -0.59822E+06 -0.25103E-06   0.0000     -0.15925E-08
+
+ INT,SEC PTS    Y            Z        EPTOxx(axial) EPTOyy(hoop) EPTOzz(radial)  EPTOxy      EPTOyz       EPTOxz   
+    MAX =    0.40650      0.40650       0.64161E-16  0.10881E-03 -0.45068E-04  0.46260E-32   0.0000       0.0000    
+    MIN =   -0.40650     -0.40650      -0.17965E-16  0.10516E-03 -0.48718E-04 -0.47530E-32   0.0000       0.0000    
+
+ INT,SEC PTS    Y            Z        EPELxx(axial) EPELyy(hoop) EPELzz(radial)   EPELxy     EPELyz       EPELxz   
+    MAX =    0.40650      0.40650       0.64161E-16  0.10881E-03 -0.45068E-04  0.46260E-32   0.0000       0.0000    
+    MIN =   -0.40650     -0.40650      -0.17965E-16  0.10516E-03 -0.48718E-04 -0.47530E-32   0.0000       0.0000    
+
+ Node Point output for element      13  TYPE - PIPE288 
+
+  Max/min stresses at element nodes at section mesh nodes
+
+   ELEM,SEC NODE    Y            Z        Sxx(axial)   Syy(hoop)    Szz(radial)     Sxy          Syz          Sxz 
+
+     MAX=       0.40650      0.40650      0.73928E+07  0.25241E+08   342.78      0.32311E-06   0.0000      0.20498E-08
+   (ELEM,SEC NODE)                       (     14, 99)(     14, 83)(     14,737)(     14, 67)(     14,  3)(     14,129)
+
+     MIN=      -0.40650     -0.40650      0.73926E+07  0.24642E+08 -0.59822E+06 -0.32311E-06   0.0000     -0.20498E-08
+   (ELEM,SEC NODE)                       (     14,289)(     15,697)(     15, 35)(     14, 65)(     14,  3)(     14,  3)
+
+
+  Max/min elastic strains at element nodes at section mesh nodes
+
+   ELEM,SEC NODE    Y            Z       EPELxx(axial) EPELyy(hoop) EPELzz(radial)  EPELxy       EPELyz       EPELxz 
+
+     MAX=       0.40650      0.40650      0.41925E-16  0.10881E-03 -0.45068E-04  0.59906E-32   0.0000       0.0000    
+   (ELEM,SEC NODE)                       (     15,707)(     14, 51)(     15,729)(     15,643)(     14,  3)(     14,  3)
+
+     MIN=      -0.40650     -0.40650     -0.25330E-16  0.10516E-03 -0.48718E-04 -0.61176E-32   0.0000       0.0000    
+   (ELEM,SEC NODE)                       (     14,705)(     15,721)(     14, 43)(     14,643)(     14,  3)(     14,  3)
+
+
+  Max/min total strains at element nodes at section mesh nodes
+
+   ELEM,SEC NODE    Y            Z       EPTOxx(axial) EPTOyy(hoop) EPTOzz(radial)  EPTOxy       EPTOyz       EPTOxz 
+
+     MAX=       0.40650      0.40650      0.41925E-16  0.10881E-03 -0.45068E-04  0.59906E-32   0.0000       0.0000    
+   (ELEM,SEC NODE)                       (     15,707)(     14, 51)(     15,729)(     15,643)(     14,  3)(     14,  3)
+
+     MIN=      -0.40650     -0.40650     -0.25330E-16  0.10516E-03 -0.48718E-04 -0.61176E-32   0.0000       0.0000    
+   (ELEM,SEC NODE)                       (     14,705)(     15,721)(     14, 43)(     14,643)(     14,  3)(     14,  3)
+
+
+
+
+ PIPE288   EL=      14  MAT=   1  SEC ID=   1  C.G.=( 0.7500    ,  2.000    ,  0.000    )  NODES=      15      16
+
+  Resultants  INT PT=  1 COORDS={ 0.5564    ,  2.000    ,  0.000    }
+      FX= 0.17783E+06 MY=-0.69586E-09 MZ= 0.54651E-09 TQ=-0.37234E-23 SFZ= 0.40741E-21 SFY= 0.29558E-08
+      EX=-0.77971E-16 KY=-0.23448E-17 KZ=-0.11827E-18 TE=-0.11692E-31 SEZ= 0.41292E-30 SEY= 0.29958E-17
+      Int Press = 0.59868E+06 Ext Press =  0.0000     Effective Tens =-0.11855E+06
+
+  Beam cross section area at integration point 1 along the length COORDS={ 0.5564    ,  2.000    ,  0.000    }  0.24055E-01
+
+  Resultants  INT PT=  2 COORDS={ 0.9436    ,  2.000    ,  0.000    }
+      FX= 0.17783E+06 MY=-0.69648E-09 MZ= 0.50766E-09 TQ= 0.36239E-23 SFZ= 0.40313E-21 SFY=-0.28769E-08
+      EX= 0.20201E-15 KY=-0.23448E-17 KZ=-0.21679E-18 TE= 0.11380E-31 SEZ= 0.40859E-30 SEY=-0.29158E-17
+      Int Press = 0.59868E+06 Ext Press =  0.0000     Effective Tens =-0.11855E+06
+
+  Beam cross section area at integration point 2 along the length COORDS={ 0.9436    ,  2.000    ,  0.000    }  0.24055E-01
+
+  Resultants  INT PT=  3 COORDS={ 0.7500    ,  2.000    ,  0.000    }
+      FX= 0.17783E+06 MY=-0.70001E-09 MZ= 0.24542E-09 TQ=-0.17409E-24 SFZ= 0.40779E-21 SFY= 0.13820E-09
+      EX= 0.23940E-15 KY=-0.23448E-17 KZ=-0.84963E-18 TE=-0.54669E-33 SEZ= 0.41330E-30 SEY= 0.14007E-18
+      Int Press = 0.59868E+06 Ext Press =  0.0000     Effective Tens =-0.11855E+06
+
+  Beam cross section area at integration point 3 along the length COORDS={ 0.7500    ,  2.000    ,  0.000    }  0.24055E-01
+
+ Material Point output for element      14  TYPE - PIPE288 
+
+ INT,SEC PTS    Y            Z          Sxx(axial)   Syy(hoop)    Szz(radial)     Sxy         Syz          Sxz     
+    MAX =    0.40650      0.40650       0.73928E+07  0.25241E+08   342.78      0.25103E-06   0.0000      0.15925E-08
+    MIN =   -0.40650     -0.40650       0.73925E+07  0.24642E+08 -0.59822E+06 -0.25103E-06   0.0000     -0.15925E-08
+
+ INT,SEC PTS    Y            Z        EPTOxx(axial) EPTOyy(hoop) EPTOzz(radial)  EPTOxy      EPTOyz       EPTOxz   
+    MAX =    0.40650      0.40650       0.24042E-15  0.10881E-03 -0.45068E-04  0.46260E-32   0.0000       0.0000    
+    MIN =   -0.40650     -0.40650      -0.78924E-16  0.10516E-03 -0.48718E-04 -0.47530E-32   0.0000       0.0000    
+
+ INT,SEC PTS    Y            Z        EPELxx(axial) EPELyy(hoop) EPELzz(radial)   EPELxy     EPELyz       EPELxz   
+    MAX =    0.40650      0.40650       0.24042E-15  0.10881E-03 -0.45068E-04  0.46260E-32   0.0000       0.0000    
+    MIN =   -0.40650     -0.40650      -0.78924E-16  0.10516E-03 -0.48718E-04 -0.47530E-32   0.0000       0.0000    
+
+ Node Point output for element      14  TYPE - PIPE288 
+
+  Max/min stresses at element nodes at section mesh nodes
+
+   ELEM,SEC NODE    Y            Z        Sxx(axial)   Syy(hoop)    Szz(radial)     Sxy          Syz          Sxz 
+
+     MAX=       0.40650      0.40650      0.73928E+07  0.25241E+08   342.78      0.32311E-06   0.0000      0.20498E-08
+   (ELEM,SEC NODE)                       (     15, 91)(     15, 75)(     16,737)(     15, 67)(     15,  3)(     15,129)
+
+     MIN=      -0.40650     -0.40650      0.73926E+07  0.24642E+08 -0.59822E+06 -0.32311E-06   0.0000     -0.20498E-08
+   (ELEM,SEC NODE)                       (     16,297)(     16,697)(     16, 35)(     15, 65)(     15,  3)(     15,  3)
+
+
+  Max/min elastic strains at element nodes at section mesh nodes
+
+   ELEM,SEC NODE    Y            Z       EPELxx(axial) EPELyy(hoop) EPELzz(radial)  EPELxy       EPELyz       EPELxz 
+
+     MAX=       0.40650      0.40650      0.24370E-15  0.10881E-03 -0.45068E-04  0.59906E-32   0.0000       0.0000    
+   (ELEM,SEC NODE)                       (     16,699)(     15, 51)(     16,729)(     16,643)(     15,  3)(     15,  3)
+
+     MIN=      -0.40650     -0.40650     -0.11966E-15  0.10516E-03 -0.48718E-04 -0.61176E-32   0.0000       0.0000    
+   (ELEM,SEC NODE)                       (     15,705)(     16,721)(     15, 43)(     15,643)(     15,  3)(     15,  3)
+
+
+  Max/min total strains at element nodes at section mesh nodes
+
+   ELEM,SEC NODE    Y            Z       EPTOxx(axial) EPTOyy(hoop) EPTOzz(radial)  EPTOxy       EPTOyz       EPTOxz 
+
+     MAX=       0.40650      0.40650      0.24370E-15  0.10881E-03 -0.45068E-04  0.59906E-32   0.0000       0.0000    
+   (ELEM,SEC NODE)                       (     16,699)(     15, 51)(     16,729)(     16,643)(     15,  3)(     15,  3)
+
+     MIN=      -0.40650     -0.40650     -0.11966E-15  0.10516E-03 -0.48718E-04 -0.61176E-32   0.0000       0.0000    
+   (ELEM,SEC NODE)                       (     15,705)(     16,721)(     15, 43)(     15,643)(     15,  3)(     15,  3)
+
+
+
+
+ PIPE288   EL=      15  MAT=   1  SEC ID=   1  C.G.=(  1.250    ,  2.000    ,  0.000    )  NODES=      16      17
+
+  Resultants  INT PT=  1 COORDS={  1.056    ,  2.000    ,  0.000    }
+      FX= 0.17783E+06 MY=-0.69555E-09 MZ= 0.50756E-09 TQ=-0.37234E-23 SFZ= 0.40285E-21 SFY= 0.29558E-08
+      EX=-0.13588E-15 KY=-0.23448E-17 KZ=-0.21896E-18 TE=-0.11692E-31 SEZ= 0.40830E-30 SEY= 0.29958E-17
+      Int Press = 0.59868E+06 Ext Press =  0.0000     Effective Tens =-0.11855E+06
+
+  Beam cross section area at integration point 1 along the length COORDS={  1.056    ,  2.000    ,  0.000    }  0.24055E-01
+
+  Resultants  INT PT=  2 COORDS={  1.444    ,  2.000    ,  0.000    }
+      FX= 0.17783E+06 MY=-0.69798E-09 MZ= 0.46512E-09 TQ= 0.36239E-23 SFZ= 0.38888E-21 SFY=-0.28769E-08
+      EX= 0.93441E-16 KY=-0.23448E-17 KZ=-0.31747E-18 TE= 0.11380E-31 SEZ= 0.39414E-30 SEY=-0.29158E-17
+      Int Press = 0.59868E+06 Ext Press =  0.0000     Effective Tens =-0.11855E+06
+
+  Beam cross section area at integration point 2 along the length COORDS={  1.444    ,  2.000    ,  0.000    }  0.24055E-01
+
+  Resultants  INT PT=  3 COORDS={  1.250    ,  2.000    ,  0.000    }
+      FX= 0.17783E+06 MY=-0.69775E-09 MZ= 0.20346E-09 TQ=-0.17409E-24 SFZ= 0.39430E-21 SFY= 0.13820E-09
+      EX=-0.15055E-15 KY=-0.23448E-17 KZ=-0.95031E-18 TE=-0.54669E-33 SEZ= 0.39963E-30 SEY= 0.14007E-18
+      Int Press = 0.59868E+06 Ext Press =  0.0000     Effective Tens =-0.11855E+06
+
+  Beam cross section area at integration point 3 along the length COORDS={  1.250    ,  2.000    ,  0.000    }  0.24055E-01
+
+ Material Point output for element      15  TYPE - PIPE288 
+
+ INT,SEC PTS    Y            Z          Sxx(axial)   Syy(hoop)    Szz(radial)     Sxy         Syz          Sxz     
+    MAX =    0.40650      0.40650       0.73928E+07  0.25241E+08   342.78      0.25103E-06   0.0000      0.15925E-08
+    MIN =   -0.40650     -0.40650       0.73925E+07  0.24642E+08 -0.59822E+06 -0.25103E-06   0.0000     -0.15925E-08
+
+ INT,SEC PTS    Y            Z        EPTOxx(axial) EPTOyy(hoop) EPTOzz(radial)  EPTOxy      EPTOyz       EPTOxz   
+    MAX =    0.40650      0.40650       0.94401E-16  0.10881E-03 -0.45068E-04  0.46260E-32   0.0000       0.0000    
+    MIN =   -0.40650     -0.40650      -0.15158E-15  0.10516E-03 -0.48718E-04 -0.47530E-32   0.0000       0.0000    
+
+ INT,SEC PTS    Y            Z        EPELxx(axial) EPELyy(hoop) EPELzz(radial)   EPELxy     EPELyz       EPELxz   
+    MAX =    0.40650      0.40650       0.94401E-16  0.10881E-03 -0.45068E-04  0.46260E-32   0.0000       0.0000    
+    MIN =   -0.40650     -0.40650      -0.15158E-15  0.10516E-03 -0.48718E-04 -0.47530E-32   0.0000       0.0000    
+
+ Node Point output for element      15  TYPE - PIPE288 
+
+  Max/min stresses at element nodes at section mesh nodes
+
+   ELEM,SEC NODE    Y            Z        Sxx(axial)   Syy(hoop)    Szz(radial)     Sxy          Syz          Sxz 
+
+     MAX=       0.40650      0.40650      0.73928E+07  0.25241E+08   342.78      0.32311E-06   0.0000      0.20498E-08
+   (ELEM,SEC NODE)                       (     17, 91)(     16, 75)(     17,737)(     16, 67)(     16,  3)(     16,129)
+
+     MIN=      -0.40650     -0.40650      0.73926E+07  0.24642E+08 -0.59822E+06 -0.32311E-06   0.0000     -0.20498E-08
+   (ELEM,SEC NODE)                       (     16,297)(     17,697)(     16, 35)(     16, 65)(     16,  3)(     16,  3)
+
+
+  Max/min elastic strains at element nodes at section mesh nodes
+
+   ELEM,SEC NODE    Y            Z       EPELxx(axial) EPELyy(hoop) EPELzz(radial)  EPELxy       EPELyz       EPELxz 
+
+     MAX=       0.40650      0.40650      0.12777E-15  0.10881E-03 -0.45068E-04  0.59906E-32   0.0000       0.0000    
+   (ELEM,SEC NODE)                       (     17,699)(     16, 43)(     17,729)(     17,643)(     16,  3)(     16,  3)
+
+     MIN=      -0.40650     -0.40650     -0.17020E-15  0.10516E-03 -0.48718E-04 -0.61176E-32   0.0000       0.0000    
+   (ELEM,SEC NODE)                       (     16,705)(     17,721)(     16, 43)(     16,643)(     16,  3)(     16,  3)
+
+
+  Max/min total strains at element nodes at section mesh nodes
+
+   ELEM,SEC NODE    Y            Z       EPTOxx(axial) EPTOyy(hoop) EPTOzz(radial)  EPTOxy       EPTOyz       EPTOxz 
+
+     MAX=       0.40650      0.40650      0.12777E-15  0.10881E-03 -0.45068E-04  0.59906E-32   0.0000       0.0000    
+   (ELEM,SEC NODE)                       (     17,699)(     16, 43)(     17,729)(     17,643)(     16,  3)(     16,  3)
+
+     MIN=      -0.40650     -0.40650     -0.17020E-15  0.10516E-03 -0.48718E-04 -0.61176E-32   0.0000       0.0000    
+   (ELEM,SEC NODE)                       (     16,705)(     17,721)(     16, 43)(     16,643)(     16,  3)(     16,  3)
+
+
+
+
+ PIPE288   EL=      16  MAT=   1  SEC ID=   1  C.G.=(  1.750    ,  2.000    ,  0.000    )  NODES=      17      18
+
+  Resultants  INT PT=  1 COORDS={  1.556    ,  2.000    ,  0.000    }
+      FX= 0.17783E+06 MY=-0.69613E-09 MZ= 0.46396E-09 TQ=-0.37234E-23 SFZ= 0.39563E-21 SFY= 0.29558E-08
+      EX= 0.89676E-16 KY=-0.23448E-17 KZ=-0.31964E-18 TE=-0.11692E-31 SEZ= 0.40098E-30 SEY= 0.29958E-17
+      Int Press = 0.59868E+06 Ext Press =  0.0000     Effective Tens =-0.11855E+06
+
+  Beam cross section area at integration point 1 along the length COORDS={  1.556    ,  2.000    ,  0.000    }  0.24055E-01
+
+  Resultants  INT PT=  2 COORDS={  1.944    ,  2.000    ,  0.000    }
+      FX= 0.17783E+06 MY=-0.70004E-09 MZ= 0.42225E-09 TQ= 0.36239E-23 SFZ= 0.37415E-21 SFY=-0.28769E-08
+      EX= 0.14556E-15 KY=-0.23448E-17 KZ=-0.41815E-18 TE= 0.11380E-31 SEZ= 0.37922E-30 SEY=-0.29158E-17
+      Int Press = 0.59868E+06 Ext Press =  0.0000     Effective Tens =-0.11855E+06
+
+  Beam cross section area at integration point 2 along the length COORDS={  1.944    ,  2.000    ,  0.000    }  0.24055E-01
+
+  Resultants  INT PT=  3 COORDS={  1.750    ,  2.000    ,  0.000    }
+      FX= 0.17783E+06 MY=-0.69756E-09 MZ= 0.16121E-09 TQ=-0.17409E-24 SFZ= 0.38840E-21 SFY= 0.13820E-09
+      EX= 0.29959E-16 KY=-0.23448E-17 KZ=-0.10510E-17 TE=-0.54669E-33 SEZ= 0.39366E-30 SEY= 0.14007E-18
+      Int Press = 0.59868E+06 Ext Press =  0.0000     Effective Tens =-0.11855E+06
+
+  Beam cross section area at integration point 3 along the length COORDS={  1.750    ,  2.000    ,  0.000    }  0.24055E-01
+
+ Material Point output for element      16  TYPE - PIPE288 
+
+ INT,SEC PTS    Y            Z          Sxx(axial)   Syy(hoop)    Szz(radial)     Sxy         Syz          Sxz     
+    MAX =    0.40650      0.40650       0.73928E+07  0.25241E+08   342.78      0.25103E-06   0.0000      0.15925E-08
+    MIN =   -0.40650     -0.40650       0.73925E+07  0.24642E+08 -0.59822E+06 -0.25103E-06   0.0000     -0.15925E-08
+
+ INT,SEC PTS    Y            Z        EPTOxx(axial) EPTOyy(hoop) EPTOzz(radial)  EPTOxy      EPTOyz       EPTOxz   
+    MAX =    0.40650      0.40650       0.14653E-15  0.10881E-03 -0.45068E-04  0.46260E-32   0.0000       0.0000    
+    MIN =   -0.40650     -0.40650       0.28914E-16  0.10516E-03 -0.48718E-04 -0.47530E-32   0.0000       0.0000    
+
+ INT,SEC PTS    Y            Z        EPELxx(axial) EPELyy(hoop) EPELzz(radial)   EPELxy     EPELyz       EPELxz   
+    MAX =    0.40650      0.40650       0.14653E-15  0.10881E-03 -0.45068E-04  0.46260E-32   0.0000       0.0000    
+    MIN =   -0.40650     -0.40650       0.28914E-16  0.10516E-03 -0.48718E-04 -0.47530E-32   0.0000       0.0000    
+
+ Node Point output for element      16  TYPE - PIPE288 
+
+  Max/min stresses at element nodes at section mesh nodes
+
+   ELEM,SEC NODE    Y            Z        Sxx(axial)   Syy(hoop)    Szz(radial)     Sxy          Syz          Sxz 
+
+     MAX=       0.40650      0.40650      0.73928E+07  0.25241E+08   342.78      0.32311E-06   0.0000      0.20498E-08
+   (ELEM,SEC NODE)                       (     17, 91)(     17, 75)(     17,737)(     17, 67)(     17,  3)(     17,129)
+
+     MIN=      -0.40650     -0.40650      0.73926E+07  0.24642E+08 -0.59822E+06 -0.32311E-06   0.0000     -0.20498E-08
+   (ELEM,SEC NODE)                       (     17,297)(     18,697)(     18, 35)(     17, 65)(     17,  3)(     17,  3)
+
+
+  Max/min elastic strains at element nodes at section mesh nodes
+
+   ELEM,SEC NODE    Y            Z       EPELxx(axial) EPELyy(hoop) EPELzz(radial)  EPELxy       EPELyz       EPELxz 
+
+     MAX=       0.40650      0.40650      0.15466E-15  0.10881E-03 -0.45068E-04  0.59906E-32   0.0000       0.0000    
+   (ELEM,SEC NODE)                       (     18,699)(     17, 51)(     18,729)(     18,643)(     17,  3)(     17,  3)
+
+     MIN=      -0.40650     -0.40650      0.80587E-16  0.10516E-03 -0.48718E-04 -0.61176E-32   0.0000       0.0000    
+   (ELEM,SEC NODE)                       (     17,713)(     18,721)(     17, 43)(     17,643)(     17,  3)(     17,  3)
+
+
+  Max/min total strains at element nodes at section mesh nodes
+
+   ELEM,SEC NODE    Y            Z       EPTOxx(axial) EPTOyy(hoop) EPTOzz(radial)  EPTOxy       EPTOyz       EPTOxz 
+
+     MAX=       0.40650      0.40650      0.15466E-15  0.10881E-03 -0.45068E-04  0.59906E-32   0.0000       0.0000    
+   (ELEM,SEC NODE)                       (     18,699)(     17, 51)(     18,729)(     18,643)(     17,  3)(     17,  3)
+
+     MIN=      -0.40650     -0.40650      0.80587E-16  0.10516E-03 -0.48718E-04 -0.61176E-32   0.0000       0.0000    
+   (ELEM,SEC NODE)                       (     17,713)(     18,721)(     17, 43)(     17,643)(     17,  3)(     17,  3)
+
+
+
+
+ PIPE288   EL=      17  MAT=   1  SEC ID=   1  C.G.=(  2.250    ,  2.000    ,  0.000    )  NODES=      18      19
+
+  Resultants  INT PT=  1 COORDS={  2.056    ,  2.000    ,  0.000    }
+      FX= 0.17783E+06 MY=-0.69858E-09 MZ= 0.41878E-09 TQ=-0.37234E-23 SFZ= 0.36560E-21 SFY= 0.29558E-08
+      EX=-0.24854E-15 KY=-0.23448E-17 KZ=-0.42032E-18 TE=-0.11692E-31 SEZ= 0.37055E-30 SEY= 0.29958E-17
+      Int Press = 0.59868E+06 Ext Press =  0.0000     Effective Tens =-0.11855E+06
+
+  Beam cross section area at integration point 1 along the length COORDS={  2.056    ,  2.000    ,  0.000    }  0.24055E-01
+
+  Resultants  INT PT=  2 COORDS={  2.444    ,  2.000    ,  0.000    }
+      FX= 0.17783E+06 MY=-0.69738E-09 MZ= 0.38242E-09 TQ= 0.36239E-23 SFZ= 0.37225E-21 SFY=-0.28769E-08
+      EX=-0.13346E-15 KY=-0.23448E-17 KZ=-0.51883E-18 TE= 0.11380E-31 SEZ= 0.37729E-30 SEY=-0.29158E-17
+      Int Press = 0.59868E+06 Ext Press =  0.0000     Effective Tens =-0.11855E+06
+
+  Beam cross section area at integration point 2 along the length COORDS={  2.444    ,  2.000    ,  0.000    }  0.24055E-01
+
+  Resultants  INT PT=  3 COORDS={  2.250    ,  2.000    ,  0.000    }
+      FX= 0.17783E+06 MY=-0.70055E-09 MZ= 0.11885E-09 TQ=-0.17409E-24 SFZ= 0.36218E-21 SFY= 0.13820E-09
+      EX=-0.11601E-15 KY=-0.23448E-17 KZ=-0.11517E-17 TE=-0.54669E-33 SEZ= 0.36708E-30 SEY= 0.14007E-18
+      Int Press = 0.59868E+06 Ext Press =  0.0000     Effective Tens =-0.11855E+06
+
+  Beam cross section area at integration point 3 along the length COORDS={  2.250    ,  2.000    ,  0.000    }  0.24055E-01
+
+ Material Point output for element      17  TYPE - PIPE288 
+
+ INT,SEC PTS    Y            Z          Sxx(axial)   Syy(hoop)    Szz(radial)     Sxy         Syz          Sxz     
+    MAX =    0.40650      0.40650       0.73928E+07  0.25241E+08   342.78      0.25103E-06   0.0000      0.15925E-08
+    MIN =   -0.40650     -0.40650       0.73925E+07  0.24642E+08 -0.59822E+06 -0.25103E-06   0.0000     -0.15925E-08
+
+ INT,SEC PTS    Y            Z        EPTOxx(axial) EPTOyy(hoop) EPTOzz(radial)  EPTOxy      EPTOyz       EPTOxz   
+    MAX =    0.40650      0.40650      -0.11495E-15  0.10881E-03 -0.45068E-04  0.46260E-32   0.0000       0.0000    
+    MIN =   -0.40650     -0.40650      -0.24950E-15  0.10516E-03 -0.48718E-04 -0.47530E-32   0.0000       0.0000    
+
+ INT,SEC PTS    Y            Z        EPELxx(axial) EPELyy(hoop) EPELzz(radial)   EPELxy     EPELyz       EPELxz   
+    MAX =    0.40650      0.40650      -0.11495E-15  0.10881E-03 -0.45068E-04  0.46260E-32   0.0000       0.0000    
+    MIN =   -0.40650     -0.40650      -0.24950E-15  0.10516E-03 -0.48718E-04 -0.47530E-32   0.0000       0.0000    
+
+ Node Point output for element      17  TYPE - PIPE288 
+
+  Max/min stresses at element nodes at section mesh nodes
+
+   ELEM,SEC NODE    Y            Z        Sxx(axial)   Syy(hoop)    Szz(radial)     Sxy          Syz          Sxz 
+
+     MAX=       0.40650      0.40650      0.73928E+07  0.25241E+08   342.78      0.32311E-06   0.0000      0.20498E-08
+   (ELEM,SEC NODE)                       (     18, 83)(     18, 75)(     18,737)(     18, 67)(     18,  3)(     18,129)
+
+     MIN=      -0.40650     -0.40650      0.73926E+07  0.24642E+08 -0.59822E+06 -0.32311E-06   0.0000     -0.20498E-08
+   (ELEM,SEC NODE)                       (     19,297)(     19,697)(     19, 35)(     18, 65)(     18,  3)(     18,  3)
+
+
+  Max/min elastic strains at element nodes at section mesh nodes
+
+   ELEM,SEC NODE    Y            Z       EPELxx(axial) EPELyy(hoop) EPELzz(radial)  EPELxy       EPELyz       EPELxz 
+
+     MAX=       0.40650      0.40650     -0.11574E-15  0.10881E-03 -0.45068E-04  0.59906E-32   0.0000       0.0000    
+   (ELEM,SEC NODE)                       (     19,699)(     18, 51)(     19,729)(     19,643)(     18,  3)(     18,  3)
+
+     MIN=      -0.40650     -0.40650     -0.26625E-15  0.10516E-03 -0.48718E-04 -0.61176E-32   0.0000       0.0000    
+   (ELEM,SEC NODE)                       (     18,713)(     19,721)(     18, 43)(     18,643)(     18,  3)(     18,  3)
+
+
+  Max/min total strains at element nodes at section mesh nodes
+
+   ELEM,SEC NODE    Y            Z       EPTOxx(axial) EPTOyy(hoop) EPTOzz(radial)  EPTOxy       EPTOyz       EPTOxz 
+
+     MAX=       0.40650      0.40650     -0.11574E-15  0.10881E-03 -0.45068E-04  0.59906E-32   0.0000       0.0000    
+   (ELEM,SEC NODE)                       (     19,699)(     18, 51)(     19,729)(     19,643)(     18,  3)(     18,  3)
+
+     MIN=      -0.40650     -0.40650     -0.26625E-15  0.10516E-03 -0.48718E-04 -0.61176E-32   0.0000       0.0000    
+   (ELEM,SEC NODE)                       (     18,713)(     19,721)(     18, 43)(     18,643)(     18,  3)(     18,  3)
+
+
+
+
+ PIPE288   EL=      18  MAT=   1  SEC ID=   1  C.G.=(  2.750    ,  2.000    ,  0.000    )  NODES=      19      20
+
+  Resultants  INT PT=  1 COORDS={  2.556    ,  2.000    ,  0.000    }
+      FX= 0.17783E+06 MY=-0.70396E-09 MZ= 0.38258E-09 TQ=-0.37234E-23 SFZ= 0.34812E-21 SFY= 0.29558E-08
+      EX=-0.13672E-15 KY=-0.23448E-17 KZ=-0.52100E-18 TE=-0.11692E-31 SEZ= 0.35283E-30 SEY= 0.29958E-17
+      Int Press = 0.59868E+06 Ext Press =  0.0000     Effective Tens =-0.11855E+06
+
+  Beam cross section area at integration point 1 along the length COORDS={  2.556    ,  2.000    ,  0.000    }  0.24055E-01
+
+  Resultants  INT PT=  2 COORDS={  2.944    ,  2.000    ,  0.000    }
+      FX= 0.17783E+06 MY=-0.69781E-09 MZ= 0.34052E-09 TQ= 0.36239E-23 SFZ= 0.28009E-21 SFY=-0.28769E-08
+      EX= 0.87376E-16 KY=-0.23448E-17 KZ=-0.61951E-18 TE= 0.11380E-31 SEZ= 0.28388E-30 SEY=-0.29158E-17
+      Int Press = 0.59868E+06 Ext Press =  0.0000     Effective Tens =-0.11855E+06
+
+  Beam cross section area at integration point 2 along the length COORDS={  2.944    ,  2.000    ,  0.000    }  0.24055E-01
+
+  Resultants  INT PT=  3 COORDS={  2.750    ,  2.000    ,  0.000    }
+      FX= 0.17783E+06 MY=-0.69703E-09 MZ= 0.80018E-10 TQ=-0.17409E-24 SFZ= 0.35192E-21 SFY= 0.13820E-09
+      EX= 0.96639E-16 KY=-0.23448E-17 KZ=-0.12524E-17 TE=-0.54669E-33 SEZ= 0.35668E-30 SEY= 0.14007E-18
+      Int Press = 0.59868E+06 Ext Press =  0.0000     Effective Tens =-0.11855E+06
+
+  Beam cross section area at integration point 3 along the length COORDS={  2.750    ,  2.000    ,  0.000    }  0.24055E-01
+
+ Material Point output for element      18  TYPE - PIPE288 
+
+ INT,SEC PTS    Y            Z          Sxx(axial)   Syy(hoop)    Szz(radial)     Sxy         Syz          Sxz     
+    MAX =    0.40650      0.40650       0.73928E+07  0.25241E+08   342.78      0.25103E-06   0.0000      0.15925E-08
+    MIN =   -0.40650     -0.40650       0.73925E+07  0.24642E+08 -0.59822E+06 -0.25103E-06   0.0000     -0.15925E-08
+
+ INT,SEC PTS    Y            Z        EPTOxx(axial) EPTOyy(hoop) EPTOzz(radial)  EPTOxy      EPTOyz       EPTOxz   
+    MAX =    0.40650      0.40650       0.97715E-16  0.10881E-03 -0.45068E-04  0.46260E-32   0.0000       0.0000    
+    MIN =   -0.40650     -0.40650      -0.13770E-15  0.10516E-03 -0.48718E-04 -0.47530E-32   0.0000       0.0000    
+
+ INT,SEC PTS    Y            Z        EPELxx(axial) EPELyy(hoop) EPELzz(radial)   EPELxy     EPELyz       EPELxz   
+    MAX =    0.40650      0.40650       0.97715E-16  0.10881E-03 -0.45068E-04  0.46260E-32   0.0000       0.0000    
+    MIN =   -0.40650     -0.40650      -0.13770E-15  0.10516E-03 -0.48718E-04 -0.47530E-32   0.0000       0.0000    
+
+ Node Point output for element      18  TYPE - PIPE288 
+
+  Max/min stresses at element nodes at section mesh nodes
+
+   ELEM,SEC NODE    Y            Z        Sxx(axial)   Syy(hoop)    Szz(radial)     Sxy          Syz          Sxz 
+
+     MAX=       0.40650      0.40650      0.73928E+07  0.25241E+08   342.78      0.32311E-06   0.0000      0.20498E-08
+   (ELEM,SEC NODE)                       (     20, 83)(     19, 67)(     20,737)(     19, 67)(     19,  3)(     19,129)
+
+     MIN=      -0.40650     -0.40650      0.73926E+07  0.24642E+08 -0.59822E+06 -0.32311E-06   0.0000     -0.20498E-08
+   (ELEM,SEC NODE)                       (     19,297)(     20,689)(     19, 35)(     19, 65)(     19,  3)(     19,  3)
+
+
+  Max/min elastic strains at element nodes at section mesh nodes
+
+   ELEM,SEC NODE    Y            Z       EPELxx(axial) EPELyy(hoop) EPELzz(radial)  EPELxy       EPELyz       EPELxz 
+
+     MAX=       0.40650      0.40650      0.12097E-15  0.10881E-03 -0.45068E-04  0.59906E-32   0.0000       0.0000    
+   (ELEM,SEC NODE)                       (     20,699)(     19, 51)(     20,729)(     20,643)(     19,  3)(     19,  3)
+
+     MIN=      -0.40650     -0.40650     -0.17030E-15  0.10516E-03 -0.48718E-04 -0.61176E-32   0.0000       0.0000    
+   (ELEM,SEC NODE)                       (     19,713)(     20,721)(     19, 43)(     19,643)(     19,  3)(     19,  3)
+
+
+  Max/min total strains at element nodes at section mesh nodes
+
+   ELEM,SEC NODE    Y            Z       EPTOxx(axial) EPTOyy(hoop) EPTOzz(radial)  EPTOxy       EPTOyz       EPTOxz 
+
+     MAX=       0.40650      0.40650      0.12097E-15  0.10881E-03 -0.45068E-04  0.59906E-32   0.0000       0.0000    
+   (ELEM,SEC NODE)                       (     20,699)(     19, 51)(     20,729)(     20,643)(     19,  3)(     19,  3)
+
+     MIN=      -0.40650     -0.40650     -0.17030E-15  0.10516E-03 -0.48718E-04 -0.61176E-32   0.0000       0.0000    
+   (ELEM,SEC NODE)                       (     19,713)(     20,721)(     19, 43)(     19,643)(     19,  3)(     19,  3)
+
+
+
+
+ PIPE288   EL=      19  MAT=   1  SEC ID=   1  C.G.=(  3.250    ,  2.000    ,  0.000    )  NODES=      20      21
+
+  Resultants  INT PT=  1 COORDS={  3.056    ,  2.000    ,  0.000    }
+      FX= 0.17783E+06 MY=-0.70051E-09 MZ= 0.34027E-09 TQ=-0.37234E-23 SFZ= 0.26831E-21 SFY= 0.29558E-08
+      EX=-0.24111E-16 KY=-0.23448E-17 KZ=-0.62168E-18 TE=-0.11692E-31 SEZ= 0.27194E-30 SEY= 0.29958E-17
+      Int Press = 0.59868E+06 Ext Press =  0.0000     Effective Tens =-0.11855E+06
+
+  Beam cross section area at integration point 1 along the length COORDS={  3.056    ,  2.000    ,  0.000    }  0.24055E-01
+
+  Resultants  INT PT=  2 COORDS={  3.444    ,  2.000    ,  0.000    }
+      FX= 0.17783E+06 MY=-0.69928E-09 MZ= 0.29758E-09 TQ= 0.36239E-23 SFZ= 0.25349E-21 SFY=-0.28769E-08
+      EX= 0.14455E-15 KY=-0.23448E-17 KZ=-0.72019E-18 TE= 0.11380E-31 SEZ= 0.25692E-30 SEY=-0.29158E-17
+      Int Press = 0.59868E+06 Ext Press =  0.0000     Effective Tens =-0.11855E+06
+
+  Beam cross section area at integration point 2 along the length COORDS={  3.444    ,  2.000    ,  0.000    }  0.24055E-01
+
+  Resultants  INT PT=  3 COORDS={  3.250    ,  2.000    ,  0.000    }
+      FX= 0.17783E+06 MY=-0.69916E-09 MZ= 0.36155E-10 TQ=-0.17409E-24 SFZ= 0.26147E-21 SFY= 0.13820E-09
+      EX=-0.15156E-15 KY=-0.23448E-17 KZ=-0.13530E-17 TE=-0.54669E-33 SEZ= 0.26501E-30 SEY= 0.14007E-18
+      Int Press = 0.59868E+06 Ext Press =  0.0000     Effective Tens =-0.11855E+06
+
+  Beam cross section area at integration point 3 along the length COORDS={  3.250    ,  2.000    ,  0.000    }  0.24055E-01
+
+ Material Point output for element      19  TYPE - PIPE288 
+
+ INT,SEC PTS    Y            Z          Sxx(axial)   Syy(hoop)    Szz(radial)     Sxy         Syz          Sxz     
+    MAX =    0.40650      0.40650       0.73928E+07  0.25241E+08   342.78      0.25103E-06   0.0000      0.15925E-08
+    MIN =   -0.40650     -0.40650       0.73925E+07  0.24642E+08 -0.59822E+06 -0.25103E-06   0.0000     -0.15925E-08
+
+ INT,SEC PTS    Y            Z        EPTOxx(axial) EPTOyy(hoop) EPTOzz(radial)  EPTOxy      EPTOyz       EPTOxz   
+    MAX =    0.40650      0.40650       0.14554E-15  0.10881E-03 -0.45068E-04  0.46260E-32   0.0000       0.0000    
+    MIN =   -0.40650     -0.40650      -0.15265E-15  0.10516E-03 -0.48718E-04 -0.47530E-32   0.0000       0.0000    
+
+ INT,SEC PTS    Y            Z        EPELxx(axial) EPELyy(hoop) EPELzz(radial)   EPELxy     EPELyz       EPELxz   
+    MAX =    0.40650      0.40650       0.14554E-15  0.10881E-03 -0.45068E-04  0.46260E-32   0.0000       0.0000    
+    MIN =   -0.40650     -0.40650      -0.15265E-15  0.10516E-03 -0.48718E-04 -0.47530E-32   0.0000       0.0000    
+
+ Node Point output for element      19  TYPE - PIPE288 
+
+  Max/min stresses at element nodes at section mesh nodes
+
+   ELEM,SEC NODE    Y            Z        Sxx(axial)   Syy(hoop)    Szz(radial)     Sxy          Syz          Sxz 
+
+     MAX=       0.40650      0.40650      0.73928E+07  0.25241E+08   342.78      0.32311E-06   0.0000      0.20498E-08
+   (ELEM,SEC NODE)                       (     20, 83)(     20, 67)(     20,737)(     20, 67)(     20,  3)(     20,129)
+
+     MIN=      -0.40650     -0.40650      0.73926E+07  0.24642E+08 -0.59822E+06 -0.32311E-06   0.0000     -0.20498E-08
+   (ELEM,SEC NODE)                       (     20,297)(     21,705)(     21, 35)(     20, 65)(     20,  3)(     20,  3)
+
+
+  Max/min elastic strains at element nodes at section mesh nodes
+
+   ELEM,SEC NODE    Y            Z       EPELxx(axial) EPELyy(hoop) EPELzz(radial)  EPELxy       EPELyz       EPELxz 
+
+     MAX=       0.40650      0.40650      0.17009E-15  0.10881E-03 -0.45068E-04  0.59906E-32   0.0000       0.0000    
+   (ELEM,SEC NODE)                       (     21,691)(     20, 51)(     21,729)(     21,643)(     20,  3)(     20,  3)
+
+     MIN=      -0.40650     -0.40650     -0.49634E-16  0.10516E-03 -0.48718E-04 -0.61176E-32   0.0000       0.0000    
+   (ELEM,SEC NODE)                       (     20,713)(     21,721)(     20, 43)(     20,643)(     20,  3)(     20,  3)
+
+
+  Max/min total strains at element nodes at section mesh nodes
+
+   ELEM,SEC NODE    Y            Z       EPTOxx(axial) EPTOyy(hoop) EPTOzz(radial)  EPTOxy       EPTOyz       EPTOxz 
+
+     MAX=       0.40650      0.40650      0.17009E-15  0.10881E-03 -0.45068E-04  0.59906E-32   0.0000       0.0000    
+   (ELEM,SEC NODE)                       (     21,691)(     20, 51)(     21,729)(     21,643)(     20,  3)(     20,  3)
+
+     MIN=      -0.40650     -0.40650     -0.49634E-16  0.10516E-03 -0.48718E-04 -0.61176E-32   0.0000       0.0000    
+   (ELEM,SEC NODE)                       (     20,713)(     21,721)(     20, 43)(     20,643)(     20,  3)(     20,  3)
+
+
+
+
+ PIPE288   EL=      20  MAT=   1  SEC ID=   1  C.G.=(  3.750    ,  2.000    ,  0.000    )  NODES=      21      22
+
+  Resultants  INT PT=  1 COORDS={  3.556    ,  2.000    ,  0.000    }
+      FX= 0.17783E+06 MY=-0.69560E-09 MZ= 0.29744E-09 TQ=-0.37234E-23 SFZ= 0.20598E-21 SFY= 0.29558E-08
+      EX=-0.13746E-15 KY=-0.23448E-17 KZ=-0.72237E-18 TE=-0.11692E-31 SEZ= 0.20877E-30 SEY= 0.29958E-17
+      Int Press = 0.59868E+06 Ext Press =  0.0000     Effective Tens =-0.11855E+06
+
+  Beam cross section area at integration point 1 along the length COORDS={  3.556    ,  2.000    ,  0.000    }  0.24055E-01
+
+  Resultants  INT PT=  2 COORDS={  3.944    ,  2.000    ,  0.000    }
+      FX= 0.17783E+06 MY=-0.69743E-09 MZ= 0.25523E-09 TQ= 0.36239E-23 SFZ= 0.12047E-21 SFY=-0.28769E-08
+      EX=-0.24498E-16 KY=-0.23448E-17 KZ=-0.82088E-18 TE= 0.11380E-31 SEZ= 0.12210E-30 SEY=-0.29158E-17
+      Int Press = 0.59868E+06 Ext Press =  0.0000     Effective Tens =-0.11855E+06
+
+  Beam cross section area at integration point 2 along the length COORDS={  3.944    ,  2.000    ,  0.000    }  0.24055E-01
+
+  Resultants  INT PT=  3 COORDS={  3.750    ,  2.000    ,  0.000    }
+      FX= 0.17783E+06 MY=-0.69811E-09 MZ=-0.65372E-11 TQ=-0.17409E-24 SFZ= 0.15810E-21 SFY= 0.13820E-09
+      EX= 0.19907E-15 KY=-0.23448E-17 KZ=-0.14537E-17 TE=-0.54669E-33 SEZ= 0.16024E-30 SEY= 0.14007E-18
+      Int Press = 0.59868E+06 Ext Press =  0.0000     Effective Tens =-0.11855E+06
+
+  Beam cross section area at integration point 3 along the length COORDS={  3.750    ,  2.000    ,  0.000    }  0.24055E-01
+
+ Material Point output for element      20  TYPE - PIPE288 
+
+ INT,SEC PTS    Y            Z          Sxx(axial)   Syy(hoop)    Szz(radial)     Sxy         Syz          Sxz     
+    MAX =    0.40650      0.40650       0.73928E+07  0.25241E+08   342.78      0.25103E-06   0.0000      0.15925E-08
+    MIN =   -0.40650     -0.40650       0.73925E+07  0.24642E+08 -0.59822E+06 -0.25103E-06   0.0000     -0.15925E-08
+
+ INT,SEC PTS    Y            Z        EPTOxx(axial) EPTOyy(hoop) EPTOzz(radial)  EPTOxy      EPTOyz       EPTOxz   
+    MAX =    0.40650      0.40650       0.20019E-15  0.10881E-03 -0.45068E-04  0.46260E-32   0.0000       0.0000    
+    MIN =   -0.40650     -0.40650      -0.13845E-15  0.10516E-03 -0.48718E-04 -0.47530E-32   0.0000       0.0000    
+
+ INT,SEC PTS    Y            Z        EPELxx(axial) EPELyy(hoop) EPELzz(radial)   EPELxy     EPELyz       EPELxz   
+    MAX =    0.40650      0.40650       0.20019E-15  0.10881E-03 -0.45068E-04  0.46260E-32   0.0000       0.0000    
+    MIN =   -0.40650     -0.40650      -0.13845E-15  0.10516E-03 -0.48718E-04 -0.47530E-32   0.0000       0.0000    
+
+ Node Point output for element      20  TYPE - PIPE288 
+
+  Max/min stresses at element nodes at section mesh nodes
+
+   ELEM,SEC NODE    Y            Z        Sxx(axial)   Syy(hoop)    Szz(radial)     Sxy          Syz          Sxz 
+
+     MAX=       0.40650      0.40650      0.73928E+07  0.25241E+08   342.78      0.32311E-06   0.0000      0.20498E-08
+   (ELEM,SEC NODE)                       (     22, 83)(     21, 75)(     22,737)(     21, 67)(     21,  3)(     21,129)
+
+     MIN=      -0.40650     -0.40650      0.73926E+07  0.24642E+08 -0.59822E+06 -0.32311E-06   0.0000     -0.20498E-08
+   (ELEM,SEC NODE)                       (     22,305)(     22,697)(     21, 35)(     21, 65)(     21,  3)(     21,  3)
+
+
+  Max/min elastic strains at element nodes at section mesh nodes
+
+   ELEM,SEC NODE    Y            Z       EPELxx(axial) EPELyy(hoop) EPELzz(radial)  EPELxy       EPELyz       EPELxz 
+
+     MAX=       0.40650      0.40650     -0.70526E-17  0.10881E-03 -0.45068E-04  0.59906E-32   0.0000       0.0000    
+   (ELEM,SEC NODE)                       (     22,691)(     21, 51)(     22,729)(     22,643)(     21,  3)(     21,  3)
+
+     MIN=      -0.40650     -0.40650     -0.15488E-15  0.10516E-03 -0.48718E-04 -0.61176E-32   0.0000       0.0000    
+   (ELEM,SEC NODE)                       (     21,713)(     22,721)(     21, 43)(     21,643)(     21,  3)(     21,  3)
+
+
+  Max/min total strains at element nodes at section mesh nodes
+
+   ELEM,SEC NODE    Y            Z       EPTOxx(axial) EPTOyy(hoop) EPTOzz(radial)  EPTOxy       EPTOyz       EPTOxz 
+
+     MAX=       0.40650      0.40650     -0.70526E-17  0.10881E-03 -0.45068E-04  0.59906E-32   0.0000       0.0000    
+   (ELEM,SEC NODE)                       (     22,691)(     21, 51)(     22,729)(     22,643)(     21,  3)(     21,  3)
+
+     MIN=      -0.40650     -0.40650     -0.15488E-15  0.10516E-03 -0.48718E-04 -0.61176E-32   0.0000       0.0000    
+   (ELEM,SEC NODE)                       (     21,713)(     22,721)(     21, 43)(     21,643)(     21,  3)(     21,  3)
+
+
+
+
+ PIPE288   EL=      21  MAT=   1  SEC ID=   1  C.G.=(  4.250    ,  2.000    ,  0.000    )  NODES=      22      23
+
+  Resultants  INT PT=  1 COORDS={  4.056    ,  2.000    ,  0.000    }
+      FX= 0.17783E+06 MY=-0.69658E-09 MZ= 0.25291E-09 TQ=-0.37234E-23 SFZ= 0.11249E-21 SFY= 0.29558E-08
+      EX=-0.13719E-15 KY=-0.23448E-17 KZ=-0.82305E-18 TE=-0.11692E-31 SEZ= 0.11402E-30 SEY= 0.29958E-17
+      Int Press = 0.59868E+06 Ext Press =  0.0000     Effective Tens =-0.11855E+06
+
+  Beam cross section area at integration point 1 along the length COORDS={  4.056    ,  2.000    ,  0.000    }  0.24055E-01
+
+  Resultants  INT PT=  2 COORDS={  4.444    ,  2.000    ,  0.000    }
+      FX= 0.17783E+06 MY=-0.69888E-09 MZ= 0.21630E-09 TQ= 0.36239E-23 SFZ= 0.69548E-22 SFY=-0.28769E-08
+      EX=-0.80509E-16 KY=-0.23448E-17 KZ=-0.92156E-18 TE= 0.11380E-31 SEZ= 0.70489E-31 SEY=-0.29158E-17
+      Int Press = 0.59868E+06 Ext Press =  0.0000     Effective Tens =-0.11855E+06
+
+  Beam cross section area at integration point 2 along the length COORDS={  4.444    ,  2.000    ,  0.000    }  0.24055E-01
+
+  Resultants  INT PT=  3 COORDS={  4.250    ,  2.000    ,  0.000    }
+      FX= 0.17783E+06 MY=-0.69817E-09 MZ=-0.44051E-10 TQ=-0.17409E-24 SFZ= 0.33444E-22 SFY= 0.13820E-09
+      EX= 0.60228E-16 KY=-0.23448E-17 KZ=-0.15544E-17 TE=-0.54669E-33 SEZ= 0.33896E-31 SEY= 0.14007E-18
+      Int Press = 0.59868E+06 Ext Press =  0.0000     Effective Tens =-0.11855E+06
+
+  Beam cross section area at integration point 3 along the length COORDS={  4.250    ,  2.000    ,  0.000    }  0.24055E-01
+
+ Material Point output for element      21  TYPE - PIPE288 
+
+ INT,SEC PTS    Y            Z          Sxx(axial)   Syy(hoop)    Szz(radial)     Sxy         Syz          Sxz     
+    MAX =    0.40650      0.40650       0.73928E+07  0.25241E+08   342.78      0.25103E-06   0.0000      0.15925E-08
+    MIN =   -0.40650     -0.40650       0.73925E+07  0.24642E+08 -0.59822E+06 -0.25103E-06   0.0000     -0.15925E-08
+
+ INT,SEC PTS    Y            Z        EPTOxx(axial) EPTOyy(hoop) EPTOzz(radial)  EPTOxy      EPTOyz       EPTOxz   
+    MAX =    0.40650      0.40650       0.61371E-16  0.10881E-03 -0.45068E-04  0.46260E-32   0.0000       0.0000    
+    MIN =   -0.40650     -0.40650      -0.13820E-15  0.10516E-03 -0.48718E-04 -0.47530E-32   0.0000       0.0000    
+
+ INT,SEC PTS    Y            Z        EPELxx(axial) EPELyy(hoop) EPELzz(radial)   EPELxy     EPELyz       EPELxz   
+    MAX =    0.40650      0.40650       0.61371E-16  0.10881E-03 -0.45068E-04  0.46260E-32   0.0000       0.0000    
+    MIN =   -0.40650     -0.40650      -0.13820E-15  0.10516E-03 -0.48718E-04 -0.47530E-32   0.0000       0.0000    
+
+ Node Point output for element      21  TYPE - PIPE288 
+
+  Max/min stresses at element nodes at section mesh nodes
+
+   ELEM,SEC NODE    Y            Z        Sxx(axial)   Syy(hoop)    Szz(radial)     Sxy          Syz          Sxz 
+
+     MAX=       0.40650      0.40650      0.73928E+07  0.25241E+08   342.78      0.32311E-06   0.0000      0.20498E-08
+   (ELEM,SEC NODE)                       (     23, 75)(     23, 75)(     23,737)(     22, 67)(     22,  3)(     22,129)
+
+     MIN=      -0.40650     -0.40650      0.73926E+07  0.24642E+08 -0.59822E+06 -0.32311E-06   0.0000     -0.20498E-08
+   (ELEM,SEC NODE)                       (     22,305)(     22,697)(     22, 35)(     22, 65)(     22,  3)(     22,  3)
+
+
+  Max/min elastic strains at element nodes at section mesh nodes
+
+   ELEM,SEC NODE    Y            Z       EPELxx(axial) EPELyy(hoop) EPELzz(radial)  EPELxy       EPELyz       EPELxz 
+
+     MAX=       0.40650      0.40650     -0.71236E-16  0.10881E-03 -0.45068E-04  0.59906E-32   0.0000       0.0000    
+   (ELEM,SEC NODE)                       (     23,691)(     22, 51)(     23,729)(     23,643)(     22,  3)(     22,  3)
+
+     MIN=      -0.40650     -0.40650     -0.14644E-15  0.10516E-03 -0.48718E-04 -0.61176E-32   0.0000       0.0000    
+   (ELEM,SEC NODE)                       (     22,721)(     22,721)(     22, 43)(     22,643)(     22,  3)(     22,  3)
+
+
+  Max/min total strains at element nodes at section mesh nodes
+
+   ELEM,SEC NODE    Y            Z       EPTOxx(axial) EPTOyy(hoop) EPTOzz(radial)  EPTOxy       EPTOyz       EPTOxz 
+
+     MAX=       0.40650      0.40650     -0.71236E-16  0.10881E-03 -0.45068E-04  0.59906E-32   0.0000       0.0000    
+   (ELEM,SEC NODE)                       (     23,691)(     22, 51)(     23,729)(     23,643)(     22,  3)(     22,  3)
+
+     MIN=      -0.40650     -0.40650     -0.14644E-15  0.10516E-03 -0.48718E-04 -0.61176E-32   0.0000       0.0000    
+   (ELEM,SEC NODE)                       (     22,721)(     22,721)(     22, 43)(     22,643)(     22,  3)(     22,  3)
+
+
+
+
+ PIPE288   EL=      22  MAT=   1  SEC ID=   1  C.G.=(  4.750    ,  2.000    ,  0.000    )  NODES=      23      24
+
+  Resultants  INT PT=  1 COORDS={  4.556    ,  2.000    ,  0.000    }
+      FX= 0.17783E+06 MY=-0.69887E-09 MZ= 0.21445E-09 TQ=-0.37234E-23 SFZ= 0.80569E-22 SFY= 0.29558E-08
+      EX= 0.92412E-16 KY=-0.23448E-17 KZ=-0.92373E-18 TE=-0.11692E-31 SEZ= 0.81659E-31 SEY= 0.29958E-17
+      Int Press = 0.59868E+06 Ext Press =  0.0000     Effective Tens =-0.11855E+06
+
+  Beam cross section area at integration point 1 along the length COORDS={  4.556    ,  2.000    ,  0.000    }  0.24055E-01
+
+  Resultants  INT PT=  2 COORDS={  4.944    ,  2.000    ,  0.000    }
+      FX= 0.17783E+06 MY=-0.69325E-09 MZ= 0.17485E-09 TQ= 0.36239E-23 SFZ= 0.41045E-21 SFY=-0.28769E-08
+      EX= 0.31808E-16 KY=-0.23448E-17 KZ=-0.10222E-17 TE= 0.11380E-31 SEZ= 0.41600E-30 SEY=-0.29158E-17
+      Int Press = 0.59868E+06 Ext Press =  0.0000     Effective Tens =-0.11855E+06
+
+  Beam cross section area at integration point 2 along the length COORDS={  4.944    ,  2.000    ,  0.000    }  0.24055E-01
+
+  Resultants  INT PT=  3 COORDS={  4.750    ,  2.000    ,  0.000    }
+      FX= 0.17783E+06 MY=-0.69800E-09 MZ=-0.90274E-10 TQ=-0.17409E-24 SFZ= 0.13834E-21 SFY= 0.13820E-09
+      EX=-0.11770E-15 KY=-0.23448E-17 KZ=-0.16551E-17 TE=-0.54669E-33 SEZ= 0.14021E-30 SEY= 0.14007E-18
+      Int Press = 0.59868E+06 Ext Press =  0.0000     Effective Tens =-0.11855E+06
+
+  Beam cross section area at integration point 3 along the length COORDS={  4.750    ,  2.000    ,  0.000    }  0.24055E-01
+
+ Material Point output for element      22  TYPE - PIPE288 
+
+ INT,SEC PTS    Y            Z          Sxx(axial)   Syy(hoop)    Szz(radial)     Sxy         Syz          Sxz     
+    MAX =    0.40650      0.40650       0.73928E+07  0.25241E+08   342.78      0.25103E-06   0.0000      0.15925E-08
+    MIN =   -0.40650     -0.40650       0.73925E+07  0.24642E+08 -0.59822E+06 -0.25103E-06   0.0000     -0.15925E-08
+
+ INT,SEC PTS    Y            Z        EPTOxx(axial) EPTOyy(hoop) EPTOzz(radial)  EPTOxy      EPTOyz       EPTOxz   
+    MAX =    0.40650      0.40650       0.93437E-16  0.10881E-03 -0.45068E-04  0.46260E-32   0.0000       0.0000    
+    MIN =   -0.40650     -0.40650      -0.11886E-15  0.10516E-03 -0.48718E-04 -0.47530E-32   0.0000       0.0000    
+
+ INT,SEC PTS    Y            Z        EPELxx(axial) EPELyy(hoop) EPELzz(radial)   EPELxy     EPELyz       EPELxz   
+    MAX =    0.40650      0.40650       0.93437E-16  0.10881E-03 -0.45068E-04  0.46260E-32   0.0000       0.0000    
+    MIN =   -0.40650     -0.40650      -0.11886E-15  0.10516E-03 -0.48718E-04 -0.47530E-32   0.0000       0.0000    
+
+ Node Point output for element      22  TYPE - PIPE288 
+
+  Max/min stresses at element nodes at section mesh nodes
+
+   ELEM,SEC NODE    Y            Z        Sxx(axial)   Syy(hoop)    Szz(radial)     Sxy          Syz          Sxz 
+
+     MAX=       0.40650      0.40650      0.73928E+07  0.25241E+08   342.78      0.32311E-06   0.0000      0.20498E-08
+   (ELEM,SEC NODE)                       (     24, 75)(     24, 67)(     24,737)(     23, 67)(     23,  3)(     23,129)
+
+     MIN=      -0.40650     -0.40650      0.73926E+07  0.24642E+08 -0.59822E+06 -0.32311E-06   0.0000     -0.20498E-08
+   (ELEM,SEC NODE)                       (     23,313)(     23,689)(     23, 35)(     23, 65)(     23,  3)(     23,  3)
+
+
+  Max/min elastic strains at element nodes at section mesh nodes
+
+   ELEM,SEC NODE    Y            Z       EPELxx(axial) EPELyy(hoop) EPELzz(radial)  EPELxy       EPELyz       EPELxz 
+
+     MAX=       0.40650      0.40650      0.10225E-15  0.10881E-03 -0.45068E-04  0.59906E-32   0.0000       0.0000    
+   (ELEM,SEC NODE)                       (     23,691)(     24, 51)(     23,729)(     24,643)(     23,  3)(     23,  3)
+
+     MIN=      -0.40650     -0.40650      0.21949E-16  0.10516E-03 -0.48718E-04 -0.61176E-32   0.0000       0.0000    
+   (ELEM,SEC NODE)                       (     24,721)(     23,713)(     24, 43)(     23,643)(     23,  3)(     23,  3)
+
+
+  Max/min total strains at element nodes at section mesh nodes
+
+   ELEM,SEC NODE    Y            Z       EPTOxx(axial) EPTOyy(hoop) EPTOzz(radial)  EPTOxy       EPTOyz       EPTOxz 
+
+     MAX=       0.40650      0.40650      0.10225E-15  0.10881E-03 -0.45068E-04  0.59906E-32   0.0000       0.0000    
+   (ELEM,SEC NODE)                       (     23,691)(     24, 51)(     23,729)(     24,643)(     23,  3)(     23,  3)
+
+     MIN=      -0.40650     -0.40650      0.21949E-16  0.10516E-03 -0.48718E-04 -0.61176E-32   0.0000       0.0000    
+   (ELEM,SEC NODE)                       (     24,721)(     23,713)(     24, 43)(     23,643)(     23,  3)(     23,  3)
+
+
+
+
+ PIPE288   EL=      23  MAT=   1  SEC ID=   1  C.G.=(  5.250    ,  2.000    ,  0.000    )  NODES=      24      25
+
+  Resultants  INT PT=  1 COORDS={  5.056    ,  2.000    ,  0.000    }
+      FX= 0.17783E+06 MY=-0.69817E-09 MZ= 0.17242E-09 TQ=-0.37234E-23 SFZ= 0.42565E-21 SFY= 0.29558E-08
+      EX=-0.19278E-15 KY=-0.23448E-17 KZ=-0.10244E-17 TE=-0.11692E-31 SEZ= 0.43141E-30 SEY= 0.29958E-17
+      Int Press = 0.59868E+06 Ext Press =  0.0000     Effective Tens =-0.11855E+06
+
+  Beam cross section area at integration point 1 along the length COORDS={  5.056    ,  2.000    ,  0.000    }  0.24055E-01
+
+  Resultants  INT PT=  2 COORDS={  5.444    ,  2.000    ,  0.000    }
+      FX= 0.17783E+06 MY=-0.69811E-09 MZ= 0.13315E-09 TQ= 0.36239E-23 SFZ= 0.19154E-21 SFY=-0.28769E-08
+      EX=-0.19496E-15 KY=-0.23448E-17 KZ=-0.11229E-17 TE= 0.11380E-31 SEZ= 0.19413E-30 SEY=-0.29158E-17
+      Int Press = 0.59868E+06 Ext Press =  0.0000     Effective Tens =-0.11855E+06
+
+  Beam cross section area at integration point 2 along the length COORDS={  5.444    ,  2.000    ,  0.000    }  0.24055E-01
+
+  Resultants  INT PT=  3 COORDS={  5.250    ,  2.000    ,  0.000    }
+      FX= 0.17783E+06 MY=-0.69569E-09 MZ=-0.13144E-09 TQ=-0.17409E-24 SFZ= 0.32456E-21 SFY= 0.13820E-09
+      EX=-0.81024E-16 KY=-0.23448E-17 KZ=-0.17558E-17 TE=-0.54669E-33 SEZ= 0.32895E-30 SEY= 0.14007E-18
+      Int Press = 0.59868E+06 Ext Press =  0.0000     Effective Tens =-0.11855E+06
+
+  Beam cross section area at integration point 3 along the length COORDS={  5.250    ,  2.000    ,  0.000    }  0.24055E-01
+
+ Material Point output for element      23  TYPE - PIPE288 
+
+ INT,SEC PTS    Y            Z          Sxx(axial)   Syy(hoop)    Szz(radial)     Sxy         Syz          Sxz     
+    MAX =    0.40650      0.40650       0.73928E+07  0.25241E+08   342.78      0.25103E-06   0.0000      0.15925E-08
+    MIN =   -0.40650     -0.40650       0.73925E+07  0.24642E+08 -0.59822E+06 -0.25103E-06   0.0000     -0.15925E-08
+
+ INT,SEC PTS    Y            Z        EPTOxx(axial) EPTOyy(hoop) EPTOzz(radial)  EPTOxy      EPTOyz       EPTOxz   
+    MAX =    0.40650      0.40650      -0.79835E-16  0.10881E-03 -0.45068E-04  0.46260E-32   0.0000       0.0000    
+    MIN =   -0.40650     -0.40650      -0.19602E-15  0.10516E-03 -0.48718E-04 -0.47530E-32   0.0000       0.0000    
+
+ INT,SEC PTS    Y            Z        EPELxx(axial) EPELyy(hoop) EPELzz(radial)   EPELxy     EPELyz       EPELxz   
+    MAX =    0.40650      0.40650      -0.79835E-16  0.10881E-03 -0.45068E-04  0.46260E-32   0.0000       0.0000    
+    MIN =   -0.40650     -0.40650      -0.19602E-15  0.10516E-03 -0.48718E-04 -0.47530E-32   0.0000       0.0000    
+
+ Node Point output for element      23  TYPE - PIPE288 
+
+  Max/min stresses at element nodes at section mesh nodes
+
+   ELEM,SEC NODE    Y            Z        Sxx(axial)   Syy(hoop)    Szz(radial)     Sxy          Syz          Sxz 
+
+     MAX=       0.40650      0.40650      0.73928E+07  0.25241E+08   342.78      0.32311E-06   0.0000      0.20498E-08
+   (ELEM,SEC NODE)                       (     24, 75)(     24, 67)(     25,737)(     24, 67)(     24,  3)(     24,129)
+
+     MIN=      -0.40650     -0.40650      0.73926E+07  0.24642E+08 -0.59822E+06 -0.32311E-06   0.0000     -0.20498E-08
+   (ELEM,SEC NODE)                       (     25,313)(     24,689)(     25, 35)(     24, 65)(     24,  3)(     24,  3)
+
+
+  Max/min elastic strains at element nodes at section mesh nodes
+
+   ELEM,SEC NODE    Y            Z       EPELxx(axial) EPELyy(hoop) EPELzz(radial)  EPELxy       EPELyz       EPELxz 
+
+     MAX=       0.40650      0.40650     -0.19143E-15  0.10881E-03 -0.45068E-04  0.59906E-32   0.0000       0.0000    
+   (ELEM,SEC NODE)                       (     24,691)(     24, 51)(     25,729)(     25,643)(     24,  3)(     24,  3)
+
+     MIN=      -0.40650     -0.40650     -0.19634E-15  0.10516E-03 -0.48718E-04 -0.61176E-32   0.0000       0.0000    
+   (ELEM,SEC NODE)                       (     25,721)(     24,721)(     25, 43)(     24,643)(     24,  3)(     24,  3)
+
+
+  Max/min total strains at element nodes at section mesh nodes
+
+   ELEM,SEC NODE    Y            Z       EPTOxx(axial) EPTOyy(hoop) EPTOzz(radial)  EPTOxy       EPTOyz       EPTOxz 
+
+     MAX=       0.40650      0.40650     -0.19143E-15  0.10881E-03 -0.45068E-04  0.59906E-32   0.0000       0.0000    
+   (ELEM,SEC NODE)                       (     24,691)(     24, 51)(     25,729)(     25,643)(     24,  3)(     24,  3)
+
+     MIN=      -0.40650     -0.40650     -0.19634E-15  0.10516E-03 -0.48718E-04 -0.61176E-32   0.0000       0.0000    
+   (ELEM,SEC NODE)                       (     25,721)(     24,721)(     25, 43)(     24,643)(     24,  3)(     24,  3)
+
+
+
+
+ PIPE288   EL=      24  MAT=   1  SEC ID=   1  C.G.=(  5.750    ,  2.000    ,  0.000    )  NODES=      25      26
+
+  Resultants  INT PT=  1 COORDS={  5.556    ,  2.000    ,  0.000    }
+      FX= 0.17783E+06 MY=-0.69965E-09 MZ= 0.12932E-09 TQ=-0.37234E-23 SFZ= 0.13530E-21 SFY= 0.29558E-08
+      EX= 0.91215E-16 KY=-0.23448E-17 KZ=-0.11251E-17 TE=-0.11692E-31 SEZ= 0.13713E-30 SEY= 0.29958E-17
+      Int Press = 0.59868E+06 Ext Press =  0.0000     Effective Tens =-0.11855E+06
+
+  Beam cross section area at integration point 1 along the length COORDS={  5.556    ,  2.000    ,  0.000    }  0.24055E-01
+
+  Resultants  INT PT=  2 COORDS={  5.944    ,  2.000    ,  0.000    }
+      FX= 0.17783E+06 MY=-0.69825E-09 MZ= 0.89385E-10 TQ= 0.36239E-23 SFZ=-0.38004E-23 SFY=-0.28769E-08
+      EX= 0.32099E-16 KY=-0.23448E-17 KZ=-0.12236E-17 TE= 0.11380E-31 SEZ=-0.38519E-32 SEY=-0.29158E-17
+      Int Press = 0.59868E+06 Ext Press =  0.0000     Effective Tens =-0.11855E+06
+
+  Beam cross section area at integration point 2 along the length COORDS={  5.944    ,  2.000    ,  0.000    }  0.24055E-01
+
+  Resultants  INT PT=  3 COORDS={  5.750    ,  2.000    ,  0.000    }
+      FX= 0.17783E+06 MY=-0.69524E-09 MZ=-0.17247E-09 TQ=-0.17409E-24 SFZ= 0.15810E-21 SFY= 0.13820E-09
+      EX= 0.23921E-15 KY=-0.23448E-17 KZ=-0.18564E-17 TE=-0.54669E-33 SEZ= 0.16024E-30 SEY= 0.14007E-18
+      Int Press = 0.59868E+06 Ext Press =  0.0000     Effective Tens =-0.11855E+06
+
+  Beam cross section area at integration point 3 along the length COORDS={  5.750    ,  2.000    ,  0.000    }  0.24055E-01
+
+ Material Point output for element      24  TYPE - PIPE288 
+
+ INT,SEC PTS    Y            Z          Sxx(axial)   Syy(hoop)    Szz(radial)     Sxy         Syz          Sxz     
+    MAX =    0.40650      0.40650       0.73928E+07  0.25241E+08   342.78      0.25103E-06   0.0000      0.15925E-08
+    MIN =   -0.40650     -0.40650       0.73925E+07  0.24642E+08 -0.59822E+06 -0.25103E-06   0.0000     -0.15925E-08
+
+ INT,SEC PTS    Y            Z        EPTOxx(axial) EPTOyy(hoop) EPTOzz(radial)  EPTOxy      EPTOyz       EPTOxz   
+    MAX =    0.40650      0.40650       0.24042E-15  0.10881E-03 -0.45068E-04  0.46260E-32   0.0000       0.0000    
+    MIN =   -0.40650     -0.40650       0.31028E-16  0.10516E-03 -0.48718E-04 -0.47530E-32   0.0000       0.0000    
+
+ INT,SEC PTS    Y            Z        EPELxx(axial) EPELyy(hoop) EPELzz(radial)   EPELxy     EPELyz       EPELxz   
+    MAX =    0.40650      0.40650       0.24042E-15  0.10881E-03 -0.45068E-04  0.46260E-32   0.0000       0.0000    
+    MIN =   -0.40650     -0.40650       0.31028E-16  0.10516E-03 -0.48718E-04 -0.47530E-32   0.0000       0.0000    
+
+ Node Point output for element      24  TYPE - PIPE288 
+
+  Max/min stresses at element nodes at section mesh nodes
+
+   ELEM,SEC NODE    Y            Z        Sxx(axial)   Syy(hoop)    Szz(radial)     Sxy          Syz          Sxz 
+
+     MAX=       0.40650      0.40650      0.73928E+07  0.25241E+08   342.78      0.32311E-06   0.0000      0.20498E-08
+   (ELEM,SEC NODE)                       (     26, 67)(     26, 67)(     26,737)(     25, 67)(     25,  3)(     25,129)
+
+     MIN=      -0.40650     -0.40650      0.73926E+07  0.24642E+08 -0.59822E+06 -0.32311E-06   0.0000     -0.20498E-08
+   (ELEM,SEC NODE)                       (     25,313)(     25,689)(     26, 35)(     25, 65)(     25,  3)(     25,  3)
+
+
+  Max/min elastic strains at element nodes at section mesh nodes
+
+   ELEM,SEC NODE    Y            Z       EPELxx(axial) EPELyy(hoop) EPELzz(radial)  EPELxy       EPELyz       EPELxz 
+
+     MAX=       0.40650      0.40650      0.10087E-15  0.10881E-03 -0.45068E-04  0.59906E-32   0.0000       0.0000    
+   (ELEM,SEC NODE)                       (     25,691)(     26, 51)(     25,729)(     26,643)(     25,  3)(     25,  3)
+
+     MIN=      -0.40650     -0.40650      0.22425E-16  0.10516E-03 -0.48718E-04 -0.61176E-32   0.0000       0.0000    
+   (ELEM,SEC NODE)                       (     26,721)(     25,713)(     26, 43)(     25,643)(     25,  3)(     25,  3)
+
+
+  Max/min total strains at element nodes at section mesh nodes
+
+   ELEM,SEC NODE    Y            Z       EPTOxx(axial) EPTOyy(hoop) EPTOzz(radial)  EPTOxy       EPTOyz       EPTOxz 
+
+     MAX=       0.40650      0.40650      0.10087E-15  0.10881E-03 -0.45068E-04  0.59906E-32   0.0000       0.0000    
+   (ELEM,SEC NODE)                       (     25,691)(     26, 51)(     25,729)(     26,643)(     25,  3)(     25,  3)
+
+     MIN=      -0.40650     -0.40650      0.22425E-16  0.10516E-03 -0.48718E-04 -0.61176E-32   0.0000       0.0000    
+   (ELEM,SEC NODE)                       (     26,721)(     25,713)(     26, 43)(     25,643)(     25,  3)(     25,  3)
+
+
+
+
+   *** ELEMENT RESULT CALCULATION TIMES
+     TYPE    NUMBER   ENAME      TOTAL CP  AVE CP
+
+        1        36  PIPE288       0.328   0.009115
+        2        12  PIPE288       0.156   0.013021
+
+   *** NODAL LOAD CALCULATION TIMES
+     TYPE    NUMBER   ENAME      TOTAL CP  AVE CP
+
+        1        36  PIPE288       0.000   0.000000
+        2        12  PIPE288       0.000   0.000000
+ *** LOAD STEP     1   SUBSTEP     1  COMPLETED.    CUM ITER =      1
+ *** TIME =   1.00000         TIME INC =   1.00000      NEW TRIANG MATRIX
+
+ *** NOTE ***                            CP =       8.359   TIME= 19:28:59
+ Solution is done!                                                       
+
+
+ *** MAPDL BINARY FILE STATISTICS
+  BUFFER SIZE USED= 16384
+        4.812 MB WRITTEN ON ELEMENT SAVED DATA FILE: PCheck0.esav
+        0.062 MB WRITTEN ON ASSEMBLED MATRIX FILE: PCheck0.full
+        0.812 MB WRITTEN ON RESULTS FILE: PCheck0.rst
+
+ *GET  CNVGRAW   FROM  ACTI  ITEM=SOLU CNVG  VALUE=  0.00000000    
+
+ FINISH SOLUTION PROCESSING
+
+
+ ***** ROUTINE COMPLETED *****  CP =         8.688
+
+
+
+          ***** MAPDL RESULTS INTERPRETATION (POST1) *****
+
+ ENTER  /SHOW,DEVICE-NAME  TO ENABLE GRAPHIC DISPLAY
+ ENTER  FINISH             TO LEAVE POST1
+
+ *** NOTE ***                            CP =       8.688   TIME= 19:28:59
+ Reading results into the database (SET command) will update the current 
+ displacement and force boundary conditions in the database with the     
+ values from the results file for that load set.  Note that any          
+ subsequent solutions will use these values unless action is taken to    
+ either SAVE the current values or not overwrite them (/EXIT,NOSAVE).    
+
+ DATA FILE CHANGED TO FILE= PCheck.rst
+
+
+ USE LAST SUBSTEP ON RESULT FILE  FOR LOAD CASE 0 
+
+ SET COMMAND GOT LOAD STEP=     1  SUBSTEP=     1  CUMULATIVE ITERATION=     1
+   TIME/FREQUENCY=  1.0000    
+ TITLE= Stage 4 straight-pipe pressure controls                                 
+
+ *GET  NSETS     FROM  ACTI  ITEM=SET  NSET  VALUE=  1.00000000    
+
+ *GET  RLOAD     FROM  ACTI  ITEM=SET  LSTP  VALUE=  1.00000000    
+
+ *GET  RSUB      FROM  ACTI  ITEM=SET  SBST  VALUE=  1.00000000    
+
+ *GET  RTIME     FROM  ACTI  ITEM=SET  TIME  VALUE=  1.00000000    
+
+ PARAMETER RESOK =     1.000000000    
+
+ *IF  NSETS                             ( =   1.00000     )  NE  
+      1                                 ( =   1.00000     )  THEN    
+
+ *ENDIF
+
+ *IF  RLOAD                             ( =   1.00000     )  NE  
+      1                                 ( =   1.00000     )  THEN    
+
+ *ENDIF
+
+ *IF  RSUB                              ( =   1.00000     )  NE  
+      1                                 ( =   1.00000     )  THEN    
+
+ *ENDIF
+
+ PARAMETER TERROR =     0.000000000    
+
+ *IF  TERROR                            ( =   0.00000     )  GT  
+      1E-12                             ( =  0.100000E-11 )  THEN    
+
+ *ENDIF
+
+ OPENED FILE= PCheck_meta.csv FOR COMMAND FILE DATA 
+
+
+  COMMAND FILE CLOSED 
+
+
+ *IF  RESOK                             ( =   1.00000     )  EQ  
+      1                                 ( =   1.00000     )  THEN    
+
+ SELECT ALL ENTITIES OF TYPE= ALL  AND BELOW
+
+ RSYS KEY SET TO   0
+
+ USE THE GLOBAL COORDINATE SYSTEM FOR SOLUTION RESULTS
+
+ OPENED FILE= PCheck_cases.csv FOR COMMAND FILE DATA 
+
+
+ *DO LOOP ON PARAMETER= ICASE FROM  1.0000     TO  4.0000     BY  1.0000    
+
+ PARAMETER NLEFT =     1.000000000    
+
+ PARAMETER NRIGHT =     13.00000000    
+
+ PARAMETER PIVAL =     598675.0000    
+
+ PARAMETER POVAL =     0.000000000    
+
+ PARAMETER CAPVAL =     1.000000000    
+
+ PARAMETER FIXVAL =     0.000000000    
+
+ *ENDDO  INDEX= ICASE                           
+
+  COMMAND FILE CLOSED 
+
+
+ OPENED FILE= PCheck_nodes.csv FOR COMMAND FILE DATA 
+
+
+ *DO LOOP ON PARAMETER= ICASE FROM  1.0000     TO  4.0000     BY  1.0000    
+
+ *DO LOOP ON PARAMETER= INODE FROM  1.0000     TO  13.000     BY  1.0000    
+
+ PARAMETER NID =     1.000000000    
+
+ *GET  XPOS      FROM  NODE         1  ITEM=LOC  X     VALUE=  0.00000000     
+
+ *GET  UXVAL     FROM  NODE      1  ITEM=U    X     VALUE=  0.00000000    
+
+ *GET  UYVAL     FROM  NODE      1  ITEM=U    Y     VALUE=  0.00000000    
+
+ *GET  UZVAL     FROM  NODE      1  ITEM=U    Z     VALUE=  0.00000000    
+
+ *ENDDO  INDEX= INODE                           
+
+ *ENDDO  INDEX= ICASE                           
+
+  COMMAND FILE CLOSED 
+
+
+ OPENED FILE= PCheck_rotations.csv FOR COMMAND FILE DATA 
+
+
+ *DO LOOP ON PARAMETER= ICASE FROM  1.0000     TO  4.0000     BY  1.0000    
+
+ *DO LOOP ON PARAMETER= INODE FROM  1.0000     TO  13.000     BY  1.0000    
+
+ PARAMETER NID =     1.000000000    
+
+ *GET  RXVAL     FROM  NODE      1  ITEM=ROT  X     VALUE=  0.00000000    
+
+ *GET  RYVAL     FROM  NODE      1  ITEM=ROT  Y     VALUE=  0.00000000    
+
+ *GET  RZVAL     FROM  NODE      1  ITEM=ROT  Z     VALUE=  0.00000000    
+
+ *ENDDO  INDEX= INODE                           
+
+ *ENDDO  INDEX= ICASE                           
+
+  COMMAND FILE CLOSED 
+
+
+ OPENED FILE= PCheck_reactions.csv FOR COMMAND FILE DATA 
+
+
+ *DO LOOP ON PARAMETER= ICASE FROM  1.0000     TO  4.0000     BY  1.0000    
+
+ PARAMETER NLEFT =     1.000000000    
+
+ *GET  RFX       FROM  NODE         1  ITEM=RF   FX    VALUE=-0.474111439E-004
+
+ *GET  RFY       FROM  NODE         1  ITEM=RF   FY    VALUE= 0.745634619E-022
+
+ *GET  RFZ       FROM  NODE         1  ITEM=RF   FZ    VALUE=-0.250732274E-020
+
+ *GET  RMX       FROM  NODE         1  ITEM=RF   MX    VALUE=-0.870162785E-036
+
+ *GET  RMY       FROM  NODE         1  ITEM=RF   MY    VALUE= 0.604605212E-008
+
+ *GET  RMZ       FROM  NODE         1  ITEM=RF   MZ    VALUE= 0.337256972E-009
+
+ *IF  FIXEND(ICASE)                     ( =   0.00000     )  EQ  
+      1                                 ( =   1.00000     )  THEN    
+
+ *ENDIF
+
+ *ENDDO  INDEX= ICASE                           
+
+  COMMAND FILE CLOSED 
+
+
+ STORE FXI      FROM ITEM=SMIS COMP=   1  FOR ALL SELECTED ELEMENTS
+
+ STORE MYI      FROM ITEM=SMIS COMP=   2  FOR ALL SELECTED ELEMENTS
+
+ STORE MZI      FROM ITEM=SMIS COMP=   3  FOR ALL SELECTED ELEMENTS
+
+ STORE TQI      FROM ITEM=SMIS COMP=   4  FOR ALL SELECTED ELEMENTS
+
+ STORE VZI      FROM ITEM=SMIS COMP=   5  FOR ALL SELECTED ELEMENTS
+
+ STORE VYI      FROM ITEM=SMIS COMP=   6  FOR ALL SELECTED ELEMENTS
+
+ STORE EXI      FROM ITEM=SMIS COMP=   7  FOR ALL SELECTED ELEMENTS
+
+ STORE SDI      FROM ITEM=SMIS COMP=  31  FOR ALL SELECTED ELEMENTS
+
+ STORE ARI      FROM ITEM=NMIS COMP=  29  FOR ALL SELECTED ELEMENTS
+
+ STORE FXJ      FROM ITEM=SMIS COMP=  14  FOR ALL SELECTED ELEMENTS
+
+ STORE MYJ      FROM ITEM=SMIS COMP=  15  FOR ALL SELECTED ELEMENTS
+
+ STORE MZJ      FROM ITEM=SMIS COMP=  16  FOR ALL SELECTED ELEMENTS
+
+ STORE TQJ      FROM ITEM=SMIS COMP=  17  FOR ALL SELECTED ELEMENTS
+
+ STORE VZJ      FROM ITEM=SMIS COMP=  18  FOR ALL SELECTED ELEMENTS
+
+ STORE VYJ      FROM ITEM=SMIS COMP=  19  FOR ALL SELECTED ELEMENTS
+
+ STORE EXJ      FROM ITEM=SMIS COMP=  20  FOR ALL SELECTED ELEMENTS
+
+ STORE SDJ      FROM ITEM=SMIS COMP=  36  FOR ALL SELECTED ELEMENTS
+
+ STORE ARJ      FROM ITEM=NMIS COMP=  30  FOR ALL SELECTED ELEMENTS
+
+ OPENED FILE= PCheck_elements.csv FOR COMMAND FILE DATA 
+
+
+ *DO LOOP ON PARAMETER= ICASE FROM  1.0000     TO  4.0000     BY  1.0000    
+
+ *DO LOOP ON PARAMETER= IE FROM  1.0000     TO  12.000     BY  1.0000    
+
+ PARAMETER IEL =     1.000000000    
+
+ *GET  EDATA     FROM  ELEM         1  ITEM=ETAB FXI       VALUE=  296385.094    
+
+ *GET  EDATA     FROM  ELEM         1  ITEM=ETAB MYI       VALUE=-0.571567060E-08
+
+ *GET  EDATA     FROM  ELEM         1  ITEM=ETAB MZI       VALUE= 0.242317416E-09
+
+ *GET  EDATA     FROM  ELEM         1  ITEM=ETAB TQI       VALUE=  0.00000000    
+
+ *GET  EDATA     FROM  ELEM         1  ITEM=ETAB VZI       VALUE= 0.250765922E-20
+
+ *GET  EDATA     FROM  ELEM         1  ITEM=ETAB VYI       VALUE=-0.745959178E-22
+
+ *GET  EDATA     FROM  ELEM         1  ITEM=ETAB EXI       VALUE= 0.231126378E-04
+
+ *GET  EDATA     FROM  ELEM         1  ITEM=ETAB SDI       VALUE=  12320981.0    
+
+ *GET  EDATA     FROM  ELEM         1  ITEM=ETAB ARI       VALUE= 0.240553170E-01
+
+ *GET  EDATA     FROM  ELEM         1  ITEM=ETAB FXJ       VALUE=  296385.094    
+
+ *GET  EDATA     FROM  ELEM         1  ITEM=ETAB MYJ       VALUE=-0.572494319E-08
+
+ *GET  EDATA     FROM  ELEM         1  ITEM=ETAB MZJ       VALUE= 0.242649817E-09
+
+ *GET  EDATA     FROM  ELEM         1  ITEM=ETAB TQJ       VALUE=  0.00000000    
+
+ *GET  EDATA     FROM  ELEM         1  ITEM=ETAB VZJ       VALUE= 0.251379219E-20
+
+ *GET  EDATA     FROM  ELEM         1  ITEM=ETAB VYJ       VALUE=-0.746265824E-22
+
+ *GET  EDATA     FROM  ELEM         1  ITEM=ETAB EXJ       VALUE= 0.231126378E-04
+
+ *GET  EDATA     FROM  ELEM         1  ITEM=ETAB SDJ       VALUE=  12320981.0    
+
+ *GET  EDATA     FROM  ELEM         1  ITEM=ETAB ARJ       VALUE= 0.240553170E-01
+
+ *DO LOOP ON PARAMETER= IEND FROM  1.0000     TO  2.0000     BY  1.0000    
+
+ *DO LOOP ON PARAMETER= IQ FROM  1.0000     TO  9.0000     BY  1.0000    
+
+ PARAMETER VALUE =     296385.0938    
+
+ *ENDDO  INDEX= IQ                              
+
+ *ENDDO  INDEX= IEND                            
+
+ *ENDDO  INDEX= IE                              
+
+ *ENDDO  INDEX= ICASE                           
+
+  COMMAND FILE CLOSED 
+
+
+ OPENED FILE= PCheck_stress.csv FOR COMMAND FILE DATA 
+
+
+ *DO LOOP ON PARAMETER= ICASE FROM  1.0000     TO  4.0000     BY  1.0000    
+
+ *DO LOOP ON PARAMETER= IE FROM  1.0000     TO  12.000     BY  1.0000    
+
+ PARAMETER IEL =     1.000000000    
+
+ *GET  SLO       FROM ELEMENT      1 S    X    MIN    VALUE=   12320977.0    
+
+   AT ELEMENT NODE I
+
+ *GET  SHI       FROM ELEMENT      1 S    X    MAX    VALUE=   12321137.0    
+
+   AT ELEMENT NODE I
+
+ *GET  SLO       FROM ELEMENT      1 S    Y    MIN    VALUE=   24642032.0    
+
+   AT ELEMENT NODE I
+
+ *GET  SHI       FROM ELEMENT      1 S    Y    MAX    VALUE=   25240754.0    
+
+   AT ELEMENT NODE I
+
+ *GET  SLO       FROM ELEMENT      1 S    Z    MIN    VALUE=  -598222.000    
+
+   AT ELEMENT NODE I
+
+ *GET  SHI       FROM ELEMENT      1 S    Z    MAX    VALUE=   342.780640    
+
+   AT ELEMENT NODE I
+
+ *GET  SLO       FROM ELEMENT      1 S    EQV  MIN    VALUE=   21340328.9    
+
+   AT ELEMENT NODE I
+
+ *GET  SHI       FROM ELEMENT      1 S    EQV  MAX    VALUE=   22377209.6    
+
+   AT ELEMENT NODE I
+
+ *ENDDO  INDEX= IE                              
+
+ *ENDDO  INDEX= ICASE                           
+
+  COMMAND FILE CLOSED 
+
+
+ OPENED FILE= PCheck_targets.csv FOR COMMAND FILE DATA 
+
+
+ *DO LOOP ON PARAMETER= ICASE FROM  1.0000     TO  4.0000     BY  1.0000    
+
+ PARAMETER LAMEA =     12320942.51    
+
+ PARAMETER LAMEB =     2035940.262    
+
+ PARAMETER THRUST =     296385.1023    
+
+ PARAMETER SAX =     12320942.51    
+
+ *IF  FIXEND(ICASE)                     ( =   0.00000     )  EQ  
+      1                                 ( =   1.00000     )  THEN    
+
+ *ENDIF
+
+ PARAMETER EAX =    0.2311263737E-04
+
+ PARAMETER NWALL =     296385.1023    
+
+ PARAMETER STHI =     25240560.02    
+
+ PARAMETER STHO =     24641885.02    
+
+ PARAMETER SRI =    -598675.0000    
+
+ PARAMETER SRO =     0.000000000    
+
+ PARAMETER TARGET(1) =    0.1386758242E-03
+
+ PARAMETER TARGET(2) =    0.2311263737E-04
+
+ PARAMETER TARGET(3) =     12320942.51    
+
+ PARAMETER TARGET(4) =     296385.1023    
+
+ PARAMETER TARGET(5) =     0.000000000    
+
+ PARAMETER TARGET(6) =     0.000000000    
+
+ PARAMETER TARGET(7) =     25240560.02    
+
+ PARAMETER TARGET(8) =     24641885.02    
+
+ PARAMETER TARGET(9) =    -598675.0000    
+
+ PARAMETER TARGET(10) =     0.000000000    
+
+ PARAMETER TARGET(11) =     22377433.94    
+
+ PARAMETER TARGET(12) =     21340498.42    
+
+ *DO LOOP ON PARAMETER= IQ FROM  1.0000     TO  12.000     BY  1.0000    
+
+ PARAMETER VALUE =    0.1386758242E-03
+
+ *ENDDO  INDEX= IQ                              
+
+ *ENDDO  INDEX= ICASE                           
+
+  COMMAND FILE CLOSED 
+
+
+ ALL CURRENT MAPDL DATA WRITTEN TO FILE NAME= PCheck.db
+  FOR POSSIBLE RESUME FROM THIS POINT
+ B4_PRESSURE_EXPORTS_COMPLETE
+ Exports require owner review; this marker does not mean checks passed.
+
+ *ELSE
+
+ *ENDIF
+
+ EXIT THE MAPDL POST1 DATABASE PROCESSOR
+
+
+ ***** ROUTINE COMPLETED *****  CP =         9.438
+
+

@@ -1,0 +1,110 @@
+{
+  "review_date": "2026-11-28",
+  "status": "completed_static_exports_observed_provenance_pending",
+  "method": "Read native summaries, metadata, endpoint rows and solver logs; no independent numerical recomputation",
+  "received_files": {
+    "TH6_AnchorReactions.csv": {
+      "bytes": 287,
+      "sha256": "083135ee29c02afbb7b3ad1eb3f5ce3c2f0257e8af29edb19793d78037f47b7c"
+    },
+    "TH6_ElementMass.csv": {
+      "bytes": 23669,
+      "sha256": "036f5ae0d421fe3194e854c8df5921754989418901aceb49febf1a154686aebc"
+    },
+    "TH6_LoadBalance.csv": {
+      "bytes": 2022,
+      "sha256": "ccac69b7f7beebf6871faf57353c46a4f8d04786258ea7225219c633d92e7785"
+    },
+    "TH6_Metadata.csv": {
+      "bytes": 2311,
+      "sha256": "5ab973cc2ac43e214473d971df1290b711bd761f83fccc512e4167abdb73581e"
+    },
+    "TH6_NodalRotations.csv": {
+      "bytes": 12964,
+      "sha256": "251a00f04db8157963f2fe3e6eeb22137e5c6299d22748738d8b58abe377dc29"
+    },
+    "TH6_NodeDisplacements.csv": {
+      "bytes": 23965,
+      "sha256": "56a07a02da2528699a9740ee436b4ef630c3def60c87fbc35796595804c7c360"
+    },
+    "TH6_PipeEndResults.csv": {
+      "bytes": 47292,
+      "sha256": "e19ad2d4a7e1a491f532e4aee06fdafb07f391d2e5a276b4d6e5c57b9a2c9105"
+    },
+    "TH6_PipeShearTorsion.csv": {
+      "bytes": 32680,
+      "sha256": "c529c9cff209879fafe31a4feb95a366cb9f1a82a554544182eef7e4c20a6399"
+    },
+    "TH6_SectionStress.csv": {
+      "bytes": 44577,
+      "sha256": "29a5046e8c6dba2f3bbb1a84b9425a57e6016701d04b120a573859a32c9b3d40"
+    },
+    "TH6_TerminalForces.csv": {
+      "bytes": 302,
+      "sha256": "0e580e795ef792fc2a00f767db462036d55c543bcaad9669a1daadc30833c249"
+    },
+    "TH6_ThermalSummary.csv": {
+      "bytes": 106,
+      "sha256": "0e1805d9368fa6c9d6da6b2018ccf51f8a10f076068549f3624a2f38da6f13c9"
+    },
+    "TH6_solver.out": {
+      "bytes": 33988,
+      "sha256": "17d9c6fc513a82d57f0da90c64132fb7ca0885dabb2b17281195a867e4cf843c"
+    },
+    "TH8_AnchorReactions.csv": {
+      "bytes": 287,
+      "sha256": "4bfa343c97c7e49d5043b3dd0b59bb5e30ec6c5ddd185906706b1638734d5dad"
+    },
+    "TH8_ElementMass.csv": {
+      "bytes": 25637,
+      "sha256": "6ce330c03a8570b8232cb276301c8cf86c7380852a3c3dd8f4aff330734cbd77"
+    },
+    "TH8_LoadBalance.csv": {
+      "bytes": 2022,
+      "sha256": "7e561c88c745af1fa051c4decab75f31c4766d234760aa8bee7a00f1af4ba31a"
+    },
+    "TH8_Metadata.csv": {
+      "bytes": 2311,
+      "sha256": "1aa95582f3e83328dbabf999976895248c61d7286f9519d91e42fdcdac56abc1"
+    },
+    "TH8_NodalRotations.csv": {
+      "bytes": 14036,
+      "sha256": "4a651ce065e3176b9a46673a416e745dd8d285fbe42dda3c35b6f9d21945a4cf"
+    },
+    "TH8_NodeDisplacements.csv": {
+      "bytes": 25949,
+      "sha256": "c4dbe01a0ebed0b981533145a1900f846ecd3f85ba1c9cc830c3c0ae9c8dbce1"
+    },
+    "TH8_PipeEndResults.csv": {
+      "bytes": 51228,
+      "sha256": "27adf27636b5bad02692308baf242c8714dab3b26304fe9191d9090775c55761"
+    },
+    "TH8_PipeShearTorsion.csv": {
+      "bytes": 35400,
+      "sha256": "835301d0013910c55e0bde580c0fb6dd544987deef500bae626da69be3abe9d8"
+    },
+    "TH8_SectionStress.csv": {
+      "bytes": 48289,
+      "sha256": "89fbaa60c64a05ec668899c8dfb1ca48d85e66a06b31fc4209f225a35cbbcdcf"
+    },
+    "TH8_TerminalForces.csv": {
+      "bytes": 302,
+      "sha256": "af02e7dfbc2d8f39e2a208b2f7ed5aab2890736020d9737bfb91ab738cd760bc"
+    },
+    "TH8_ThermalSummary.csv": {
+      "bytes": 106,
+      "sha256": "5ecf3b94b240e360f7a95476ef5a1f48d6a05884a7560dd5404799a2f56e8833"
+    },
+    "TH8_solver.out": {
+      "bytes": 33988,
+      "sha256": "edbdcda1959704ccca4a61c8831adc477d850d68c0fc938cae701981217217ea"
+    }
+  },
+  "missing_execution_evidence": [
+    "standalone error files",
+    "launcher transcripts",
+    "wrapper progress markers",
+    "executed-input manifest"
+  ],
+  "warning_disposition": "One no-vertical-acceleration/free-surface warning per solver log, consistent with zero-gravity static control; retained for review."
+}

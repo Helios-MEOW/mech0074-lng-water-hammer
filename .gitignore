@@ -2,6 +2,7 @@
 __pycache__/
 *.py[cod]
 .venv/
+.venv-ansys/
 venv/
 .pytest_cache/
 .ipynb_checkpoints/
@@ -37,3 +38,4 @@ venv/
 # OS files
 .DS_Store
 Thumbs.db
+

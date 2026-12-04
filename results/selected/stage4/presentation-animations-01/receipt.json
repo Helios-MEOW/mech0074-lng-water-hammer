@@ -1,0 +1,155 @@
+{
+  "source_revision": "dfa9558eac439ff217edcfe3df1ad992bf4a1bd3",
+  "evidence_commit": "a095c4264eee5e1af3639da7507e2cee14b89d54",
+  "deformation_scale": 10,
+  "frames": 401,
+  "physical_time_s": [
+    0,
+    1
+  ],
+  "fps": 30,
+  "motion_components": [
+    "x",
+    "y",
+    "z"
+  ],
+  "inputs": [
+    {
+      "file": "B32a01_complete.txt",
+      "bytes": 30,
+      "sha256": "e00d7b87f8abeab3e351ff73fdf62fc6d7d71202a58f8dfa6ccb4e4c39bb55c2"
+    },
+    {
+      "file": "B32a01_meta.csv",
+      "bytes": 408,
+      "sha256": "22bacf6b06c0accdba14bebbc3d624b284e14a589bb18e3d60120226459a7cfb"
+    },
+    {
+      "file": "B32a01_frames.csv",
+      "bytes": 22889,
+      "sha256": "160dd3dbea868103e1679b04b7b66fae61a50dafa5540c4b3a6706b2a3bf92ac"
+    },
+    {
+      "file": "B32a01_nodes.csv",
+      "bytes": 12949,
+      "sha256": "50edb1ad0345f84134555332542d08361dbe03fc3c1653768b9f9d1c743ab7bc"
+    },
+    {
+      "file": "B32a01_elements.csv",
+      "bytes": 5397,
+      "sha256": "f2b167ad397defe3747f71f1cb91c815697db0148f20fbc2613ebb1f70e22745"
+    },
+    {
+      "file": "B32a01_motion.csv",
+      "bytes": 6501040,
+      "sha256": "64a6dc05c1384d62e75af2c2631fb71a0fc839c559062b6bbfd58811efd40f17"
+    },
+    {
+      "file": "B32a01_forces.csv",
+      "bytes": 9932022,
+      "sha256": "f54f85d287e66c5133c598d5b0042d4d1c5d85ca205c16c081434e6d8d5fd148"
+    },
+    {
+      "file": "B32T_History.csv",
+      "bytes": 192162,
+      "sha256": "a4361d2fc074e16c2cf17e167b9ca819a4394036d3329933ee85ab92ace67d27",
+      "git_blob_sha1": "95ddd2b55e3428fea8122e26eef9e6cea80638ec"
+    },
+    {
+      "file": "B32T_BendMotion.csv",
+      "bytes": 1032562,
+      "sha256": "3df6ee6321539a1c8ce92bb0ec790fb264fa0411601ba171081e6a66f92a1f26",
+      "git_blob_sha1": "d9d9c1f6a7f0aaba3be975ffa8a2c68a2535d63d"
+    },
+    {
+      "file": "B32T_Anchors.csv",
+      "bytes": 516304,
+      "sha256": "3264b6cd0cc1e9ef148f63674139c7957210cdafb2704536da7216e81a7432b0",
+      "git_blob_sha1": "ab7eb69024b1028ceae55139036861550133adf4"
+    },
+    {
+      "file": "B32C_NodeDisplacements.csv",
+      "bytes": 23965,
+      "sha256": "af65c57e155722beb5805fcb4602d7c52f37d236544dfc858daf227be12e6042",
+      "git_blob_sha1": "77d7335b86803d1233b8371063644ce4fe64d38e"
+    },
+    {
+      "file": "B32T_RunStatus.csv",
+      "bytes": 812,
+      "sha256": "50f1f222e4c0b1b89a32dd42b9f3c98245976e08311c456cd6d8163e4b3a25c6",
+      "git_blob_sha1": "c82683fe86168acbfcba0edce132b4a09ccc9ce6"
+    }
+  ],
+  "presentation_changes": "Compact camera framing and typography only. Same source nodes, translations, element envelopes and fixed colour ranges.",
+  "clips": [
+    {
+      "field": "du",
+      "colour_limits": [
+        0,
+        20.222445042890126
+      ],
+      "peak_frame": 259,
+      "sampled_peak_time_s": 0.6475,
+      "movie": "du.mp4"
+    },
+    {
+      "field": "sigma_max",
+      "colour_limits": [
+        -228.76221181868831,
+        228.76221181868831
+      ],
+      "peak_frame": 310,
+      "sampled_peak_time_s": 0.775,
+      "movie": "sigma_max.mp4"
+    }
+  ],
+  "receipt_date": "2026-11-29",
+  "status": "previously_rendered_and_inserted_in_presentation",
+  "scope": "Existing files inspected and hashed during finalisation; no new render or solver run. Original compact recipe uses the source revision above; the reusable CLI wrapper is added in the finalisation commit.",
+  "original_compact_recipe_sha256": "d91e720f6b36328143b6c7306c5cce224cee6449d785b5d332740831b91ae8a2",
+  "outputs": [
+    {
+      "file": "du.gif",
+      "bytes": 5368206,
+      "sha256": "691780309d270a2f7d04a9904a12a03632ca3c84467c294869db2128e9f5b2b8"
+    },
+    {
+      "file": "du.mp4",
+      "bytes": 1387695,
+      "sha256": "41a12fcdd98464f5c1873dbc96d597668eeedfd9d1f2260cdb694f76b7dcb0c0"
+    },
+    {
+      "file": "du_sampled_peak.png",
+      "bytes": 43792,
+      "sha256": "b88cda8d7640963f085ed629dc5443f09bab907e5280405100ce0c8656b60d64"
+    },
+    {
+      "file": "sigma_max.gif",
+      "bytes": 5939170,
+      "sha256": "8578c9c01cb87c34a0ad30f58924b50ff96f935a129bb2f7c1d0758d82d59c8d"
+    },
+    {
+      "file": "sigma_max.mp4",
+      "bytes": 1471279,
+      "sha256": "b5ae7f93c37a135ddd821f91019b8f0ccc62d403d373f7bf47809a22aaf68a85"
+    },
+    {
+      "file": "sigma_max_sampled_peak.png",
+      "bytes": 41757,
+      "sha256": "964bf3f2686f0945701ef65482fc1648f88999144cd38dc15d0da6646661c19a"
+    }
+  ],
+  "gif_settings": {
+    "palette": "max_colors=256:stats_mode=diff",
+    "paletteuse": "dither=bayer:bayer_scale=3",
+    "loop": 0
+  },
+  "presentation": {
+    "page_id": "page_95f863af2918819193b557f967209f1e",
+    "sequence": 12,
+    "visible_slides": 7,
+    "total_slides": 12,
+    "du_slide": 2,
+    "sigma_max_slide": 5
+  }
+}

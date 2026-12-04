@@ -1,0 +1,423 @@
+
+ PRINTOUT RESUMED BY /GOP
+
+ TITLE= 
+ Stage 4 full linear transient - illustrative bend loads                       
+
+
+          ***** MAPDL ANALYSIS DEFINITION (PREP7) *****
+
+ ENTER  /SHOW,DEVICE-NAME  TO ENABLE GRAPHIC DISPLAY
+ ENTER  FINISH             TO LEAVE PREP7
+ PRINTOUT KEY SET TO /GOPR (USE /NOPR TO SUPPRESS)
+
+ SELECT ALL ENTITIES OF TYPE= ALL  AND BELOW
+
+ DELETE ALL SPECIFIED NODAL LOADS FROM NODE         1 TO       577 BY       1
+
+ NUMBER OF NODAL LOADS DELETED=       0
+
+ PARAMETER TINIT =    0.1000000000E-02
+
+ /INPUT FILE= Z0T_tables.mac  LINE=       0
+
+ SET PARAMETER DIMENSIONS ON  BNODE TYPE=ARRA  DIMENSIONS=     4     1     1
+
+ PARAMETER TABLE_OK =     1.000000000    
+
+ PARAMETER BNODE(1) =     17.00000000    
+
+ SET PARAMETER DIMENSIONS ON  F1X TYPE=TABL  DIMENSIONS=   441     1     1
+  TIME                        
+
+ TABLE READ OPERATION  *TREAD  
+ TABLE ARRAY PARAMETER F1X      READ FROM FILE Z0T_B1X.csv                                                                                                                                                                                                                                                         
+ FOLLOWING   1 LINES ARE SKIPPED AT START OF FILE:
+Solver_time_s,Force_N                                                           
+
+ *IF  ABS(F1X(1,0)-1.00000000000000e-0  ( =  0.100000E-02 )  GT  
+      1E-10                             ( =  0.100000E-09 )  THEN    
+
+ PARAMETER TABLE_OK =     0.000000000    
+
+ *ENDIF
+
+ *IF  ABS(F1X(1,1)-(0.00000000000000e+  ( =   0.00000     )  GT  
+      1E-5                              ( =  0.100000E-04 )  THEN    
+
+ *ENDIF
+
+ *IF  ABS(F1X(148,0)-3.44090909090909e  ( =  0.344091E-01 )  GT  
+      1E-10                             ( =  0.100000E-09 )  THEN    
+
+ PARAMETER TABLE_OK =     0.000000000    
+
+ *ENDIF
+
+ *IF  ABS(F1X(148,1)-(0.00000000000000  ( =   0.00000     )  GT  
+      1E-5                              ( =  0.100000E-04 )  THEN    
+
+ *ENDIF
+
+ *IF  ABS(F1X(441,0)-1.01000000000000e  ( =  0.101000     )  GT  
+      1E-10                             ( =  0.100000E-09 )  THEN    
+
+ PARAMETER TABLE_OK =     0.000000000    
+
+ *ENDIF
+
+ *IF  ABS(F1X(441,1)-(0.00000000000000  ( =   0.00000     )  GT  
+      1E-5                              ( =  0.100000E-04 )  THEN    
+
+ *ENDIF
+
+ SPECIFIED NODAL LOAD FX   FOR SELECTED NODES        17 TO       17 BY        1
+  SET ACCORDING TO TABLE PARAMETER = F1X     
+
+ SET PARAMETER DIMENSIONS ON  F1Y TYPE=TABL  DIMENSIONS=   441     1     1
+  TIME                        
+
+ TABLE READ OPERATION  *TREAD  
+ TABLE ARRAY PARAMETER F1Y      READ FROM FILE Z0T_B1Y.csv                                                                                                                                                                                                                                                         
+ FOLLOWING   1 LINES ARE SKIPPED AT START OF FILE:
+Solver_time_s,Force_N                                                           
+
+ *IF  ABS(F1Y(1,0)-1.00000000000000e-0  ( =  0.100000E-02 )  GT  
+      1E-10                             ( =  0.100000E-09 )  THEN    
+
+ PARAMETER TABLE_OK =     0.000000000    
+
+ *ENDIF
+
+ *IF  ABS(F1Y(1,1)-(-0.00000000000000e  ( =   0.00000     )  GT  
+      1E-5                              ( =  0.100000E-04 )  THEN    
+
+ *ENDIF
+
+ *IF  ABS(F1Y(148,0)-3.44090909090909e  ( =  0.344091E-01 )  GT  
+      1E-10                             ( =  0.100000E-09 )  THEN    
+
+ PARAMETER TABLE_OK =     0.000000000    
+
+ *ENDIF
+
+ *IF  ABS(F1Y(148,1)-(-0.0000000000000  ( =   0.00000     )  GT  
+      1E-5                              ( =  0.100000E-04 )  THEN    
+
+ *ENDIF
+
+ *IF  ABS(F1Y(441,0)-1.01000000000000e  ( =  0.101000     )  GT  
+      1E-10                             ( =  0.100000E-09 )  THEN    
+
+ PARAMETER TABLE_OK =     0.000000000    
+
+ *ENDIF
+
+ *IF  ABS(F1Y(441,1)-(-0.0000000000000  ( =   0.00000     )  GT  
+      1E-5                              ( =  0.100000E-04 )  THEN    
+
+ *ENDIF
+
+ SPECIFIED NODAL LOAD FY   FOR SELECTED NODES        17 TO       17 BY        1
+  SET ACCORDING TO TABLE PARAMETER = F1Y     
+
+ PARAMETER BNODE(2) =     73.00000000    
+
+ SET PARAMETER DIMENSIONS ON  F2X TYPE=TABL  DIMENSIONS=   441     1     1
+  TIME                        
+
+ TABLE READ OPERATION  *TREAD  
+ TABLE ARRAY PARAMETER F2X      READ FROM FILE Z0T_B2X.csv                                                                                                                                                                                                                                                         
+ FOLLOWING   1 LINES ARE SKIPPED AT START OF FILE:
+Solver_time_s,Force_N                                                           
+
+ *IF  ABS(F2X(1,0)-1.00000000000000e-0  ( =  0.100000E-02 )  GT  
+      1E-10                             ( =  0.100000E-09 )  THEN    
+
+ PARAMETER TABLE_OK =     0.000000000    
+
+ *ENDIF
+
+ *IF  ABS(F2X(1,1)-(-0.00000000000000e  ( =   0.00000     )  GT  
+      1E-5                              ( =  0.100000E-04 )  THEN    
+
+ *ENDIF
+
+ *IF  ABS(F2X(148,0)-3.44090909090909e  ( =  0.344091E-01 )  GT  
+      1E-10                             ( =  0.100000E-09 )  THEN    
+
+ PARAMETER TABLE_OK =     0.000000000    
+
+ *ENDIF
+
+ *IF  ABS(F2X(148,1)-(-0.0000000000000  ( =   0.00000     )  GT  
+      1E-5                              ( =  0.100000E-04 )  THEN    
+
+ *ENDIF
+
+ *IF  ABS(F2X(441,0)-1.01000000000000e  ( =  0.101000     )  GT  
+      1E-10                             ( =  0.100000E-09 )  THEN    
+
+ PARAMETER TABLE_OK =     0.000000000    
+
+ *ENDIF
+
+ *IF  ABS(F2X(441,1)-(-0.0000000000000  ( =   0.00000     )  GT  
+      1E-5                              ( =  0.100000E-04 )  THEN    
+
+ *ENDIF
+
+ SPECIFIED NODAL LOAD FX   FOR SELECTED NODES        73 TO       73 BY        1
+  SET ACCORDING TO TABLE PARAMETER = F2X     
+
+ SET PARAMETER DIMENSIONS ON  F2Y TYPE=TABL  DIMENSIONS=   441     1     1
+  TIME                        
+
+ TABLE READ OPERATION  *TREAD  
+ TABLE ARRAY PARAMETER F2Y      READ FROM FILE Z0T_B2Y.csv                                                                                                                                                                                                                                                         
+ FOLLOWING   1 LINES ARE SKIPPED AT START OF FILE:
+Solver_time_s,Force_N                                                           
+
+ *IF  ABS(F2Y(1,0)-1.00000000000000e-0  ( =  0.100000E-02 )  GT  
+      1E-10                             ( =  0.100000E-09 )  THEN    
+
+ PARAMETER TABLE_OK =     0.000000000    
+
+ *ENDIF
+
+ *IF  ABS(F2Y(1,1)-(0.00000000000000e+  ( =   0.00000     )  GT  
+      1E-5                              ( =  0.100000E-04 )  THEN    
+
+ *ENDIF
+
+ *IF  ABS(F2Y(148,0)-3.44090909090909e  ( =  0.344091E-01 )  GT  
+      1E-10                             ( =  0.100000E-09 )  THEN    
+
+ PARAMETER TABLE_OK =     0.000000000    
+
+ *ENDIF
+
+ *IF  ABS(F2Y(148,1)-(0.00000000000000  ( =   0.00000     )  GT  
+      1E-5                              ( =  0.100000E-04 )  THEN    
+
+ *ENDIF
+
+ *IF  ABS(F2Y(441,0)-1.01000000000000e  ( =  0.101000     )  GT  
+      1E-10                             ( =  0.100000E-09 )  THEN    
+
+ PARAMETER TABLE_OK =     0.000000000    
+
+ *ENDIF
+
+ *IF  ABS(F2Y(441,1)-(0.00000000000000  ( =   0.00000     )  GT  
+      1E-5                              ( =  0.100000E-04 )  THEN    
+
+ *ENDIF
+
+ SPECIFIED NODAL LOAD FY   FOR SELECTED NODES        73 TO       73 BY        1
+  SET ACCORDING TO TABLE PARAMETER = F2Y     
+
+ PARAMETER BNODE(3) =     121.0000000    
+
+ SET PARAMETER DIMENSIONS ON  F3X TYPE=TABL  DIMENSIONS=   441     1     1
+  TIME                        
+
+ TABLE READ OPERATION  *TREAD  
+ TABLE ARRAY PARAMETER F3X      READ FROM FILE Z0T_B3X.csv                                                                                                                                                                                                                                                         
+ FOLLOWING   1 LINES ARE SKIPPED AT START OF FILE:
+Solver_time_s,Force_N                                                           
+
+ *IF  ABS(F3X(1,0)-1.00000000000000e-0  ( =  0.100000E-02 )  GT  
+      1E-10                             ( =  0.100000E-09 )  THEN    
+
+ PARAMETER TABLE_OK =     0.000000000    
+
+ *ENDIF
+
+ *IF  ABS(F3X(1,1)-(0.00000000000000e+  ( =   0.00000     )  GT  
+      1E-5                              ( =  0.100000E-04 )  THEN    
+
+ *ENDIF
+
+ *IF  ABS(F3X(148,0)-3.44090909090909e  ( =  0.344091E-01 )  GT  
+      1E-10                             ( =  0.100000E-09 )  THEN    
+
+ PARAMETER TABLE_OK =     0.000000000    
+
+ *ENDIF
+
+ *IF  ABS(F3X(148,1)-(0.00000000000000  ( =   0.00000     )  GT  
+      1E-5                              ( =  0.100000E-04 )  THEN    
+
+ *ENDIF
+
+ *IF  ABS(F3X(441,0)-1.01000000000000e  ( =  0.101000     )  GT  
+      1E-10                             ( =  0.100000E-09 )  THEN    
+
+ PARAMETER TABLE_OK =     0.000000000    
+
+ *ENDIF
+
+ *IF  ABS(F3X(441,1)-(0.00000000000000  ( =   0.00000     )  GT  
+      1E-5                              ( =  0.100000E-04 )  THEN    
+
+ *ENDIF
+
+ SPECIFIED NODAL LOAD FX   FOR SELECTED NODES       121 TO      121 BY        1
+  SET ACCORDING TO TABLE PARAMETER = F3X     
+
+ SET PARAMETER DIMENSIONS ON  F3Y TYPE=TABL  DIMENSIONS=   441     1     1
+  TIME                        
+
+ TABLE READ OPERATION  *TREAD  
+ TABLE ARRAY PARAMETER F3Y      READ FROM FILE Z0T_B3Y.csv                                                                                                                                                                                                                                                         
+ FOLLOWING   1 LINES ARE SKIPPED AT START OF FILE:
+Solver_time_s,Force_N                                                           
+
+ *IF  ABS(F3Y(1,0)-1.00000000000000e-0  ( =  0.100000E-02 )  GT  
+      1E-10                             ( =  0.100000E-09 )  THEN    
+
+ PARAMETER TABLE_OK =     0.000000000    
+
+ *ENDIF
+
+ *IF  ABS(F3Y(1,1)-(0.00000000000000e+  ( =   0.00000     )  GT  
+      1E-5                              ( =  0.100000E-04 )  THEN    
+
+ *ENDIF
+
+ *IF  ABS(F3Y(148,0)-3.44090909090909e  ( =  0.344091E-01 )  GT  
+      1E-10                             ( =  0.100000E-09 )  THEN    
+
+ PARAMETER TABLE_OK =     0.000000000    
+
+ *ENDIF
+
+ *IF  ABS(F3Y(148,1)-(0.00000000000000  ( =   0.00000     )  GT  
+      1E-5                              ( =  0.100000E-04 )  THEN    
+
+ *ENDIF
+
+ *IF  ABS(F3Y(441,0)-1.01000000000000e  ( =  0.101000     )  GT  
+      1E-10                             ( =  0.100000E-09 )  THEN    
+
+ PARAMETER TABLE_OK =     0.000000000    
+
+ *ENDIF
+
+ *IF  ABS(F3Y(441,1)-(0.00000000000000  ( =   0.00000     )  GT  
+      1E-5                              ( =  0.100000E-04 )  THEN    
+
+ *ENDIF
+
+ SPECIFIED NODAL LOAD FY   FOR SELECTED NODES       121 TO      121 BY        1
+  SET ACCORDING TO TABLE PARAMETER = F3Y     
+
+ PARAMETER BNODE(4) =     177.0000000    
+
+ SET PARAMETER DIMENSIONS ON  F4X TYPE=TABL  DIMENSIONS=   441     1     1
+  TIME                        
+
+ TABLE READ OPERATION  *TREAD  
+ TABLE ARRAY PARAMETER F4X      READ FROM FILE Z0T_B4X.csv                                                                                                                                                                                                                                                         
+ FOLLOWING   1 LINES ARE SKIPPED AT START OF FILE:
+Solver_time_s,Force_N                                                           
+
+ *IF  ABS(F4X(1,0)-1.00000000000000e-0  ( =  0.100000E-02 )  GT  
+      1E-10                             ( =  0.100000E-09 )  THEN    
+
+ PARAMETER TABLE_OK =     0.000000000    
+
+ *ENDIF
+
+ *IF  ABS(F4X(1,1)-(-0.00000000000000e  ( =   0.00000     )  GT  
+      1E-5                              ( =  0.100000E-04 )  THEN    
+
+ *ENDIF
+
+ *IF  ABS(F4X(148,0)-3.44090909090909e  ( =  0.344091E-01 )  GT  
+      1E-10                             ( =  0.100000E-09 )  THEN    
+
+ PARAMETER TABLE_OK =     0.000000000    
+
+ *ENDIF
+
+ *IF  ABS(F4X(148,1)-(-0.0000000000000  ( =   0.00000     )  GT  
+      1E-5                              ( =  0.100000E-04 )  THEN    
+
+ *ENDIF
+
+ *IF  ABS(F4X(441,0)-1.01000000000000e  ( =  0.101000     )  GT  
+      1E-10                             ( =  0.100000E-09 )  THEN    
+
+ PARAMETER TABLE_OK =     0.000000000    
+
+ *ENDIF
+
+ *IF  ABS(F4X(441,1)-(-0.0000000000000  ( =   0.00000     )  GT  
+      1E-5                              ( =  0.100000E-04 )  THEN    
+
+ *ENDIF
+
+ SPECIFIED NODAL LOAD FX   FOR SELECTED NODES       177 TO      177 BY        1
+  SET ACCORDING TO TABLE PARAMETER = F4X     
+
+ SET PARAMETER DIMENSIONS ON  F4Y TYPE=TABL  DIMENSIONS=   441     1     1
+  TIME                        
+
+ TABLE READ OPERATION  *TREAD  
+ TABLE ARRAY PARAMETER F4Y      READ FROM FILE Z0T_B4Y.csv                                                                                                                                                                                                                                                         
+ FOLLOWING   1 LINES ARE SKIPPED AT START OF FILE:
+Solver_time_s,Force_N                                                           
+
+ *IF  ABS(F4Y(1,0)-1.00000000000000e-0  ( =  0.100000E-02 )  GT  
+      1E-10                             ( =  0.100000E-09 )  THEN    
+
+ PARAMETER TABLE_OK =     0.000000000    
+
+ *ENDIF
+
+ *IF  ABS(F4Y(1,1)-(-0.00000000000000e  ( =   0.00000     )  GT  
+      1E-5                              ( =  0.100000E-04 )  THEN    
+
+ *ENDIF
+
+ *IF  ABS(F4Y(148,0)-3.44090909090909e  ( =  0.344091E-01 )  GT  
+      1E-10                             ( =  0.100000E-09 )  THEN    
+
+ PARAMETER TABLE_OK =     0.000000000    
+
+ *ENDIF
+
+ *IF  ABS(F4Y(148,1)-(-0.0000000000000  ( =   0.00000     )  GT  
+      1E-5                              ( =  0.100000E-04 )  THEN    
+
+ *ENDIF
+
+ *IF  ABS(F4Y(441,0)-1.01000000000000e  ( =  0.101000     )  GT  
+      1E-10                             ( =  0.100000E-09 )  THEN    
+
+ PARAMETER TABLE_OK =     0.000000000    
+
+ *ENDIF
+
+ *IF  ABS(F4Y(441,1)-(-0.0000000000000  ( =   0.00000     )  GT  
+      1E-5                              ( =  0.100000E-04 )  THEN    
+
+ *ENDIF
+
+ SPECIFIED NODAL LOAD FY   FOR SELECTED NODES       177 TO      177 BY        1
+  SET ACCORDING TO TABLE PARAMETER = F4Y     
+
+ *IF  TABLE_OK                          ( =   0.00000     )  EQ  
+      1                                 ( =   1.00000     )  THEN    
+
+ *ELSE
+
+
+ ***** ROUTINE COMPLETED *****  CP =        19.234
+
+
+ B4_TRANSIENT_FORCE_TABLE_INVALID
+
+ *ENDIF

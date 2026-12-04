@@ -1,0 +1,19 @@
+{
+  "status": "pass",
+  "checks": [
+    "All 18 saved analytical frequencies agree with independent Python calculation",
+    "All 3 saved mean absolute relative errors agree",
+    "Updated 10 m frequencies equal the 80-element mesh column"
+  ],
+  "mean_absolute_relative_errors_pct": [
+    43.213152363599754,
+    18.12824092727953,
+    6.545522282261669
+  ],
+  "maximum_mesh_changes_pct": [
+    1.8477768216662287,
+    0.46657427572097515,
+    0.11892963330030183
+  ],
+  "execution": "Independent Python arithmetic on supplied data; not MATLAB or ANSYS execution."
+}

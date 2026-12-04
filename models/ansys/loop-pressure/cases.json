@@ -1,0 +1,107 @@
+{
+  "schema_version": 1,
+  "status": "prepared for owner execution; no results yet",
+  "purpose": "matched full-loop formulation and terminal-force controls",
+  "units": "m, kg, s, K, Pa, N, N m",
+  "driver": "run_loop_pressure.mac",
+  "shared_macro": "b4_loop_case.mac",
+  "consumed_by_MAPDL": false,
+  "compatible_with_existing_thermal_or_gravity_checker": false,
+  "assistant_execution": false,
+  "target_owner_release": "ANSYS 2024 R1",
+  "software_reference_release": "2024 R2",
+  "common": {
+    "element": "PIPE288",
+    "keyopt3": 3,
+    "keyopt4": 2,
+    "keyopt5": 0,
+    "keyopt6": 0,
+    "keyopt15": 0,
+    "circumferential_cells": 32,
+    "wall_cells": 5,
+    "quarter_bend_chords": 32,
+    "maximum_straight_element_length_m": 0.25,
+    "explicit_nodes": 193,
+    "elements": 192,
+    "anchors": [1, 193],
+    "tracking_node": 97,
+    "support_dofs": "both endpoints fixed in all six DOFs; no guides",
+    "loop_plane": "horizontal XY; all initial centreline Z=0",
+    "outside_diameter_m": 0.813,
+    "inside_diameter_m": 0.79394,
+    "bend_radius_m": 1.4,
+    "leg_straight_length_m": 6,
+    "top_straight_length_m": 4,
+    "E_Pa": 213233000000,
+    "poisson_ratio_assumption": 0.3,
+    "alpha_per_K": 0.000014,
+    "reference_temperature_K": 293,
+    "steel_density_kg_m3": 8000,
+    "fluid_density_kg_m3": 455,
+    "fluid_mass": "native internal-fluid material 2 via SECDATA Mint and SFE face 3; no added mass",
+    "numerical_free_surface_Z_m": 1,
+    "internal_pressure_input": "target_pi - rho_LNG*g*HFS; cancels numerical head at initial Z=0",
+    "pressure_reference": "increments from a common 101325 Pa ambient reference",
+    "large_deflection": false,
+    "pressure_load_stiffness": false,
+    "prestress_requested": false,
+    "bend_ovalisation": false,
+    "actual_network_pressure_profile_adopted": false,
+    "actual_terminal_traction_adopted": false
+  },
+  "cases": [
+    {"id": "PT32", "number": 1, "temperature_K": 111, "gravity_m_s2": 0, "target_pi_Pa": 0, "po_Pa": 0, "cancel_terminal_caps": false},
+    {"id": "PG32", "number": 2, "temperature_K": 293, "gravity_m_s2": 9.81, "target_pi_Pa": 0, "po_Pa": 0, "cancel_terminal_caps": false},
+    {"id": "PP32", "number": 3, "temperature_K": 293, "gravity_m_s2": 0, "target_pi_Pa": 598675, "po_Pa": 0, "cancel_terminal_caps": false},
+    {"id": "PX32", "number": 4, "temperature_K": 293, "gravity_m_s2": 0, "target_pi_Pa": 598675, "po_Pa": 0, "cancel_terminal_caps": true}
+  ],
+  "expected_csv_data_rows_per_case": {
+    "ElementMass": 192,
+    "NodeDisplacements": 193,
+    "NodalRotations": 193,
+    "AnchorReactions": 2,
+    "PipeEndResults": 384,
+    "PipeShearTorsion": 384,
+    "SectionStress": 768,
+    "TerminalForces": 4,
+    "LoadBalance": "unique Metric rows; all declared metrics required",
+    "Metadata": "unique Metric rows; all declared metrics required"
+  },
+  "reference_cases": {
+    "PT32": "results/selected/stage4/verification-02-partial/C32_*",
+    "PG32": "results/selected/stage4/gravity-01/G32_*"
+  },
+  "declared_comparisons": {
+    "formulation_reproduction": {
+      "rule": "absolute difference <= absolute floor + 0.01 * absolute reference",
+      "PT32_vs_C32": ["tracking_node_UY", "max_nodal_displacement_norm", "left_anchor_FX", "left_anchor_MZ", "max_absolute_nominal_axial_bending_stress"],
+      "PG32_vs_G32": ["tracking_node_UZ", "max_nodal_displacement_norm", "left_anchor_MX", "left_anchor_MY", "max_absolute_torque", "max_absolute_nominal_axial_bending_stress"],
+      "absolute_floors": {"displacement_m": 1e-8, "force_N": 1, "moment_Nm": 1, "stress_Pa": 1000},
+      "scope": "screen of sampled static quantities; not dynamic, curved-shell or pressure mesh convergence"
+    },
+    "pressure_thermal_scaling": {
+      "relations": ["u_PP=kappa*u_PT", "rotation_PP=kappa*rotation_PT", "R_PP=kappa*R_PT", "M_PP=kappa*M_PT", "V_PP=kappa*V_PT", "Nwall_PP=kappa*N_PT+T"],
+      "kappa": "((1-2*nu)*(pi*Ai-po*Ao)/(E*As))/(alpha*(111-293))",
+      "rule": "absolute difference <= absolute floor + 0.001 * absolute predicted value, componentwise at corresponding IDs",
+      "absolute_floors": {"displacement_m": 1e-8, "rotation_rad": 1e-8, "force_N": 1, "moment_Nm": 1},
+      "do_not_scale": "von Mises or extrema of different normal stress components"
+    },
+    "terminal_convention": {
+      "relations": ["u_PX=u_PP", "rotation_PX=rotation_PP", "element_resultants_PX=element_resultants_PP", "section_stress_extrema_PX=section_stress_extrema_PP", "R_PX-R_PP=-extra_terminal_force at each anchor"],
+      "rule": "absolute difference <= absolute floor + 1e-6 * absolute predicted value, componentwise",
+      "absolute_floors": {"displacement_m": 1e-10, "rotation_rad": 1e-10, "force_N": 0.1, "moment_Nm": 0.1, "stress_Pa": 10},
+      "force_basis": "actual first and last mesh chord tangents; not the ideal +X tangents"
+    },
+    "gravity_pressure_leakage": {
+      "PG32_zero_component_absolute_limits": {"UX_m": 1e-8, "UY_m": 1e-8, "ROTZ_rad": 1e-8, "anchor_FX_N": 1, "anchor_FY_N": 1, "anchor_MZ_Nm": 1},
+      "purpose": "detect an unintended pressure response from the numerical wetting datum"
+    },
+    "equilibrium": {
+      "force_norm_limit_N": "1 + 1e-6*(weight + 2*abs(T))",
+      "moment_norm_limit_Nm": "1 + 1e-6*(weight + 2*abs(T))*9.6",
+      "include": "all support forces, all support couples, r cross force, gravity and applied terminal corrections"
+    }
+  },
+  "acceptance": "requires owner completion logs, complete finite exports, matching case definitions, equilibrium and all paired comparisons; marker or raw CNVG alone is insufficient",
+  "excluded": ["actual operating pressure profile", "production terminal traction", "combined cold equilibrium", "prestressed modes", "transient response", "dynamic mass-matrix verification", "bend ovalisation", "code compliance"]
+}

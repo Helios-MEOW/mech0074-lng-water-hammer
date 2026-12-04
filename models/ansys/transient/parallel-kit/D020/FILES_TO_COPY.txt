@@ -1,0 +1,31 @@
+D020: add these 13 unchanged inputs from the original prepared study folder.
+Do not regenerate pressures, edit the driver, or copy old solver outputs.
+
+b4_dynamic_cold.mac
+b4_full_transient.mac
+b4_transient_export.mac
+run_D020.mac
+D020T_tables.mac
+D020T_B1X.csv
+D020T_B1Y.csv
+D020T_B2X.csv
+D020T_B2Y.csv
+D020T_B3X.csv
+D020T_B3Y.csv
+D020T_B4X.csv
+D020T_B4Y.csv
+
+Also keep D020T_Pressure.csv and D020T_ModalForcing.csv as audit files.
+Keep study_manifest.json and modal_preflight.json at the kit root.
+
+Launch in a NEW MAPDL session whose working directory is this case folder.
+Initial job name: D2P01
+Shared-memory parallel (SMP), 1 allocated core per session.
+Command: /INPUT,run_D020_only,mac
+Completion marker: B4_D020_EXPORTS_READY_FOR_REVIEW
+An early solution-complete dialog is not the final export marker.
+
+Rayleigh target damping 2% at the two calibration modes.
+Duration: 1 s. Structural step: 0.0005 s. Dynamic steps: 2000.
+Each case rebuilds its own cold equilibrium before the transient.
+Numerical acceptance remains pending the refinement and case reviews.

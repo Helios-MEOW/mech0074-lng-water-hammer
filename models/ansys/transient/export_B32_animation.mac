@@ -1,0 +1,245 @@
+! POSTPROCESSING ONLY. New disposable MAPDL session; unique job name.
+! Working directory must contain the completed B32T.db and B32T.rst.
+! Never launch in a session which is solving. No SOLVE, SAVE or result overwrite.
+FINISH
+/INQUIRE,AVEX,EXIST,B32T,db
+*IF,AVEX,NE,1,THEN
+  /COM,B4_ANIMATION_STOP: B32T.db missing from working directory
+  *RETURN
+*ENDIF
+/INQUIRE,AVEX,EXIST,B32T,rst
+*IF,AVEX,NE,1,THEN
+  /COM,B4_ANIMATION_STOP: B32T.rst missing from working directory
+  *RETURN
+*ENDIF
+RESUME,B32T,db,,,1
+! Set controls AFTER RESUME because it restores saved parameters.
+AVOUT = 'B32a01'
+AVSTR = 5
+! For a repeat export change AVOUT, e.g. B32a02. Do not erase old evidence.
+/INQUIRE,AVEX,EXIST,%AVOUT%_started,txt
+*IF,AVEX,EQ,1,THEN
+  /COM,B4_ANIMATION_STOP: output prefix used; choose a fresh AVOUT
+  *RETURN
+*ENDIF
+*IF,NSTEPS,NE,2000,THEN
+  /COM,B4_ANIMATION_STOP: expected completed 2000-step B32 database
+  *RETURN
+*ENDIF
+*IF,ABS(DTSTRUCT-0.0005),GT,1E-10,THEN
+  /COM,B4_ANIMATION_STOP: unexpected structural timestep
+  *RETURN
+*ENDIF
+*IF,MOD(NSTEPS,AVSTR),NE,0,THEN
+  /COM,B4_ANIMATION_STOP: stride must divide number of steps
+  *RETURN
+*ENDIF
+/FILNAME,%AVOUT%,1
+/POST1
+ALLSEL,ALL
+RSYS,0
+CSYS,0
+FILE,B32T,rst
+SET,LAST
+*GET,AVNS,ACTIVE,0,SET,NSET
+*GET,AVLS,ACTIVE,0,SET,LSTP
+*GET,AVSS,ACTIVE,0,SET,SBST
+*GET,AVTL,ACTIVE,0,SET,TIME
+*IF,AVNS,NE,2002,THEN
+  /COM,B4_ANIMATION_STOP: incomplete result-set count
+  *RETURN
+*ENDIF
+*IF,AVLS,NE,2,THEN
+  /COM,B4_ANIMATION_STOP: unexpected final load step
+  *RETURN
+*ENDIF
+*IF,AVSS,NE,2000,THEN
+  /COM,B4_ANIMATION_STOP: unexpected final substep
+  *RETURN
+*ENDIF
+*IF,ABS(AVTL-1.001),GT,1E-8,THEN
+  /COM,B4_ANIMATION_STOP: unexpected final solver time
+  *RETURN
+*ENDIF
+*GET,AVNN,NODE,0,COUNT
+*GET,AVNM,NODE,0,NUM,MAX
+*GET,AVN0,NODE,0,NUM,MIN
+*GET,AVNE,ELEM,0,COUNT
+*GET,AVEM,ELEM,0,NUM,MAX
+*GET,AVE0,ELEM,0,NUM,MIN
+*IF,AVNN,NE,AVNM,THEN
+  /COM,B4_ANIMATION_STOP: node numbering is not contiguous
+  *RETURN
+*ENDIF
+*IF,AVNE,NE,AVEM,THEN
+  /COM,B4_ANIMATION_STOP: element numbering is not contiguous
+  *RETURN
+*ENDIF
+*IF,AVN0,NE,1,THEN
+  *RETURN
+*ENDIF
+*IF,AVE0,NE,1,THEN
+  *RETURN
+*ENDIF
+*DIM,AVTYP,ARRAY,AVNE
+*VGET,AVTYP(1),ELEM,1,ATTR,ENAM
+*VSCFUN,AVTLO,MIN,AVTYP(1)
+*VSCFUN,AVTHI,MAX,AVTYP(1)
+*IF,AVTLO,NE,288,THEN
+  /COM,B4_ANIMATION_STOP: elements must all be PIPE288
+  *RETURN
+*ENDIF
+*IF,AVTHI,NE,288,THEN
+  *RETURN
+*ENDIF
+*CFOPEN,%AVOUT%_started,txt
+*VWRITE
+('B32T export started; incomplete until completion marker exists')
+*CFCLOS
+/OUTPUT,%AVOUT%_export,out
+/GOPR
+AVNF = NSTEPS/AVSTR+1
+*DIM,AVND,ARRAY,AVNN,4
+*DIM,AVEL,ARRAY,AVNE,3
+*DIM,AVU,ARRAY,AVNN,3
+*DIM,AVF,ARRAY,AVNE,6
+*DIM,AVFR,ARRAY,AVNF,4
+*VFILL,AVND(1,1),RAMP,1,1
+*VGET,AVND(1,2),NODE,1,LOC,X
+*VGET,AVND(1,3),NODE,1,LOC,Y
+*VGET,AVND(1,4),NODE,1,LOC,Z
+*VFILL,AVEL(1,1),RAMP,1,1
+*VGET,AVEL(1,2),ELEM,1,NODE,1
+*VGET,AVEL(1,3),ELEM,1,NODE,2
+*CFOPEN,%AVOUT%_nodes,csv
+*VWRITE
+('Node,X_m,Y_m,Z_m')
+*VLEN,AVNN
+*VWRITE,AVND(1,1),AVND(1,2),AVND(1,3),AVND(1,4)
+(F8.0,3(',',E18.10))
+*CFCLOS
+*CFOPEN,%AVOUT%_elements,csv
+*VWRITE
+('Element,NodeI,NodeJ')
+*VLEN,AVNE
+*VWRITE,AVEL(1,1),AVEL(1,2),AVEL(1,3)
+(F8.0,2(',',F8.0))
+*CFCLOS
+*CFOPEN,%AVOUT%_meta,csv
+*VWRITE
+('Metric,Value')
+*VWRITE
+('source_run,B32T')
+*VWRITE,AVNF
+('frames,',E22.14)
+*VWRITE,AVSTR
+('stride_steps,',E22.14)
+*VWRITE,AVNN
+('nodes,',E22.14)
+*VWRITE,AVNE
+('elements,',E22.14)
+*VWRITE,TINIT
+('initialization_offset_s,',E22.14)
+*VWRITE,DTSTRUCT
+('structural_dt_s,',E22.14)
+*VWRITE,NSTEPS
+('transient_steps,',E22.14)
+*VWRITE,AS
+('steel_area_m2,',E22.14)
+*VWRITE,IROUND
+('second_moment_m4,',E22.14)
+*VWRITE,ROUT
+('outer_radius_m,',E22.14)
+*CFCLOS
+*CFOPEN,%AVOUT%_motion,csv
+*VWRITE
+('Time_s,Node,UX_m,UY_m,UZ_m')
+*CFCLOS
+*CFOPEN,%AVOUT%_forces,csv
+*VWRITE
+('Time_s,Element,NI_N,MYI_Nm,MZI_Nm,NJ_N,MYJ_Nm,MZJ_Nm')
+*CFCLOS
+SET,1,2
+ETABLE,ERAS
+ETABLE,AVNI,SMISC,1
+ETABLE,AVYI,SMISC,2
+ETABLE,AVZI,SMISC,3
+ETABLE,AVNJ,SMISC,14
+ETABLE,AVYJ,SMISC,15
+ETABLE,AVZJ,SMISC,16
+AVGOOD = 1
+*DO,AVK,0,NSTEPS,AVSTR
+  *IF,AVK,EQ,0,THEN
+    SET,1,2
+    AVWLS = 1
+    AVWSS = 2
+  *ELSE
+    SET,2,AVK
+    AVWLS = 2
+    AVWSS = AVK
+  *ENDIF
+  *GET,AVST,ACTIVE,0,SET,TIME
+  *GET,AVLS,ACTIVE,0,SET,LSTP
+  *GET,AVSS,ACTIVE,0,SET,SBST
+  AVPT = AVST-TINIT
+  *IF,ABS(AVPT-AVK*DTSTRUCT),GT,1E-8,THEN
+    AVGOOD = 0
+    *EXIT
+  *ENDIF
+  *IF,AVLS,NE,AVWLS,THEN
+    AVGOOD = 0
+    *EXIT
+  *ENDIF
+  *IF,AVSS,NE,AVWSS,THEN
+    AVGOOD = 0
+    *EXIT
+  *ENDIF
+  AVROW = AVK/AVSTR+1
+  AVFR(AVROW,1) = AVROW-1
+  AVFR(AVROW,2) = AVK
+  AVFR(AVROW,3) = AVST
+  AVFR(AVROW,4) = AVPT
+  *VGET,AVU(1,1),NODE,1,U,X
+  *VGET,AVU(1,2),NODE,1,U,Y
+  *VGET,AVU(1,3),NODE,1,U,Z
+  *CFOPEN,%AVOUT%_motion,csv,,APPEND
+  *VLEN,AVNN
+  *VWRITE,AVPT,AVND(1,1),AVU(1,1),AVU(1,2),AVU(1,3)
+  (E16.8,',',F8.0,3(',',E18.10))
+  *CFCLOS
+  ETABLE,REFL
+  *VGET,AVF(1,1),ELEM,1,ETAB,AVNI
+  *VGET,AVF(1,2),ELEM,1,ETAB,AVYI
+  *VGET,AVF(1,3),ELEM,1,ETAB,AVZI
+  *VGET,AVF(1,4),ELEM,1,ETAB,AVNJ
+  *VGET,AVF(1,5),ELEM,1,ETAB,AVYJ
+  *VGET,AVF(1,6),ELEM,1,ETAB,AVZJ
+  *CFOPEN,%AVOUT%_forces,csv,,APPEND
+  *VLEN,AVNE
+  *VWRITE,AVPT,AVEL(1,1),AVF(1,1),AVF(1,2),AVF(1,3),AVF(1,4),AVF(1,5),AVF(1,6)
+  (E16.8,',',F8.0,6(',',E16.8))
+  *CFCLOS
+  *CFOPEN,%AVOUT%_progress,txt
+  *VWRITE,AVROW,AVNF,AVPT
+  ('Frame ',F8.0,' / ',F8.0,' physical time ',E16.8,' s')
+  *CFCLOS
+*ENDDO
+*IF,AVGOOD,EQ,1,THEN
+  *CFOPEN,%AVOUT%_frames,csv
+  *VWRITE
+  ('Frame,Step,SolverTime_s,Time_s')
+  *VLEN,AVNF
+  *VWRITE,AVFR(1,1),AVFR(1,2),AVFR(1,3),AVFR(1,4)
+  (F8.0,',',F8.0,2(',',E18.10))
+  *CFCLOS
+  *CFOPEN,%AVOUT%_complete,txt
+  *VWRITE
+  ('B4_ANIMATION_EXPORT_COMPLETE')
+  *CFCLOS
+  /COM,B4_ANIMATION_EXPORT_COMPLETE
+*ELSE
+  /COM,B4_ANIMATION_EXPORT_INCOMPLETE: result set mismatch
+*ENDIF
+/OUTPUT
+FINISH
+! Exit this disposable postprocessing session WITHOUT saving the database.

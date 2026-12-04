@@ -1,0 +1,691 @@
+{
+  "received": "2026-11-30",
+  "outer_archive": {
+    "filename": "OneDrive_1_11-30-2026.zip",
+    "bytes": 143418920,
+    "sha256": "cf90dd67dc9851a8752a75551e49451c06f6a11eb94b97079cdb9a26b94d7392",
+    "git_blob_sha1": "e674373fc6b577884b8d9cc307d8ec5783b283df"
+  },
+  "packages": {
+    "stage2 upload.zip": {
+      "bytes": 5028842,
+      "sha256": "7f0940105b1c64b1015ad306f9eb3a71d0c60aac64ac1da863e6be1a2be95c79",
+      "git_blob_sha1": "f2ec4da5c652dcf259d7fec6698082491517f1cb"
+    }
+  },
+  "attribution": "User-supplied team coursework; original attribution retained.",
+  "original_files": 55,
+  "retained_unique_paths": 47,
+  "entries": [
+    {
+      "package": "stage2 upload.zip",
+      "path": "stage2 upload/read me.txt",
+      "stage": 2,
+      "repository_path": "part-b/stage-2/received-readme.txt",
+      "status": "retained_exactly",
+      "bytes": 3024,
+      "sha256": "8a946ef53f0d49b4e3999b7e9dfcf380f348a45bc2de6315da9ec15eeff40007",
+      "git_blob_sha1": "f7f79e82f9e782224492a7fb26ed641693f52fe1"
+    },
+    {
+      "package": "stage2 upload.zip",
+      "path": "stage2 upload/stage2 ansys/stage-2.wbpj",
+      "stage": 2,
+      "repository_path": "part-b/stage-2/ansys/upload/stage-2.wbpj",
+      "status": "retained_exactly",
+      "bytes": 234222,
+      "sha256": "e5debceed351832cd223decb1d484144d53ebe3461310c26cd4621668b293267",
+      "git_blob_sha1": "0675ce305060de802e681f87de4ca7fd6cb11c47"
+    },
+    {
+      "package": "stage2 upload.zip",
+      "path": "stage2 upload/stage2 data/4m-10m-20m.xlsx",
+      "stage": 2,
+      "repository_path": "part-b/stage-2/data/frequencies_4m_10m_20m.xlsx",
+      "status": "retained_exactly",
+      "bytes": 10485,
+      "sha256": "a16d7f8b8ec47e645cc9ff78551f2911680e1c428d7b0d7ea9539196e6196941",
+      "git_blob_sha1": "b114effbfffa5fedac23ce936bf35914114d6528"
+    },
+    {
+      "package": "stage2 upload.zip",
+      "path": "stage2 upload/stage2 data/mesh analysis.xlsx",
+      "stage": 2,
+      "repository_path": "part-b/stage-2/matlab/mesh analysis.xlsx",
+      "status": "retained_exactly",
+      "bytes": 10492,
+      "sha256": "3a2a2339eec264b4b0d991057095f3446b7bccb5ff802245e3963be590338275",
+      "git_blob_sha1": "d247230aa6795a8864a05ad790afc18a0b2bb79c"
+    },
+    {
+      "package": "stage2 upload.zip",
+      "path": "stage2 upload/stage2 matlab/4m-10m-20m.xlsx",
+      "stage": 2,
+      "repository_path": "part-b/stage-2/matlab/4m-10m-20m.xlsx",
+      "status": "retained_exactly",
+      "bytes": 10485,
+      "sha256": "a16d7f8b8ec47e645cc9ff78551f2911680e1c428d7b0d7ea9539196e6196941",
+      "git_blob_sha1": "b114effbfffa5fedac23ce936bf35914114d6528"
+    },
+    {
+      "package": "stage2 upload.zip",
+      "path": "stage2 upload/stage2 matlab/EB vs FEA.mlx",
+      "stage": 2,
+      "repository_path": "part-b/stage-2/matlab/EB_vs_FEA.mlx",
+      "status": "retained_exactly",
+      "bytes": 143372,
+      "sha256": "d535a9e81a957042c44a1fdf733b0fc431338c1311b6470f0638662593bb19f2",
+      "git_blob_sha1": "01484fad67b1281e819e4f5cb00d90ab979c0db8"
+    },
+    {
+      "package": "stage2 upload.zip",
+      "path": "stage2 upload/stage2 matlab/EB_Analytical_Frequencies.png",
+      "stage": 2,
+      "repository_path": "part-b/stage-2/results/EB_Analytical_Frequencies.png",
+      "status": "retained_exactly",
+      "bytes": 120073,
+      "sha256": "6c4eee1b3c6273c40306518b76f5f0bae775db20ea941c06ec11b846d8af8406",
+      "git_blob_sha1": "86430509ac4bb45c91bf669df6a1ff704839bb75"
+    },
+    {
+      "package": "stage2 upload.zip",
+      "path": "stage2 upload/stage2 matlab/EB_Analytical_Frequencies.xlsx",
+      "stage": 2,
+      "repository_path": "part-b/stage-2/results/EB_Analytical_Frequencies.xlsx",
+      "status": "retained_exactly",
+      "bytes": 3282,
+      "sha256": "1506e039f0784635d812ae18e3f213bda89f642f6f91886ce308e216b0bbf501",
+      "git_blob_sha1": "e304b4a53d19d003082e1a65c73af41bc1e4a9e5"
+    },
+    {
+      "package": "stage2 upload.zip",
+      "path": "stage2 upload/stage2 matlab/Stage2_10m_Comparison.xlsx",
+      "stage": 2,
+      "repository_path": "part-b/stage-2/results/Stage2_10m_Comparison.xlsx",
+      "status": "retained_exactly",
+      "bytes": 3158,
+      "sha256": "45ffbd579c8a83b8a6dbed34045a6ce56a65c4be2413bf03fc326645226eb0a3",
+      "git_blob_sha1": "798ab937b29efe51013e34a97f7d9a7f81c08316"
+    },
+    {
+      "package": "stage2 upload.zip",
+      "path": "stage2 upload/stage2 matlab/Stage2_10m_Frequency_Comparison.png",
+      "stage": 2,
+      "repository_path": "part-b/stage-2/results/Stage2_10m_Frequency_Comparison.png",
+      "status": "retained_exactly",
+      "bytes": 107879,
+      "sha256": "188bfebf4c111a4677964497bf3b02130fc6aa240f2c6c0d790833fdae1855b3",
+      "git_blob_sha1": "d999013379b230061a65688739d04a0f45ce0be6"
+    },
+    {
+      "package": "stage2 upload.zip",
+      "path": "stage2 upload/stage2 matlab/Stage2_10m_Relative_Error.png",
+      "stage": 2,
+      "repository_path": "part-b/stage-2/results/Stage2_10m_Relative_Error.png",
+      "status": "retained_exactly",
+      "bytes": 139687,
+      "sha256": "699296710c8cafe12545ec497fc9558478a870c952590d1ee94e5b963a01606b",
+      "git_blob_sha1": "9d299280f8364082ce4860fee7f03f11a54cf43e"
+    },
+    {
+      "package": "stage2 upload.zip",
+      "path": "stage2 upload/stage2 matlab/Stage2_20m_Frequency_Comparison.png",
+      "stage": 2,
+      "repository_path": "part-b/stage-2/results/Stage2_20m_Frequency_Comparison.png",
+      "status": "retained_exactly",
+      "bytes": 96724,
+      "sha256": "37c89e80c5e17872d5fb3ba9630616b41d8321a4892f02d63cdaafda33f32075",
+      "git_blob_sha1": "08baaa3308e0c32890a0b853cdd79ee3151f1b24"
+    },
+    {
+      "package": "stage2 upload.zip",
+      "path": "stage2 upload/stage2 matlab/Stage2_20m_Relative_Error.png",
+      "stage": 2,
+      "repository_path": "part-b/stage-2/results/Stage2_20m_Relative_Error.png",
+      "status": "retained_exactly",
+      "bytes": 138297,
+      "sha256": "ab41c456f58ae2aa82f66e6e313bcb7b767d3e082c96e6d7fb33851e1d19f4ed",
+      "git_blob_sha1": "aea69bd46b9cd26dd595f824b0f0208da9ea1907"
+    },
+    {
+      "package": "stage2 upload.zip",
+      "path": "stage2 upload/stage2 matlab/Stage2_4m_Frequency_Comparison.png",
+      "stage": 2,
+      "repository_path": "part-b/stage-2/results/Stage2_4m_Frequency_Comparison.png",
+      "status": "retained_exactly",
+      "bytes": 96018,
+      "sha256": "97baa76a52a37af6255fb22e62c57eb459f5b428a5f64747ef3bc355b7efa89d",
+      "git_blob_sha1": "dabdf341890cb7a135d2c254d186a07780f1b1d1"
+    },
+    {
+      "package": "stage2 upload.zip",
+      "path": "stage2 upload/stage2 matlab/Stage2_4m_Relative_Error.png",
+      "stage": 2,
+      "repository_path": "part-b/stage-2/results/Stage2_4m_Relative_Error.png",
+      "status": "retained_exactly",
+      "bytes": 136804,
+      "sha256": "d21a39d308723f32b79f9791076c49211e609244954d63611a7d954420eeea5f",
+      "git_blob_sha1": "d884f46bda6c544025f42fa53ec5536e90b7e981"
+    },
+    {
+      "package": "stage2 upload.zip",
+      "path": "stage2 upload/stage2 matlab/Stage2_All_Lengths_Comparison.xlsx",
+      "stage": 2,
+      "repository_path": "part-b/stage-2/results/Stage2_All_Lengths_Comparison.xlsx",
+      "status": "retained_exactly",
+      "bytes": 3734,
+      "sha256": "66daee2ffc8a119a9100763c4846a945a6631e89b2470af32acf228a4e2dd58d",
+      "git_blob_sha1": "59664dec285610beee3452ca42574ab4aea31188"
+    },
+    {
+      "package": "stage2 upload.zip",
+      "path": "stage2 upload/stage2 matlab/Stage2_All_Lengths_Relative_Error.png",
+      "stage": 2,
+      "repository_path": "part-b/stage-2/results/Stage2_All_Lengths_Relative_Error.png",
+      "status": "retained_exactly",
+      "bytes": 152470,
+      "sha256": "80cbce502f36c7a5044fbebd779b23460fa37891322613cd49ee61de958d2901",
+      "git_blob_sha1": "ac19abea9a947cee4fdf39ddba640cddd2e63b1f"
+    },
+    {
+      "package": "stage2 upload.zip",
+      "path": "stage2 upload/stage2 matlab/Stage2_Error_Summary.xlsx",
+      "stage": 2,
+      "repository_path": "part-b/stage-2/results/Stage2_Error_Summary.xlsx",
+      "status": "retained_exactly",
+      "bytes": 2950,
+      "sha256": "9bbfd7490523afb1040abe1166021cd3526c8bc284f1748b1b2b9d0aef95b8f9",
+      "git_blob_sha1": "aec5e0f1b7b19818f28f8173ccd4f0c9c34dabbe"
+    },
+    {
+      "package": "stage2 upload.zip",
+      "path": "stage2 upload/stage2 matlab/Stage2_Mesh_Convergence.xlsx",
+      "stage": 2,
+      "repository_path": "part-b/stage-2/results/Stage2_Mesh_Convergence.xlsx",
+      "status": "retained_exactly",
+      "bytes": 3430,
+      "sha256": "5a8ead00a31c87c6ee8565c00126dac7d45c5999009b1fd97dd55645ab21d6ea",
+      "git_blob_sha1": "1e367ef92d8da418b428173d1f3da911ba8745ef"
+    },
+    {
+      "package": "stage2 upload.zip",
+      "path": "stage2 upload/stage2 matlab/Stage2_Mesh_Sensitivity.png",
+      "stage": 2,
+      "repository_path": "part-b/stage-2/results/Stage2_Mesh_Sensitivity.png",
+      "status": "retained_exactly",
+      "bytes": 117967,
+      "sha256": "ed46714bc8636d41970a6881131173938718780bcf1bbf52588b1b285af5997a",
+      "git_blob_sha1": "7de962e26254c856917f19c0781623124eb5ed5d"
+    },
+    {
+      "package": "stage2 upload.zip",
+      "path": "stage2 upload/stage2 matlab/Stage2_Normalised_Convergence.png",
+      "stage": 2,
+      "repository_path": "part-b/stage-2/results/Stage2_Normalised_Convergence.png",
+      "status": "retained_exactly",
+      "bytes": 202043,
+      "sha256": "a197fea2eaed27e9843ceb807ace13d8c926bd224738125edd34a206b6231658",
+      "git_blob_sha1": "11dc78e96b2ca7e008ea730eaef919b7c2a3b7c7"
+    },
+    {
+      "package": "stage2 upload.zip",
+      "path": "stage2 upload/stage2 matlab/mech0074/EB vs FEA.mlx",
+      "stage": 2,
+      "repository_path": "part-b/stage-2/archive/embedded-previous/EB vs FEA.mlx",
+      "status": "retained_exactly",
+      "bytes": 4489,
+      "sha256": "42e94ef94aa2ac7c0226c061fd650e4c2997d929a745ca6a5a8a9c37b94722fa",
+      "git_blob_sha1": "fedfb4a34ec15316d4735ce0116584de7a276cb2"
+    },
+    {
+      "package": "stage2 upload.zip",
+      "path": "stage2 upload/stage2 matlab/mech0074/EB_Analytical_Frequencies.png",
+      "stage": 2,
+      "repository_path": "part-b/stage-2/archive/embedded-previous/EB_Analytical_Frequencies.png",
+      "status": "retained_exactly",
+      "bytes": 71827,
+      "sha256": "0773d8fe1fc48c83e1bdfbb55b1a77aaa6a62dcc881a35e5e93b333fe0d33091",
+      "git_blob_sha1": "2d6f9a7ad1c17bf2bc5268f30501fef7580648e4"
+    },
+    {
+      "package": "stage2 upload.zip",
+      "path": "stage2 upload/stage2 matlab/mech0074/EB_Analytical_Frequencies.xlsx",
+      "stage": 2,
+      "repository_path": "part-b/stage-2/archive/embedded-previous/EB_Analytical_Frequencies.xlsx",
+      "status": "retained_exactly",
+      "bytes": 3280,
+      "sha256": "da1eaa5d00e70c52df14e43a6d85431c2b498c1c1416bce79ab302089679ae71",
+      "git_blob_sha1": "b38100cea7c67f28feb04080acb293266a8daa34"
+    },
+    {
+      "package": "stage2 upload.zip",
+      "path": "stage2 upload/stage2 matlab/mech0074/Stage2_10m_Comparison.xlsx",
+      "stage": 2,
+      "repository_path": "part-b/stage-2/archive/embedded-previous/Stage2_10m_Comparison.xlsx",
+      "status": "retained_exactly",
+      "bytes": 3157,
+      "sha256": "3d4a988b6e6a5e19b789665f6e11253f75fa874524be585b04b63221c1f89258",
+      "git_blob_sha1": "7a84dc20162b3e4f8299310f1c8583dc80c64ae2"
+    },
+    {
+      "package": "stage2 upload.zip",
+      "path": "stage2 upload/stage2 matlab/mech0074/Stage2_10m_Frequency_Comparison.png",
+      "stage": 2,
+      "repository_path": "part-b/stage-2/archive/embedded-previous/Stage2_10m_Frequency_Comparison.png",
+      "status": "retained_exactly",
+      "bytes": 102885,
+      "sha256": "5837f04eeff21310f970aa8eae599ab7941981cfe674f6f34d99415498ae32e7",
+      "git_blob_sha1": "78afd46b4daf83015ebe787d774d75349baf1217"
+    },
+    {
+      "package": "stage2 upload.zip",
+      "path": "stage2 upload/stage2 matlab/mech0074/Stage2_10m_Relative_Error.png",
+      "stage": 2,
+      "repository_path": "part-b/stage-2/archive/embedded-previous/Stage2_10m_Relative_Error.png",
+      "status": "retained_exactly",
+      "bytes": 129961,
+      "sha256": "839aca1fb2f1f54d64856f4a6eaece562f8fa8c4247d051e533c60aae23fd4bd",
+      "git_blob_sha1": "2c5f40597a017274469ba79bb8ecd7c00c4d87df"
+    },
+    {
+      "package": "stage2 upload.zip",
+      "path": "stage2 upload/stage2 matlab/mech0074/Stage2_Mesh_Convergence.xlsx",
+      "stage": 2,
+      "repository_path": "part-b/stage-2/archive/embedded-previous/Stage2_Mesh_Convergence.xlsx",
+      "status": "retained_exactly",
+      "bytes": 3430,
+      "sha256": "fd61229c3f66a885ce5c02d7e603df7a9d6733355529def4b0375700d945c962",
+      "git_blob_sha1": "4b4beef20dec0e1059af0a6a6cb08e1342284ec6"
+    },
+    {
+      "package": "stage2 upload.zip",
+      "path": "stage2 upload/stage2 matlab/mech0074/Stage2_Mesh_Sensitivity.png",
+      "stage": 2,
+      "repository_path": "part-b/stage-2/archive/embedded-previous/Stage2_Mesh_Sensitivity.png",
+      "status": "retained_exactly",
+      "bytes": 118093,
+      "sha256": "6c117a0156cc441b46eb60125cfb80fd5f4468daa25eaff50c362db16796b352",
+      "git_blob_sha1": "deb1f1d55f538748cb882857036ba0d403f18435"
+    },
+    {
+      "package": "stage2 upload.zip",
+      "path": "stage2 upload/stage2 matlab/mech0074/Stage2_Normalised_Convergence.png",
+      "stage": 2,
+      "repository_path": "part-b/stage-2/archive/embedded-previous/Stage2_Normalised_Convergence.png",
+      "status": "retained_exactly",
+      "bytes": 202193,
+      "sha256": "b37e291d7008ca080980dbf55e15b19ce50908f278bc2bad0f46dcfcd93d96a2",
+      "git_blob_sha1": "cb1bf24954a07807d89ea1af344abd2cec576e28"
+    },
+    {
+      "package": "stage2 upload.zip",
+      "path": "stage2 upload/stage2 matlab/mech0074/mesh analysis.xlsx",
+      "stage": 2,
+      "repository_path": "part-b/stage-2/archive/embedded-previous/mesh analysis.xlsx",
+      "status": "retained_exactly",
+      "bytes": 10492,
+      "sha256": "3a2a2339eec264b4b0d991057095f3446b7bccb5ff802245e3963be590338275",
+      "git_blob_sha1": "d247230aa6795a8864a05ad790afc18a0b2bb79c"
+    },
+    {
+      "package": "stage2 upload.zip",
+      "path": "stage2 upload/stage2 matlab/mech0074/mesh convergence.mlx",
+      "stage": 2,
+      "repository_path": "part-b/stage-2/archive/embedded-previous/mesh convergence.mlx",
+      "status": "retained_exactly",
+      "bytes": 47902,
+      "sha256": "2a76cf6b10c1a67afb41ea08a8767da8cf4c84536393f4a00807cd2c65ae690a",
+      "git_blob_sha1": "08a4059eb454156040ef5a1a67d9bb4157cf01ae"
+    },
+    {
+      "package": "stage2 upload.zip",
+      "path": "stage2 upload/stage2 matlab/mesh analysis.xlsx",
+      "stage": 2,
+      "repository_path": "part-b/stage-2/matlab/mesh analysis.xlsx",
+      "status": "retained_exactly",
+      "bytes": 10492,
+      "sha256": "3a2a2339eec264b4b0d991057095f3446b7bccb5ff802245e3963be590338275",
+      "git_blob_sha1": "d247230aa6795a8864a05ad790afc18a0b2bb79c"
+    },
+    {
+      "package": "stage2 upload.zip",
+      "path": "stage2 upload/stage2 matlab/mesh convergence.mlx",
+      "stage": 2,
+      "repository_path": "part-b/stage-2/matlab/mesh_convergence.mlx",
+      "status": "retained_exactly",
+      "bytes": 44101,
+      "sha256": "9aa4cb424d37aff5c8ece558ba7142f7ae8a53a41df8b209605fa734aac486eb",
+      "git_blob_sha1": "e20404fdf4fe190885642b365998395f2ab63949"
+    },
+    {
+      "package": "stage2 upload.zip",
+      "path": "stage2 upload/stage2 results（figures）/EB_Analytical_Frequencies.png",
+      "stage": 2,
+      "repository_path": "part-b/stage-2/results/alternate-figures/EB_Analytical_Frequencies.png",
+      "status": "retained_exactly",
+      "bytes": 100261,
+      "sha256": "76ecf0ae38b5c2ee69ea275d0768beab3d3afbacdea1c74e3a6bb165bb9f904d",
+      "git_blob_sha1": "ae6ed3aa79362b540e01c3db6df51b25a79b3f85"
+    },
+    {
+      "package": "stage2 upload.zip",
+      "path": "stage2 upload/stage2 results（figures）/Stage2_10m_Bending_Mode_01_ANSYS_Mode_01.png",
+      "stage": 2,
+      "repository_path": "part-b/stage-2/results/Stage2_10m_Bending_Mode_01_ANSYS_Mode_01.png",
+      "status": "retained_exactly",
+      "bytes": 166931,
+      "sha256": "5c79c69f2331cec2884f59b842f281ac62359e139c4c6bdbc6eabf653278ec86",
+      "git_blob_sha1": "2ed2ae2e93c077082704bd60ba51d9fde913bc5b"
+    },
+    {
+      "package": "stage2 upload.zip",
+      "path": "stage2 upload/stage2 results（figures）/Stage2_10m_Bending_Mode_02_ANSYS_Mode_03.png",
+      "stage": 2,
+      "repository_path": "part-b/stage-2/results/Stage2_10m_Bending_Mode_02_ANSYS_Mode_03.png",
+      "status": "retained_exactly",
+      "bytes": 184329,
+      "sha256": "d63e217ef4789513739c2bc33cd1ed47c9e854f346ad0f1dbd8a1eeadbb99ab7",
+      "git_blob_sha1": "2cd5719f75ffa45fcbfc77d537540cd7a31edabf"
+    },
+    {
+      "package": "stage2 upload.zip",
+      "path": "stage2 upload/stage2 results（figures）/Stage2_10m_Bending_Mode_03_ANSYS_Mode_06.png",
+      "stage": 2,
+      "repository_path": "part-b/stage-2/results/Stage2_10m_Bending_Mode_03_ANSYS_Mode_06.png",
+      "status": "retained_exactly",
+      "bytes": 202009,
+      "sha256": "9f2bd54d701d18d4b3dce4d51335ab21cdc172590ff1728d7cd16a106abddc02",
+      "git_blob_sha1": "28c3d402052fc59cfa90dd3883e0486b63f99f6d"
+    },
+    {
+      "package": "stage2 upload.zip",
+      "path": "stage2 upload/stage2 results（figures）/Stage2_10m_Bending_Mode_04_ANSYS_Mode_09.png",
+      "stage": 2,
+      "repository_path": "part-b/stage-2/results/Stage2_10m_Bending_Mode_04_ANSYS_Mode_09.png",
+      "status": "retained_exactly",
+      "bytes": 216623,
+      "sha256": "5772a84781b98c5880df192c0ff7e17806ec45069bbbd3a74e053fc287ae9710",
+      "git_blob_sha1": "9868688d5fbf08c060a048e22ea59c6a5825f6b0"
+    },
+    {
+      "package": "stage2 upload.zip",
+      "path": "stage2 upload/stage2 results（figures）/Stage2_10m_Bending_Mode_05_ANSYS_Mode_11.png",
+      "stage": 2,
+      "repository_path": "part-b/stage-2/results/Stage2_10m_Bending_Mode_05_ANSYS_Mode_11.png",
+      "status": "retained_exactly",
+      "bytes": 229358,
+      "sha256": "c9cad2903fa2fe22a438d62c7ab0b20f5a8837445535e7dc39237f2a0a16e012",
+      "git_blob_sha1": "40d8835d6235ba81b4568e6ea7343d7f4452c631"
+    },
+    {
+      "package": "stage2 upload.zip",
+      "path": "stage2 upload/stage2 results（figures）/Stage2_10m_Bending_Mode_06_ANSYS_Mode_15.png",
+      "stage": 2,
+      "repository_path": "part-b/stage-2/results/Stage2_10m_Bending_Mode_06_ANSYS_Mode_15.png",
+      "status": "retained_exactly",
+      "bytes": 240807,
+      "sha256": "ecae355ddc36f53235e5620408de4a7f32c2611dc3ffbc32436c6cb51942bdc8",
+      "git_blob_sha1": "0c8220609e30aeacdcd1d8f171a373f40e56ef03"
+    },
+    {
+      "package": "stage2 upload.zip",
+      "path": "stage2 upload/stage2 results（figures）/Stage2_10m_FEA_vs_EB_Frequency_Comparison.png",
+      "stage": 2,
+      "repository_path": "part-b/stage-2/results/Stage2_10m_FEA_vs_EB_Frequency_Comparison.png",
+      "status": "retained_exactly",
+      "bytes": 176475,
+      "sha256": "628e16c02f77219849aff14892715d644d2f27b71ffe2b0962766e9aa92f5c6d",
+      "git_blob_sha1": "2f870d430daf92019f518eaf8b806225668e1501"
+    },
+    {
+      "package": "stage2 upload.zip",
+      "path": "stage2 upload/stage2 results（figures）/Stage2_10m_Frequency_Comparison.png",
+      "stage": 2,
+      "repository_path": "part-b/stage-2/results/alternate-figures/Stage2_10m_Frequency_Comparison.png",
+      "status": "retained_exactly",
+      "bytes": 107879,
+      "sha256": "855b9341ea07b074c9ec8b11928c35d0fa94cc540d3407ca2833d8d29992bbd6",
+      "git_blob_sha1": "f28a7c6165c1ca9955d3dda70d5008da00b84fac"
+    },
+    {
+      "package": "stage2 upload.zip",
+      "path": "stage2 upload/stage2 results（figures）/Stage2_10m_Mesh_Sensitivity.png",
+      "stage": 2,
+      "repository_path": "part-b/stage-2/results/Stage2_10m_Mesh_Sensitivity.png",
+      "status": "retained_exactly",
+      "bytes": 189702,
+      "sha256": "c1c64d6a05bec030788f9742a81718501058b54fb2da60b1fe09d1303bfaf08c",
+      "git_blob_sha1": "4fefa5d4c1785e42b3ffaecb2f6bea52ffc4dda9"
+    },
+    {
+      "package": "stage2 upload.zip",
+      "path": "stage2 upload/stage2 results（figures）/Stage2_10m_Normalised_Mesh_Convergence.png",
+      "stage": 2,
+      "repository_path": "part-b/stage-2/results/Stage2_10m_Normalised_Mesh_Convergence.png",
+      "status": "retained_exactly",
+      "bytes": 388721,
+      "sha256": "e4b358ff188dca83b8d9e230330e9e4ac50beec96c237394f5336182d40e78ac",
+      "git_blob_sha1": "77ccd24d313bb9aa76258f65afca64e4c92b7f61"
+    },
+    {
+      "package": "stage2 upload.zip",
+      "path": "stage2 upload/stage2 results（figures）/Stage2_10m_Relative_Error.png",
+      "stage": 2,
+      "repository_path": "part-b/stage-2/results/alternate-figures/Stage2_10m_Relative_Error.png",
+      "status": "retained_exactly",
+      "bytes": 132434,
+      "sha256": "1c309d6481e4e3580aef57cddf32023208cb7f2dafd3a9e3aab24b4fc5301fc2",
+      "git_blob_sha1": "fc7ef46935398f889099a4addc9c6b6407691343"
+    },
+    {
+      "package": "stage2 upload.zip",
+      "path": "stage2 upload/stage2 results（figures）/Stage2_10m_Relative_Frequency_Error.png",
+      "stage": 2,
+      "repository_path": "part-b/stage-2/results/Stage2_10m_Relative_Frequency_Error.png",
+      "status": "retained_exactly",
+      "bytes": 222370,
+      "sha256": "8c8fd67622b2d75a6673c433bab8e816f898740bbf420aece7ba0b59ef8699be",
+      "git_blob_sha1": "324f48d50de14c6becfe0a6ece6148ece3a85126"
+    },
+    {
+      "package": "stage2 upload.zip",
+      "path": "stage2 upload/stage2 results（figures）/Stage2_20m_Frequency_Comparison.png",
+      "stage": 2,
+      "repository_path": "part-b/stage-2/results/Stage2_20m_Frequency_Comparison.png",
+      "status": "retained_exactly",
+      "bytes": 96724,
+      "sha256": "37c89e80c5e17872d5fb3ba9630616b41d8321a4892f02d63cdaafda33f32075",
+      "git_blob_sha1": "08baaa3308e0c32890a0b853cdd79ee3151f1b24"
+    },
+    {
+      "package": "stage2 upload.zip",
+      "path": "stage2 upload/stage2 results（figures）/Stage2_20m_Relative_Error.png",
+      "stage": 2,
+      "repository_path": "part-b/stage-2/results/Stage2_20m_Relative_Error.png",
+      "status": "retained_exactly",
+      "bytes": 138297,
+      "sha256": "ab41c456f58ae2aa82f66e6e313bcb7b767d3e082c96e6d7fb33851e1d19f4ed",
+      "git_blob_sha1": "aea69bd46b9cd26dd595f824b0f0208da9ea1907"
+    },
+    {
+      "package": "stage2 upload.zip",
+      "path": "stage2 upload/stage2 results（figures）/Stage2_4m_Frequency_Comparison.png",
+      "stage": 2,
+      "repository_path": "part-b/stage-2/results/Stage2_4m_Frequency_Comparison.png",
+      "status": "retained_exactly",
+      "bytes": 96018,
+      "sha256": "97baa76a52a37af6255fb22e62c57eb459f5b428a5f64747ef3bc355b7efa89d",
+      "git_blob_sha1": "dabdf341890cb7a135d2c254d186a07780f1b1d1"
+    },
+    {
+      "package": "stage2 upload.zip",
+      "path": "stage2 upload/stage2 results（figures）/Stage2_4m_Relative_Error.png",
+      "stage": 2,
+      "repository_path": "part-b/stage-2/results/Stage2_4m_Relative_Error.png",
+      "status": "retained_exactly",
+      "bytes": 136804,
+      "sha256": "d21a39d308723f32b79f9791076c49211e609244954d63611a7d954420eeea5f",
+      "git_blob_sha1": "d884f46bda6c544025f42fa53ec5536e90b7e981"
+    },
+    {
+      "package": "stage2 upload.zip",
+      "path": "stage2 upload/stage2 results（figures）/Stage2_All_Lengths_Relative_Error.png",
+      "stage": 2,
+      "repository_path": "part-b/stage-2/results/Stage2_All_Lengths_Relative_Error.png",
+      "status": "retained_exactly",
+      "bytes": 152470,
+      "sha256": "80cbce502f36c7a5044fbebd779b23460fa37891322613cd49ee61de958d2901",
+      "git_blob_sha1": "ac19abea9a947cee4fdf39ddba640cddd2e63b1f"
+    },
+    {
+      "package": "stage2 upload.zip",
+      "path": "stage2 upload/stage2 results（figures）/Stage2_EB_Analytical_Frequencies_4m_10m_20m.png",
+      "stage": 2,
+      "repository_path": "part-b/stage-2/results/Stage2_EB_Analytical_Frequencies_4m_10m_20m.png",
+      "status": "retained_exactly",
+      "bytes": 71827,
+      "sha256": "0773d8fe1fc48c83e1bdfbb55b1a77aaa6a62dcc881a35e5e93b333fe0d33091",
+      "git_blob_sha1": "2d6f9a7ad1c17bf2bc5268f30501fef7580648e4"
+    },
+    {
+      "package": "stage2 upload.zip",
+      "path": "stage2 upload/stage2 results（figures）/Stage2_Mesh_Sensitivity.png",
+      "stage": 2,
+      "repository_path": "part-b/stage-2/results/Stage2_Mesh_Sensitivity.png",
+      "status": "retained_exactly",
+      "bytes": 117967,
+      "sha256": "ed46714bc8636d41970a6881131173938718780bcf1bbf52588b1b285af5997a",
+      "git_blob_sha1": "7de962e26254c856917f19c0781623124eb5ed5d"
+    },
+    {
+      "package": "stage2 upload.zip",
+      "path": "stage2 upload/stage2 results（figures）/Stage2_Normalised_Convergence.png",
+      "stage": 2,
+      "repository_path": "part-b/stage-2/results/Stage2_Normalised_Convergence.png",
+      "status": "retained_exactly",
+      "bytes": 202043,
+      "sha256": "a197fea2eaed27e9843ceb807ace13d8c926bd224738125edd34a206b6231658",
+      "git_blob_sha1": "11dc78e96b2ca7e008ea730eaef919b7c2a3b7c7"
+    }
+  ],
+  "derived_matlab_sources": [
+    {
+      "file": "part-b/stage-2/matlab/Stage2_EB_Analytical.m",
+      "from": "part-b/stage-2/matlab/EB_vs_FEA.mlx",
+      "method": "Code paragraphs extracted from matlab/document.xml without numerical edits; not executed in MATLAB.",
+      "bytes": 7574,
+      "sha256": "4cda1bb9d896b43271b0ce053ea7ec4602ec64e0bb8d78d9fbba2a4790abc1f6",
+      "git_blob_sha1": "49b168eb3c06721c6b2b213e79b514b7674ec46f"
+    },
+    {
+      "file": "part-b/stage-2/matlab/Stage2_Mesh_Convergence.m",
+      "from": "part-b/stage-2/matlab/mesh_convergence.mlx",
+      "method": "Code paragraphs extracted from matlab/document.xml without numerical edits; not executed in MATLAB.",
+      "bytes": 2903,
+      "sha256": "829c9a0fb9f514cb539b8f27810c5951a5d69b0732cacf1be16ff0fd8ba46a9a",
+      "git_blob_sha1": "229638f8db79ff5285bec5607ae95641158d43fe"
+    }
+  ],
+  "derived_csv_views": [
+    {
+      "file": "part-b/stage-2/data/frequencies_4m_10m_20m_Sheet1.csv",
+      "from": "part-b/stage-2/data/frequencies_4m_10m_20m.xlsx",
+      "sheet": "Sheet1",
+      "method": "Stored workbook values copied without recalculation.",
+      "bytes": 195,
+      "sha256": "3d8c965fbcadf65aeb10b1faa855d602c4abc0b87c3d2588c46479bbebad1b5e",
+      "git_blob_sha1": "97d5ece0e87644ea09225639c8eb674cf36e990b"
+    },
+    {
+      "file": "part-b/stage-2/data/frequencies_4m_10m_20m_Sheet2.csv",
+      "from": "part-b/stage-2/data/frequencies_4m_10m_20m.xlsx",
+      "sheet": "Sheet2",
+      "method": "Stored workbook values copied without recalculation.",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "git_blob_sha1": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "file": "part-b/stage-2/data/frequencies_4m_10m_20m_Sheet3.csv",
+      "from": "part-b/stage-2/data/frequencies_4m_10m_20m.xlsx",
+      "sheet": "Sheet3",
+      "method": "Stored workbook values copied without recalculation.",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "git_blob_sha1": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "file": "part-b/stage-2/data/mesh_frequencies_Sheet1.csv",
+      "from": "part-b/stage-2/matlab/mesh analysis.xlsx",
+      "sheet": "Sheet1",
+      "method": "Stored workbook values copied without recalculation.",
+      "bytes": 250,
+      "sha256": "063978f221217d8d5d8fdc6f4ff4332d42b1dbfa3984848dda142b0070f7bfbf",
+      "git_blob_sha1": "746674c18b667e9c859c161f310c8731146c3872"
+    },
+    {
+      "file": "part-b/stage-2/data/mesh_frequencies_Sheet2.csv",
+      "from": "part-b/stage-2/matlab/mesh analysis.xlsx",
+      "sheet": "Sheet2",
+      "method": "Stored workbook values copied without recalculation.",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "git_blob_sha1": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "file": "part-b/stage-2/data/mesh_frequencies_Sheet3.csv",
+      "from": "part-b/stage-2/matlab/mesh analysis.xlsx",
+      "sheet": "Sheet3",
+      "method": "Stored workbook values copied without recalculation.",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "git_blob_sha1": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "file": "part-b/stage-2/results/EB_Analytical_Frequencies.csv",
+      "from": "part-b/stage-2/results/EB_Analytical_Frequencies.xlsx",
+      "sheet": "Sheet1",
+      "method": "Stored workbook values copied without recalculation.",
+      "bytes": 502,
+      "sha256": "028cb74339282776958c112f09f9a891faf10a44e4a49c03d8efeb14c4f33645",
+      "git_blob_sha1": "c48ebfc0b5390b392d1ad3e6f91736143bce066a"
+    },
+    {
+      "file": "part-b/stage-2/results/Stage2_10m_Comparison.csv",
+      "from": "part-b/stage-2/results/Stage2_10m_Comparison.xlsx",
+      "sheet": "Sheet1",
+      "method": "Stored workbook values copied without recalculation.",
+      "bytes": 331,
+      "sha256": "73a6ecd137c38ec8e299a78d64c9b1722d35fa6c942638712f8c688a6cb2baec",
+      "git_blob_sha1": "db73a4a41f83878c5705e2d0e77a51a5144b984a"
+    },
+    {
+      "file": "part-b/stage-2/results/Stage2_All_Lengths_Comparison.csv",
+      "from": "part-b/stage-2/results/Stage2_All_Lengths_Comparison.xlsx",
+      "sheet": "Sheet1",
+      "method": "Stored workbook values copied without recalculation.",
+      "bytes": 939,
+      "sha256": "e3a6ff0d448a2d38911bdeba4a3291f3d3c31df587eba1c5d843f5594b9216b3",
+      "git_blob_sha1": "ac481499bbe8f5b03b3b6fd36a7e4261a041abab"
+    },
+    {
+      "file": "part-b/stage-2/results/Stage2_Error_Summary.csv",
+      "from": "part-b/stage-2/results/Stage2_Error_Summary.xlsx",
+      "sheet": "Sheet1",
+      "method": "Stored workbook values copied without recalculation.",
+      "bytes": 162,
+      "sha256": "b5ec7d0eea0aa26623d24f061e94f06580c5735096ca08b1e9669da1795fbf0c",
+      "git_blob_sha1": "4481dbe9c757bc5b4cf6ba00368140590cee2e8a"
+    },
+    {
+      "file": "part-b/stage-2/results/Stage2_Mesh_Convergence.csv",
+      "from": "part-b/stage-2/results/Stage2_Mesh_Convergence.xlsx",
+      "sheet": "Sheet1",
+      "method": "Stored workbook values copied without recalculation.",
+      "bytes": 626,
+      "sha256": "e6af5e4409eaeadfe1d3855094c0d1dafdef2a6ee02e747b3f1a6ee77732554a",
+      "git_blob_sha1": "2f7e9ae700981cdf257ab563a3a8b27982104db9"
+    }
+  ],
+  "execution": "Archive integrity and independent arithmetic review only; no MATLAB or ANSYS execution."
+}

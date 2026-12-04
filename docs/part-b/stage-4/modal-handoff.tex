@@ -1,0 +1,117 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm]{geometry}
+\usepackage{amsmath,amssymb,booktabs}
+\usepackage[hidelinks]{hyperref}
+\newcommand{\vect}[1]{\boldsymbol{#1}}
+\title{Stage 4: Modal reference and structural mesh comparison}
+\author{}\date{}
+\begin{document}\maketitle
+\section{Model definition}
+The baseline retains the reviewed PIPE288 formulation, constant cold modulus,
+consistent mass, horizontal XY orientation and fully fixed terminal nodes.
+Contained LNG is represented once through the native fluid material and
+wetting definition. Three models are prepared: the 6 m-leg baseline with
+32 chords per quarter bend and 0.25 m straight elements, its 64-chord/0.125 m
+refinement, and an 8 m-leg variant with the baseline mesh controls. Each is
+first solved with the declared cooldown, gravity and absolute pressure loads.
+No numerical results are reported in this specification.
+
+For the subsequent modal pass, temperature and net pressure loads are removed.
+The fluid wetting definition and its initial artificial-head cancellation
+are retained. Geometric nonlinearity, prestress and pressure-load stiffness
+are disabled. The eigenproblem is therefore
+\begin{equation}
+ (\vect K-\omega_r^2\vect M)\vect\phi_r=\vect0,
+ \qquad f_r=\omega_r/(2\pi).
+\end{equation}
+Here $\vect K$ is the material stiffness, not a cold-state tangent including
+geometric/preload effects. An additive static cold offset does not establish
+that omitted stiffness effects are negligible.
+
+\section{Normalization and forcing}
+The solver is instructed to mass-normalize the modes using
+\texttt{MODOPT,LANB,NMODES,,,,OFF} and to expand element results using
+\texttt{MXPAND,NMODES,,,YES} \cite{modopt,mxpand}. Thus the intended convention is
+\begin{equation}
+ \vect\phi_r^{\mathsf T}\vect M\vect\phi_s=\delta_{rs}.
+\end{equation}
+Exported eigenvectors are not physical displacement amplitudes. The request
+is recorded, but a separate full-matrix normalization audit is not claimed.
+For compact bend forces applied at the exact mid-arc nodes,
+\begin{equation}
+ \vect F_b'(t)=A_f p_b'(t)(\vect t_{\mathrm{in},b}-\vect t_{\mathrm{out},b}),
+ \qquad Q_r(t)=\sum_b\vect\phi_r(\vect x_b)\cdot\vect F_b'(t).
+\end{equation}
+The common hydraulic clock preserves wave travel delays. Force spectra and
+natural frequencies can identify potential excitation, but frequency proximity
+alone does not establish a large response: signed modal overlap and damping
+also matter. A uniform-pressure force/moment check is separate from this
+modal-work calculation.
+
+\section{Classification and shape correspondence}
+Let $w_i$ be half the sum of the centreline chord lengths adjacent to node $i$.
+The in-plane indicator is
+\begin{equation}
+ \eta_{XY,r}=\frac{\sum_i w_i(\phi_{x,ir}^2+\phi_{y,ir}^2)}
+ {\sum_i w_i(\phi_{x,ir}^2+\phi_{y,ir}^2+\phi_{z,ir}^2)}.
+\end{equation}
+Modes with $\eta_{XY,r}\geq0.8$ are called predominantly in-plane. This is a
+length-weighted translation measure, not modal kinetic-energy participation.
+Forty modes are requested to locate six predominantly in-plane modes.
+
+At coincident coarse-mesh node positions, compare two translation shapes with
+\begin{equation}
+ \operatorname{MAC}(\vect a,\vect b)=
+ \frac{|\vect a^{\mathsf T}\vect W\vect b|^2}
+ {(\vect a^{\mathsf T}\vect W\vect a)(\vect b^{\mathsf T}\vect W\vect b)}.
+\end{equation}
+The block diagonal $\vect W$ repeats each $w_i$ for the three translational
+components. This correlation is invariant to sign and scale. It is not a
+full FE mass-weighted MAC, and near-degenerate modal subspaces require
+additional interpretation. Matching by mode number alone is avoided.
+
+The declared screen for the first six coarse in-plane modes requires a
+unique fine-mode assignment, MAC at least 0.95, a gap of at least 0.05 to
+the next-best candidate, and relative frequency change at most 1\%.
+Ambiguity is reported for review rather than forcing a successful match.
+Passing this screen does not establish convergence of transient peaks or
+of higher-frequency modes.
+
+\section{Transient recovery and damping}
+The intended full linear transient equation is
+\begin{equation}
+ \vect M\ddot{\vect q}+\vect C\dot{\vect q}+\vect K\vect q=\vect f'(t),
+ \qquad \vect u(t)=\vect u_0+\vect q(t).
+\end{equation}
+Total support reactions contain the constrained rows of stiffness, damping
+and inertia contributions. The vendor documentation states that modal
+reaction output contains only its static contribution \cite{prrsol}.
+Consequently, summed modal static reactions will not be labelled complete
+dynamic support reactions; those results will be recovered from the native
+transient solution.
+
+For proportional damping $\vect C=\alpha_R\vect M+\beta_R\vect K$,
+\begin{equation}
+ \zeta(\omega)=\frac{\alpha_R}{2\omega}+\frac{\beta_R\omega}{2}.
+\end{equation}
+Equal target damping $\zeta_*$ at two selected in-plane frequencies gives
+\begin{equation}
+ \alpha_R=\frac{2\zeta_*\omega_a\omega_b}{\omega_a+\omega_b},
+ \qquad \beta_R=\frac{2\zeta_*}{\omega_a+\omega_b}.
+\end{equation}
+The candidate target is 1\%, with 0.5\% and 2\% sensitivity cases. These are
+assumed damping levels; damping varies with frequency outside the two
+calibration points and is not a measured property of the LNG line.
+
+\begin{thebibliography}{9}
+\bibitem{modopt} Ansys. MODOPT, Command Reference, Release 2024 R2.
+\url{https://ansyshelp.ansys.com/public/Views/Secured/corp/v242/en/ans_cmd/Hlp_C_MODOPT.html}
+\bibitem{mxpand} Ansys. MXPAND, Command Reference, Release 2024 R2.
+\url{https://ansyshelp.ansys.com/public/Views/Secured/corp/v242/en/ans_cmd/Hlp_C_MXPAND.html}
+\bibitem{prrsol} Ansys. PRRSOL, Command Reference, Release 2024 R2.
+\url{https://ansyshelp.ansys.com/public/Views/Secured/corp/v242/en/ans_cmd/Hlp_C_PRRSOL.html}
+\end{thebibliography}
+These vendor references establish intended software semantics, not physical
+validation or a new execution claim. The directly inspected PH32 run uses
+2024 R1; the new modal batch requires owner execution and review.
+\end{document}

@@ -1,0 +1,191 @@
+{
+  "review_date": "2026-11-27",
+  "status": "scoped_linear_static_response_screens_accepted",
+  "basis": "Owner numerical report plus subsequent manual transcript review; no assistant numerical execution.",
+  "original_report_file": "loop_pressure_report_20261127T210502475472.json",
+  "original_report_status": "numerical_screens_pass_solver_logs_pending",
+  "original_report_unchanged": true,
+  "owner_report_created_utc": "2026-11-27T21:05:02.475472+00:00",
+  "owner_python_version": "3.14.8 (main, Oct  2 2026, 10:23:31) [GCC 16.2.1 20260810]",
+  "input_hash_verification": {
+    "input_sha256": {
+      "count": 48,
+      "mismatches": [],
+      "compared_to_commit": "5bff8e6da97b388470655e2a1c6415697d6bdb96"
+    },
+    "reviewer_source_sha256": {
+      "count": 5,
+      "mismatches": [],
+      "compared_to_commit": "5bff8e6da97b388470655e2a1c6415697d6bdb96"
+    }
+  },
+  "numerical_report_summary": {
+    "PT32": {
+      "check_groups": 122,
+      "samples": 2434,
+      "failed_samples": 0,
+      "screens_pass": true,
+      "errors": []
+    },
+    "PG32": {
+      "check_groups": 126,
+      "samples": 3019,
+      "failed_samples": 0,
+      "screens_pass": true,
+      "errors": []
+    },
+    "PP32": {
+      "check_groups": 122,
+      "samples": 2434,
+      "failed_samples": 0,
+      "screens_pass": true,
+      "errors": []
+    },
+    "PX32": {
+      "check_groups": 122,
+      "samples": 2434,
+      "failed_samples": 0,
+      "screens_pass": true,
+      "errors": []
+    },
+    "comparisons": {
+      "groups": 29,
+      "samples": 11390,
+      "failed_samples": 0,
+      "all_pass": true
+    }
+  },
+  "solver_transcripts": {
+    "PT32": {
+      "file": "PT32_solver.out",
+      "completed_static_step_lines": [
+        722
+      ],
+      "readable_result_set_lines": [
+        758
+      ],
+      "database_save_lines": [
+        1080
+      ],
+      "export_completion_lines": [
+        1093
+      ],
+      "error_or_invalid_marker_lines": [],
+      "warning_lines": [
+        628,
+        633,
+        638,
+        643
+      ],
+      "solver_release": null,
+      "completion_reviewed": true,
+      "warning_disposition": "Four warnings: interior fluid/free surface specified without vertical acceleration. Accepted only for the intentionally zero-gravity linear static component control, supported by passing response identities. Does not validate zero-gravity hydrodynamics or a dynamic mass model."
+    },
+    "PG32": {
+      "file": "PG32_solver.out",
+      "completed_static_step_lines": [
+        704
+      ],
+      "readable_result_set_lines": [
+        736
+      ],
+      "database_save_lines": [
+        1058
+      ],
+      "export_completion_lines": [
+        1067
+      ],
+      "error_or_invalid_marker_lines": [],
+      "warning_lines": [],
+      "solver_release": null,
+      "completion_reviewed": true,
+      "warning_disposition": "No warning markers found in supplied transcript; separate error-file coverage deferred."
+    },
+    "PP32": {
+      "file": "PP32_solver.out",
+      "completed_static_step_lines": [
+        722
+      ],
+      "readable_result_set_lines": [
+        758
+      ],
+      "database_save_lines": [
+        1080
+      ],
+      "export_completion_lines": [
+        1093
+      ],
+      "error_or_invalid_marker_lines": [],
+      "warning_lines": [
+        628,
+        633,
+        638,
+        643
+      ],
+      "solver_release": null,
+      "completion_reviewed": true,
+      "warning_disposition": "Four warnings: interior fluid/free surface specified without vertical acceleration. Accepted only for the intentionally zero-gravity linear static component control, supported by passing response identities. Does not validate zero-gravity hydrodynamics or a dynamic mass model."
+    },
+    "PX32": {
+      "file": "PX32_solver.out",
+      "completed_static_step_lines": [
+        740
+      ],
+      "readable_result_set_lines": [
+        776
+      ],
+      "database_save_lines": [
+        1098
+      ],
+      "export_completion_lines": [
+        1111
+      ],
+      "error_or_invalid_marker_lines": [],
+      "warning_lines": [
+        646,
+        651,
+        656,
+        661
+      ],
+      "solver_release": null,
+      "completion_reviewed": true,
+      "warning_disposition": "Four warnings: interior fluid/free surface specified without vertical acceleration. Accepted only for the intentionally zero-gravity linear static component control, supported by passing response identities. Does not validate zero-gravity hydrodynamics or a dynamic mass model."
+    }
+  },
+  "received_files": {
+    "loop_pressure_report_20261127T210502475472.json": {
+      "bytes": 270472,
+      "sha256": "0b2fc4f600ddf6df16cedf654028cf63d5c1e28886a7e97a499eea13d9db6a7b"
+    },
+    "PT32_solver.out": {
+      "bytes": 35015,
+      "sha256": "8a702c39bd6b7f59ad7ae41d040f447aeb76daaf911a190d23d8dd024b0e3ce5"
+    },
+    "PG32_solver.out": {
+      "bytes": 33487,
+      "sha256": "0a844f34e9b24bbca017e6100036c183c176d6046b35cebb8f0b0257ab61b287"
+    },
+    "PP32_solver.out": {
+      "bytes": 35015,
+      "sha256": "d406d09df85bc6c00914b0a034db48c08fb80e3f672361275bad0db9c7de419d"
+    },
+    "PX32_solver.out": {
+      "bytes": 35807,
+      "sha256": "ba26722ade0c2310ef67808070a77e4ab2677f9f591380948e188bb6e72339b1"
+    }
+  },
+  "limitations": [
+    "Run-specific solver release banner absent; release remains unknown.",
+    "Separate error files, executed input snapshots, native result identity and regression-test output are deferred to the owner final ZIP.",
+    "Retained repository input hashes do not establish execution-time input identity.",
+    "No pressure mesh, bend ovalisation, prestressed modal, transient or code-compliance acceptance follows.",
+    "Production pressure profile and physical terminal traction remain unresolved."
+  ],
+  "secondary_evidence_delivery": "Owner will send secondary files in ZIP archives at the end; no repeat solve or report rerun requested solely for missing supporting evidence.",
+  "assistant_execution": {
+    "solver": false,
+    "numerical_checker": false,
+    "tests": false,
+    "document_build": false
+  }
+}

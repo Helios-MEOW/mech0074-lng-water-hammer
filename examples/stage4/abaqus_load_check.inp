@@ -1,0 +1,44 @@
+*HEADING
+Synthetic load-transfer check, four uncoupled test oscillators. SI.
+** Place next to the synthetic run's abaqus/ directory before running.
+*NODE
+1, 2., 0., 0.
+2, 2., 3., 0.
+3, 6., 3., 0.
+4, 6., 0., 0.
+*NSET, NSET=DEMO_BEND_1
+1
+*NSET, NSET=DEMO_BEND_2
+2
+*NSET, NSET=DEMO_BEND_3
+3
+*NSET, NSET=DEMO_BEND_4
+4
+*NSET, NSET=ALL_POINTS, GENERATE
+1, 4, 1
+*ELEMENT, TYPE=MASS, ELSET=LUMPS
+1, 1
+2, 2
+3, 3
+4, 4
+*MASS, ELSET=LUMPS
+1000.
+*ELEMENT, TYPE=SPRING1, ELSET=SPRINGS_X
+11, 1
+12, 2
+13, 3
+14, 4
+*SPRING, ELSET=SPRINGS_X
+1
+10000000.
+*BOUNDARY
+ALL_POINTS, 2, 3
+*INCLUDE, INPUT=abaqus/amplitudes.inp
+*STEP, NAME=SURGE, INC=1000, NLGEOM=NO
+*DYNAMIC, DIRECT, ALPHA=0.
+0.0001, 0.040
+*INCLUDE, INPUT=abaqus/bend_loads.inp
+*OUTPUT, HISTORY, FREQUENCY=1
+*NODE OUTPUT, NSET=ALL_POINTS
+U1, RF2
+*END STEP

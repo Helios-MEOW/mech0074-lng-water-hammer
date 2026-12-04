@@ -1,0 +1,3 @@
+# Optional owner-run MAPDL automation; install on the machine hosting ANSYS.
+# Resolved dependency versions are recorded in each run's requirements-resolved.txt.
+ansys-mapdl-core

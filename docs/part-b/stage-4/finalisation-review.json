@@ -1,0 +1,25 @@
+{
+  "python_ast_files": 40,
+  "json_files": 21,
+  "notebooks": 2,
+  "notebook_code_cells_ast": 11,
+  "relative_links_checked": 314,
+  "broken_links": [],
+  "solver_executed": false,
+  "numerical_tests_executed": false,
+  "render_wrapper_executed": false,
+  "scope": "Static parsing and relative link targets against base/source trees plus edits, not numerical/visual validation.",
+  "date": "2026-11-29",
+  "base_revision": "4a954dec7d1a8c6cd6f536c630161d0ae7cce7a6",
+  "visualisation_revision": "dfa9558eac439ff217edcfe3df1ad992bf4a1bd3",
+  "evidence_revision": "a095c4264eee5e1af3639da7507e2cee14b89d54",
+  "rendering_body_ast_matches_executed_recipe": true,
+  "no_solver_physics_changes": true,
+  "new_entry_point": "scripts/stage4/render_presentation_animations.py",
+  "limitations": [
+    "No numerical regression suite executed in this finalisation.",
+    "No solver run, LaTeX build or separate render of the generalized CLI wrapper.",
+    "Static parsing does not establish numerical correctness, physical validity or convergence."
+  ],
+  "note": "Counts apply to the final materialized source/docs, including this receipt. Relative links were checked against the complete base/source Git trees plus local additions. Original source and imported CSV blob identities are preserved."
+}

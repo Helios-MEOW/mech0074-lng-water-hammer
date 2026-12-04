@@ -1,0 +1,262 @@
+{
+  "received": "2026-11-29",
+  "outer_archive": {
+    "filename": "OneDrive_1_29-11-2026.zip",
+    "sha256": "8b2c061cbfe68dbc81cfdc0dbee748491f27b2d1b009a002d5c7d5ef98b8555b",
+    "bytes": 10288410
+  },
+  "packages": {
+    "MECH0074_Stage1.zip": {
+      "sha256": "cc7621c6917c7dc3d6dfed6e07f702a8ea718988fac95acd2aeeb104539a1922",
+      "bytes": 6389444
+    }
+  },
+  "attribution": "User-supplied team coursework package; individual author identity is not asserted beyond the supplied documentation. Original attribution is retained.",
+  "original_files": 22,
+  "retained_unique_paths": 22,
+  "entries": [
+    {
+      "package": "MECH0074_Stage1.zip",
+      "tag": "stage1",
+      "path": "00_START_HERE_STAGE4.txt",
+      "bytes": 2206,
+      "sha256": "c18b10f27224380b39e091912d96b0117c1b17f3169e32068b0036a8dc52502d",
+      "git_blob_sha1": "0978657622996c470cfcdc177670f766b23cf4f8",
+      "stage": 1,
+      "repository_path": "part-b/stage-1/received-handoff.txt",
+      "status": "retained_exactly"
+    },
+    {
+      "package": "MECH0074_Stage1.zip",
+      "tag": "stage1",
+      "path": "MECH0074_Stage1/benchmark_parameters.m",
+      "bytes": 463,
+      "sha256": "140003ef7e46c9d3f940dd4877f8466290b0850da4f6ddc90bf9a414144e30b3",
+      "git_blob_sha1": "1c8e195d2b59e80c6a95ca66480ceebddf84d768",
+      "stage": 1,
+      "repository_path": "part-b/stage-1/matlab/benchmark_parameters.m",
+      "status": "retained_exactly"
+    },
+    {
+      "package": "MECH0074_Stage1.zip",
+      "tag": "stage1",
+      "path": "MECH0074_Stage1/check_model.m",
+      "bytes": 1384,
+      "sha256": "fec51238e0e08efb8c8f9e8a9b0c5d59adf83a5cf71e70325beafce60700d472",
+      "git_blob_sha1": "31cd2fbf0f6f7809e73650ce6e026ab734a8f41e",
+      "stage": 1,
+      "repository_path": "part-b/stage-1/matlab/check_model.m",
+      "status": "retained_exactly"
+    },
+    {
+      "package": "MECH0074_Stage1.zip",
+      "tag": "stage1",
+      "path": "MECH0074_Stage1/map_stage4_pressures.m",
+      "bytes": 1007,
+      "sha256": "280f348ccd71c076ad58b79a062730f8c99f1789f273f1c6848fce12f5249f4a",
+      "git_blob_sha1": "29f05fe3c2f0baf688614db80d19509d4ac34402",
+      "stage": 1,
+      "repository_path": "part-b/stage-1/matlab/map_stage4_pressures.m",
+      "status": "retained_exactly"
+    },
+    {
+      "package": "MECH0074_Stage1.zip",
+      "tag": "stage1",
+      "path": "MECH0074_Stage1/MODEL.md",
+      "bytes": 2791,
+      "sha256": "c7d728f015e8fd70f8fa54e10827a2112fc5d5e15298e6d90674810e842bdd88",
+      "git_blob_sha1": "81c5d693b962e6f12ab162dd3c3069428d19e71a",
+      "stage": 1,
+      "repository_path": "part-b/stage-1/matlab/MODEL.md",
+      "status": "retained_exactly"
+    },
+    {
+      "package": "MECH0074_Stage1.zip",
+      "tag": "stage1",
+      "path": "MECH0074_Stage1/outputs/benchmark_schematic.png",
+      "bytes": 37690,
+      "sha256": "a15395f995be280f0e8f825bfc6b5f5236ee854dddaa1fcf4ed01e89297dc047",
+      "git_blob_sha1": "049c5bd74dd3a2324cee61e163ae40aeee98b603",
+      "stage": 1,
+      "repository_path": "part-b/stage-1/matlab/outputs/benchmark_schematic.png",
+      "status": "retained_exactly"
+    },
+    {
+      "package": "MECH0074_Stage1.zip",
+      "tag": "stage1",
+      "path": "MECH0074_Stage1/outputs/benchmark_verification.png",
+      "bytes": 161441,
+      "sha256": "8c5ae93a2c9e5971a9291f28ebbdf2e6537dca9998b4b38e06746917dcf22867",
+      "git_blob_sha1": "9be76b18a08bf7059959c4755659ec35d856629a",
+      "stage": 1,
+      "repository_path": "part-b/stage-1/matlab/outputs/benchmark_verification.png",
+      "status": "retained_exactly"
+    },
+    {
+      "package": "MECH0074_Stage1.zip",
+      "tag": "stage1",
+      "path": "MECH0074_Stage1/outputs/forcing_frequencies.csv",
+      "bytes": 276,
+      "sha256": "5c8673f37096ced51350e9c1f9464698b00321db525178826e415abc0a1ab8b9",
+      "git_blob_sha1": "385b5134cd513bb2f829e5b55088a8d5b2cc4a1e",
+      "stage": 1,
+      "repository_path": "part-b/stage-1/matlab/outputs/forcing_frequencies.csv",
+      "status": "retained_exactly"
+    },
+    {
+      "package": "MECH0074_Stage1.zip",
+      "tag": "stage1",
+      "path": "MECH0074_Stage1/outputs/mesh_refinement.csv",
+      "bytes": 448,
+      "sha256": "2ef7a38eb3041bb646c8736f5a921d598785dc8b363bd5069b3680f354aa24db",
+      "git_blob_sha1": "3503b5e5790f9d2e61feb460b720d0c747f5ac1b",
+      "stage": 1,
+      "repository_path": "part-b/stage-1/matlab/outputs/mesh_refinement.csv",
+      "status": "retained_exactly"
+    },
+    {
+      "package": "MECH0074_Stage1.zip",
+      "tag": "stage1",
+      "path": "MECH0074_Stage1/outputs/physical_limits.csv",
+      "bytes": 303,
+      "sha256": "ea87de5c4e6e808f194483e21eea5b6fd89b3001000d4d199e276a8b469ce85e",
+      "git_blob_sha1": "6bfd609875111890118c003c01be12d264bf4101",
+      "stage": 1,
+      "repository_path": "part-b/stage-1/matlab/outputs/physical_limits.csv",
+      "status": "retained_exactly"
+    },
+    {
+      "package": "MECH0074_Stage1.zip",
+      "tag": "stage1",
+      "path": "MECH0074_Stage1/outputs/pressure_field_5s.mat",
+      "bytes": 7343499,
+      "sha256": "ebc068e57d954eecdc64ae0570bb501764885684ffd142cb5662252b34851a24",
+      "git_blob_sha1": "fea92e2b4527c362e1fae8ff5b9ebfcf645aff8b",
+      "stage": 1,
+      "repository_path": "part-b/stage-1/matlab/outputs/pressure_field_5s.mat",
+      "status": "retained_exactly"
+    },
+    {
+      "package": "MECH0074_Stage1.zip",
+      "tag": "stage1",
+      "path": "MECH0074_Stage1/outputs/pressure_histories_1s.csv",
+      "bytes": 213497,
+      "sha256": "1abd2197ea129a6a276505b93d336621cbd056b8e6b1cf75daf5352f14e1217c",
+      "git_blob_sha1": "b91b4034c0085057b1a9e13fb7c1846827303435",
+      "stage": 1,
+      "repository_path": "part-b/stage-1/matlab/outputs/pressure_histories_1s.csv",
+      "status": "retained_exactly"
+    },
+    {
+      "package": "MECH0074_Stage1.zip",
+      "tag": "stage1",
+      "path": "MECH0074_Stage1/outputs/pressure_histories_1s.png",
+      "bytes": 125367,
+      "sha256": "1b697c093b8ebe6ae3d04475f95e769f1474250174718a24413e2de5c275f58e",
+      "git_blob_sha1": "b95370e2813235834d2295c34296786476f74fa4",
+      "stage": 1,
+      "repository_path": "part-b/stage-1/matlab/outputs/pressure_histories_1s.png",
+      "status": "retained_exactly"
+    },
+    {
+      "package": "MECH0074_Stage1.zip",
+      "tag": "stage1",
+      "path": "MECH0074_Stage1/outputs/pressure_histories_5s.csv",
+      "bytes": 1047583,
+      "sha256": "16282133a44165b663c2243d1449a3729e93a527136c08e7dfe9e67c55eb0c6c",
+      "git_blob_sha1": "0e9a4c2f9176e64d9c2d9cbd2d12d70383e01283",
+      "stage": 1,
+      "repository_path": "part-b/stage-1/matlab/outputs/pressure_histories_5s.csv",
+      "status": "retained_exactly"
+    },
+    {
+      "package": "MECH0074_Stage1.zip",
+      "tag": "stage1",
+      "path": "MECH0074_Stage1/outputs/resolution_sensitivity.png",
+      "bytes": 147034,
+      "sha256": "1518f99c3faec9e0714240ec37836f70b42de38fe45a7c9a72effd5f0c5423bb",
+      "git_blob_sha1": "cc7652ee9fbb202db875a44a87383b1b5a4e12bf",
+      "stage": 1,
+      "repository_path": "part-b/stage-1/matlab/outputs/resolution_sensitivity.png",
+      "status": "retained_exactly"
+    },
+    {
+      "package": "MECH0074_Stage1.zip",
+      "tag": "stage1",
+      "path": "MECH0074_Stage1/outputs/time_step_sensitivity.csv",
+      "bytes": 320,
+      "sha256": "8071621c7e491165223439ef60a4da3de3c0cc9a08a2fad0d919bb21b9a3b16a",
+      "git_blob_sha1": "4dce2e1853732c8b4fb2ea7788139b3f5fb8c4d2",
+      "stage": 1,
+      "repository_path": "part-b/stage-1/matlab/outputs/time_step_sensitivity.csv",
+      "status": "retained_exactly"
+    },
+    {
+      "package": "MECH0074_Stage1.zip",
+      "tag": "stage1",
+      "path": "MECH0074_Stage1/outputs/validation.csv",
+      "bytes": 553,
+      "sha256": "963424aee280e3d74bb98097909bbed8aabd812e93c4dcc494a7b993ea0001b7",
+      "git_blob_sha1": "6a1a0072f8a220893dbc28faf8f71f3096c5c36a",
+      "stage": 1,
+      "repository_path": "part-b/stage-1/matlab/outputs/validation.csv",
+      "status": "retained_exactly"
+    },
+    {
+      "package": "MECH0074_Stage1.zip",
+      "tag": "stage1",
+      "path": "MECH0074_Stage1/README.md",
+      "bytes": 8705,
+      "sha256": "17214266f3dd92d4be6d4ea4e994b0100f04a7030677c46a1ea3fadd3a0bb5da",
+      "git_blob_sha1": "9eb49a9b64c64fd06721c39e849b66c8bdd6a693",
+      "stage": 1,
+      "repository_path": "part-b/stage-1/matlab/README.md",
+      "status": "retained_exactly"
+    },
+    {
+      "package": "MECH0074_Stage1.zip",
+      "tag": "stage1",
+      "path": "MECH0074_Stage1/run_benchmark.m",
+      "bytes": 4871,
+      "sha256": "974e8c48537baee9ce269ca3f38d4282cd18da320fe196adaea7a7b42e372026",
+      "git_blob_sha1": "4694d48cd1061eeabecb7edd2827a9b5e2f60299",
+      "stage": 1,
+      "repository_path": "part-b/stage-1/matlab/run_benchmark.m",
+      "status": "retained_exactly"
+    },
+    {
+      "package": "MECH0074_Stage1.zip",
+      "tag": "stage1",
+      "path": "MECH0074_Stage1/run_stage1.m",
+      "bytes": 1929,
+      "sha256": "2d393e7a64e4c873473b573e9c860f99edf0bf11e276934bfb827e77d9f0138b",
+      "git_blob_sha1": "56b7194590a1d6192aa1a64a430f2fca0fd4c687",
+      "stage": 1,
+      "repository_path": "part-b/stage-1/matlab/run_stage1.m",
+      "status": "retained_exactly"
+    },
+    {
+      "package": "MECH0074_Stage1.zip",
+      "tag": "stage1",
+      "path": "MECH0074_Stage1/solve_water_hammer.m",
+      "bytes": 2647,
+      "sha256": "ea764ed740e3ef6264a2b2f1f15700a72ab8fbadf817e97adc988c089ed3ef14",
+      "git_blob_sha1": "8e9ebbf375f8e9c14df531c0c67b47bde50029b7",
+      "stage": 1,
+      "repository_path": "part-b/stage-1/matlab/solve_water_hammer.m",
+      "status": "retained_exactly"
+    },
+    {
+      "package": "MECH0074_Stage1.zip",
+      "tag": "stage1",
+      "path": "MECH0074_Stage1/validate_benchmark.m",
+      "bytes": 10981,
+      "sha256": "47a031d3712ea4776990a841dc0564c09c56ae4c0eb1e19c16f8032d61191e81",
+      "git_blob_sha1": "82025dcc372cbe2deb55338e254cf63f0f0583c4",
+      "stage": 1,
+      "repository_path": "part-b/stage-1/matlab/validate_benchmark.m",
+      "status": "retained_exactly"
+    }
+  ],
+  "execution": "Source/archive and saved-output inspection only; no MATLAB or ANSYS execution during import."
+}

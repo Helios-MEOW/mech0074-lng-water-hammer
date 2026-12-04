@@ -1,0 +1,41 @@
+! Owner-run only. Use a fresh EMPTY working folder and disposable MAPDL session.
+! /CLEAR discards the active database; retain all earlier runs separately.
+! PTARG/POUT are ABSOLUTE pressures in this suite.
+! Three new solves reuse the already reviewed PT32, PG32 and PP32 components.
+FINISH
+
+! Common ambient on both surfaces: not identically zero wall stress/strain.
+/CLEAR,NOSTART
+CASEID = 'PH32'
+CASENUM = 5
+TCOLD = 293
+GRAV = 0
+PTARG = 101325
+POUT = 101325
+CUTMODE = 0
+/INPUT,b4_cold_case,mac
+
+! Combined linear cold state: native pressure caps, fully fixed terminals.
+/CLEAR,NOSTART
+CASEID = 'OL32'
+CASENUM = 6
+TCOLD = 111
+GRAV = 9.81
+PTARG = 700000
+POUT = 101325
+CUTMODE = 0
+/INPUT,b4_cold_case,mac
+
+! Same state, with ONLY terminal native cap resultants cancelled.
+! A boundary-convention sensitivity, not confirmed physical pipe continuation.
+/CLEAR,NOSTART
+CASEID = 'OX32'
+CASENUM = 7
+TCOLD = 111
+GRAV = 9.81
+PTARG = 700000
+POUT = 101325
+CUTMODE = 1
+/INPUT,b4_cold_case,mac
+
+/COM,B4_COLD_SEQUENCE_FINISHED_REVIEW_LOGS

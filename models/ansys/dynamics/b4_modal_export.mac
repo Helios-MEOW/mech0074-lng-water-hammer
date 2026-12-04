@@ -1,0 +1,203 @@
+! Owner-run modal extraction on the current cold-model geometry.
+! Modal basis uses material stiffness; cold prestress is explicitly omitted.
+! Actual transient reactions must come from a transient solution, not modal RF.
+FINISH
+/FILNAME,%MODID%,1
+/OUTPUT,%MODID%_solver,out
+/GOPR
+/TITLE,Stage 4 dynamic reference - unprestressed PIPE288 modes
+/PREP7
+ALLSEL,ALL
+FDELE,ALL,ALL
+NSEL,S,NODE,,1,NNODES
+BF,ALL,TEMP,TINSTALL
+ALLSEL,ALL
+! Keep native liquid wetting/mass. Cancel its artificial initial head.
+ACEL,0,0,GRAV
+SFE,ALL,1,PRES,,-RHO_LNG*GRAV*HFS
+SFE,ALL,2,PRES,,0
+SFE,ALL,3,PRES,,HFS
+FINISH
+/SOLU
+ANTYPE,MODAL
+NLGEOM,OFF
+PSTRES,OFF
+PRSCONTROL,NOPL
+LUMPM,OFF
+MODOPT,LANB,NMODES,,,,OFF
+MXPAND,NMODES,,,YES
+OUTRES,ALL,ALL
+SOLVE
+FINISH
+/POST1
+FILE,%MODID%,rst
+SET,LAST
+*GET,NMSETS,ACTIVE,0,SET,NSET
+*GET,FLAST,MODE,NMODES,FREQ
+MODOK = 1
+*IF,NMSETS,NE,NMODES,THEN
+  MODOK = 0
+*ENDIF
+*IF,FLAST,LE,0,THEN
+  MODOK = 0
+*ENDIF
+*IF,MODOK,EQ,1,THEN
+ALLSEL,ALL
+RSYS,0
+CSYS,0
+
+! Preserve explicit nodes only. Cubic internal nodes are solver-owned.
+BARC = PI*RBEND/2
+IP1 = NARC
+IP2 = IP1+NLEG
+IP3 = IP2+NARC
+IP4 = IP3+NTOP
+IP5 = IP4+NARC
+IP6 = IP5+NLEG
+SCHORD = 0
+*CFOPEN,%MODID%_Nodes,csv
+*VWRITE
+('Node,X_m,Y_m,Z_m,Local_arc_s_m,Local_chord_s_m')
+*DO,INODE,1,NNODES
+  *GET,XC,NODE,INODE,LOC,X
+  *GET,YC,NODE,INODE,LOC,Y
+  *GET,ZC,NODE,INODE,LOC,Z
+  JJ = INODE-1
+  *IF,JJ,LE,IP1,THEN
+    SARC = JJ*BARC/NARC
+  *ELSEIF,JJ,LE,IP2,THEN
+    SARC = BARC+(JJ-IP1)*LVERT/NLEG
+  *ELSEIF,JJ,LE,IP3,THEN
+    SARC = BARC+LVERT+(JJ-IP2)*BARC/NARC
+  *ELSEIF,JJ,LE,IP4,THEN
+    SARC = 2*BARC+LVERT+(JJ-IP3)*WTOP/NTOP
+  *ELSEIF,JJ,LE,IP5,THEN
+    SARC = 2*BARC+LVERT+WTOP+(JJ-IP4)*BARC/NARC
+  *ELSEIF,JJ,LE,IP6,THEN
+    SARC = 3*BARC+LVERT+WTOP+(JJ-IP5)*LVERT/NLEG
+  *ELSE
+    SARC = 3*BARC+2*LVERT+WTOP+(JJ-IP6)*BARC/NARC
+  *ENDIF
+  *IF,INODE,GT,1,THEN
+    SCHORD = SCHORD+SQRT((XC-XOLD)**2+(YC-YOLD)**2+(ZC-ZOLD)**2)
+  *ENDIF
+  *VWRITE,INODE,XC,YC,ZC,SARC,SCHORD
+  (F8.0,5(',',E18.10))
+  XOLD = XC
+  YOLD = YC
+  ZOLD = ZC
+*ENDDO
+*CFCLOS
+
+*DIM,BNODE,ARRAY,4
+*DIM,BSTATION,ARRAY,4
+BNODE(1) = 1+NARC/2
+BNODE(2) = 1+IP2+NARC/2
+BNODE(3) = 1+IP4+NARC/2
+BNODE(4) = 1+IP6+NARC/2
+BSTATION(1) = BARC/2
+BSTATION(2) = LVERT+3*BARC/2
+BSTATION(3) = LVERT+WTOP+5*BARC/2
+BSTATION(4) = 2*LVERT+WTOP+7*BARC/2
+*CFOPEN,%MODID%_Bends,csv
+*VWRITE
+('Bend,Node,Local_arc_s_m')
+*DO,IBEND,1,4
+  ! Scalar temporaries prevent *VWRITE from traversing the array tail.
+  BNOW = BNODE(IBEND)
+  SNOW = BSTATION(IBEND)
+  *VWRITE,IBEND,BNOW,SNOW
+  (2(F8.0,','),E18.10)
+*ENDDO
+*CFCLOS
+
+*CFOPEN,%MODID%_Frequencies,csv
+*VWRITE
+('Mode,Frequency_Hz')
+*DO,IMODE,1,NMODES
+  *GET,FREQMODE,MODE,IMODE,FREQ
+  *VWRITE,IMODE,FREQMODE
+  (F8.0,',',E18.10)
+*ENDDO
+*CFCLOS
+
+*CFOPEN,%MODID%_ModeTranslations,csv
+*VWRITE
+('Mode,Node,UX_eig,UY_eig,UZ_eig')
+*DO,IMODE,1,NMODES
+  SET,1,IMODE
+  *DO,INODE,1,NNODES
+    *GET,UXV,NODE,INODE,U,X
+    *GET,UYV,NODE,INODE,U,Y
+    *GET,UZV,NODE,INODE,U,Z
+    *VWRITE,IMODE,INODE,UXV,UYV,UZV
+    (2(F8.0,','),2(E18.10,','),E18.10)
+  *ENDDO
+*ENDDO
+*CFCLOS
+
+*CFOPEN,%MODID%_ModeRotations,csv
+*VWRITE
+('Mode,Node,ROTX_eig,ROTY_eig,ROTZ_eig')
+*DO,IMODE,1,NMODES
+  SET,1,IMODE
+  *DO,INODE,1,NNODES
+    *GET,RXV,NODE,INODE,ROT,X
+    *GET,RYV,NODE,INODE,ROT,Y
+    *GET,RZV,NODE,INODE,ROT,Z
+    *VWRITE,IMODE,INODE,RXV,RYV,RZV
+    (2(F8.0,','),2(E18.10,','),E18.10)
+  *ENDDO
+*ENDDO
+*CFCLOS
+
+*CFOPEN,%MODID%_Metadata,csv
+*VWRITE
+('Metric,Value')
+*VWRITE,NMODES
+('requested_modes,',E22.14)
+*VWRITE,NMSETS
+('result_sets,',E22.14)
+*VWRITE,NNODES
+('explicit_nodes,',E22.14)
+*VWRITE,NELEMS
+('elements,',E22.14)
+*VWRITE,NARC
+('quarter_bend_chords,',E22.14)
+*VWRITE,MAXEL
+('max_straight_element_m,',E22.14)
+*VWRITE,LVERT
+('leg_straight_m,',E22.14)
+*VWRITE,WTOP
+('top_straight_m,',E22.14)
+*VWRITE,RBEND
+('bend_radius_m,',E22.14)
+*VWRITE,EXX
+('E_Pa,',E22.14)
+*VWRITE,MFETOT
+('predicted_FE_mass_kg,',E22.14)
+*VWRITE,AFE
+('FE_area_m2,',E22.14)
+*VWRITE,0
+('prestress_requested,',E22.14)
+*VWRITE,0
+('pressure_load_stiffness,',E22.14)
+*VWRITE,0
+('lumped_mass,',E22.14)
+*VWRITE,1
+('mass_normalization_requested,',E22.14)
+*VWRITE,3
+('keyopt3,',E22.14)
+*VWRITE,2
+('keyopt4,',E22.14)
+*VWRITE,GRAV
+('wetting_frame_acceleration_Z_m_s2,',E22.14)
+*CFCLOS
+SAVE
+FINISH
+/COM,B4_MODAL_EXPORTS_COMPLETE_REVIEW_CHECKS
+*ELSE
+FINISH
+/COM,B4_MODAL_RESULT_SET_INVALID
+*ENDIF
+/OUTPUT

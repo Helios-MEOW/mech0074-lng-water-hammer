@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "status": "explicit illustrative assumption authorised by owner; not a measured or agreed team network",
+  "source_of_authorisation": "conversation on 2026-11-27",
+  "length_reservoir_to_valve_m": 100.0,
+  "loop_placement": "centred by ideal arc length",
+  "loop_geometry_m": {
+    "bend_radius": 1.4,
+    "leg_straight": 6.0,
+    "top_straight": 4.0
+  },
+  "stationing_rule": "L_loop = 2*L_leg + L_top + 2*pi*R; s_loop_start = (L_network-L_loop)/2; add each local bend arc-midpoint station",
+  "hydraulic_model_candidate": "one-dimensional single-phase, prescribed velocity closure; retain common clock and flag nonpositive absolute pressure",
+  "wave_speed_m_s": 1100.0,
+  "wave_speed_interpretation": "adopted acoustic reference equal to supplied bulk sound speed, with pipe-wall compliance omitted; not a calculated effective wave speed",
+  "initial_internal_absolute_pressure_Pa": 700000.0,
+  "external_absolute_pressure_Pa": 101325.0,
+  "initial_velocity_m_s": 1.5,
+  "baseline_linear_velocity_closure_s": 0.02,
+  "density_kg_m3": 455.0,
+  "damping_ratio_candidate": 0.01,
+  "damping_ratio_status": "assumed; sensitivity required",
+  "sensitivity_damping_ratios": [
+    0.005,
+    0.02
+  ],
+  "friction_candidate": "inviscid illustrative wave model; limits must be discussed",
+  "raw_teammate_reference_files_committed": false,
+  "executed": false
+}

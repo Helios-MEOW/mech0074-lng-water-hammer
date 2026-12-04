@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "evidence_commit": "a095c4264eee5e1af3639da7507e2cee14b89d54",
+  "duration_s": 1.0,
+  "cases": {
+    "B32": {
+      "forcing": "b4b3201/B32T_ModalForcing.csv",
+      "forcing_blob": "de99f550473fd81fac6d9bfc208ed28223cbcb2c",
+      "frequencies": "b4modes01/D32M_Frequencies.csv",
+      "frequencies_blob": "33b74e2e9dea376757c0ca03cbcd226363f1db46"
+    },
+    "S200": {
+      "forcing": "S200/S200T_ModalForcing.csv",
+      "forcing_blob": "7dfd5fdfd4dd4091d4092ea0d161420851ca06b0",
+      "frequencies": "b4modes01/D32M_Frequencies.csv",
+      "frequencies_blob": "33b74e2e9dea376757c0ca03cbcd226363f1db46"
+    },
+    "L8": {
+      "forcing": "L8/L8T_ModalForcing.csv",
+      "forcing_blob": "30d81b17fb4dd760ddf9acdc3abb4db1ab87d58a",
+      "frequencies": "b4modes01/L832M_Frequencies.csv",
+      "frequencies_blob": "995c9b800d065b5c5cc9388020375a0cb6643864"
+    }
+  }
+}

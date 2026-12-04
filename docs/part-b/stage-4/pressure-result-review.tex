@@ -1,0 +1,180 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm]{geometry}
+\usepackage{amsmath,booktabs}
+\usepackage[hidelinks]{hyperref}
+\title{Stage 4: Review of the straight-pipe pressure exports}
+\author{}
+\date{27 November 2026}
+\begin{document}
+\maketitle
+
+\section{Evidence and scope}
+Eight owner-generated CSV files and the subsequent solver transcript were
+received for the four straight-pipe pressure controls. The files are retained unchanged in
+\texttt{results/selected/stage4/pressure-01}, with byte counts and SHA-256 hashes
+in the accompanying provenance record. The numerical predictions and
+predeclared tolerances are derived in \texttt{pressure-check.tex}.
+This review compares the supplied response fields with those predictions;
+it is not a new finite-element calculation or an automated verification report.
+
+The metadata records 52 explicit nodes and 48 elements, with 12 elements per
+specimen and section discretisation of 32 circumferential cells and 5 wall cells.
+The data-row counts are 17 metadata entries, 4 case records, 52 translations,
+52 rotations, 25 constrained-DOF reactions, 864 element records, 192 stress
+records and 48 analytical targets, matching the prepared export contract.
+The recorded saved-set number, load step, substep and time are all 1, with
+\texttt{saved\_result\_identity\_ok=1}. The raw \texttt{CNVG} value is 0.
+Neither flag alone establishes error-free solver completion. The subsequently
+received transcript confirms a completed static load step and substep, the
+solution-completion message, successful reading of the result set, database
+save and \texttt{B4\_PRESSURE\_EXPORTS\_COMPLETE}.
+
+The transcript identifies ANSYS 2024 R1 (24.1), Windows x64, using four
+distributed processes. No error or warning messages were found in the supplied
+transcript. Separate processor error files, the executed input snapshot and
+native-file identity have not been independently verified. The execution commit
+and exact executed-input hash therefore remain unconfirmed. The prepared source revision is
+\texttt{042ba00555759cda688a326825877c60857a39dc}; this is not substituted for
+the unknown execution commit.
+
+\section{Solver and formulation evidence}
+The transcript records the intended dimensions, modulus, Poisson ratio,
+pressure parameters and section discretisation, followed by a three-dimensional
+small-deformation static analysis. There are 36 elements of the capped type
+and 12 of the cap-load-excluded type. The initial PIPE288 creation note reports
+the default thin-pipe option; subsequent option listings show the change to
+thick-pipe treatment, which is confirmed for both types in the solver's
+element-technology review. Its recommendation of quadratic interpolation is
+explicitly a suggestion only. The selected cubic interpolation is retained.
+
+The solver creates 96 internal interpolation nodes in addition to the 52
+explicit nodes. The resulting equation count is consistent with the prescribed
+constraints:
+\begin{equation}
+n_{\rm eq}=6(52+96)-(4\times6+1)=863.
+\end{equation}
+Thus the solver's total of 148 nodes does not contradict the 52-node export
+contract. The log records the same result-set identity and representative
+exported stresses as the CSV receipt. Its raw \texttt{CNVG=0} is retained in
+the evidence; completed-step, readable-result and export records establish the
+observed execution path rather than that flag alone.
+
+\section{Analytical comparison}
+For inner and outer radii $a,b$, define
+\begin{equation}
+A=\frac{p_i a^2-p_o b^2}{b^2-a^2},\quad
+A_s=\pi(b^2-a^2),\quad T=\pi(p_i a^2-p_o b^2).
+\end{equation}
+The wall-force and axial-strain predictions are
+\begin{equation}
+N_w=A_s\sigma_x,\qquad
+\epsilon_x=\frac{\sigma_x-2\nu A}{E},\qquad u_x(L)=L\epsilon_x.
+\end{equation}
+For the differential-pressure cases, $A=12.32094251\,\mathrm{MPa}$ and
+$T=296.3851023\,\mathrm{kN}$. Free cap loading gives $N_w=T$;
+axial restraint gives $\sigma_x=2\nu A$; omitting cap loads gives $N_w=0$.
+These relations independently explain the target-file values rather than
+using that file as the sole authority.
+
+\begin{center}
+\begin{tabular}{lrr}
+\toprule
+Case & Predicted tip $u_x$ (mm) & Exported tip $u_x$ (mm)\\
+\midrule
+PFree & $+0.138675824210$ & $+0.138675824263$\\
+PFixed & $0$ & $0$\\
+PNoCap & $-0.208013736315$ & $-0.208013736262$\\
+PHydro & $-0.00114044261442$ & $-0.00114044261455$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The nonzero tip discrepancies are below $6\times10^{-14}\,\mathrm{m}$.
+The intermediate axial displacements follow the expected uniform-strain
+variation. PFixed interior axial displacements are of order
+$10^{-16}\,\mathrm{m}$, consistent with its zero-strain target.
+The transverse translations and rotations are negligible relative to the
+declared $10^{-10}\,\mathrm{m}$ and $10^{-10}\,\mathrm{rad}$ screens.
+These agreements concern the specified discrete control problem and do not
+imply comparable accuracy for a curved, loaded loop.
+
+\section{Wall force and reactions}
+The observed axial wall force is $296.38509375\,\mathrm{kN}$ for PFree and
+$177.83106250\,\mathrm{kN}$ for PFixed. The corresponding targets are
+$296.38510229$ and $177.83106137\,\mathrm{kN}$. PNoCap wall forces are of order
+$10^{-6}\,\mathrm{N}$; PHydro carries approximately
+$-2.437412598\,\mathrm{kN}$.
+
+PFixed supplies the clearest restraint check. With reactions defined as
+support-on-pipe forces,
+\begin{equation}
+R_L=(1-2\nu)T=+118.5540409145\,\mathrm{kN},\qquad
+R_R=-118.5540409145\,\mathrm{kN}.
+\end{equation}
+The exported values are $+118.55404091460$ and
+$-118.55404091438\,\mathrm{kN}$ respectively.
+The left and right reaction signs agree with end equilibrium.
+The axial reactions for PFree, PNoCap and PHydro are respectively about
+$-4.7411\times10^{-5}$, $-4.2131\times10^{-5}$ and
+$+1.2180\times10^{-7}\,\mathrm{N}$, consistent with zero.
+
+For each specimen the two ideal cap forces are opposite and collinear, or
+both omitted. Their net force and moment vanish. The remaining reported
+reaction imbalance has magnitude below $5\times10^{-5}\,\mathrm{N}$, while
+the reaction moment about the specimen's left end is below
+$7\times10^{-7}\,\mathrm{N\,m}$. Both are well inside the predeclared
+equilibrium screens. The small element shears and moments are likewise
+consistent with the expected purely axial centreline response.
+
+\section{Stress recovery and section area}
+The pressure-only hoop-stress targets for PFree, PFixed and PNoCap are
+$25.24056002\,\mathrm{MPa}$ at the inner surface and
+$24.64188502\,\mathrm{MPa}$ at the outer surface. The exported section
+extrema are $25.240754$ and $24.642032\,\mathrm{MPa}$.
+The inner radial-stress target is $-598675\,\mathrm{Pa}$; the exported
+minimum is $-598222\,\mathrm{Pa}$, a discrepancy of $453\,\mathrm{Pa}$
+or approximately $0.0757\%$ of the applied differential pressure.
+At the traction-free outer surface the corresponding analytical target is
+zero, whereas the exported maximum is about $+343\,\mathrm{Pa}$.
+This residual must be retained rather than rounded to an exact zero.
+
+PNoCap has practically zero force-derived direct axial stress, while its
+recovered section axial stresses range from approximately $34$ to
+$194\,\mathrm{Pa}$. These two output measures are not numerically identical.
+The residuals lie within the original stress-recovery screen
+\begin{equation}
+|q_h-q_*|\leq10\,\mathrm{Pa}
++0.01\max(|q_*|,p_i,p_o).
+\end{equation}
+For a zero target, this is an absolute, pressure-scaled comparison; a relative
+percentage error against zero is undefined. The tolerances have not been
+changed after inspecting these results. The data establish a small recovery
+residual, not its unique numerical cause.
+
+The reported area is $0.024055317044258\,\mathrm{m^2}$ against the analytical
+$0.024055392032589\,\mathrm{m^2}$, approximately $0.000312\%$ lower.
+The direct axial stress should be reconciled with the reported force and
+reported section area, keeping this area distinction separate from recovered
+section-stress extrema.
+
+For PHydro, all three recovered normal stresses are
+$-0.101325\,\mathrm{MPa}$ and the reported von Mises stress is zero.
+Its nonzero contraction is therefore compatible with a zero deviatoric stress
+invariant. Equal internal and external pressure cannot be treated as an
+absence of all stress or elastic strain when defining the reference state.
+
+\section{Disposition}
+The inspected displacement, strain, reaction, wall-force and recovered-stress
+responses are consistent with the four analytical controls and their declared
+screens. Together with the completed 2024 R1 solution and export transcript,
+this accepts the straight-pipe response screen within its stated scope.
+Exact executed-input and native-file identity remain unconfirmed; this record
+does not claim a complete provenance audit or an automated check count.
+These remaining identity limitations do not prevent preparation of the next
+loop formulation. No repeat solve is required by the supplied evidence.
+
+The actual initial loop pressure profile and installation pressure datum remain
+unresolved. A loop element substitution still requires thermal and gravity
+reproduction, bend-formulation justification, mass verification and separate
+mesh studies. Pressure-dependent geometric stiffness, prestressed modes and
+transient coupling are outside these linear static controls.
+\end{document}

@@ -1,0 +1,310 @@
+! Stage 4 thermal-only diagnostic; owner-run, runtime verification pending.
+! Standalone geometry copied from stage3_handoff.mac at commit 5b0f600.
+! A fresh empty working directory is required; /CLEAR replaces the current model.
+! No steady pressure, gravity, surge, plasticity or geometric nonlinearity.
+! The source geometry is assumed stress-free at 293 K for this diagnostic.
+/CLEAR,START
+/FILNAME,B4Cool,1
+/TITLE,LNG Loop - Thermal-only linear diagnostic
+
+DOUT = 0.813
+DIN = 0.79394
+RHO_ST = 8000
+RHO_LNG = 455
+EXX = 213.233E9       ! Coursework value; modal reproduction used 213.33E9
+POISSON = 0.30        ! Retained source assumption
+ALPHAT = 1.4E-5       ! Constant teaching thermal expansivity, 1/K
+TINSTALL = 293       ! Assumed stress-free installation geometry, K
+TCOLD = 111           ! Prescribed uniform final temperature, K
+RBEND = 1.4
+LVERT = 6.0           ! Source geometry, tangent-to-tangent straight length
+WTOP = 4.0            ! Renamed from LTOP to avoid predefined-label warning
+MAXEL = 0.50
+NARC = 16
+! Fixed source mesh: Python completeness checks expect 97 nodes/96 elements.
+! Mesh studies require a separately identified case and updated expectations.
+
+PI       = 3.141592653589793
+RIN      = DIN/2
+ROUT     = DOUT/2
+AF       = PI*DIN**2/4
+AS       = PI*(DOUT**2-DIN**2)/4
+MFLUID   = RHO_LNG*AF       ! LNG added mass per unit length (kg/m)
+MSTEEL   = RHO_ST*AS        ! Steel mass per unit length (kg/m)
+MTOTAL   = MFLUID+MSTEEL
+
+NLEG     = NINT(LVERT/MAXEL)
+NTOP     = NINT(WTOP/MAXEL)
+*IF,NLEG,LT,1,THEN
+  NLEG = 1
+*ENDIF
+*IF,NTOP,LT,1,THEN
+  NTOP = 1
+*ENDIF
+
+! Exact centreline length for this four-quarter-bend geometry
+WALLT  = (DOUT-DIN)/2
+MIDLEG = NINT(NLEG/2)
+MIDTOP = NINT(NTOP/2)
+LTOTAL = 2*LVERT + WTOP + 2*PI*RBEND
+MLOOP  = LTOTAL*MTOTAL
+
+! ---------------------- ELEMENT AND MATERIAL -------------------------
+/PREP7
+*AFUN,DEG
+
+ET,1,BEAM188
+KEYOPT,1,3,0             ! Linear interpolation; mesh refinement resolves arcs
+
+MP,EX,1,EXX
+MP,PRXY,1,POISSON
+MP,DENS,1,RHO_ST
+MP,ALPX,1,ALPHAT
+MP,REFT,1,TINSTALL
+
+SECTYPE,1,BEAM,CTUBE
+SECDATA,RIN,ROUT,16       ! Inner radius, outer radius, circumferential cells
+SECCONTROL,,,,MFLUID      ! LNG added mass per unit length (kg/m); retain default shear stiffness
+
+TYPE,1
+MAT,1
+SECNUM,1
+
+! --------------------------- GEOMETRY --------------------------------
+! Plan-view centreline path; inlet and outlet tangents are parallel (+X).
+! Start: (0,0,0)
+! Arc 1: +X to +Y, centre (0,RBEND)
+! Leg 1: +Y
+! Arc 2: +Y to +X
+! Top straight: +X
+! Arc 3: +X to -Y
+! Leg 2: -Y
+! Arc 4: -Y to +X
+! End: (4*RBEND+WTOP, 0, 0)
+
+NID = 1
+N,NID,0,0,0
+NSTART = NID
+
+! Arc 1: angle -90 to 0 degrees, centre (0,RBEND)
+*DO,II,1,NARC
+  THETA = -90 + 90*II/NARC
+  XX = RBEND*COS(THETA)
+  YY = RBEND + RBEND*SIN(THETA)
+  NID = NID+1
+  N,NID,XX,YY,0
+  E,NID-1,NID
+*ENDDO
+
+! First long leg: vertical in the loop plan
+G1 = 0
+*DO,II,1,NLEG
+  XX = RBEND
+  YY = RBEND + LVERT*II/NLEG
+  NID = NID+1
+  N,NID,XX,YY,0
+  E,NID-1,NID
+  *IF,II,EQ,MIDLEG,THEN
+    G1 = NID
+  *ENDIF
+*ENDDO
+
+! Arc 2: angle 180 to 90 degrees, clockwise; +Y to +X
+*DO,II,1,NARC
+  THETA = 180 - 90*II/NARC
+  XX = 2*RBEND + RBEND*COS(THETA)
+  YY = RBEND + LVERT + RBEND*SIN(THETA)
+  NID = NID+1
+  N,NID,XX,YY,0
+  E,NID-1,NID
+*ENDDO
+
+! Upper horizontal straight
+GTOP = 0
+*DO,II,1,NTOP
+  XX = 2*RBEND + WTOP*II/NTOP
+  YY = LVERT + 2*RBEND
+  NID = NID+1
+  N,NID,XX,YY,0
+  E,NID-1,NID
+  *IF,II,EQ,MIDTOP,THEN
+    GTOP = NID
+  *ENDIF
+*ENDDO
+
+! Arc 3: angle 90 to 0 degrees, clockwise; +X to -Y
+*DO,II,1,NARC
+  THETA = 90 - 90*II/NARC
+  XX = 2*RBEND + WTOP + RBEND*COS(THETA)
+  YY = RBEND + LVERT + RBEND*SIN(THETA)
+  NID = NID+1
+  N,NID,XX,YY,0
+  E,NID-1,NID
+*ENDDO
+
+! Second long leg: vertical in the loop plan, travelling -Y
+G2 = 0
+*DO,II,1,NLEG
+  XX = 3*RBEND + WTOP
+  YY = RBEND + LVERT - LVERT*II/NLEG
+  NID = NID+1
+  N,NID,XX,YY,0
+  E,NID-1,NID
+  *IF,II,EQ,MIDLEG,THEN
+    G2 = NID
+  *ENDIF
+*ENDDO
+
+! Arc 4: angle 180 to 270 degrees, counter-clockwise; -Y to +X
+*DO,II,1,NARC
+  THETA = 180 + 90*II/NARC
+  XX = 4*RBEND + WTOP + RBEND*COS(THETA)
+  YY = RBEND + RBEND*SIN(THETA)
+  NID = NID+1
+  N,NID,XX,YY,0
+  E,NID-1,NID
+*ENDDO
+
+NEND = NID
+ALLSEL,ALL
+
+! ----------------------- BOUNDARY CONDITIONS -------------------------
+! Fixed terminal anchors (all translations and rotations)
+D,NSTART,ALL,0
+D,NEND,ALL,0
+
+! ---------------- THERMAL-ONLY STATIC CALCULATION -------------------
+! Uniform section temperature gives an axial thermal strain in the beam model.
+! There is no solved heat-transfer field or physical cooldown duration.
+IROUND = PI*(DOUT**4-DIN**4)/64
+ETHFREE = ALPHAT*(TCOLD-TINSTALL)
+*GET,NNODES,NODE,0,COUNT
+*GET,NELEMS,ELEM,0,COUNT
+TREF,TINSTALL
+BF,ALL,TEMP,TCOLD
+CDWRITE,DB,B4Cool_Model,cdb
+FINISH
+/SOLU
+ANTYPE,STATIC
+NLGEOM,OFF
+TIME,1                 ! Load-step coordinate, not one second of physical cooling
+NSUBST,1
+OUTRES,ALL,ALL
+SOLVE
+FINISH
+
+! ----------------------- PHYSICAL OUTPUTS ---------------------------
+/POST1
+SET,LAST
+ALLSEL,ALL
+RSYS,0
+*CFOPEN,B4Cool_NodeDisplacements,csv
+*VWRITE
+('Node,X_m,Y_m,Z_m,UX_m,UY_m,UZ_m')
+*DO,INODE,1,NNODES
+  *GET,XC,NODE,INODE,LOC,X
+  *GET,YC,NODE,INODE,LOC,Y
+  *GET,ZC,NODE,INODE,LOC,Z
+  *GET,UXC,NODE,INODE,U,X
+  *GET,UYC,NODE,INODE,U,Y
+  *GET,UZC,NODE,INODE,U,Z
+  *VWRITE,INODE,XC,YC,ZC,UXC,UYC,UZC
+  (F8.0,6(',',E18.10))
+*ENDDO
+*CFCLOS
+
+*CFOPEN,B4Cool_NodalRotations,csv
+*VWRITE
+('Node,ROTX_rad,ROTY_rad,ROTZ_rad')
+*DO,INODE,1,NNODES
+  *GET,RXC,NODE,INODE,ROT,X
+  *GET,RYC,NODE,INODE,ROT,Y
+  *GET,RZC,NODE,INODE,ROT,Z
+  *VWRITE,INODE,RXC,RYC,RZC
+  (F8.0,3(',',E18.10))
+*ENDDO
+*CFCLOS
+
+! Reactions exerted by the supports on the model, in global axes.
+! Forces transmitted to the supports have the opposite sign.
+*CFOPEN,B4Cool_AnchorReactions,csv
+*VWRITE
+('Node,FX_N,FY_N,FZ_N,MX_Nm,MY_Nm,MZ_Nm')
+*DO,IEND,1,2
+  ANODE = NSTART
+  *IF,IEND,EQ,2,THEN
+    ANODE = NEND
+  *ENDIF
+  *GET,RFX,NODE,ANODE,RF,FX
+  *GET,RFY,NODE,ANODE,RF,FY
+  *GET,RFZ,NODE,ANODE,RF,FZ
+  *GET,RMX,NODE,ANODE,RF,MX
+  *GET,RMY,NODE,ANODE,RF,MY
+  *GET,RMZ,NODE,ANODE,RF,MZ
+  *VWRITE,ANODE,RFX,RFY,RFZ,RMX,RMY,RMZ
+  (F8.0,6(',',E18.10))
+*ENDDO
+*CFCLOS
+
+! BEAM188 section resultants in element-local axes, not global nodal reactions.
+! SMISC 1/14 = axial force; 2/15 = My; 3/16 = Mz (ends I/J).
+! Nominal circular-section axial+bending extrema use analytical A and I.
+! These omit pressure hoop stress, local elbow ovalisation and stress factors.
+*CFOPEN,B4Cool_BeamEndResults,csv
+*VWRITE
+('Element,End,Node,N_N,My_Nm,Mz_Nm,Sigma_min_Pa,Sigma_max_Pa')
+*DO,IEND,1,2
+  SEQN = 1+13*(IEND-1)
+  SEQY = 2+13*(IEND-1)
+  SEQZ = 3+13*(IEND-1)
+  ETABLE,ERAS
+  ETABLE,THNF,SMISC,SEQN
+  ETABLE,THMY,SMISC,SEQY
+  ETABLE,THMZ,SMISC,SEQZ
+  *DO,IELEM,1,NELEMS
+    *GET,ENODE,ELEM,IELEM,NODE,IEND
+    *GET,AXF,ELEM,IELEM,ETAB,THNF
+    *GET,BMY,ELEM,IELEM,ETAB,THMY
+    *GET,BMZ,ELEM,IELEM,ETAB,THMZ
+    BAMP = ROUT*SQRT(BMY**2+BMZ**2)/IROUND
+    NOMLO = AXF/AS-BAMP
+    NOMHI = AXF/AS+BAMP
+    *VWRITE,IELEM,IEND,ENODE,AXF,BMY,BMZ,NOMLO,NOMHI
+    (3(F8.0,','),4(E18.10,','),E18.10)
+  *ENDDO
+*ENDDO
+*CFCLOS
+
+*CFOPEN,B4Cool_Conventions,txt
+*VWRITE
+('Thermal-only linear diagnostic; full cold operating equilibrium is pending.')
+*VWRITE
+('SI units; global nodal axes; local beam section-force axes.')
+*VWRITE
+('Stress-free source geometry at 293 K is an explicit modelling assumption.')
+*VWRITE
+('Both ends fixed; no intermediate guides; no gravity, pressure or surge.')
+*VWRITE
+('Constant E and alpha; no plasticity, stress stiffening or large deflection.')
+*VWRITE
+('No thermal transient is solved. TIME=1 is only a static load-step label.')
+*VWRITE
+('Nominal stress extrema: N/A +/- Ro*sqrt(My^2+Mz^2)/I; no hoop stress.')
+*VWRITE
+('Tref_K,Tcold_K,alpha_per_K,E_Pa,free_thermal_strain')
+*VWRITE,TINSTALL,TCOLD,ALPHAT,EXX,ETHFREE
+(E18.10,4(',',E18.10))
+*VWRITE
+('Nodes,Elements,Anchor1,Anchor2')
+*VWRITE,NNODES,NELEMS,NSTART,NEND
+(F8.0,3(',',F8.0))
+*CFCLOS
+SAVE
+FINISH
+/COM,B4_COOLDOWN_EXPORTS_COMPLETE
+! For an interactive true-scale plot after reviewing errors:
+! /POST1
+! SET,LAST
+! /ESHAPE,1
+! /DSCALE,1,1
+! PLDISP,2

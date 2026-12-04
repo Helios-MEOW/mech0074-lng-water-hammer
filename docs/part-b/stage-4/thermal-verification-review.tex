@@ -1,0 +1,220 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm]{geometry}
+\usepackage{amsmath,booktabs}
+\usepackage[hidelinks]{hyperref}
+\newcommand{\vect}[1]{\boldsymbol{#1}}
+\title{Stage 4: Thermal benchmark and interpolation comparison}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+
+\section{Evidence and scope}
+All 45 response and metadata CSV files are available for the nine owner-generated
+cases: BFree, BFixed, Zero, L16/L32/L64 and C16/C32/C64. Each case has five tables
+and the expected data-row counts. The byte-preserved exports and provenance
+manifest are retained in
+\texttt{results/selected/stage4/verification-02-partial/}.
+The owner checker report dated 27 November 2026, 17:43:48 UTC, is also retained
+byte-for-byte. Its hashes match all 45 previously received CSVs. The owner subsequently confirmed use of the macro supplied in the conversation;
+the retained source matches the contract's expected hash. The directory retains
+its historical name. Raw current-run solver and native-file identity review
+remain open.
+
+This review combines inspection of supplied tables with the owner's numerical
+checker output. It does not report an assistant-executed calculation or claim
+complete provenance acceptance. The earlier linear-mesh note remains the
+record of the initial four-case review. The equations, assumptions and declared
+screening tolerances are specified in \texttt{verification.tex}.
+
+\section{Free-bar benchmark}
+The constant thermal strain is
+\begin{equation}
+\epsilon_{\mathrm{th}}=\alpha(T_c-T_0)
+=(1.4\times10^{-5})(111-293)=-0.002548.
+\end{equation}
+For a uniform bar with $u(0)=0$, a free right end and no applied axial load,
+axial equilibrium and the constitutive law give
+\begin{equation}
+N=EA\left(\frac{du}{dx}-\epsilon_{\mathrm{th}}\right)=0,
+\qquad u(x)=\epsilon_{\mathrm{th}}x.
+\end{equation}
+At $L=6\,\mathrm{m}$, the analytical displacement is
+$u(L)=-15.288\,\mathrm{mm}$. The complete exported displacement field follows
+this linear contraction at its printed precision, including the same tip value.
+All transverse translations and rotations are zero.
+
+The support reaction is $-8.673627909\times10^{-7}\,\mathrm{N}$.
+The largest axial-force magnitude among the 24 supplied beam/end-slot records is
+$1.221308139\times10^{-6}\,\mathrm{N}$, with zero bending moments.
+The corresponding largest nominal stress magnitude is about
+$5.08\times10^{-5}\,\mathrm{Pa}$. These residuals are below the declared
+absolute force and zero-stress floors. This response is consistent with free
+thermal contraction.
+
+\section{Fully restrained bar and section-area convention}
+With both ends fixed, constant properties and uniform temperature, the analytical
+axial strain is zero and
+\begin{equation}
+\sigma_{\mathrm{ref}}=-E\epsilon_{\mathrm{th}}
+=543.317684\,\mathrm{MPa},\qquad
+N_{\mathrm{ref}}=\sigma_{\mathrm{ref}}A_{\mathrm{FE}}.
+\end{equation}
+The metadata give
+\begin{align}
+A_{\mathrm{FE}}&=0.024054205670147\,\mathrm{m^2},\\
+A_{\mathrm{ideal}}&=0.024055392032589\,\mathrm{m^2}.
+\end{align}
+Using the FE section area gives an expected force of approximately
+$13.069075315\,\mathrm{MN}$. The exported anchor reactions are
+$-13.06907532$ and $+13.06907532\,\mathrm{MN}$, consistent with tension.
+Every beam/end-slot record has axial force $13.069075\,\mathrm{MN}$ and zero
+bending moments. The largest exported displacement magnitude is about
+$5.94\times10^{-18}\,\mathrm{m}$, and all rotations vanish.
+
+The nominal stress column in the shared export uses the ideal annulus area:
+\begin{equation}
+\sigma_{\mathrm{CSV}}=\frac{N_{\mathrm{export}}}{A_{\mathrm{ideal}}}
+=543.2908756\,\mathrm{MPa}.
+\end{equation}
+This must not be compared directly with $-E\epsilon_{\mathrm{th}}$ under the
+strict thermal-implementation tolerance. The consistent recovery is
+\begin{equation}
+\sigma_{\mathrm{FE}}=\frac{N_{\mathrm{export}}}{A_{\mathrm{FE}}}
+=\sigma_{\mathrm{CSV}}\frac{A_{\mathrm{ideal}}}{A_{\mathrm{FE}}}
+\approx543.31767\,\mathrm{MPa}.
+\end{equation}
+The approximately $0.0049\%$ nominal-area difference accounts for the apparent
+stress discrepancy; the remaining force/stress rounding is much smaller than
+the declared $10^{-6}$ relative benchmark tolerance. The prepared checker already
+uses $A_{\mathrm{FE}}$ for this benchmark. No tolerance or model change is needed
+on the basis of these values.
+
+This high restrained-bar stress tests the prescribed linear elastic equations.
+It is not a claim that real steel remains elastic under perfect axial restraint,
+and it is not the stress predicted for the expansion loop.
+
+\section{Zero-load and planar-response observations}
+The previously supplied Zero case has zero printed translations, rotations,
+reactions, beam resultants and nominal stresses. Both anchors have zero
+translations and rotations in every supplied loop case. All loop exports have
+zero $u_z$, $\theta_x$ and $\theta_y$. These are consistent with the declared
+planar thermal diagnostic. The owner report passes the scaled global equilibrium
+checks, including the moment contribution of force lever arms. For C64, the force
+residual is $0.0055236\,\mathrm{N}$ against a limit of $0.0842203\,\mathrm{N}$;
+the moment residual is $0.0399530\,\mathrm{N\,m}$ against
+$0.426238\,\mathrm{N\,m}$. Small nonzero cubic-case residuals therefore do not
+fail the declared balance criteria.
+
+\section{Loop mesh and interpolation comparison}
+The top point is fixed in physical space at $(4.8,8.8,0)\,\mathrm{m}$ and is
+tracked by nodes 49, 97 and 193 on the three meshes. Table values are extracted
+from that node and the left-anchor row.
+L denotes linear interpolation and C cubic interpolation. The section, source
+geometry dimensions, support conditions and temperatures are unchanged.
+
+\begin{center}
+\small
+\begin{tabular}{lrrrr}
+\toprule
+Case & Elements & Top $u_y$ (mm) & $|R_x|$ (kN) & $|M_z|$ (kN\,m)
+\\
+\midrule
+L16 & 96 & $-25.204922$ & $41.657241$ & $212.863498$\\
+L32 & 192 & $-25.202184$ & $41.621045$ & $212.675384$\\
+L64 & 384 & $-25.201500$ & $41.612005$ & $212.628401$\\
+C16 & 96 & $-25.203087$ & $41.627536$ & $212.711708$\\
+C32 & 192 & $-25.201726$ & $41.613629$ & $212.637484$\\
+C64 & 384 & $-25.201385$ & $41.610153$ & $212.618934$\\
+\bottomrule
+\end{tabular}
+\end{center}
+At the left anchor, $R_x$ is negative and $M_z$ positive; their magnitudes are
+shown. The first element's I output slot gives nominal maximum section stress
+$46.24826176\,\mathrm{MPa}$ for L64 and $46.24804084\,\mathrm{MPa}$ for C64.
+The owner checker now identifies element 1, I slot, as the first location of
+both exported nominal stress extrema in each cooled loop case. C64 has sampled
+global extrema $-42.78877321$ and $46.24804084\,\mathrm{MPa}$ and a maximum
+sampled nodal displacement norm of approximately $25.20138542\,\mathrm{mm}$.
+These are extrema of the exported samples, not exact within-element or local
+three-dimensional stress maxima.
+For linear BEAM188, the I/J slots repeat the centroidal section quantity; the
+sampling convention differs from the cubic case \cite{beam}.
+
+Using
+\begin{equation}
+\eta_Q=100\frac{|Q_b-Q_a|}{\max(|Q_a|,|Q_b|)},
+\end{equation}
+the selected response changes, rounded from the unrounded export values, are
+\begin{center}
+\begin{tabular}{lrrr}
+\toprule
+Quantity & C16 to C32 (\%) & C32 to C64 (\%) & L64 versus C64 (\%)\\
+\midrule
+Top $u_y$ & $0.00540$ & $0.00135$ & $0.00045$\\
+Sampled $\|\vect u\|_{\max}$ & $0.00540$ & $0.00135$ & $0.00045$\\
+Left $R_x$ & $0.03341$ & $0.00835$ & $0.00445$\\
+Left $M_z$ & $0.03489$ & $0.00872$ & $0.00445$\\
+Sampled $\sigma_{\min}$ & $0.03860$ & $0.00965$ & $0.00016$\\
+Sampled $\sigma_{\max}$ & $0.03146$ & $0.00786$ & $0.00048$\\
+\bottomrule
+\end{tabular}
+\end{center}
+These values satisfy the declared 1\% screen for all six reported quantities,
+as do both corresponding linear refinements. The values include the owner's
+reported full-table extrema and comparison results.
+Agreement across interpolation families strengthens the evidence for these
+particular responses within the stated beam model. It does not address elbow
+ovalisation, the cold operating-load model or physical transient convergence.
+
+\section{Owner checker report and verification disposition}
+The report contains 308 passing case checks across nine cases and 42 passing
+response comparisons, with no case-level errors or warning markers reported.
+Thirty comparisons implement the required four successive mesh comparisons and
+finest linear/cubic comparison for six quantities; twelve additional comparisons
+cover the two coarser linear/cubic pairs. The largest change is approximately
+$0.08837\%$, for the left moment from L16 to L32. The largest C32-to-C64 change
+is $0.0096504\%$, for the sampled compressive nominal stress extreme.
+No additional thermal refinement is indicated by these declared screens.
+
+The report's overall status remains
+\texttt{incomplete\_or\_refinement\_required} and its aggregate
+\texttt{numerical\_screens\_pass} flag is false because that flag also requires
+input provenance. The only recorded provenance failure concerns
+\texttt{b4\_verify\_case.mac}; the supplied directory listing establishes that
+this file is missing from the transferred folder. The driver hash matches the
+contract. The case contract was restored from the repository after the run for
+postprocessing and is not represented as an original retained run input.
+The original source commit is explicitly unrecorded. The owner subsequently
+confirmed that the macro used was the one downloaded from this conversation.
+The retained repository source has the expected SHA-256 recorded in the manifest.
+We therefore record source identity as owner-confirmed and the absent transferred
+copy as a recoverable packaging omission. This does not claim an independently
+retained execution-time snapshot or alter the earlier report. No repeat thermal
+solve or additional recovery of this macro is required for baseline preparation.
+
+The owner separately reported seven checker regression tests passing locally.
+That terminal result tests checker behaviour and is distinct from the physical
+case checks. No numerical checker or regression test was run by the assistant.
+
+C32, with 192 cubic elements, 32 chords per quarter bend and maximum straight
+element length $0.25\,\mathrm{m}$, is a provisional candidate for the next
+operating-baseline preparation. All six C32-to-C64 differences are below
+$0.01\%$; the finer mesh has twice as many elements. This selection remains
+provisional pending raw-log and native-file identity review, and does not establish dynamic
+convergence or a continuum-error bound.
+
+The supplied macro can be restored to the local run folder with a note recording
+its owner-confirmed source and the later restoration. Any regenerated checker
+report must be kept separately from the original. Review the current solver
+output/error files as the remaining evidence task. The directory listing also shows a later C64 database save; preserve its
+\texttt{.dbb} backup and later command log for identity review. The checker tests
+native file presence, not database-to-result consistency. The earlier stopped
+BFree logs cannot supply completion evidence for this run. No final production
+mesh or full cold operating state is accepted by this record.
+
+\begin{thebibliography}{9}
+\bibitem{beam} Ansys. BEAM188, Element Reference, Release 2024 R2.
+\url{https://ansyshelp.ansys.com/public/Views/Secured/corp/v242/en/ans_elem/Hlp_E_BEAM188.html}
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,11 @@
+Thermal-only linear diagnostic; full cold operating equilibrium is pending.
+SI units; global nodal axes; local beam section-force axes.
+Stress-free source geometry at 293 K is an explicit modelling assumption.
+Both ends fixed; no intermediate guides; no gravity, pressure or surge.
+Constant E and alpha; no plasticity, stress stiffening or large deflection.
+No thermal transient is solved. TIME=1 is only a static load-step label.
+Nominal stress extrema: N/A +/- Ro*sqrt(My^2+Mz^2)/I; no hoop stress.
+Tref_K,Tcold_K,alpha_per_K,E_Pa,free_thermal_strain
+  0.2930000000E+03,  0.1110000000E+03,  0.1400000000E-04,  0.2132330000E+12, -0.2548000000E-02
+Nodes,Elements,Anchor1,Anchor2
+     97.,     96.,      1.,     97.

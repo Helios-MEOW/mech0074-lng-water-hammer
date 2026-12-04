@@ -1,0 +1,30 @@
+{
+  "archive": "Z0T3.zip",
+  "archive_sha256": "5e87f6008de52faccb811337f58ea80381eac9f96bef06b97bebc24de589e18e",
+  "review_type": "direct source/log inspection; no numerical execution",
+  "cold_completion_marker_present": true,
+  "transient_stop_marker": "B4_TRANSIENT_FORCE_TABLE_INVALID",
+  "transient_solution_completed": false,
+  "later_cases_established": false,
+  "selected_original_sha256": {
+    "Z0C_solver.out": "4a2c7558b9fe293a402c0b8c6c3b095a2f11d65de90ae24d924dc50a09989b54",
+    "Z0C_LoadBalance.csv": "98f5346e69e5608fbc445fc3499c43ff99cccaf5ce0226af9d04e008c44e40e1",
+    "Z0C_Metadata.csv": "1188a4d65c136db2b26f4a9b42959e8adc775c57da27e29ad1a2cca70df7d6bf",
+    "Z0T_solver.out": "bbf278fca15569baaed25ba6d77b58c8959de36738f05051d2f3abe7fda0c8ac",
+    "Z0T_tables.mac": "8bceb93de7638cd65f3511398acc86b5754070b0dabc2d2d8d80a063b102843d",
+    "Z0T0.log": "31f6155fdd07c3ab073ff82da0a6692ab887ac6118fe4851bd9d4c57388c0f63",
+    "Z0T3.out": "8a1d3a89b231586caad8439a00f3d4b86545d184ec1ace46e7947c236874a95a",
+    "Z0C0.err": "c443a71a01dd9d7282ca9a748c514fb0702ff5c741203513ecca0325c86b5808",
+    "Z0C1.err": "09190d6aa36490c6c0d5ced2e1017c424e9337ad387a7f1a9f478878bc8f9974",
+    "Z0C2.err": "09190d6aa36490c6c0d5ced2e1017c424e9337ad387a7f1a9f478878bc8f9974",
+    "Z0C3.err": "09190d6aa36490c6c0d5ced2e1017c424e9337ad387a7f1a9f478878bc8f9974",
+    "Z0T0.err": "89c4f0542a6d0035e5e3ce88a27db9466561a03d3eae7dcf805180994e2b07e3",
+    "Z0T1.err": "89c4f0542a6d0035e5e3ce88a27db9466561a03d3eae7dcf805180994e2b07e3",
+    "Z0T2.err": "cc06659cb8f49bf4259604b936075be79dd23ebaf88909601e733689e315a19b",
+    "Z0T3.err": "cc06659cb8f49bf4259604b936075be79dd23ebaf88909601e733689e315a19b"
+  },
+  "excluded_from_git": "large native databases/result files remain in the owner archive",
+  "source_revision_prepared": "e1f860f2b08611158ab652ccb2890b067cedcaab",
+  "source_revision_verified_for_complete_run": false,
+  "limitation": "uploaded archive lacks complete study manifest and generated driver set; diagnosis relies on supplied table macro and solver transcript"
+}

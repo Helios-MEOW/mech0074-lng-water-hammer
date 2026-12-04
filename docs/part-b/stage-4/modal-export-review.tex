@@ -1,0 +1,51 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=25mm]{geometry}
+\usepackage{amsmath,booktabs,hyperref}
+\title{Stage 4: modal export integrity and completed-solve evidence}
+\author{}
+\date{27 November 2026}
+\begin{document}
+\maketitle
+The baseline (D32), refined mesh (D64) and increased-leg-length model (L832) were executed in ANSYS Mechanical APDL 2024 R1. Each cold-state transcript records a completed static step. Each modal transcript records 40 converged eigenvalues, 40 result sets and completion of the export sequence. The supplied case transcripts and case error files contain no warning or error markers. An earlier launcher warning concerns a missing input file before the subsequently completed cases.
+
+\section*{Export defect and correction}
+The three bend tables contain ten records rather than four. The exporter invoked \texttt{*VWRITE} with indexed array arguments inside an explicit loop. Mechanical APDL automatically advances array indices during vector writes while retaining scalar values, so the observed row count is
+\[
+4+3+2+1=10.
+\]
+This behaviour is specified in the vendor command reference~\cite{vwrite}. The retained data records are 1, 5, 8 and 10, corresponding to the first record in each loop iteration. The remaining records reproduce subsequent node/station pairs with an incorrect repeated bend label. Original files are preserved; corrected copies retain the exact exported numeric tokens. The revised exporter evaluates the node and station into scalar parameters before each write. This change affects export formatting only.
+
+\begin{center}
+\begin{tabular}{lrrrr}
+\toprule
+Model & Bend 1 node & Bend 2 node & Bend 3 node & Bend 4 node\\
+\midrule
+D32 & 17 & 73 & 121 & 177\\
+D64 & 33 & 145 & 241 & 353\\
+L832 & 17 & 81 & 129 & 193\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section*{Reported cold-state balance}
+The following values are copied from the owner-generated balance exports; they are not an independent reconstruction of global equilibrium.
+\begin{center}
+\begin{tabular}{lrrrr}
+\toprule
+Model & Force residual (N) & Limit (N) & Moment residual (N\,m) & Limit (N\,m)\\
+\midrule
+D32 & 0.144927 & 1.689498 & 1.017208 & 7.619184\\
+D64 & 0.150025 & 1.689501 & 1.027588 & 7.619210\\
+L832 & 0.168466 & 1.705889 & 1.316314 & 7.776533\\
+\bottomrule
+\end{tabular}
+\end{center}
+Both exported balance flags equal one for each model. The modal transcripts acknowledge the requested mass-matrix normalization. They also explicitly state that the separately printed modal masses and kinetic energies use unity-normalized modes; that summary should not be interpreted as a failed normalization request.
+
+\section*{Scope of the evidence}
+Successful solution and recoverable export formatting establish the availability of results, not mesh convergence or physical validity. Quantitative in-plane classification, shape correlation and matched-frequency tolerances remain separate numerical checks. No transient-response acceptance follows from these modal solutions. The models omit prestress-dependent stiffness and retain the previously stated linear material and boundary assumptions. File hashes, row structure and transcripts were inspected; no numerical checker, test, solver or document build was executed in this review.
+
+\begin{thebibliography}{1}
+\bibitem{vwrite} Ansys, Inc. \emph{Mechanical APDL Command Reference: *VWRITE}, Release 2024 R2. \url{https://ansyshelp.ansys.com/public/Views/Secured/corp/v242/en/ans_cmd/Hlp_C_VWRITE.html}. Accessed 27 November 2026. This vendor reference establishes software command semantics; it is not peer-reviewed validation of the physical model. The observed run used Release 2024 R1.
+\end{thebibliography}
+\end{document}

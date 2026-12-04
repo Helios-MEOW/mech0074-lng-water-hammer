@@ -1,0 +1,11 @@
+case_id,quantity,location_id,time_s,a,b,c
+demo-only,thermal_displacement_m,loop-crown,0,-0.003,0.004,0
+demo-only,surge_displacement_m,loop-crown,0,0,0,0
+demo-only,surge_displacement_m,loop-crown,0.01,0.006,0,0
+demo-only,surge_displacement_m,loop-crown,0.02,0,0.008,0
+demo-only,total_support_reaction_n,anchor-A,0,0,120,0
+demo-only,total_support_reaction_n,anchor-A,0.01,30,140,0
+demo-only,total_support_reaction_n,anchor-A,0.02,0,150,0
+demo-only,total_nominal_longitudinal_stress_pa,section-A-outer,0,2000000,,
+demo-only,total_nominal_longitudinal_stress_pa,section-A-outer,0.01,-4500000,,
+demo-only,total_nominal_longitudinal_stress_pa,section-A-outer,0.02,3000000,,
